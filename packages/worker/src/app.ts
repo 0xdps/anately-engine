@@ -111,9 +111,9 @@ export function createApp(options: AppOptions) {
           if (request.method !== 'POST') break;
           return withCors(json(await handleFlagEvaluation(request, env)));
         case '/s.js':
-          return script(options.assets.sdk, 300);
+          return staticAsset(options.assets.sdk, 'text/javascript; charset=utf-8', 3600, 86_400, true);
         case '/replay.js':
-          return script(options.assets.replay, 3600);
+          return staticAsset(options.assets.replay, 'text/javascript; charset=utf-8', 3600, 86_400, true);
         case '/llms.txt':
           return new Response(llmsTxt(base, store.kind), {
             headers: { 'Content-Type': 'text/plain; charset=utf-8' },
@@ -128,16 +128,9 @@ export function createApp(options: AppOptions) {
             },
           });
         case '/app/app.js':
-          return new Response(options.assets.dashboardJs, {
-            headers: {
-              'Content-Type': 'text/javascript; charset=utf-8',
-              'Cache-Control': 'no-cache',
-            },
-          });
+          return staticAsset(options.assets.dashboardJs, 'text/javascript; charset=utf-8', 3600);
         case '/app/app.css':
-          return new Response(options.assets.dashboardCss, {
-            headers: { 'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'no-cache' },
-          });
+          return staticAsset(options.assets.dashboardCss, 'text/css; charset=utf-8', 3600);
         case '/mcp': {
           const scope = requireScope(request, env, 'read');
           return withCors(await handleMcp(request, service, scope));
@@ -161,12 +154,19 @@ export function createApp(options: AppOptions) {
   return { fetch, scheduled };
 }
 
-function script(source: string, maxAge: number): Response {
+function staticAsset(
+  source: string,
+  contentType: string,
+  maxAge: number,
+  sMaxAge = 86_400,
+  cors = false,
+): Response {
   return new Response(source, {
     headers: {
-      'Content-Type': 'text/javascript; charset=utf-8',
-      'Cache-Control': `public, max-age=${maxAge}`,
-      'Access-Control-Allow-Origin': '*',
+      'Content-Type': contentType,
+      'Cache-Control': `public, max-age=${maxAge}, s-maxage=${sMaxAge}, stale-while-revalidate=86400`,
+      'CDN-Cache-Control': `public, max-age=${sMaxAge}, stale-while-revalidate=86400`,
+      ...(cors ? { 'Access-Control-Allow-Origin': '*' } : {}),
     },
   });
 }
