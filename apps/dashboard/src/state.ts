@@ -102,8 +102,8 @@ export function takeKeyFromLink(): boolean {
   return true;
 }
 
-export function currentRoute(): Route {
-  const hash = location.hash.replace(/^#\/?/, '');
+export function currentRoute(fragment = location.hash): Route {
+  const hash = fragment.replace(/^#\/?/, '');
   const [path = '', query = ''] = hash.split('?');
   const [page = 'reports', ...rest] = path.split('/').filter(Boolean).map(decodeURIComponent);
   return { page, rest, params: new URLSearchParams(query) };

@@ -2,8 +2,8 @@
  * Build every artifact with esbuild, in dependency order:
  *
  *   1. packages/sdk/dist        npm SDK (ESM + .d.ts), script-tag SDK, replay recorder
- *   2. apps/dashboard/dist  app.js + app.css
- *   3. apps/worker/dist     worker.js with the SDK and dashboard embedded, + migrations
+ *   2. apps/dashboard/dist      app.js (React) + app.css (Tailwind)
+ *   3. apps/worker/dist         worker.js with the SDK and dashboard embedded, + migrations
  *   4. packages/cli/dist        anately.js with the Worker bundle alongside it
  *
  * Run with `pnpm build`. Add `--watch`-style tooling later if you need it; a
@@ -106,18 +106,21 @@ rmSync(join(webDist, '.types'), { recursive: true, force: true });
 // 2. Dashboard ─────────────────────────────────────────────────────────────
 const dashDist = pkg('apps/dashboard', 'dist');
 clean(dashDist);
-await esbuild.build({
-  entryPoints: { app: pkg('apps/dashboard', 'src', 'main.ts') },
-  outdir: dashDist,
-  bundle: true,
+await bundle({
+  entryPoints: [pkg('apps/dashboard', 'src', 'main.tsx')],
+  outfile: join(dashDist, 'app.js'),
   format: 'esm',
   target: 'es2022',
   platform: 'browser',
   minify: true,
-  legalComments: 'none',
-  logLevel: 'warning',
+  define: { 'process.env.NODE_ENV': '"production"' },
 });
-record(join(dashDist, 'app.js'));
+// Tailwind scans the dashboard's .tsx files; src/app.css also pulls in the legacy styles.css.
+execFileSync(
+  pkg('apps/dashboard', 'node_modules', '.bin', 'tailwindcss'),
+  ['-i', 'src/app.css', '-o', 'dist/app.css', '--minify'],
+  { cwd: pkg('apps/dashboard'), stdio: ['ignore', 'ignore', 'inherit'] },
+);
 record(join(dashDist, 'app.css'));
 
 // 3. Worker ────────────────────────────────────────────────────────────────

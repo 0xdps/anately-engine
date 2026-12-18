@@ -74,4 +74,6 @@ Add an entry to `FRAMEWORKS` and a detection rule in `detectFramework()` (`packa
 
 ## Change the dashboard
 
-Pages are functions from a route to DOM nodes (`apps/dashboard/src/pages/`), built with `h()` from `dom.ts`. Add a page to `PAGES` in `main.ts`. Wrap anything that shows numbers in `panel(…, { sql })` so "Show SQL" works.
+The dashboard is React with [shadcn/ui](https://ui.shadcn.com) (the Base UI `base-nova` style) and Tailwind v4. The shell (sidebar, top bar, ⌘K palette) is in `apps/dashboard/src/shell/`; add a page to `PAGES` in `shell/pages.ts`. Add shadcn components from `apps/dashboard` with `npx shadcn@latest add <name>`.
+
+Pages are being ported from the earlier DOM-building code one at a time. A page not yet ported is a function from a route to DOM nodes (`apps/dashboard/src/pages/`), built with `h()` from `dom.ts`, and its styles are in `styles.css`. Wrap anything that shows numbers in `panel(…, { sql })` so "Show SQL" works.

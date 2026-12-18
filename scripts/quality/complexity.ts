@@ -287,7 +287,13 @@ function isAllTypeNamedBindings(bindings: ts.NamedImportBindings | undefined): b
 
 export function analyzeFile(path: string, file: string): FileComplexity {
   const text = readFileSync(path, 'utf8');
-  const sf = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const sf = ts.createSourceFile(
+    path,
+    text,
+    ts.ScriptTarget.Latest,
+    true,
+    path.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+  );
   const lineOf = (pos: number) => sf.getLineAndCharacterOfPosition(pos).line + 1;
 
   // A function is reported on its own when it is bound to a name, or when it is an inline

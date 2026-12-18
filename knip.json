@@ -16,7 +16,9 @@
       "entry": ["src/index.ts", "src/script.ts", "src/replay.ts", "test/**/*.test.ts"]
     },
     "apps/dashboard": {
-      "entry": ["src/main.ts"]
+      "entry": ["src/main.tsx"],
+      "project": ["src/**/*.{ts,tsx}"],
+      "ignoreDependencies": ["@tailwindcss/cli", "tailwindcss", "tw-animate-css", "shadcn"]
     },
     "apps/worker": {
       "entry": ["src/index.ts", "test/**/*.test.ts"],

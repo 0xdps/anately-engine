@@ -13,6 +13,7 @@ export const SOURCES = [
   'packages/*/src/**/*.ts',
   'apps/worker/src/**/*.ts',
   'apps/dashboard/src/**/*.ts',
+  'apps/dashboard/src/**/*.tsx',
 ];
 export const TESTS = ['packages/*/test/**/*.test.ts', 'apps/*/test/**/*.test.ts'];
 
@@ -233,7 +234,8 @@ export function measure({ root, coverage, quiet = false }: MeasureOptions): Metr
       functions.push({ ...fn, coverage: run ? functionCoverage(fn, hits) : null });
     }
     // A file with no runtime code never loads under test, and that is not a coverage gap.
-    if (!cov || (info.typeOnly && !hits)) continue;
+    // Node's test runner can't load .tsx; the React dashboard is covered by the e2e suite.
+    if (!cov || file.endsWith('.tsx') || (info.typeOnly && !hits)) continue;
     const entry = fileCoverage(info, hits);
     cov.files[file] = entry;
     add(cov.total, entry);

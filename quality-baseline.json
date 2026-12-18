@@ -54,7 +54,6 @@
       "apps/dashboard/src/components/report-panels.ts:healthPanels": 38,
       "apps/dashboard/src/components/value-input.ts:valueInput.open.paint": 28,
       "apps/dashboard/src/components/value-input.ts:valueInput.open.rows": 17,
-      "apps/dashboard/src/main.ts:start": 16,
       "apps/dashboard/src/pages/data.ts:eventsPage.paint": 20,
       "apps/dashboard/src/pages/data.ts:sqlPage.run.paint": 20,
       "apps/dashboard/src/pages/experiments.ts:experimentsPage": 26,

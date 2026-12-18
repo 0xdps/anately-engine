@@ -150,7 +150,7 @@ kbd {
   font-size: 0.88em;
 }
 
-kbd {
+kbd:where(:not([data-slot])) {
   display: inline-block;
   min-width: 18px;
   padding: 0 5px;
@@ -1907,7 +1907,7 @@ td input {
 
 /* ── Controls ──────────────────────────────────────────── */
 
-button,
+button:where(:not([data-slot])),
 .button {
   font: inherit;
   font-weight: 600;
@@ -1931,13 +1931,13 @@ button,
     box-shadow 0.12s ease;
 }
 
-button:hover,
+button:where(:not([data-slot])):hover,
 .button:hover {
   border-color: color-mix(in srgb, var(--ink) 25%, transparent);
   text-decoration: none;
 }
 
-button:disabled {
+button:where(:not([data-slot])):disabled {
   opacity: 0.45;
   cursor: default;
 }

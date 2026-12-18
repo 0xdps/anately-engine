@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "node scripts/build.ts",
-    "typecheck": "tsc -p tsconfig.json && pnpm --filter @anately/landing typecheck",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/dashboard/tsconfig.json && pnpm --filter @anately/landing typecheck",
     "test": "node --test \"apps/*/test/**/*.test.ts\" \"packages/*/test/**/*.test.ts\" \"scripts/**/*.test.ts\"",
     "test:e2e": "node scripts/build.ts && node --test \"e2e/*.test.ts\"",
     "quality": "node scripts/quality.ts check",
@@ -35,6 +35,8 @@
     "@changesets/cli": "^2.29.0",
     "@stryker-mutator/core": "10.1.1",
     "@types/node": "^22.18.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
     "esbuild": "^0.28.0",
     "knip": "6.45.1",
     "playwright": "^1.63.0",

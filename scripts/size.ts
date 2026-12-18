@@ -17,9 +17,10 @@ const BUDGETS: Record<string, number> = {
   'packages/sdk/dist/index.js': 7.5, // npm SDK
   'packages/sdk/dist/anately.js': 5.5, // script-tag SDK
   'packages/sdk/dist/replay.js': 65, // replay recorder, loaded on demand
-  'apps/dashboard/dist/app.js': 150,
-  'apps/dashboard/dist/app.css': 17,
-  'apps/worker/dist/worker.js': 450,
+  // React, react-dom and Base UI (shadcn) add ~145 KB; rrweb (~75 KB) is the next thing to split out.
+  'apps/dashboard/dist/app.js': 300,
+  'apps/dashboard/dist/app.css': 26, // Tailwind utilities on top of the legacy styles.css
+  'apps/worker/dist/worker.js': 600, // embeds the dashboard
   'packages/cli/dist/anately.js': 32,
 };
 

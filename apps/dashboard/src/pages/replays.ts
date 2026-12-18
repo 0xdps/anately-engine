@@ -13,7 +13,6 @@
  */
 
 import { type eventWithTime, Replayer } from 'rrweb';
-import 'rrweb/dist/style.css';
 import { api } from '../api.ts';
 import { cleanFilters, type FilterRow, filterEditor } from '../components/filter-editor.ts';
 import { type IconName, icon } from '../components/icons.ts';

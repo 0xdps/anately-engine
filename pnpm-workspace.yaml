@@ -2,8 +2,9 @@ packages:
   - apps/*
   - packages/*
 
-# esbuild ships its binary as an optional dependency, so its install script is not needed.
+# esbuild and @parcel/watcher (Tailwind's watch mode) ship prebuilt binaries, so their install scripts are not needed.
 allowBuilds:
+  "@parcel/watcher": false
   esbuild: false
   workerd: true
 
