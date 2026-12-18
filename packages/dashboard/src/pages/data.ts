@@ -141,7 +141,7 @@ function eventDetail(name: string): Node[] {
         pageHeader(
           e.event,
           e.summary,
-          copyButton(`glass.capture('${e.event}', {})`, 'Copy capture code'),
+          copyButton(`anately.capture('${e.event}', {})`, 'Copy capture code'),
         ),
         h(
           'div',
@@ -312,7 +312,7 @@ export function eventsPage(route: Route): Node[] {
         });
         if (r.events.length === 0)
           return empty(
-            'Install the snippet or call glass.capture() and events appear here.',
+            'Install the snippet or call anately.capture() and events appear here.',
             undefined,
             { icon: 'events', title: 'No events yet' },
           );

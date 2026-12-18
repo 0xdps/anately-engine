@@ -35,7 +35,7 @@ jobs:
       - run: pnpm knip
       - run: pnpm test
         env:
-          DATAFLARE_REQUIRE_PYTHON: "1"
+          ANATELY_REQUIRE_PYTHON: "1"
       - run: pnpm build
       - run: pnpm size
       - run: node site/build.ts

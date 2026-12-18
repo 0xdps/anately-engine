@@ -2,21 +2,17 @@
  * The lake store: Cloudflare Pipelines → Iceberg tables in R2 → Basin SQL.
  *
  * Writes go through Pipelines stream bindings (no credentials needed). Reads go
- * to the Basin SQL HTTP API with an API token. `dataflare init --lake` provisions
+ * to the Basin SQL HTTP API with an API token. `anately init --lake` provisions
  * the streams, sinks and catalog; see packages/cli/src/cloudflare/provision.ts.
  *
  * Status: beta. Basin SQL (formerly R2 SQL) is in open beta and its API may
  * change; the endpoint paths and response parsing are isolated here for that reason.
  */
 
-import type { StoredEvent } from '@dataflare/core/events';
-import type { Row } from '@dataflare/core/insights/types';
-import {
-  LAKE_SCHEMA_CHANGES,
-  type LakeSchemaChange,
-  parseLakeVersions,
-} from '@dataflare/core/lake';
-import { basin } from '@dataflare/core/sql/dialect';
+import type { StoredEvent } from '@anately/core/events';
+import type { Row } from '@anately/core/insights/types';
+import { LAKE_SCHEMA_CHANGES, type LakeSchemaChange, parseLakeVersions } from '@anately/core/lake';
+import { basin } from '@anately/core/sql/dialect';
 import type { Env } from '../env.ts';
 import { HttpError } from '../http.ts';
 import type { EventStore, IdentityLink } from './types.ts';
@@ -44,7 +40,7 @@ export class LakeStore implements EventStore {
     // method of another object, which `this.fetcher(...)` does.
     this.fetcher = fetcher ?? ((input, init) => fetch(input, init));
     this.dialect = basin(
-      env.LAKE_NAMESPACE ?? 'glass',
+      env.LAKE_NAMESPACE ?? 'anately',
       parseLakeVersions(env.LAKE_VERSIONS),
       changes,
     );
@@ -55,7 +51,7 @@ export class LakeStore implements EventStore {
       throw new HttpError(
         503,
         'EVENTS_STREAM binding is missing',
-        'Run `dataflare init --lake` again.',
+        'Run `anately init --lake` again.',
       );
     // Iceberg gets a real timestamp column for humans and partitioning; queries use ts_ms.
     await this.env.EVENTS_STREAM.send(
@@ -68,16 +64,16 @@ export class LakeStore implements EventStore {
   }
 
   get userTables(): string {
-    const ns = this.env.LAKE_NAMESPACE ?? 'glass';
+    const ns = this.env.LAKE_NAMESPACE ?? 'anately';
     return `${ns}.events, ${ns}.identities`;
   }
 
   /**
-   * People write `glass.events`; after a schema change the rows are split across `events` and
+   * People write `anately.events`; after a schema change the rows are split across `events` and
    * `events_v2`, so the plain names are replaced with the union of every version.
    */
   userSql(sql: string): string {
-    const ns = this.env.LAKE_NAMESPACE ?? 'glass';
+    const ns = this.env.LAKE_NAMESPACE ?? 'anately';
     return sql.replace(
       new RegExp(`\\b${ns}\\.(events|identities)\\b(?!_v\\d)`, 'g'),
       (_m, table: 'events' | 'identities') => this.dialect.table(table),
@@ -90,7 +86,7 @@ export class LakeStore implements EventStore {
       throw new HttpError(
         503,
         'Lake mode needs CF_ACCOUNT_ID, LAKE_BUCKET and CF_API_TOKEN',
-        'Run `dataflare upgrade` to set them.',
+        'Run `anately upgrade` to set them.',
       );
     }
     let last: Response | null = null;
@@ -116,7 +112,7 @@ export class LakeStore implements EventStore {
 
   async deletePersonEvents(project: string, ids: string[]): Promise<'queued'> {
     // Basin SQL is read-only, so an Iceberg engine deletes the rows: queue the ids for the lake
-    // maintenance job (`dataflare lake maintain`, run daily from CI). See docs/lake.md.
+    // maintenance job (`anately lake maintain`, run daily from CI). See docs/lake.md.
     await this.env.DB.prepare(
       'INSERT INTO lake_deletions (project, ids, requested_at) VALUES (?, ?, ?)',
     )

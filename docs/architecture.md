@@ -1,6 +1,6 @@
 # Architecture
 
-Dataflare is one Worker, one D1 database and one R2 bucket in the user's Cloudflare account, plus a CLI that deploys them. The optional lake store adds Cloudflare Pipelines and Iceberg tables.
+Anately is one Worker, one D1 database and one R2 bucket in the user's Cloudflare account, plus a CLI that deploys them. The optional lake store adds Cloudflare Pipelines and Iceberg tables.
 
 ```
                     ┌──────────────────────── your Cloudflare account ─────────────────────────┐
@@ -9,7 +9,7 @@ Dataflare is one Worker, one D1 database and one R2 bucket in the user's Cloudfl
                     │  POST /f  flag evaluation ◀── D1 flags, persons, identities              │
                     │                                                                          │
  coding agents ────▶│  POST /mcp  MCP server ─┐                                                │
- glass CLI ────────▶│  /api/*     JSON API ───┼──▶ GlassService ──▶ insight compilers ──▶ SQL   │
+ anately CLI ────────▶│  /api/*     JSON API ───┼──▶ AnatelyService ──▶ insight compilers ──▶ SQL   │
  you ──────────────▶│  /app       dashboard ──┘                                                │
                     │                                                                          │
                     │  lake mode: EventStore ──▶ Pipelines stream ──▶ Iceberg on R2 ──▶ Basin SQL│
@@ -19,7 +19,7 @@ Dataflare is one Worker, one D1 database and one R2 bucket in the user's Cloudfl
 ## Request paths
 
 - **Ingest** (`packages/worker/src/ingest.ts`): parse a batch, check the project and origin, drop bots and malformed events, apply `identify()` links and person updates, resolve each event's person and snapshot their properties, enrich (clock skew, URL and UTM parsing, referrer, geo, user agent), and write. The body is `text/plain` JSON so browsers skip CORS preflights; the SDK uses `sendBeacon` when pages are hidden.
-- **Queries** (`packages/worker/src/service.ts` → `packages/core/src/insights/`): a spec is validated with zod, compiled to SQL for the store's dialect, executed, and shaped into a result with a `summary`, the `sql` that ran and a dashboard link. The HTTP API, MCP tools and dashboard all go through `GlassService`.
+- **Queries** (`packages/worker/src/service.ts` → `packages/core/src/insights/`): a spec is validated with zod, compiled to SQL for the store's dialect, executed, and shaped into a result with a `summary`, the `sql` that ran and a dashboard link. The HTTP API, MCP tools and dashboard all go through `AnatelyService`.
 - **Replay**: each upload is one gzipped JSON array of rrweb events, stored as its own R2 object keyed by start time, page load and sequence. A D1 row indexes the session, so listing replays never touches R2. Two constraints shape this:
   - _A page that is going away can send about 64 KB_ (`sendBeacon` and `keepalive` share that limit), and most pages' DOM snapshots are bigger. So `replay.js` uploads each page's snapshot the moment it's taken and never lets more than a beacon's worth of events wait, which leaves only a small remainder for the beacon when the page is hidden.
   - _rrweb numbers DOM nodes per page load_, so node 42 means something different on each page. Anything that resolves node ids, such as the transcript in `packages/core/src/replay-summary.ts`, reads each page load separately (`loadReplayPages()` groups chunks by their page id).
@@ -51,18 +51,18 @@ The core tests execute every compiler on real SQLite against the production migr
 
 ## Packages
 
-| Package                | Published                    |                                                            |
-| ---------------------- | ---------------------------- | ---------------------------------------------------------- |
-| `@dataflare/core`      | no (bundled)                 | Event model, SQL, stats, flags, replay summaries, snippets |
-| `dataflare-web`        | npm                          | Browser SDK                                                |
-| `@dataflare/worker`    | no (bundled into the CLI)    | The Worker                                                 |
-| `@dataflare/dashboard` | no (bundled into the Worker) | The dashboard                                              |
-| `dataflare`            | npm                          | CLI, carrying the built Worker and migrations              |
+| Package              | Published                    |                                                            |
+| -------------------- | ---------------------------- | ---------------------------------------------------------- |
+| `@anately/core`      | no (bundled)                 | Event model, SQL, stats, flags, replay summaries, snippets |
+| `anately-web`        | npm                          | Browser SDK                                                |
+| `@anately/worker`    | no (bundled into the CLI)    | The Worker                                                 |
+| `@anately/dashboard` | no (bundled into the Worker) | The dashboard                                              |
+| `anately`            | npm                          | CLI, carrying the built Worker and migrations              |
 
-Versioning the CLI and the Worker together means `npx dataflare-cli@x upgrade` always deploys exactly the Worker that CLI was tested with.
+Versioning the CLI and the Worker together means `npx anately-cli@x upgrade` always deploys exactly the Worker that CLI was tested with.
 
 ## Why not…
 
-- **Analytics Engine** for the web view: it samples and keeps three months of data. D1 is exact and real-time at the volumes most Dataflare users have, and the lake covers large volumes. An Analytics Engine accelerator for real-time tiles at scale is on the roadmap.
+- **Analytics Engine** for the web view: it samples and keeps three months of data. D1 is exact and real-time at the volumes most Anately users have, and the lake covers large volumes. An Analytics Engine accelerator for real-time tiles at scale is on the roadmap.
 - **A Durable Object per session** for replay: R2 objects per chunk plus a D1 index do the job with fewer moving parts.
-- **A web framework** in the Worker: the routing Dataflare needs is ~60 lines (`http.ts`), and fewer dependencies are easier to audit.
+- **A web framework** in the Worker: the routing Anately needs is ~60 lines (`http.ts`), and fewer dependencies are easier to audit.

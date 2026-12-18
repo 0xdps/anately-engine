@@ -86,7 +86,7 @@ describe('filters compiled to SQL (executed on SQLite)', () => {
         { property: 'plan', value: 'pro' },
         { property: 'person.seats', op: 'gte', value: 3 },
       ],
-      basin('glass'),
+      basin('anately'),
     );
     assert.match(sql, /json_as_text\(props, 'plan'\) = 'pro'/);
     assert.match(sql, /json_get_float\(person_props, 'seats'\) >= 3/);

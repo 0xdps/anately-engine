@@ -1,20 +1,20 @@
 {
-  "name": "@dataflare/worker",
+  "name": "@anately/worker",
   "version": "0.1.0",
   "private": true,
-  "description": "The Dataflare Cloudflare Worker: ingest, query API, MCP server, flags, replay and the dashboard.",
+  "description": "The Anately Cloudflare Worker: ingest, query API, MCP server, flags, replay and the dashboard.",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "migrate:local": "wrangler d1 migrations apply glass --local"
+    "migrate:local": "wrangler d1 migrations apply anately --local"
   },
   "dependencies": {
-    "@dataflare/core": "workspace:*",
+    "@anately/core": "workspace:*",
     "zod": "^3.25.0 || ^4.0.0"
   },
   "devDependencies": {
-    "@dataflare/dashboard": "workspace:*",
-    "dataflare-web": "workspace:*",
+    "@anately/dashboard": "workspace:*",
+    "anately-web": "workspace:*",
     "rrweb": "^2.0.0",
     "wrangler": "^4.0.0"
   }

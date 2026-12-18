@@ -2,7 +2,7 @@
   "project": "demo",
   "event": "document_created",
   "sampled": 500,
-  "lastSeen": "2026-11-05T10:16:25.174Z",
+  "lastSeen": "2026-12-18T14:03:02.290Z",
   "description": "Fired when a writer creates a document, blank or from a template.",
   "owner": "Growth",
   "properties": [
@@ -13,11 +13,11 @@
       ],
       "coverage": 1,
       "examples": [
-        "blog-post",
+        "daily-journal",
         "blank",
         "novel-chapter",
-        "newsletter",
-        "daily-journal"
+        "blog-post",
+        "newsletter"
       ],
       "description": "Template id, or \"blank\"."
     },
@@ -28,17 +28,17 @@
       ],
       "coverage": 1,
       "examples": [
-        "458",
-        "1694",
-        "2260",
-        "1793",
-        "2406"
+        "2418",
+        "487",
+        "268",
+        "2293",
+        "1721"
       ],
       "description": "Word count when the document is first saved."
     }
   ],
   "summary": "\"document_created\": 2 properties across the latest 500 events.",
   "sql": [
-    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = 'document_created' AND ts_ms >= 1791282551547\nORDER BY ts_ms DESC LIMIT 500"
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = 'document_created' AND ts_ms >= 1795015836523\nORDER BY ts_ms DESC LIMIT 500"
   ]
 }

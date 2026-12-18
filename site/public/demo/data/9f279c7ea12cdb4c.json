@@ -1,0 +1,134 @@
+{
+  "project": "demo",
+  "id": "user_1496",
+  "identified": true,
+  "properties": {
+    "signup_source": "header",
+    "plan": "free",
+    "email": "user_1496@example.com",
+    "company_size": "11-50"
+  },
+  "firstSeen": "2026-12-06T07:45:19.885Z",
+  "lastSeen": "2026-12-18T12:04:53.487Z",
+  "devices": [
+    "a7c376f7-311d-4abf-aefa-50032a1b7998"
+  ],
+  "recentEvents": [
+    {
+      "event": "document_created",
+      "time": "2026-12-18T12:04:48.488Z",
+      "path": "/app",
+      "session": "8e13c3de-b749-401e-a123-45f861342909",
+      "properties": {
+        "template": "novel-chapter",
+        "words": 1544
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-18T11:59:48.488Z",
+      "path": "/app",
+      "session": "8e13c3de-b749-401e-a123-45f861342909",
+      "properties": {
+        "template": "daily-journal",
+        "words": 1270
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-18T11:54:48.488Z",
+      "path": "/app",
+      "session": "8e13c3de-b749-401e-a123-45f861342909",
+      "properties": {}
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-12-06T07:45:20.085Z",
+      "path": "/welcome",
+      "session": "8e1b47e2-3a69-4a1f-af64-14d7efc49116",
+      "properties": {
+        "plan": "free",
+        "method": "github"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-12-06T07:45:19.885Z",
+      "path": "",
+      "session": "8e1b47e2-3a69-4a1f-af64-14d7efc49116",
+      "properties": {
+        "$set": {
+          "plan": "free",
+          "email": "user_1496@example.com",
+          "company_size": "11-50"
+        },
+        "$set_once": {
+          "signup_source": "header"
+        }
+      }
+    },
+    {
+      "event": "signup_started",
+      "time": "2026-12-06T07:44:09.411Z",
+      "path": "/signup",
+      "session": "8e1b47e2-3a69-4a1f-af64-14d7efc49116",
+      "properties": {
+        "source": "header"
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-06T07:43:59.646Z",
+      "path": "/changelog",
+      "session": "8e1b47e2-3a69-4a1f-af64-14d7efc49116",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-06T07:43:51.459Z",
+      "path": "/templates",
+      "session": "8e1b47e2-3a69-4a1f-af64-14d7efc49116",
+      "properties": {}
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-06T07:43:28.047Z",
+      "path": "/features/focus-mode",
+      "session": "8e1b47e2-3a69-4a1f-af64-14d7efc49116",
+      "properties": {
+        "metric": "FCP",
+        "value": 622.449
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-06T07:43:25.547Z",
+      "path": "/features/focus-mode",
+      "session": "8e1b47e2-3a69-4a1f-af64-14d7efc49116",
+      "properties": {}
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-06T07:43:19.966Z",
+      "path": "/",
+      "session": "8e1b47e2-3a69-4a1f-af64-14d7efc49116",
+      "properties": {
+        "metric": "LCP",
+        "value": 1022.714
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-06T07:43:17.466Z",
+      "path": "/",
+      "session": "8e1b47e2-3a69-4a1f-af64-14d7efc49116",
+      "properties": {}
+    }
+  ],
+  "replays": [],
+  "summary": "Identified person \"user_1496\": 12 events in 90 days.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789831810092\n    AND e.ts_ms < 1797607870092\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1496' OR distinct_id = 'user_1496'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:53542/app#/users/user_1496?project=demo"
+}

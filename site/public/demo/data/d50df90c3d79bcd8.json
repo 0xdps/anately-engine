@@ -1,0 +1,138 @@
+{
+  "project": "demo",
+  "id": "user_1027",
+  "identified": true,
+  "properties": {
+    "signup_source": "pricing",
+    "plan": "free",
+    "email": "user_1027@example.com",
+    "company_size": "2-10"
+  },
+  "firstSeen": "2026-10-14T03:15:43.565Z",
+  "lastSeen": "2026-12-18T08:13:48.902Z",
+  "devices": [
+    "50f0dd43-cc6d-4abf-a071-43e0f6686ba6"
+  ],
+  "recentEvents": [
+    {
+      "event": "document_created",
+      "time": "2026-12-18T08:13:43.903Z",
+      "path": "/app",
+      "session": "b6e167a6-3a66-4a43-aa3e-846fffb4f19a",
+      "properties": {
+        "template": "blog-post",
+        "words": 1331
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-18T08:08:43.903Z",
+      "path": "/app",
+      "session": "b6e167a6-3a66-4a43-aa3e-846fffb4f19a",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-11T08:13:48.902Z",
+      "path": "/app",
+      "session": "9846f92b-31a5-432c-a91f-7f06d99b6583",
+      "properties": {
+        "template": "blog-post",
+        "words": 387
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-11T08:13:48.902Z",
+      "path": "/app",
+      "session": "9846f92b-31a5-432c-a91f-7f06d99b6583",
+      "properties": {
+        "template": "blank",
+        "words": 1110
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-11T08:13:48.902Z",
+      "path": "/app",
+      "session": "9846f92b-31a5-432c-a91f-7f06d99b6583",
+      "properties": {}
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-10-14T03:15:43.765Z",
+      "path": "/welcome",
+      "session": "c2b33df9-a39d-4c78-a600-fe2482c5bb53",
+      "properties": {
+        "plan": "free",
+        "method": "github"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-10-14T03:15:43.565Z",
+      "path": "",
+      "session": "c2b33df9-a39d-4c78-a600-fe2482c5bb53",
+      "properties": {
+        "$set": {
+          "plan": "free",
+          "email": "user_1027@example.com",
+          "company_size": "2-10"
+        },
+        "$set_once": {
+          "signup_source": "pricing"
+        }
+      }
+    },
+    {
+      "event": "signup_started",
+      "time": "2026-10-14T03:15:07.490Z",
+      "path": "/signup",
+      "session": "c2b33df9-a39d-4c78-a600-fe2482c5bb53",
+      "properties": {
+        "source": "pricing"
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-10-14T03:14:30.432Z",
+      "path": "/templates",
+      "session": "c2b33df9-a39d-4c78-a600-fe2482c5bb53",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-10-14T03:14:13.659Z",
+      "path": "/pricing",
+      "session": "c2b33df9-a39d-4c78-a600-fe2482c5bb53",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-10-14T03:14:00.287Z",
+      "path": "/",
+      "session": "c2b33df9-a39d-4c78-a600-fe2482c5bb53",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-10-14T03:13:43.473Z",
+      "path": "/templates",
+      "session": "c2b33df9-a39d-4c78-a600-fe2482c5bb53",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-10-14T03:13:28.683Z",
+      "path": "/blog/writing-every-day",
+      "session": "c2b33df9-a39d-4c78-a600-fe2482c5bb53",
+      "properties": {}
+    }
+  ],
+  "replays": [],
+  "summary": "Identified person \"user_1027\": 13 events in 90 days.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789831817606\n    AND e.ts_ms < 1797607877606\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1027' OR distinct_id = 'user_1027'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:53542/app#/users/user_1027?project=demo"
+}

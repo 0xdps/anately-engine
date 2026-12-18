@@ -285,7 +285,7 @@ export class DomModel {
   selector(id: number): string {
     const node = this.nodes.get(id);
     if (!node || node.type !== NodeType.Element) return '';
-    for (const a of ['data-testid', 'data-test', 'data-cy', 'data-qa', 'data-glass']) {
+    for (const a of ['data-testid', 'data-test', 'data-cy', 'data-qa', 'data-anately']) {
       const v = attr(node, a);
       if (v) return `[${a}="${v}"]`;
     }

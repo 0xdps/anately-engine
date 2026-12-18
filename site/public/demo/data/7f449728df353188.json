@@ -2,153 +2,153 @@
   "project": "demo",
   "interval": "day",
   "buckets": [
-    1791244800000,
-    1791331200000,
-    1791417600000,
-    1791504000000,
-    1791590400000,
-    1791676800000,
-    1791763200000,
-    1791849600000,
-    1791936000000,
-    1792022400000,
-    1792108800000,
-    1792195200000,
-    1792281600000,
-    1792368000000,
-    1792454400000,
-    1792540800000,
-    1792627200000,
-    1792713600000,
-    1792800000000,
-    1792886400000,
-    1792972800000,
-    1793059200000,
-    1793145600000,
-    1793232000000,
-    1793318400000,
-    1793404800000,
-    1793491200000,
-    1793577600000,
-    1793664000000,
-    1793750400000,
-    1793836800000
+    1794960000000,
+    1795046400000,
+    1795132800000,
+    1795219200000,
+    1795305600000,
+    1795392000000,
+    1795478400000,
+    1795564800000,
+    1795651200000,
+    1795737600000,
+    1795824000000,
+    1795910400000,
+    1795996800000,
+    1796083200000,
+    1796169600000,
+    1796256000000,
+    1796342400000,
+    1796428800000,
+    1796515200000,
+    1796601600000,
+    1796688000000,
+    1796774400000,
+    1796860800000,
+    1796947200000,
+    1797033600000,
+    1797120000000,
+    1797206400000,
+    1797292800000,
+    1797379200000,
+    1797465600000,
+    1797552000000
   ],
   "errors": {
     "total": 61,
-    "previous": 31,
+    "previous": 21,
     "series": [
-      1,
-      1,
-      3,
-      3,
-      1,
-      1,
+      0,
       1,
       0,
-      3,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      0,
+      2,
+      2,
+      2,
+      2,
       4,
       1,
-      2,
-      1,
       0,
-      0,
-      1,
       2,
-      2,
-      1,
-      1,
-      3,
-      2,
-      1,
       4,
       1,
+      4,
+      5,
+      1,
+      0,
+      1,
       1,
       2,
+      3,
       2,
-      2,
-      2,
-      1
+      6,
+      2
     ],
-    "visitors": 60,
+    "visitors": 61,
     "sessions": 61,
-    "sessionsTotal": 3980,
-    "sessionRate": 0.015326633165829147
+    "sessionsTotal": 3975,
+    "sessionRate": 0.015345911949685535
   },
   "errorPages": [
     {
       "path": "/app",
-      "errors": 53,
-      "visitors": 52
+      "errors": 47,
+      "visitors": 47
+    },
+    {
+      "path": "/signup",
+      "errors": 9,
+      "visitors": 9
     },
     {
       "path": "/templates",
       "errors": 5,
       "visitors": 5
-    },
-    {
-      "path": "/signup",
-      "errors": 3,
-      "visitors": 3
     }
   ],
   "notFound": [],
   "slowPages": [
     {
-      "path": "/about",
-      "p75": 3728.753,
-      "samples": 18
+      "path": "/blog/writing-every-day",
+      "p75": 3306.027,
+      "samples": 57
     },
     {
       "path": "/templates",
-      "p75": 3335.618,
-      "samples": 93
+      "p75": 3153.298,
+      "samples": 89
     },
     {
       "path": "/",
-      "p75": 2985.793,
-      "samples": 162
-    },
-    {
-      "path": "/blog/markdown-for-writers",
-      "p75": 2801.852,
-      "samples": 32
-    },
-    {
-      "path": "/changelog",
-      "p75": 2785.374,
-      "samples": 27
-    },
-    {
-      "path": "/pricing",
-      "p75": 2764.848,
-      "samples": 144
-    },
-    {
-      "path": "/blog/writing-every-day",
-      "p75": 2626.882,
-      "samples": 68
-    },
-    {
-      "path": "/features/focus-mode",
-      "p75": 2548.867,
-      "samples": 61
+      "p75": 3147.715,
+      "samples": 152
     },
     {
       "path": "/docs",
-      "p75": 2347.236,
-      "samples": 42
+      "p75": 3147.389,
+      "samples": 52
+    },
+    {
+      "path": "/changelog",
+      "p75": 3103.339,
+      "samples": 24
+    },
+    {
+      "path": "/about",
+      "p75": 2782.081,
+      "samples": 16
+    },
+    {
+      "path": "/pricing",
+      "p75": 2629.002,
+      "samples": 134
+    },
+    {
+      "path": "/features/focus-mode",
+      "p75": 2492.481,
+      "samples": 72
+    },
+    {
+      "path": "/blog/markdown-for-writers",
+      "p75": 2373.96,
+      "samples": 20
     }
   ],
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1791282461748\n    AND e.ts_ms < 1793874461748\n    AND e.event IN ('$pageview', '$exception')\n)\nSELECT\n  (SELECT COUNT(*) FROM ev WHERE event = '$exception') AS errors,\n  (SELECT COUNT(DISTINCT distinct_id) FROM ev WHERE event = '$exception') AS visitors,\n  (SELECT COUNT(DISTINCT session_id) FROM ev WHERE event = '$exception') AS sessions,\n  (SELECT COUNT(DISTINCT session_id) FROM ev WHERE event = '$pageview') AS sessions_total",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1788690461748\n    AND e.ts_ms < 1791282461748\n    AND e.event IN ('$exception')\n)\nSELECT COUNT(*) AS errors FROM ev",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1791282461748\n    AND e.ts_ms < 1793874461748\n    AND e.event IN ('$exception')\n)\nSELECT ((ts_ms / 86400000) * 86400000) AS bucket, COUNT(*) AS n FROM ev GROUP BY ((ts_ms / 86400000) * 86400000) ORDER BY bucket LIMIT 5000",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1791282461748\n    AND e.ts_ms < 1793874461748\n    AND e.event IN ('$exception')\n)\nSELECT COALESCE(NULLIF(path, ''), '(none)') AS path, COUNT(*) AS n, COUNT(DISTINCT distinct_id) AS visitors\nFROM ev GROUP BY COALESCE(NULLIF(path, ''), '(none)') ORDER BY n DESC LIMIT 10",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1791282461748\n    AND e.ts_ms < 1793874461748\n    AND e.event IN ('$pageview')\n)\nSELECT path, MIN(title) AS title, COUNT(*) AS views, COUNT(DISTINCT distinct_id) AS visitors,\n  MIN(COALESCE(NULLIF(referrer_host, ''), 'Direct / None')) AS referrer\nFROM ev\nWHERE LOWER(COALESCE(title, '')) LIKE '%404%' OR LOWER(COALESCE(title, '')) LIKE '%not found%' OR LOWER(COALESCE(title, '')) LIKE '%page not found%' OR LOWER(COALESCE(path, '')) LIKE '%/404%'\nGROUP BY path ORDER BY views DESC LIMIT 10",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1791282461748\n    AND e.ts_ms < 1793874461748\n    AND e.event IN ('$web_vitals')\n)\nSELECT COALESCE(NULLIF(path, ''), '(none)') AS path, (CASE WHEN json_type(props, '$.\"value\"') IN ('integer', 'real') THEN json_extract(props, '$.\"value\"') END) AS val\nFROM ev WHERE (CASE json_type(props, '$.\"metric\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"metric\"') AS TEXT) END) = 'LCP'\nORDER BY ts_ms DESC LIMIT 5000"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1795015754252\n    AND e.ts_ms < 1797607754252\n    AND e.event IN ('$pageview', '$exception')\n)\nSELECT\n  (SELECT COUNT(*) FROM ev WHERE event = '$exception') AS errors,\n  (SELECT COUNT(DISTINCT distinct_id) FROM ev WHERE event = '$exception') AS visitors,\n  (SELECT COUNT(DISTINCT session_id) FROM ev WHERE event = '$exception') AS sessions,\n  (SELECT COUNT(DISTINCT session_id) FROM ev WHERE event = '$pageview') AS sessions_total",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1792423754252\n    AND e.ts_ms < 1795015754252\n    AND e.event IN ('$exception')\n)\nSELECT COUNT(*) AS errors FROM ev",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1795015754252\n    AND e.ts_ms < 1797607754252\n    AND e.event IN ('$exception')\n)\nSELECT ((ts_ms / 86400000) * 86400000) AS bucket, COUNT(*) AS n FROM ev GROUP BY ((ts_ms / 86400000) * 86400000) ORDER BY bucket LIMIT 5000",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1795015754252\n    AND e.ts_ms < 1797607754252\n    AND e.event IN ('$exception')\n)\nSELECT COALESCE(NULLIF(path, ''), '(none)') AS path, COUNT(*) AS n, COUNT(DISTINCT distinct_id) AS visitors\nFROM ev GROUP BY COALESCE(NULLIF(path, ''), '(none)') ORDER BY n DESC, path ASC LIMIT 10",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1795015754252\n    AND e.ts_ms < 1797607754252\n    AND e.event IN ('$pageview')\n)\nSELECT path, MIN(title) AS title, COUNT(*) AS views, COUNT(DISTINCT distinct_id) AS visitors,\n  MIN(COALESCE(NULLIF(referrer_host, ''), 'Direct / None')) AS referrer\nFROM ev\nWHERE LOWER(COALESCE(title, '')) LIKE '%404%' OR LOWER(COALESCE(title, '')) LIKE '%not found%' OR LOWER(COALESCE(title, '')) LIKE '%page not found%' OR LOWER(COALESCE(path, '')) LIKE '%/404%'\nGROUP BY path ORDER BY views DESC, path ASC LIMIT 10",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1795015754252\n    AND e.ts_ms < 1797607754252\n    AND e.event IN ('$web_vitals')\n)\nSELECT COALESCE(NULLIF(path, ''), '(none)') AS path, (CASE WHEN json_type(props, '$.\"value\"') IN ('integer', 'real') THEN json_extract(props, '$.\"value\"') END) AS val\nFROM ev WHERE (CASE json_type(props, '$.\"metric\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"metric\"') AS TEXT) END) = 'LCP'\nORDER BY ts_ms DESC LIMIT 5000"
   ],
-  "summary": "61 errors in 61 of 3980 sessions (1.5%), affecting 60 visitors. Slowest page by LCP: /about (p75 3729 ms).",
+  "summary": "61 errors in 61 of 3975 sessions (1.5%), affecting 61 visitors. Slowest page by LCP: /blog/writing-every-day (p75 3306 ms).",
   "replays": {
     "sessions": 3,
     "rageClicks": 1,

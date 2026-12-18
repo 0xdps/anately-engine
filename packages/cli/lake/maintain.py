@@ -1,12 +1,12 @@
 """Lake maintenance: the deletes Basin SQL can't do.
 
-Basin SQL is read-only, so Dataflare deletes lake rows with PyIceberg through the
-catalog (Basin Catalog in production, a local SQL catalog in tests). `dataflare
+Basin SQL is read-only, so Anately deletes lake rows with PyIceberg through the
+catalog (Basin Catalog in production, a local SQL catalog in tests). `anately
 lake maintain` runs this script and passes a JSON job on stdin:
 
   {
     "catalog": {"type": "rest", "uri": "...", "warehouse": "...", "token": "..."},
-    "namespace": "glass",
+    "namespace": "anately",
     "tables": {"events": ["events", "events_v2"], "identities": ["identities"]},
     "deletions": [{"id": 1, "project": "acme", "ids": ["alice", "device-1"]}],
     "retention_cutoff_ms": 1790000000000   # or null: keep events forever
@@ -16,7 +16,7 @@ It erases each queued person (events by person, device or user id, and their
 identity links), deletes events older than the retention cutoff, and prints a
 JSON result on stdout. Deletes are copy-on-write commits: the rows disappear from
 queries at once, and the old files go when Basin Catalog's snapshot expiration
-(enabled by `dataflare init --lake`) drops the snapshots that still hold them.
+(enabled by `anately init --lake`) drops the snapshots that still hold them.
 """
 
 import json
@@ -58,8 +58,8 @@ def delete(catalog, name, row_filter, label):
 
 def main():
     job = json.load(sys.stdin)
-    catalog = load_catalog("dataflare", **job["catalog"])
-    ns = job.get("namespace") or "glass"
+    catalog = load_catalog("anately", **job["catalog"])
+    ns = job.get("namespace") or "anately"
     # Every schema version's table (events, events_v2, ...): rows live in all of them.
     tables = job.get("tables") or {}
     events = [f"{ns}.{t}" for t in tables.get("events") or ["events"]]

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
-import { GLASS_VERSION, UPGRADE_COMMAND } from '@dataflare/core/version';
+import { ANATELY_VERSION, UPGRADE_COMMAND } from '@anately/core/version';
+import type { Env } from '../src/env.ts';
 import { configureLatestCheck } from '../src/latest.ts';
 import { D1Store } from '../src/stores/d1.ts';
 import { ArrayStream, MemoryR2, READ, SqliteD1, type TestApp, testApp, wire } from './harness.ts';
@@ -38,7 +39,7 @@ describe('health and routing', () => {
     assert.equal(health.ok, true);
     assert.equal(health.store, 'd1');
     assert.equal(health.replay, true);
-    assert.equal(health.version, GLASS_VERSION);
+    assert.equal(health.version, ANATELY_VERSION);
     assert.equal(health.latest, '9.9.9');
     assert.equal(health.upgradeAvailable, true);
     assert.equal(health.upgradeCommand, UPGRADE_COMMAND);
@@ -48,22 +49,23 @@ describe('health and routing', () => {
   it('stays quiet when the deployment matches the latest release', async () => {
     configureLatestCheck({
       clearCache: true,
-      fetch: async () => new Response(JSON.stringify({ version: GLASS_VERSION }), { status: 200 }),
+      fetch: async () =>
+        new Response(JSON.stringify({ version: ANATELY_VERSION }), { status: 200 }),
     });
     const health = await t.json<{ upgradeAvailable: boolean; latest: string }>('GET', '/health', {
       key: null,
     });
-    assert.equal(health.latest, GLASS_VERSION);
+    assert.equal(health.latest, ANATELY_VERSION);
     assert.equal(health.upgradeAvailable, false);
   });
 
-  it('serves everything under the /_glass mount prefix too', async () => {
-    const res = await t.call('GET', '/_glass/s.js', { key: null });
+  it('serves everything under the /_anately mount prefix too', async () => {
+    const res = await t.call('GET', '/_anately/s.js', { key: null });
     assert.equal(res.status, 200);
     assert.equal(await res.text(), '/* sdk */');
     assert.equal((await t.ingest([wire('$pageview')])).status, 204);
-    const html = await (await t.call('GET', '/_glass/app', { key: null })).text();
-    assert.match(html, /<meta name="glass-base" content="\/_glass">/);
+    const html = await (await t.call('GET', '/_anately/app', { key: null })).text();
+    assert.match(html, /<meta name="anately-base" content="\/_anately">/);
   });
 
   it('explains 404s and serves llms.txt with real URLs', async () => {
@@ -71,7 +73,7 @@ describe('health and routing', () => {
     assert.equal(res.status, 404);
     assert.match(((await res.json()) as { hint: string }).hint, /llms\.txt/);
     const llms = await (await t.call('GET', '/llms.txt', { key: null })).text();
-    assert.match(llms, /https:\/\/glass\.test\/s\.js/);
+    assert.match(llms, /https:\/\/anately\.test\/s\.js/);
     assert.match(llms, /query_funnel/);
     assert.match(llms, /Document custom events/);
     assert.match(llms, /how and when the event is fired/);
@@ -87,6 +89,11 @@ describe('auth', () => {
     assert.equal((await t.call('POST', '/mcp', { key: null, body: {} })).status, 401);
   });
 
+  it('accepts keys a deployment set before the rename (GLASS_*)', async () => {
+    t = testApp({ ANATELY_ADMIN_KEY: undefined, GLASS_ADMIN_KEY: 'old-admin' } as Partial<Env>);
+    assert.equal((await t.call('GET', '/api', { key: 'old-admin' })).status, 200);
+  });
+
   it('lets the read key query but not change things', async () => {
     assert.equal((await t.call('GET', '/api/flags', { key: READ })).status, 200);
     const res = await t.call('PUT', '/api/flags/x', { key: READ, body: { rollout: 10 } });
@@ -100,7 +107,7 @@ describe('ingest', () => {
   it('rejects unknown projects with a hint', async () => {
     const res = await t.ingest([wire('$pageview')], { project: 'nope' });
     assert.equal(res.status, 404);
-    assert.match(((await res.json()) as { hint: string }).hint, /dataflare projects add/);
+    assert.match(((await res.json()) as { hint: string }).hint, /anately projects add/);
   });
 
   it('enriches events with URL, UTM, referrer, geo and user agent', async () => {
@@ -524,7 +531,7 @@ describe('query API', () => {
     assert.equal(web.totals.visitors, 2);
     assert.equal(web.totals.pageviews, 3);
     assert.ok(web.sql.length >= 4);
-    assert.match(web.dashboard, /^https:\/\/glass\.test\/app#\/reports/);
+    assert.match(web.dashboard, /^https:\/\/anately\.test\/app#\/reports/);
 
     const trends = await t.json<{ series: { total: number }[] }>('POST', '/api/query', {
       body: {
@@ -1065,7 +1072,7 @@ describe('session replay', () => {
     await t.json('POST', '/api/projects', { body: { id: 'acme' } });
     const res = await t.call('POST', '/r?project=acme&session=s&seq=0', { key: null, body: '[]' });
     assert.equal(res.status, 501);
-    assert.match(((await res.json()) as { hint: string }).hint, /dataflare upgrade/);
+    assert.match(((await res.json()) as { hint: string }).hint, /anately upgrade/);
   });
 });
 
@@ -1223,7 +1230,7 @@ describe('MCP server', () => {
       result: { protocolVersion: string; serverInfo: { name: string }; instructions: string };
     };
     assert.equal(init.result.protocolVersion, '2025-06-18');
-    assert.equal(init.result.serverInfo.name, 'glass');
+    assert.equal(init.result.serverInfo.name, 'anately');
     assert.match(init.result.instructions, /overview/);
     assert.equal((await rpc({ jsonrpc: '2.0', method: 'notifications/initialized' })).status, 202);
 
@@ -1305,11 +1312,11 @@ describe('lake store', () => {
     }) as typeof fetch;
     const { LakeStore } = await import('../src/stores/lake.ts');
     const env = {
-      GLASS_STORE: 'lake',
+      ANATELY_STORE: 'lake',
       EVENTS_STREAM: events,
       IDENTITIES_STREAM: identities,
       CF_ACCOUNT_ID: 'acct',
-      LAKE_BUCKET: 'glass-data',
+      LAKE_BUCKET: 'anately-data',
       CF_API_TOKEN: 'tok',
     };
     t = testApp(env, { createStore: (e) => new LakeStore(e, fakeFetch) });
@@ -1329,7 +1336,7 @@ describe('lake store', () => {
     );
 
     const res = await t.json<{ rows: { n: number }[] }>('POST', '/api/sql', {
-      body: { query: 'SELECT COUNT(*) AS n FROM glass.events' },
+      body: { query: 'SELECT COUNT(*) AS n FROM anately.events' },
     });
     assert.deepEqual(res.rows, [{ n: 7 }]);
 
@@ -1341,8 +1348,8 @@ describe('lake store', () => {
       },
     });
     const trendsSql = queries.at(-1)!;
-    assert.match(trendsSql, /FROM glass\.events e/);
-    assert.match(trendsSql, /FROM glass\.identities/);
+    assert.match(trendsSql, /FROM anately\.events e/);
+    assert.match(trendsSql, /FROM anately\.identities/);
     assert.match(trendsSql, /json_as_text\(e\.props, 'plan'\) = 'pro'/);
     assert.doesNotMatch(trendsSql, /json_extract|strftime/);
   });
@@ -1350,11 +1357,11 @@ describe('lake store', () => {
   it('queues a person erasure for the lake maintenance job', async () => {
     const { LakeStore } = await import('../src/stores/lake.ts');
     const env = {
-      GLASS_STORE: 'lake',
+      ANATELY_STORE: 'lake',
       EVENTS_STREAM: new ArrayStream(),
       IDENTITIES_STREAM: new ArrayStream(),
       CF_ACCOUNT_ID: 'acct',
-      LAKE_BUCKET: 'glass-data',
+      LAKE_BUCKET: 'anately-data',
       CF_API_TOKEN: 'tok',
     };
     t = testApp(env, {
@@ -1431,7 +1438,7 @@ describe('lake store', () => {
 
 describe('maintenance', () => {
   it('deletes events and replays past their retention', async () => {
-    await setup({ GLASS_RETENTION_DAYS: '30', GLASS_REPLAY_RETENTION_DAYS: '7' });
+    await setup({ ANATELY_RETENTION_DAYS: '30', ANATELY_REPLAY_RETENTION_DAYS: '7' });
     await t.ingest([wire('recent')]);
     t.db.sqlite.exec(
       `UPDATE events SET ts_ms = ${Date.now() - 40 * 86_400_000} WHERE event = 'recent'`,

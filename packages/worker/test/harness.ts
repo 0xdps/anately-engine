@@ -1,5 +1,5 @@
 /**
- * Local implementations of the Cloudflare bindings Dataflare uses, so the real
+ * Local implementations of the Cloudflare bindings Anately uses, so the real
  * Worker code runs in Node for tests and for `pnpm dev`:
  *
  * - D1 → node:sqlite (the same SQLite engine D1 runs)
@@ -75,7 +75,7 @@ class Statement implements D1PreparedStatement {
   }
 }
 
-/** D1 over node:sqlite, with the Dataflare migrations applied. */
+/** D1 over node:sqlite, with the Anately migrations applied. */
 export class SqliteD1 implements D1Database {
   readonly sqlite: DatabaseSync;
 
@@ -250,9 +250,9 @@ export function testApp(
   const env: Env = {
     DB: db,
     REPLAYS: r2,
-    GLASS_ADMIN_KEY: ADMIN,
-    GLASS_READ_KEY: READ,
-    GLASS_SALT_SECRET: 'salt',
+    ANATELY_ADMIN_KEY: ADMIN,
+    ANATELY_READ_KEY: READ,
+    ANATELY_SALT_SECRET: 'salt',
     ...envOverrides,
   };
   const app = createApp({ assets: TEST_ASSETS, ...options });
@@ -267,7 +267,7 @@ export function testApp(
           ? o.body
           : JSON.stringify(o.body);
     return app.fetch(
-      new Request(`https://glass.test${path}`, {
+      new Request(`https://anately.test${path}`, {
         method,
         headers,
         body: body as BodyInit | undefined,

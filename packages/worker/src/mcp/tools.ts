@@ -3,17 +3,17 @@
  *
  * Every tool is one declarative entry: a name, a description written for
  * agents, a zod input schema (converted to JSON Schema for `tools/list`), a
- * scope, and a handler that calls the shared GlassService. Query tools are
+ * scope, and a handler that calls the shared AnatelyService. Query tools are
  * generated from the insight registry, so a new insight type automatically
  * becomes a `query_<kind>` tool.
  *
  * To add a tool: add an entry to TOOLS. See docs/extending.md.
  */
 
-import { INSIGHTS, sqlSpec } from '@dataflare/core/insights';
+import { INSIGHTS, sqlSpec } from '@anately/core/insights';
 import { z } from 'zod/v4';
 import type { Scope } from '../auth.ts';
-import { type GlassService, inputs } from '../service.ts';
+import { type AnatelyService, inputs } from '../service.ts';
 
 export interface ToolDefinition {
   name: string;
@@ -22,7 +22,7 @@ export interface ToolDefinition {
   input: z.ZodType;
   /** "read" tools work with the read-only key; "admin" tools change state. */
   scope: Scope;
-  run(service: GlassService, args: unknown): Promise<unknown> | unknown;
+  run(service: AnatelyService, args: unknown): Promise<unknown> | unknown;
 }
 
 const projectOnly = z.object({ project: z.string().optional() });
@@ -96,7 +96,7 @@ export const TOOLS: ToolDefinition[] = [
     name: 'instrument',
     title: 'Get tracking code',
     description:
-      'The exact code to install Dataflare and capture a named event in a given framework, plus naming warnings. After deploy, describe_event then define_event with how/when and property meanings.',
+      'The exact code to install Anately and capture a named event in a given framework, plus naming warnings. After deploy, describe_event then define_event with how/when and property meanings.',
     input: inputs.instrument,
     scope: 'read',
     run: (s, a) => s.instrument(a),
@@ -235,7 +235,7 @@ export const TOOLS: ToolDefinition[] = [
     name: 'usage_and_cost',
     title: 'Usage and cost',
     description:
-      'What this Dataflare deployment adds to the Cloudflare bill: events, requests, D1 writes and storage, replay storage, projected per month and priced against Workers Paid allowances, with recommendations (replay sampling, the lake store, retention, noisy events) and a prompt for each.',
+      'What this Anately deployment adds to the Cloudflare bill: events, requests, D1 writes and storage, replay storage, projected per month and priced against Workers Paid allowances, with recommendations (replay sampling, the lake store, retention, noisy events) and a prompt for each.',
     input: inputs.usage,
     scope: 'read',
     run: (s, a) => s.usage(a),
@@ -305,7 +305,7 @@ export const TOOLS: ToolDefinition[] = [
     name: 'save_flag',
     title: 'Create or update a flag',
     description:
-      'Create a flag or change its rollout, variants or targeting. Fields you omit keep their current values. Read it in code with glass.flag(key), which returns "on", a variant key, or null.',
+      'Create a flag or change its rollout, variants or targeting. Fields you omit keep their current values. Read it in code with anately.flag(key), which returns "on", a variant key, or null.',
     input: inputs.saveFlag,
     scope: 'admin',
     run: (s, a) => s.saveFlag(a),
@@ -330,7 +330,7 @@ export const TOOLS: ToolDefinition[] = [
     name: 'create_experiment',
     title: 'Create an experiment',
     description:
-      'Create an A/B test (draft) with a goal event. Creates a control/test flag unless you pass an existing multivariate flag. Then branch on glass.flag(flag) in code and start it with update_experiment.',
+      'Create an A/B test (draft) with a goal event. Creates a control/test flag unless you pass an existing multivariate flag. Then branch on anately.flag(flag) in code and start it with update_experiment.',
     input: inputs.createExperiment,
     scope: 'admin',
     run: (s, a) => s.createExperiment(a),
@@ -356,7 +356,7 @@ export const TOOLS: ToolDefinition[] = [
   {
     name: 'list_projects',
     title: 'List projects',
-    description: 'Projects (sites or apps) in this Dataflare install.',
+    description: 'Projects (sites or apps) in this Anately install.',
     input: z.object({}),
     scope: 'read',
     run: (s) => s.listProjects(),

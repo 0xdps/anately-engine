@@ -5,7 +5,7 @@
     {
       "label": "$pageview",
       "event": "$pageview",
-      "count": 3078,
+      "count": 3120,
       "conversionFromStart": 1,
       "conversionFromPrevious": 1,
       "avgSecondsFromPrevious": null
@@ -13,20 +13,20 @@
     {
       "label": "signup_completed",
       "event": "signup_completed",
-      "count": 416,
-      "conversionFromStart": 0.13515269655620532,
-      "conversionFromPrevious": 0.13515269655620532,
-      "avgSecondsFromPrevious": 195.7104495192308
+      "count": 363,
+      "conversionFromStart": 0.11634615384615385,
+      "conversionFromPrevious": 0.11634615384615385,
+      "avgSecondsFromPrevious": 198.1912561983471
     }
   ],
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1791282509851\n    AND e.ts_ms < 1793960909851\n    AND e.event IN ('$pageview', 'signup_completed')\n),\ns1 AS (\n  SELECT pid, MIN(ts_ms) AS t1\n  FROM ev\n  WHERE event = '$pageview' AND ts_ms < 1793874509851 AND 1 = 1\n  GROUP BY pid\n),\nb AS (\n  SELECT s1.pid, MIN(COALESCE(NULLIF(ev.utm_source, ''), '(none)')) AS bd\n  FROM s1 JOIN ev ON ev.pid = s1.pid AND ev.ts_ms = s1.t1\n  WHERE ev.event = '$pageview' AND 1 = 1\n  GROUP BY s1.pid\n),\ns2 AS (\n  SELECT s1.pid, s1.t1, MIN(ev.ts_ms) AS t2\n  FROM s1 JOIN ev ON ev.pid = s1.pid\n  WHERE ev.event = 'signup_completed'\n    AND ev.ts_ms > s1.t1\n    AND ev.ts_ms <= s1.t1 + 86400000\n    AND 1 = 1\n  GROUP BY s1.pid, s1.t1\n)\nSELECT 1 AS step, COALESCE(b.bd, '(none)') AS bd, COUNT(*) AS n, 0 AS dt_ms FROM s1 LEFT JOIN b ON b.pid = s1.pid GROUP BY COALESCE(b.bd, '(none)')\nUNION ALL\nSELECT 2 AS step, COALESCE(b.bd, '(none)') AS bd, COUNT(*) AS n, SUM(s2.t2 - s2.t1) AS dt_ms FROM s2 LEFT JOIN b ON b.pid = s2.pid GROUP BY COALESCE(b.bd, '(none)')"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1795015796459\n    AND e.ts_ms < 1797694196459\n    AND e.event IN ('$pageview', 'signup_completed')\n),\ns1 AS (\n  SELECT pid, MIN(ts_ms) AS t1\n  FROM ev\n  WHERE event = '$pageview' AND ts_ms < 1797607796459 AND 1 = 1\n  GROUP BY pid\n),\nb AS (\n  SELECT s1.pid, MIN(COALESCE(NULLIF(ev.utm_source, ''), '(none)')) AS bd\n  FROM s1 JOIN ev ON ev.pid = s1.pid AND ev.ts_ms = s1.t1\n  WHERE ev.event = '$pageview' AND 1 = 1\n  GROUP BY s1.pid\n),\ns2 AS (\n  SELECT s1.pid, s1.t1, MIN(ev.ts_ms) AS t2\n  FROM s1 JOIN ev ON ev.pid = s1.pid\n  WHERE ev.event = 'signup_completed'\n    AND ev.ts_ms > s1.t1\n    AND ev.ts_ms <= s1.t1 + 86400000\n    AND 1 = 1\n  GROUP BY s1.pid, s1.t1\n)\nSELECT 1 AS step, COALESCE(b.bd, '(none)') AS bd, COUNT(*) AS n, 0 AS dt_ms FROM s1 LEFT JOIN b ON b.pid = s1.pid GROUP BY COALESCE(b.bd, '(none)')\nUNION ALL\nSELECT 2 AS step, COALESCE(b.bd, '(none)') AS bd, COUNT(*) AS n, SUM(s2.t2 - s2.t1) AS dt_ms FROM s2 LEFT JOIN b ON b.pid = s2.pid GROUP BY COALESCE(b.bd, '(none)')"
   ],
   "range": {
-    "from": "2026-10-06T10:28:29.851Z",
-    "to": "2026-11-05T10:28:29.851Z"
+    "from": "2026-11-18T15:29:56.459Z",
+    "to": "2026-12-18T15:29:56.459Z"
   },
-  "summary": "3,078 people started; 416 completed (13.5%). Biggest drop-off: into \"signup_completed\" (13.5% of the previous step).",
+  "summary": "3,120 people started; 363 completed (11.6%). Biggest drop-off: into \"signup_completed\" (11.6% of the previous step).",
   "breakdowns": [
     {
       "value": "(none)",
@@ -34,7 +34,7 @@
         {
           "label": "$pageview",
           "event": "$pageview",
-          "count": 2253,
+          "count": 2290,
           "conversionFromStart": 1,
           "conversionFromPrevious": 1,
           "avgSecondsFromPrevious": null
@@ -42,10 +42,10 @@
         {
           "label": "signup_completed",
           "event": "signup_completed",
-          "count": 281,
-          "conversionFromStart": 0.12472259209942299,
-          "conversionFromPrevious": 0.12472259209942299,
-          "avgSecondsFromPrevious": 192.18082562277579
+          "count": 241,
+          "conversionFromStart": 0.10524017467248908,
+          "conversionFromPrevious": 0.10524017467248908,
+          "avgSecondsFromPrevious": 197.7951203319502
         }
       ]
     },
@@ -55,7 +55,7 @@
         {
           "label": "$pageview",
           "event": "$pageview",
-          "count": 305,
+          "count": 291,
           "conversionFromStart": 1,
           "conversionFromPrevious": 1,
           "avgSecondsFromPrevious": null
@@ -63,10 +63,10 @@
         {
           "label": "signup_completed",
           "event": "signup_completed",
-          "count": 49,
-          "conversionFromStart": 0.16065573770491803,
-          "conversionFromPrevious": 0.16065573770491803,
-          "avgSecondsFromPrevious": 189.580693877551
+          "count": 48,
+          "conversionFromStart": 0.16494845360824742,
+          "conversionFromPrevious": 0.16494845360824742,
+          "avgSecondsFromPrevious": 198.56370833333335
         }
       ]
     },
@@ -76,7 +76,7 @@
         {
           "label": "$pageview",
           "event": "$pageview",
-          "count": 200,
+          "count": 185,
           "conversionFromStart": 1,
           "conversionFromPrevious": 1,
           "avgSecondsFromPrevious": null
@@ -84,10 +84,10 @@
         {
           "label": "signup_completed",
           "event": "signup_completed",
-          "count": 43,
-          "conversionFromStart": 0.215,
-          "conversionFromPrevious": 0.215,
-          "avgSecondsFromPrevious": 212.13409302325582
+          "count": 28,
+          "conversionFromStart": 0.15135135135135136,
+          "conversionFromPrevious": 0.15135135135135136,
+          "avgSecondsFromPrevious": 200.8062857142857
         }
       ]
     },
@@ -97,7 +97,7 @@
         {
           "label": "$pageview",
           "event": "$pageview",
-          "count": 161,
+          "count": 177,
           "conversionFromStart": 1,
           "conversionFromPrevious": 1,
           "avgSecondsFromPrevious": null
@@ -105,10 +105,10 @@
         {
           "label": "signup_completed",
           "event": "signup_completed",
-          "count": 23,
-          "conversionFromStart": 0.14285714285714285,
-          "conversionFromPrevious": 0.14285714285714285,
-          "avgSecondsFromPrevious": 202.0734347826087
+          "count": 26,
+          "conversionFromStart": 0.14689265536723164,
+          "conversionFromPrevious": 0.14689265536723164,
+          "avgSecondsFromPrevious": 204.97296153846153
         }
       ]
     },
@@ -118,7 +118,7 @@
         {
           "label": "$pageview",
           "event": "$pageview",
-          "count": 159,
+          "count": 177,
           "conversionFromStart": 1,
           "conversionFromPrevious": 1,
           "avgSecondsFromPrevious": null
@@ -127,13 +127,13 @@
           "label": "signup_completed",
           "event": "signup_completed",
           "count": 20,
-          "conversionFromStart": 0.12578616352201258,
-          "conversionFromPrevious": 0.12578616352201258,
-          "avgSecondsFromPrevious": 217.69129999999998
+          "conversionFromStart": 0.11299435028248588,
+          "conversionFromPrevious": 0.11299435028248588,
+          "avgSecondsFromPrevious": 189.59355
         }
       ]
     }
   ],
   "project": "demo",
-  "dashboard": "http://127.0.0.1:58904/app#/insights/funnel?project=demo&spec=%7B%22from%22%3A%22-30d%22%2C%22steps%22%3A%5B%7B%22event%22%3A%22%24pageview%22%7D%2C%7B%22event%22%3A%22signup_completed%22%7D%5D%2C%22window%22%3A%221d%22%2C%22breakdown%22%3A%5B%22utm_source%22%5D%7D"
+  "dashboard": "http://127.0.0.1:53542/app#/insights/funnel?project=demo&spec=%7B%22from%22%3A%22-30d%22%2C%22steps%22%3A%5B%7B%22event%22%3A%22%24pageview%22%7D%2C%7B%22event%22%3A%22signup_completed%22%7D%5D%2C%22window%22%3A%221d%22%2C%22breakdown%22%3A%5B%22utm_source%22%5D%7D"
 }

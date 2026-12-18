@@ -2,9 +2,9 @@
  * The Worker's environment: Cloudflare bindings, vars and secrets.
  *
  * The binding interfaces below are the narrow slices of Cloudflare's APIs that
- * Dataflare actually uses. Real bindings satisfy them structurally; the test
+ * Anately actually uses. Real bindings satisfy them structurally; the test
  * harness implements them over SQLite and memory. Keeping them narrow documents
- * exactly what Dataflare depends on, and is what makes alternative backends easy.
+ * exactly what Anately depends on, and is what makes alternative backends easy.
  */
 
 export interface D1Result<T = Record<string, unknown>> {
@@ -69,19 +69,19 @@ export interface Env {
   IDENTITIES_STREAM?: PipelineStream;
 
   /** "d1" (default) or "lake". */
-  GLASS_STORE?: string;
+  ANATELY_STORE?: string;
   /** Full-access key: queries plus flag, experiment and project changes. */
-  GLASS_ADMIN_KEY?: string;
+  ANATELY_ADMIN_KEY?: string;
   /** Read-only key for agents and shared dashboards. */
-  GLASS_READ_KEY?: string;
+  ANATELY_READ_KEY?: string;
   /** Secret used to derive daily-rotating ids in cookieless mode. */
-  GLASS_SALT_SECRET?: string;
+  ANATELY_SALT_SECRET?: string;
   /** Public URL of this Worker (for links in agent responses). Inferred from requests when unset. */
-  GLASS_PUBLIC_URL?: string;
+  ANATELY_PUBLIC_URL?: string;
   /** Delete events older than this many days (d1 mode). Unset keeps everything. */
-  GLASS_RETENTION_DAYS?: string;
+  ANATELY_RETENTION_DAYS?: string;
   /** Delete replays older than this many days. Default 30. */
-  GLASS_REPLAY_RETENTION_DAYS?: string;
+  ANATELY_REPLAY_RETENTION_DAYS?: string;
 
   /** Lake mode settings. */
   LAKE_BUCKET?: string;

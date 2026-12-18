@@ -3,7 +3,7 @@
 #     tokens, unpinned actions, credential leaks) and catch workflow mistakes;
 #   - dependency review fails a PR that adds a dependency with a known vulnerability.
 # CodeQL code scanning, secret scanning with push protection and Dependabot alerts are
-# repository settings, not workflows; Scorecard runs in scorecard.yml.
+# repository settings, not workflows.
 #
 # Locally: uvx zizmor .github/workflows && uvx --from actionlint-py actionlint
 name: Security

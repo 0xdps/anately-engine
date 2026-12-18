@@ -1,22 +1,22 @@
-# dataflare-web
+# anately-web
 
-The browser SDK for [Dataflare](https://github.com/ISNIT0/glass-analytics): open-source, agent-first analytics that runs in your own Cloudflare account.
+The browser SDK for [Anately](https://github.com/0xdps/anately): open-source, agent-first analytics that runs in your own Cloudflare account.
 
-You need a Dataflare deployment first: run `npx dataflare-cli init` in your project.
+You need a Anately deployment first: run `npx anately-cli init` in your project.
 
 ```sh
-npm i dataflare-web
+npm i anately-web
 ```
 
 ```ts
-import { glass } from 'dataflare-web';
+import { anately } from 'anately-web';
 
-glass.init({ host: 'https://glass.acme.workers.dev', project: 'acme' });
+anately.init({ host: 'https://anately.acme.workers.dev', project: 'acme' });
 
-glass.capture('signup_completed', { plan: 'pro' });
-glass.identify(user.id, { plan: user.plan });
+anately.capture('signup_completed', { plan: 'pro' });
+anately.identify(user.id, { plan: user.plan });
 
-if (glass.flag('new-checkout') === 'test') showNewCheckout();
+if (anately.flag('new-checkout') === 'test') showNewCheckout();
 ```
 
 Pageviews (including client-side navigation), clicks, errors and web vitals are captured automatically. About 4 KB gzipped, no dependencies. Session replay loads a separate recorder from your Worker only for recorded sessions.
@@ -24,7 +24,7 @@ Pageviews (including client-side navigation), clicks, errors and web vitals are 
 No build step? Use the script tag your Worker serves instead:
 
 ```html
-<script defer src="https://glass.acme.workers.dev/s.js" data-project="acme"></script>
+<script defer src="https://anately.acme.workers.dev/s.js" data-project="acme"></script>
 ```
 
-Full reference: [docs/sdk.md](https://github.com/ISNIT0/glass-analytics/blob/main/docs/sdk.md). License: MIT.
+Full reference: [docs/sdk.md](https://github.com/0xdps/anately/blob/main/docs/sdk.md). License: MIT.

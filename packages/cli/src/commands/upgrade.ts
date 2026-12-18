@@ -1,16 +1,16 @@
 /**
- * `dataflare upgrade` — redeploy the Worker bundled with this CLI version and
- * apply new migrations. When `.github/workflows/glass.yml` exists (see
- * `dataflare ci`), a run outside CI only stages the files and CI deploys them.
- * `dataflare ci` — write that workflow. `dataflare status` — check a deployment end to end.
- * `dataflare key` — print connection details for the dashboard or an agent.
+ * `anately upgrade` — redeploy the Worker bundled with this CLI version and
+ * apply new migrations. When `.github/workflows/anately.yml` exists (see
+ * `anately ci`), a run outside CI only stages the files and CI deploys them.
+ * `anately ci` — write that workflow. `anately status` — check a deployment end to end.
+ * `anately key` — print connection details for the dashboard or an agent.
  */
 
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LAKE_VERSION, type LakeSchemaChange } from '@dataflare/core/lake';
-import { GLASS_VERSION, isNewerThan, UPGRADE_COMMAND } from '@dataflare/core/version';
+import { LAKE_VERSION, type LakeSchemaChange } from '@anately/core/lake';
+import { ANATELY_VERSION, isNewerThan, UPGRADE_COMMAND } from '@anately/core/version';
 import {
   CI_WORKFLOW_PATH,
   ciNextSteps,
@@ -33,8 +33,8 @@ import {
 } from '../cloudflare/provision.ts';
 import { createWrangler, type Wrangler } from '../cloudflare/wrangler.ts';
 import {
+  anatelyDir,
   connection,
-  glassDir,
   loadConfig,
   loadCredentials,
   projectRoot,
@@ -56,7 +56,7 @@ export function workerBundleDir(): string {
   }
   throw new UsageError(
     'The Worker bundle is missing.',
-    'If you are working on Dataflare itself, run `pnpm build` first.',
+    'If you are working on Anately itself, run `pnpm build` first.',
   );
 }
 
@@ -65,11 +65,11 @@ export interface UpgradeOptions {
   json?: boolean;
   /** Deploy as a CI runner: no prompts, Worker secrets left as they are. Defaults to true when CI=true. */
   ci?: boolean;
-  /** Deploy from this machine even though a Dataflare CI workflow exists. */
+  /** Deploy from this machine even though a Anately CI workflow exists. */
   local?: boolean;
   /** Allow replacing a newer deployed Worker with this CLI's older one. */
   allowDowngrade?: boolean;
-  /** Delete events older than this many days (0 keeps them forever). Saved in .glass/config.json. */
+  /** Delete events older than this many days (0 keeps them forever). Saved in .anately/config.json. */
   retentionDays?: number;
   /** `false` turns session replay off and stops upgrades from creating its R2 bucket. Saved. */
   replay?: boolean;
@@ -105,8 +105,8 @@ export async function upgrade(options: UpgradeOptions, deps: UpgradeDeps = {}): 
   const config = loadConfig(root);
   if (!config)
     throw new UsageError(
-      'No Dataflare deployment in this project.',
-      'Run `npx dataflare-cli init` first.',
+      'No Anately deployment in this project.',
+      'Run `npx anately-cli init` first.',
     );
   if (options.retentionDays !== undefined) {
     if (!Number.isInteger(options.retentionDays) || options.retentionDays < 0)
@@ -120,10 +120,10 @@ export async function upgrade(options: UpgradeOptions, deps: UpgradeDeps = {}): 
   const credentials = loadCredentials(root);
   if (!credentials && !ci)
     throw new UsageError(
-      'No .glass/credentials.json in this project.',
-      'Run `npx dataflare-cli init` again to restore keys, or deploy from CI (`dataflare upgrade --ci`), which leaves Worker secrets as they are.',
+      'No .anately/credentials.json in this project.',
+      'Run `npx anately-cli init` again to restore keys, or deploy from CI (`anately upgrade --ci`), which leaves Worker secrets as they are.',
     );
-  const dir = glassDir(root);
+  const dir = anatelyDir(root);
   const bundle = deps.bundleDir ?? workerBundleDir();
 
   // Never replace a newer Worker with an older one: CLI and Worker versions are the same number,
@@ -132,10 +132,10 @@ export async function upgrade(options: UpgradeOptions, deps: UpgradeDeps = {}): 
   const deployed = [config.version, live]
     .filter((v): v is string => Boolean(v))
     .sort((a, b) => (isNewerThan(a, b) ? -1 : 1))[0];
-  if (deployed && isNewerThan(deployed, GLASS_VERSION) && !options.allowDowngrade) {
+  if (deployed && isNewerThan(deployed, ANATELY_VERSION) && !options.allowDowngrade) {
     throw new UsageError(
-      `This deployment runs Dataflare ${deployed}, which is newer than this CLI (${GLASS_VERSION}). Nothing was changed.`,
-      `Run \`${UPGRADE_COMMAND}\` (or npx dataflare-cli@${deployed} or later). --allow-downgrade forces the older Worker.`,
+      `This deployment runs Anately ${deployed}, which is newer than this CLI (${ANATELY_VERSION}). Nothing was changed.`,
+      `Run \`${UPGRADE_COMMAND}\` (or npx anately-cli@${deployed} or later). --allow-downgrade forces the older Worker.`,
     );
   }
   const from = config.version;
@@ -144,7 +144,7 @@ export async function upgrade(options: UpgradeOptions, deps: UpgradeDeps = {}): 
   if (options.replay === false && config.replay)
     throw new UsageError(
       `Session replay is set up with bucket "${config.replay.bucket}". Nothing was changed.`,
-      '--no-replay only records the choice on installs without replay storage. To turn replay off here, delete the replays first, then set "replay": false in .glass/config.json.',
+      '--no-replay only records the choice on installs without replay storage. To turn replay off here, delete the replays first, then set "replay": false in .anately/config.json.',
     );
   // An EU deployment from before 0.8.1 switches to its EU replay bucket (see replayBucketConfig).
   if (config.replay)
@@ -153,28 +153,27 @@ export async function upgrade(options: UpgradeOptions, deps: UpgradeDeps = {}): 
   // With a CI workflow, a laptop upgrade only stages files; the workflow deploys them.
   if (hasCiWorkflow(root) && !ci && !options.local) {
     installWorkerFiles(dir, bundle);
-    config.version = GLASS_VERSION;
+    config.version = ANATELY_VERSION;
     writeFileSync(join(dir, 'wrangler.jsonc'), renderWranglerConfig(config));
     saveConfig(config, root);
-    // Refresh a generated workflow: one written before the rename runs `@glassanalytics/cli@<version>`,
-    // which has no new versions, so it must switch to `dataflare` along with this upgrade.
+    // Refresh a generated workflow so it runs the CLI version this upgrade installs.
     writeCiWorkflow(root);
     const branch = defaultBranch(root);
     if (options.json) {
       printJson({
         from,
-        to: GLASS_VERSION,
+        to: ANATELY_VERSION,
         staged: true,
         deploy: CI_WORKFLOW_PATH,
-        next: `Commit .glass/ and push to ${branch}`,
+        next: `Commit .anately/ and push to ${branch}`,
       });
       return;
     }
     ok(
-      `Staged Dataflare ${from === GLASS_VERSION ? GLASS_VERSION : `${from} → ${GLASS_VERSION}`} in .glass/ (nothing deployed)`,
+      `Staged Anately ${from === ANATELY_VERSION ? ANATELY_VERSION : `${from} → ${ANATELY_VERSION}`} in .anately/ (nothing deployed)`,
     );
-    line(`  Commit .glass/ and push to ${branch}; ${CI_WORKFLOW_PATH} migrates and deploys it.`);
-    line(color.dim('  Deploying from this machine instead: dataflare upgrade --local'));
+    line(`  Commit .anately/ and push to ${branch}; ${CI_WORKFLOW_PATH} migrates and deploys it.`);
+    line(color.dim('  Deploying from this machine instead: anately upgrade --local'));
     return;
   }
 
@@ -251,9 +250,9 @@ export async function upgrade(options: UpgradeOptions, deps: UpgradeDeps = {}): 
     await putSecrets(
       wrangler,
       {
-        GLASS_ADMIN_KEY: credentials.adminKey,
-        GLASS_READ_KEY: credentials.readKey,
-        GLASS_SALT_SECRET: credentials.saltSecret,
+        ANATELY_ADMIN_KEY: credentials.adminKey,
+        ANATELY_READ_KEY: credentials.readKey,
+        ANATELY_SALT_SECRET: credentials.saltSecret,
         // CF_API_TOKEN (lake mode) is set by init and left alone here, so a narrower token you set stays.
       },
       configPath,
@@ -266,30 +265,30 @@ export async function upgrade(options: UpgradeOptions, deps: UpgradeDeps = {}): 
       'no credentials.json here; the keys set by init stay in place',
     );
   }
-  config.version = GLASS_VERSION;
+  config.version = ANATELY_VERSION;
   saveConfig(config, root);
   if (options.json)
     printJson({
       from,
-      to: GLASS_VERSION,
+      to: ANATELY_VERSION,
       host: config.host,
       replay: Boolean(config.replay),
       staged: false,
     });
   else
     ok(
-      `Dataflare ${from === GLASS_VERSION ? GLASS_VERSION : `${from} upgraded to ${GLASS_VERSION}`} is live at ${config.host}`,
+      `Anately ${from === ANATELY_VERSION ? ANATELY_VERSION : `${from} upgraded to ${ANATELY_VERSION}`} is live at ${config.host}`,
     );
   if (!ci && !hasCiWorkflow(root) && !options.json) {
     line(
       color.dim(
-        `  Tip: \`dataflare ci\` writes ${CI_WORKFLOW_PATH} so future upgrades deploy from CI instead of this machine.`,
+        `  Tip: \`anately ci\` writes ${CI_WORKFLOW_PATH} so future upgrades deploy from CI instead of this machine.`,
       ),
     );
   }
 }
 
-/** `dataflare ci`: write (or refresh) the GitHub Actions workflow that deploys Dataflare. */
+/** `anately ci`: write (or refresh) the GitHub Actions workflow that deploys Anately. */
 export function ci(
   options: { branch?: string; secret?: string; json?: boolean },
   deps: { root?: string } = {},
@@ -297,8 +296,8 @@ export function ci(
   const root = deps.root ?? projectRoot();
   if (!loadConfig(root))
     throw new UsageError(
-      'No Dataflare deployment in this project.',
-      'Run `npx dataflare-cli init` first.',
+      'No Anately deployment in this project.',
+      'Run `npx anately-cli init` first.',
     );
   const result = writeCiWorkflow(root, { branch: options.branch, secret: options.secret });
   const next = ciNextSteps(result);
@@ -336,7 +335,7 @@ export async function status(options: { json?: boolean }): Promise<void> {
     .sort()
     .at(-1);
   const mcp = existsSync(join(projectRoot(), '.mcp.json'));
-  const cliMismatch = health.version !== GLASS_VERSION;
+  const cliMismatch = health.version !== ANATELY_VERSION;
   const npmNewer = Boolean(health.latest && isNewerThan(health.latest, health.version));
   const upgradeAvailable = Boolean(health.upgradeAvailable) || cliMismatch || npmNewer;
   const upgradeCommand = health.upgradeCommand ?? UPGRADE_COMMAND;
@@ -345,7 +344,7 @@ export async function status(options: { json?: boolean }): Promise<void> {
     project: conn.project,
     version: health.version,
     latest: health.latest ?? null,
-    cliVersion: GLASS_VERSION,
+    cliVersion: ANATELY_VERSION,
     store: health.store,
     replay: health.replay,
     eventsLast24h: total,
@@ -356,7 +355,7 @@ export async function status(options: { json?: boolean }): Promise<void> {
     account: config?.accountId,
   };
   if (options.json) return printJson(result);
-  ok(`Worker reachable at ${conn.host} (Dataflare ${health.version}, ${health.store} store)`);
+  ok(`Worker reachable at ${conn.host} (Anately ${health.version}, ${health.store} store)`);
   (total ? ok : skip)(
     total
       ? `${total.toLocaleString('en-US')} events in the last 24 hours, latest ${last}`
@@ -365,23 +364,23 @@ export async function status(options: { json?: boolean }): Promise<void> {
   (health.replay ? ok : skip)(
     health.replay
       ? 'Session replay enabled'
-      : 'Session replay disabled (no R2 bucket); `dataflare upgrade` retries',
+      : 'Session replay disabled (no R2 bucket); `anately upgrade` retries',
   );
   (mcp ? ok : skip)(
     mcp
       ? 'MCP server configured in .mcp.json'
-      : 'No .mcp.json; run `dataflare init` again to write agent files',
+      : 'No .mcp.json; run `anately init` again to write agent files',
   );
   if (health.latest && isNewerThan(health.latest, health.version)) {
     skip(
-      `Dataflare ${health.latest} is available (this deployment is ${health.version}). Run: ${upgradeCommand}`,
+      `Anately ${health.latest} is available (this deployment is ${health.version}). Run: ${upgradeCommand}`,
     );
   } else if (cliMismatch) {
     skip(
-      `This CLI is Dataflare ${GLASS_VERSION}; the Worker runs ${health.version}. Run: ${upgradeCommand}`,
+      `This CLI is Anately ${ANATELY_VERSION}; the Worker runs ${health.version}. Run: ${upgradeCommand}`,
     );
   } else {
-    ok(`Up to date (Dataflare ${health.version})`);
+    ok(`Up to date (Anately ${health.version})`);
   }
 }
 
@@ -404,7 +403,7 @@ export function key(options: { read?: boolean; json?: boolean }): void {
     color.dim(
       options.read
         ? 'Safe to share for viewing.'
-        : 'Full access. Use `dataflare key --read` for a key that can only view.',
+        : 'Full access. Use `anately key --read` for a key that can only view.',
     ),
   );
 }

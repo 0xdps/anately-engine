@@ -5,9 +5,9 @@
   "offset": 0,
   "replays": [
     {
-      "session": "01a1ab3e-58ac-78d0-9213-2a36f74fa1a2",
+      "session": "01a289c4-06ff-750f-ae32-99d1c4632a20",
       "person": "user-sam",
-      "started": "2026-11-05T10:25:52.323Z",
+      "started": "2026-12-18T15:27:35.190Z",
       "durationSeconds": 10,
       "activeSeconds": null,
       "pages": 3,
@@ -20,12 +20,12 @@
       "url": "http://inkwell.example/pricing",
       "device": "desktop, Chrome, GB",
       "summarised": false,
-      "dashboard": "http://127.0.0.1:58904/app#/replays/01a1ab3e-58ac-78d0-9213-2a36f74fa1a2?project=demo"
+      "dashboard": "http://127.0.0.1:53542/app#/replays/01a289c4-06ff-750f-ae32-99d1c4632a20?project=demo"
     },
     {
-      "session": "01a1ab3e-58ac-7154-a635-937c3dbb96f8",
-      "person": "01a1ab3e-58a5-7c98-b771-57bc919c37e7",
-      "started": "2026-11-05T10:25:52.320Z",
+      "session": "01a289c4-06ff-70cf-9bbd-705f9ba212e9",
+      "person": "01a289c4-06fa-7fa9-b049-45016715622c",
+      "started": "2026-12-18T15:27:35.185Z",
       "durationSeconds": 12,
       "activeSeconds": null,
       "pages": 3,
@@ -38,12 +38,12 @@
       "url": "http://inkwell.example/",
       "device": "mobile, Safari, GB",
       "summarised": false,
-      "dashboard": "http://127.0.0.1:58904/app#/replays/01a1ab3e-58ac-7154-a635-937c3dbb96f8?project=demo"
+      "dashboard": "http://127.0.0.1:53542/app#/replays/01a289c4-06ff-70cf-9bbd-705f9ba212e9?project=demo"
     },
     {
-      "session": "01a1ab3e-58ac-747d-a96c-1c76b5a96246",
+      "session": "01a289c4-06ff-78e4-96ee-9e36ab9dd730",
       "person": "user-maya",
-      "started": "2026-11-05T10:25:52.319Z",
+      "started": "2026-12-18T15:27:35.184Z",
       "durationSeconds": 18,
       "activeSeconds": null,
       "pages": 4,
@@ -56,7 +56,7 @@
       "url": "http://inkwell.example/",
       "device": "desktop, Chrome, GB",
       "summarised": false,
-      "dashboard": "http://127.0.0.1:58904/app#/replays/01a1ab3e-58ac-747d-a96c-1c76b5a96246?project=demo"
+      "dashboard": "http://127.0.0.1:53542/app#/replays/01a289c4-06ff-78e4-96ee-9e36ab9dd730?project=demo"
     }
   ],
   "summary": "3 recorded sessions match. Use summarise_replay to read one, analyse_replays for patterns across them."

@@ -5,7 +5,7 @@
  * its Pipelines streams and Basin SQL calls go to DataFusion (the engine Basin SQL runs), started
  * as a subprocess (datafusion_server.py) with Basin's JSON functions added. Each query compiler's
  * Basin dialect therefore really executes, and LakeStore's request and response handling are
- * exercised too. Needs uv; CI sets DATAFLARE_REQUIRE_PYTHON=1 so a missing uv fails rather
+ * exercised too. Needs uv; CI sets ANATELY_REQUIRE_PYTHON=1 so a missing uv fails rather
  * than skips.
  */
 import assert from 'node:assert/strict';
@@ -14,7 +14,7 @@ import { createInterface } from 'node:readline';
 import type { Readable, Writable } from 'node:stream';
 import { after, before, describe, it, mock } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { LAKE_TABLES, type LakeSchemaChange, lakeFields } from '@dataflare/core/lake';
+import { LAKE_TABLES, type LakeSchemaChange, lakeFields } from '@anately/core/lake';
 import { LakeStore } from '../src/stores/lake.ts';
 import { type TestApp, testApp } from './harness.ts';
 
@@ -28,7 +28,7 @@ const uv = (() => {
     return false;
   }
 })();
-const skip = !uv && process.env.DATAFLARE_REQUIRE_PYTHON !== '1' && 'uv is not installed';
+const skip = !uv && process.env.ANATELY_REQUIRE_PYTHON !== '1' && 'uv is not installed';
 
 /** JSON lines to and from datafusion_server.py, one request at a time. */
 class DataFusion {
@@ -356,7 +356,7 @@ function conformance(name: string, split: boolean) {
       d1 = testApp();
       lake = testApp(
         {
-          GLASS_STORE: 'lake',
+          ANATELY_STORE: 'lake',
           EVENTS_STREAM: stream('events'),
           IDENTITIES_STREAM: stream('identities'),
           CF_ACCOUNT_ID: 'acct',

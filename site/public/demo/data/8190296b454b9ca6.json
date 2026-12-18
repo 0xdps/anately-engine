@@ -2,151 +2,151 @@
   "kind": "web",
   "interval": "day",
   "totals": {
-    "visitors": 818,
-    "pageviews": 1944,
-    "sessions": 928,
-    "bounceRate": 0.53125,
-    "avgSessionSeconds": 54.104934267241376,
-    "viewsPerSession": 2.0948275862068964
+    "visitors": 862,
+    "pageviews": 2015,
+    "sessions": 950,
+    "bounceRate": 0.4978947368421053,
+    "avgSessionSeconds": 54.154465263157896,
+    "viewsPerSession": 2.1210526315789475
   },
   "previous": {
-    "visitors": 859,
-    "pageviews": 2111,
-    "sessions": 1072,
-    "bounceRate": 0.582089552238806,
-    "avgSessionSeconds": 47.622003731343284,
-    "viewsPerSession": 1.9692164179104477
+    "visitors": 861,
+    "pageviews": 2109,
+    "sessions": 1087,
+    "bounceRate": 0.5924563017479301,
+    "avgSessionSeconds": 44.51403403863846,
+    "viewsPerSession": 1.9402023919043239
   },
   "timeseries": {
     "buckets": [
-      1793232000000,
-      1793318400000,
-      1793404800000,
-      1793491200000,
-      1793577600000,
-      1793664000000,
-      1793750400000,
-      1793836800000
+      1796947200000,
+      1797033600000,
+      1797120000000,
+      1797206400000,
+      1797292800000,
+      1797379200000,
+      1797465600000,
+      1797552000000
     ],
     "visitors": [
-      65,
-      120,
-      125,
-      100,
-      132,
-      134,
-      153,
-      80
+      21,
+      145,
+      89,
+      123,
+      149,
+      158,
+      118,
+      127
     ],
     "pageviews": [
-      129,
-      272,
-      293,
-      181,
-      260,
-      270,
-      359,
-      180
+      42,
+      325,
+      191,
+      266,
+      318,
+      343,
+      257,
+      273
     ]
   },
   "breakdowns": {
     "pages": [
       {
         "value": "/",
-        "visitors": 366,
-        "count": 446
+        "visitors": 382,
+        "count": 447
       },
       {
         "value": "/pricing",
-        "visitors": 260,
-        "count": 341
+        "visitors": 276,
+        "count": 360
       },
       {
         "value": "/templates",
-        "visitors": 186,
-        "count": 217
-      },
-      {
-        "value": "/app",
-        "visitors": 178,
-        "count": 265
+        "visitors": 210,
+        "count": 262
       },
       {
         "value": "/blog/writing-every-day",
-        "visitors": 162,
-        "count": 173
+        "visitors": 173,
+        "count": 192
       },
       {
         "value": "/features/focus-mode",
-        "visitors": 155,
-        "count": 177
+        "visitors": 149,
+        "count": 170
       },
       {
         "value": "/docs",
-        "visitors": 124,
-        "count": 139
+        "visitors": 148,
+        "count": 166
+      },
+      {
+        "value": "/app",
+        "visitors": 147,
+        "count": 220
       },
       {
         "value": "/changelog",
-        "visitors": 88,
-        "count": 95
+        "visitors": 85,
+        "count": 93
       },
       {
         "value": "/blog/markdown-for-writers",
-        "visitors": 51,
-        "count": 51
+        "visitors": 56,
+        "count": 56
       },
       {
         "value": "/about",
-        "visitors": 35,
-        "count": 38
+        "visitors": 45,
+        "count": 47
       }
     ],
     "entry_pages": [
       {
         "value": "/",
-        "visitors": 285,
-        "count": 285
+        "visitors": 306,
+        "count": 306
       },
       {
         "value": "/app",
-        "visitors": 176,
-        "count": 263
+        "visitors": 145,
+        "count": 218
       },
       {
         "value": "/blog/writing-every-day",
-        "visitors": 93,
-        "count": 93
-      },
-      {
-        "value": "/pricing",
-        "visitors": 71,
-        "count": 71
-      },
-      {
-        "value": "/blog/markdown-for-writers",
-        "visitors": 51,
-        "count": 51
-      },
-      {
-        "value": "/features/focus-mode",
-        "visitors": 50,
-        "count": 50
+        "visitors": 107,
+        "count": 107
       },
       {
         "value": "/templates",
-        "visitors": 50,
-        "count": 50
+        "visitors": 85,
+        "count": 85
+      },
+      {
+        "value": "/pricing",
+        "visitors": 67,
+        "count": 67
+      },
+      {
+        "value": "/blog/markdown-for-writers",
+        "visitors": 56,
+        "count": 56
       },
       {
         "value": "/docs",
+        "visitors": 45,
+        "count": 45
+      },
+      {
+        "value": "/features/focus-mode",
         "visitors": 40,
         "count": 40
       },
       {
         "value": "/changelog",
-        "visitors": 24,
-        "count": 24
+        "visitors": 25,
+        "count": 25
       },
       {
         "value": "/signup",
@@ -156,290 +156,290 @@
     ],
     "exit_pages": [
       {
-        "value": "/app",
-        "visitors": 178,
-        "count": 265
-      },
-      {
         "value": "/",
-        "visitors": 167,
-        "count": 167
+        "visitors": 170,
+        "count": 170
       },
       {
         "value": "/pricing",
-        "visitors": 128,
-        "count": 128
+        "visitors": 151,
+        "count": 151
+      },
+      {
+        "value": "/app",
+        "visitors": 147,
+        "count": 220
       },
       {
         "value": "/templates",
-        "visitors": 83,
-        "count": 83
+        "visitors": 101,
+        "count": 101
       },
       {
         "value": "/blog/writing-every-day",
-        "visitors": 76,
-        "count": 76
+        "visitors": 80,
+        "count": 80
       },
       {
         "value": "/features/focus-mode",
-        "visitors": 75,
-        "count": 75
+        "visitors": 72,
+        "count": 72
       },
       {
         "value": "/docs",
-        "visitors": 68,
-        "count": 68
+        "visitors": 69,
+        "count": 69
       },
       {
         "value": "/changelog",
-        "visitors": 33,
-        "count": 33
-      },
-      {
-        "value": "/blog/markdown-for-writers",
-        "visitors": 17,
-        "count": 17
+        "visitors": 38,
+        "count": 38
       },
       {
         "value": "/about",
-        "visitors": 16,
-        "count": 16
+        "visitors": 28,
+        "count": 28
+      },
+      {
+        "value": "/blog/markdown-for-writers",
+        "visitors": 21,
+        "count": 21
       }
     ],
     "referrers": [
       {
         "value": "Direct / None",
         "visitors": 385,
-        "count": 486
+        "count": 465
       },
       {
         "value": "google.com",
-        "visitors": 174,
-        "count": 174
+        "visitors": 207,
+        "count": 207
       },
       {
         "value": "news.ycombinator.com",
-        "visitors": 54,
-        "count": 54
+        "visitors": 59,
+        "count": 59
       },
       {
         "value": "reddit.com",
-        "visitors": 51,
-        "count": 51
+        "visitors": 45,
+        "count": 45
       },
       {
-        "value": "t.co",
+        "value": "facebook.com",
         "visitors": 42,
         "count": 42
       },
       {
-        "value": "facebook.com",
-        "visitors": 33,
-        "count": 33
+        "value": "t.co",
+        "visitors": 36,
+        "count": 36
       },
       {
         "value": "duckduckgo.com",
-        "visitors": 27,
-        "count": 27
+        "visitors": 32,
+        "count": 32
       },
       {
         "value": "producthunt.com",
-        "visitors": 25,
-        "count": 25
-      },
-      {
-        "value": "github.com",
-        "visitors": 20,
-        "count": 20
+        "visitors": 26,
+        "count": 26
       },
       {
         "value": "bing.com",
-        "visitors": 16,
-        "count": 16
+        "visitors": 21,
+        "count": 21
+      },
+      {
+        "value": "github.com",
+        "visitors": 17,
+        "count": 17
       }
     ],
     "utm_source": [
       {
         "value": "(none)",
-        "visitors": 680,
-        "count": 781
+        "visitors": 717,
+        "count": 801
       },
       {
         "value": "newsletter",
-        "visitors": 47,
-        "count": 47
+        "visitors": 45,
+        "count": 45
       },
       {
-        "value": "twitter",
+        "value": "meta",
         "visitors": 42,
         "count": 42
       },
       {
-        "value": "meta",
-        "visitors": 33,
-        "count": 33
+        "value": "twitter",
+        "visitors": 36,
+        "count": 36
       },
       {
         "value": "producthunt",
-        "visitors": 25,
-        "count": 25
+        "visitors": 26,
+        "count": 26
       }
     ],
     "utm_medium": [
       {
         "value": "(none)",
-        "visitors": 680,
-        "count": 781
+        "visitors": 717,
+        "count": 801
       },
       {
         "value": "email",
-        "visitors": 47,
-        "count": 47
+        "visitors": 45,
+        "count": 45
       },
       {
-        "value": "social",
+        "value": "paid",
         "visitors": 42,
         "count": 42
       },
       {
-        "value": "paid",
-        "visitors": 33,
-        "count": 33
+        "value": "social",
+        "visitors": 36,
+        "count": 36
       },
       {
         "value": "referral",
-        "visitors": 25,
-        "count": 25
+        "visitors": 26,
+        "count": 26
       }
     ],
     "utm_campaign": [
       {
         "value": "(none)",
-        "visitors": 704,
-        "count": 806
+        "visitors": 743,
+        "count": 827
       },
       {
         "value": "october-digest",
-        "visitors": 47,
-        "count": 47
+        "visitors": 45,
+        "count": 45
       },
       {
-        "value": "launch-week",
+        "value": "autumn-writers",
         "visitors": 42,
         "count": 42
       },
       {
-        "value": "autumn-writers",
-        "visitors": 33,
-        "count": 33
+        "value": "launch-week",
+        "visitors": 36,
+        "count": 36
       }
     ],
     "countries": [
       {
         "value": "US",
-        "visitors": 254,
-        "count": 646
+        "visitors": 273,
+        "count": 634
       },
       {
         "value": "GB",
-        "visitors": 151,
-        "count": 328
+        "visitors": 171,
+        "count": 385
       },
       {
         "value": "DE",
-        "visitors": 82,
-        "count": 177
-      },
-      {
-        "value": "CA",
-        "visitors": 58,
-        "count": 133
+        "visitors": 78,
+        "count": 161
       },
       {
         "value": "FR",
-        "visitors": 53,
-        "count": 121
-      },
-      {
-        "value": "AU",
-        "visitors": 39,
-        "count": 82
+        "visitors": 52,
+        "count": 116
       },
       {
         "value": "IN",
-        "visitors": 37,
-        "count": 93
+        "visitors": 49,
+        "count": 123
       },
       {
-        "value": "ES",
-        "visitors": 32,
-        "count": 77
+        "value": "CA",
+        "visitors": 48,
+        "count": 116
       },
       {
         "value": "NL",
-        "visitors": 28,
-        "count": 62
+        "visitors": 34,
+        "count": 82
       },
       {
-        "value": "JP",
-        "visitors": 18,
-        "count": 53
+        "value": "AU",
+        "visitors": 30,
+        "count": 72
+      },
+      {
+        "value": "SE",
+        "visitors": 30,
+        "count": 72
+      },
+      {
+        "value": "PL",
+        "visitors": 22,
+        "count": 52
       }
     ],
     "devices": [
       {
         "value": "desktop",
-        "visitors": 515,
-        "count": 1208
+        "visitors": 546,
+        "count": 1283
       },
       {
         "value": "mobile",
-        "visitors": 303,
-        "count": 736
+        "visitors": 316,
+        "count": 732
       }
     ],
     "browsers": [
       {
         "value": "Chrome",
-        "visitors": 361,
-        "count": 858
+        "visitors": 380,
+        "count": 914
       },
       {
         "value": "Safari",
-        "visitors": 293,
-        "count": 698
+        "visitors": 310,
+        "count": 714
       },
       {
         "value": "Edge",
         "visitors": 105,
-        "count": 251
+        "count": 211
       },
       {
         "value": "Firefox",
-        "visitors": 59,
-        "count": 137
+        "visitors": 67,
+        "count": 176
       }
     ],
     "os": [
       {
         "value": "macOS",
-        "visitors": 351,
-        "count": 820
+        "visitors": 374,
+        "count": 896
       },
       {
         "value": "iOS",
-        "visitors": 224,
-        "count": 541
+        "visitors": 225,
+        "count": 519
       },
       {
         "value": "Windows",
-        "visitors": 164,
-        "count": 388
+        "visitors": 172,
+        "count": 387
       },
       {
         "value": "Android",
-        "visitors": 79,
-        "count": 195
+        "visitors": 91,
+        "count": 213
       }
     ],
     "errors": [
@@ -449,12 +449,17 @@
         "count": 7
       },
       {
-        "value": "Failed to fetch",
-        "visitors": 2,
-        "count": 2
+        "value": "ResizeObserver loop limit exceeded",
+        "visitors": 4,
+        "count": 4
       },
       {
-        "value": "ResizeObserver loop limit exceeded",
+        "value": "Failed to fetch",
+        "visitors": 3,
+        "count": 3
+      },
+      {
+        "value": "crypto.randomUUID is not a function",
         "visitors": 2,
         "count": 2
       },
@@ -466,41 +471,41 @@
     ]
   },
   "vitals": {
-    "INP": {
-      "p75": 295.353,
-      "samples": 157
-    },
     "TTFB": {
-      "p75": 672.23,
-      "samples": 161
-    },
-    "CLS": {
-      "p75": 0.133,
-      "samples": 150
-    },
-    "FCP": {
-      "p75": 1884.771,
-      "samples": 132
+      "p75": 641.591,
+      "samples": 186
     },
     "LCP": {
-      "p75": 3118.675,
-      "samples": 155
+      "p75": 3086.061,
+      "samples": 158
+    },
+    "INP": {
+      "p75": 265.388,
+      "samples": 166
+    },
+    "FCP": {
+      "p75": 1941.811,
+      "samples": 160
+    },
+    "CLS": {
+      "p75": 0.153,
+      "samples": 165
     }
   },
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1793269640880\n    AND e.ts_ms < 1793874440880\n    AND e.event IN ('$pageview', '$pageleave')\n),\npv AS (SELECT distinct_id FROM ev WHERE event = '$pageview'),\ns AS (\n  SELECT session_id, MIN(ts_ms) AS start_ms, MAX(ts_ms) AS end_ms,\n    SUM(CASE WHEN event = '$pageview' THEN 1 ELSE 0 END) AS pvs\n  FROM ev GROUP BY session_id\n)\nSELECT\n  (SELECT COUNT(DISTINCT distinct_id) FROM pv) AS visitors,\n  (SELECT COUNT(*) FROM pv) AS pageviews,\n  (SELECT COUNT(*) FROM s WHERE pvs > 0) AS sessions,\n  (SELECT COUNT(*) FROM s WHERE pvs = 1) AS bounces,\n  (SELECT SUM(end_ms - start_ms) FROM s WHERE pvs > 0) AS duration_ms",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1792664840880\n    AND e.ts_ms < 1793269640880\n    AND e.event IN ('$pageview', '$pageleave')\n),\npv AS (SELECT distinct_id FROM ev WHERE event = '$pageview'),\ns AS (\n  SELECT session_id, MIN(ts_ms) AS start_ms, MAX(ts_ms) AS end_ms,\n    SUM(CASE WHEN event = '$pageview' THEN 1 ELSE 0 END) AS pvs\n  FROM ev GROUP BY session_id\n)\nSELECT\n  (SELECT COUNT(DISTINCT distinct_id) FROM pv) AS visitors,\n  (SELECT COUNT(*) FROM pv) AS pageviews,\n  (SELECT COUNT(*) FROM s WHERE pvs > 0) AS sessions,\n  (SELECT COUNT(*) FROM s WHERE pvs = 1) AS bounces,\n  (SELECT SUM(end_ms - start_ms) FROM s WHERE pvs > 0) AS duration_ms",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1793269640880\n    AND e.ts_ms < 1793874440880\n    AND e.event IN ('$pageview')\n)\nSELECT bucket, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS pageviews\nFROM (SELECT ((ts_ms / 86400000) * 86400000) AS bucket, distinct_id FROM ev) t\nGROUP BY bucket ORDER BY bucket LIMIT 5000",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1793269640880\n    AND e.ts_ms < 1793874440880\n    AND e.event IN ('$pageview', '$exception')\n)\nSELECT * FROM (\n  SELECT 'pages' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (SELECT COALESCE(NULLIF(path, ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$pageview') t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) pages_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'entry_pages' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (\n    SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.path, ''), '(none)')) AS val, MIN(ev.distinct_id) AS distinct_id\n    FROM (SELECT session_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n    JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n    GROUP BY ev.session_id\n  ) t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) entry_pages_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'exit_pages' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (\n    SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.path, ''), '(none)')) AS val, MIN(ev.distinct_id) AS distinct_id\n    FROM (SELECT session_id, MAX(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n    JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n    GROUP BY ev.session_id\n  ) t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) exit_pages_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'referrers' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (\n    SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.referrer_host, ''), 'Direct / None')) AS val, MIN(ev.distinct_id) AS distinct_id\n    FROM (SELECT session_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n    JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n    GROUP BY ev.session_id\n  ) t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) referrers_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'utm_source' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (\n    SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.utm_source, ''), '(none)')) AS val, MIN(ev.distinct_id) AS distinct_id\n    FROM (SELECT session_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n    JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n    GROUP BY ev.session_id\n  ) t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) utm_source_t",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1793269640880\n    AND e.ts_ms < 1793874440880\n    AND e.event IN ('$pageview', '$exception')\n)\nSELECT * FROM (\n  SELECT 'utm_medium' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (\n    SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.utm_medium, ''), '(none)')) AS val, MIN(ev.distinct_id) AS distinct_id\n    FROM (SELECT session_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n    JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n    GROUP BY ev.session_id\n  ) t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) utm_medium_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'utm_campaign' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (\n    SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.utm_campaign, ''), '(none)')) AS val, MIN(ev.distinct_id) AS distinct_id\n    FROM (SELECT session_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n    JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n    GROUP BY ev.session_id\n  ) t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) utm_campaign_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'countries' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (SELECT COALESCE(NULLIF(country, ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$pageview') t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) countries_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'devices' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (SELECT COALESCE(NULLIF(device, ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$pageview') t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) devices_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'browsers' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (SELECT COALESCE(NULLIF(browser, ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$pageview') t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) browsers_t",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1793269640880\n    AND e.ts_ms < 1793874440880\n    AND e.event IN ('$pageview', '$exception')\n)\nSELECT * FROM (\n  SELECT 'os' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (SELECT COALESCE(NULLIF(os, ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$pageview') t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) os_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'errors' AS dim, val, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS n\n  FROM (SELECT COALESCE(NULLIF((CASE json_type(props, '$.\"message\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"message\"') AS TEXT) END), ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$exception') t\n  GROUP BY val ORDER BY visitors DESC, n DESC LIMIT 10\n) errors_t",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1793269640880\n    AND e.ts_ms < 1793874440880\n    AND e.event IN ('$web_vitals')\n)\nSELECT (CASE json_type(props, '$.\"metric\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"metric\"') AS TEXT) END) AS metric, (CASE WHEN json_type(props, '$.\"value\"') IN ('integer', 'real') THEN json_extract(props, '$.\"value\"') END) AS val\nFROM ev\nORDER BY ts_ms DESC\nLIMIT 5000"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797002935195\n    AND e.ts_ms < 1797607735195\n    AND e.event IN ('$pageview', '$pageleave')\n),\npv AS (SELECT distinct_id FROM ev WHERE event = '$pageview'),\ns AS (\n  SELECT session_id, MIN(ts_ms) AS start_ms, MAX(ts_ms) AS end_ms,\n    SUM(CASE WHEN event = '$pageview' THEN 1 ELSE 0 END) AS pvs\n  FROM ev GROUP BY session_id\n)\nSELECT\n  (SELECT COUNT(DISTINCT distinct_id) FROM pv) AS visitors,\n  (SELECT COUNT(*) FROM pv) AS pageviews,\n  (SELECT COUNT(*) FROM s WHERE pvs > 0) AS sessions,\n  (SELECT COUNT(*) FROM s WHERE pvs = 1) AS bounces,\n  (SELECT SUM(end_ms - start_ms) FROM s WHERE pvs > 0) AS duration_ms",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1796398135195\n    AND e.ts_ms < 1797002935195\n    AND e.event IN ('$pageview', '$pageleave')\n),\npv AS (SELECT distinct_id FROM ev WHERE event = '$pageview'),\ns AS (\n  SELECT session_id, MIN(ts_ms) AS start_ms, MAX(ts_ms) AS end_ms,\n    SUM(CASE WHEN event = '$pageview' THEN 1 ELSE 0 END) AS pvs\n  FROM ev GROUP BY session_id\n)\nSELECT\n  (SELECT COUNT(DISTINCT distinct_id) FROM pv) AS visitors,\n  (SELECT COUNT(*) FROM pv) AS pageviews,\n  (SELECT COUNT(*) FROM s WHERE pvs > 0) AS sessions,\n  (SELECT COUNT(*) FROM s WHERE pvs = 1) AS bounces,\n  (SELECT SUM(end_ms - start_ms) FROM s WHERE pvs > 0) AS duration_ms",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797002935195\n    AND e.ts_ms < 1797607735195\n    AND e.event IN ('$pageview')\n)\nSELECT bucket, COUNT(DISTINCT distinct_id) AS visitors, COUNT(*) AS pageviews\nFROM (SELECT ((ts_ms / 86400000) * 86400000) AS bucket, distinct_id FROM ev) t\nGROUP BY bucket ORDER BY bucket LIMIT 5000",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797002935195\n    AND e.ts_ms < 1797607735195\n    AND e.event IN ('$pageview', '$exception')\n)\nSELECT * FROM (\n  SELECT 'pages' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (SELECT COALESCE(NULLIF(path, ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$pageview') t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) pages_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'entry_pages' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (\n      SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.path, ''), '(none)')) AS val, MIN(ev.distinct_id) AS distinct_id\n      FROM (SELECT session_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n      JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n      GROUP BY ev.session_id\n    ) t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) entry_pages_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'exit_pages' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (\n      SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.path, ''), '(none)')) AS val, MIN(ev.distinct_id) AS distinct_id\n      FROM (SELECT session_id, MAX(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n      JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n      GROUP BY ev.session_id\n    ) t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) exit_pages_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'referrers' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (\n      SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.referrer_host, ''), 'Direct / None')) AS val, MIN(ev.distinct_id) AS distinct_id\n      FROM (SELECT session_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n      JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n      GROUP BY ev.session_id\n    ) t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) referrers_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'utm_source' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (\n      SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.utm_source, ''), '(none)')) AS val, MIN(ev.distinct_id) AS distinct_id\n      FROM (SELECT session_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n      JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n      GROUP BY ev.session_id\n    ) t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) utm_source_t",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797002935195\n    AND e.ts_ms < 1797607735195\n    AND e.event IN ('$pageview', '$exception')\n)\nSELECT * FROM (\n  SELECT 'utm_medium' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (\n      SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.utm_medium, ''), '(none)')) AS val, MIN(ev.distinct_id) AS distinct_id\n      FROM (SELECT session_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n      JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n      GROUP BY ev.session_id\n    ) t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) utm_medium_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'utm_campaign' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (\n      SELECT ev.session_id, MIN(COALESCE(NULLIF(ev.utm_campaign, ''), '(none)')) AS val, MIN(ev.distinct_id) AS distinct_id\n      FROM (SELECT session_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY session_id) x\n      JOIN ev ON ev.session_id = x.session_id AND ev.ts_ms = x.t AND ev.event = '$pageview'\n      GROUP BY ev.session_id\n    ) t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) utm_campaign_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'countries' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (SELECT COALESCE(NULLIF(country, ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$pageview') t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) countries_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'devices' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (SELECT COALESCE(NULLIF(device, ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$pageview') t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) devices_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'browsers' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (SELECT COALESCE(NULLIF(browser, ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$pageview') t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) browsers_t",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797002935195\n    AND e.ts_ms < 1797607735195\n    AND e.event IN ('$pageview', '$exception')\n)\nSELECT * FROM (\n  SELECT 'os' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (SELECT COALESCE(NULLIF(os, ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$pageview') t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) os_t\nUNION ALL\nSELECT * FROM (\n  SELECT 'errors' AS dim, val, COUNT(*) AS visitors, SUM(c) AS n\n  FROM (\n    SELECT val, distinct_id, COUNT(*) AS c\n    FROM (SELECT COALESCE(NULLIF((CASE json_type(props, '$.\"message\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"message\"') AS TEXT) END), ''), '(none)') AS val, distinct_id FROM ev WHERE event = '$exception') t\n    GROUP BY val, distinct_id\n  ) u\n  GROUP BY val ORDER BY visitors DESC, n DESC, val ASC LIMIT 10\n) errors_t",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797002935195\n    AND e.ts_ms < 1797607735195\n    AND e.event IN ('$web_vitals')\n)\nSELECT (CASE json_type(props, '$.\"metric\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"metric\"') AS TEXT) END) AS metric, (CASE WHEN json_type(props, '$.\"value\"') IN ('integer', 'real') THEN json_extract(props, '$.\"value\"') END) AS val\nFROM ev\nORDER BY ts_ms DESC\nLIMIT 5000"
   ],
   "range": {
-    "from": "2026-10-29T10:27:20.880Z",
-    "to": "2026-11-05T10:27:20.880Z"
+    "from": "2026-12-11T15:28:55.195Z",
+    "to": "2026-12-18T15:28:55.195Z"
   },
-  "summary": "818 visitors (-4.8% vs previous period), 1,944 pageviews, 928 sessions, bounce rate 53.1%. Top page / (366 visitors). Top referrer Direct / None.",
+  "summary": "862 visitors (+0.1% vs previous period), 2,015 pageviews, 950 sessions, bounce rate 49.8%. Top page / (382 visitors). Top referrer Direct / None.",
   "project": "demo",
-  "dashboard": "http://127.0.0.1:58904/app#/reports?project=demo&spec=%7B%22from%22%3A%22-7d%22%2C%22filters%22%3A%5B%5D%7D"
+  "dashboard": "http://127.0.0.1:53542/app#/reports?project=demo&spec=%7B%22from%22%3A%22-7d%22%2C%22filters%22%3A%5B%5D%7D"
 }

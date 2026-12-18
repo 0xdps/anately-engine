@@ -2,7 +2,7 @@
  * Entry point for the script-tag build served by the Worker at `/s.js`.
  *
  * ```html
- * <script defer src="https://glass.acme.workers.dev/s.js" data-project="acme"></script>
+ * <script defer src="https://anately.acme.workers.dev/s.js" data-project="acme"></script>
  * ```
  *
  * Attributes: `data-project` (required), `data-host` (defaults to where the
@@ -14,16 +14,21 @@
  * `data-debug="true"`.
  *
  * Calls made before the script loads can be queued with this one-line stub:
- * `<script>window.glass=window.glass||{q:[],capture(){this.q.push(['capture',...arguments])},identify(){this.q.push(['identify',...arguments])}}</script>`
+ * `<script>window.anately=window.anately||{q:[],capture(){this.q.push(['capture',...arguments])},identify(){this.q.push(['identify',...arguments])}}</script>`
  */
 
-import { Dataflare } from './client.ts';
+import { Anately } from './client.ts';
 
 type Queued = [method: string, ...args: unknown[]];
-const w = window as unknown as { glass?: Dataflare | { q?: Queued[] } };
-const queued = (w.glass as { q?: Queued[] } | undefined)?.q ?? [];
-const glass = new Dataflare();
-w.glass = glass;
+type Global = Anately | { q?: Queued[] } | undefined;
+const w = window as unknown as { anately?: Global; glass?: Global };
+const queued = [
+  ...((w.anately as { q?: Queued[] })?.q ?? []),
+  ...((w.glass as { q?: Queued[] })?.q ?? []),
+];
+const anately = new Anately();
+// shortcut: `window.glass` keeps pages written before the rename working; drop once they call `anately`.
+w.anately = w.glass = anately;
 
 const script = document.currentScript as HTMLScriptElement | null;
 const data = script?.dataset;
@@ -31,7 +36,7 @@ if (script && data?.project) {
   const host = data.host ?? new URL(script.src, location.href).href.replace(/\/s\.js(\?.*)?$/, '');
   const sampleRate = Number(data.replaySampleRate ?? 0);
   const onErrorSampleRate = Number(data.replayOnErrorSampleRate ?? 0);
-  glass.init({
+  anately.init({
     host,
     project: data.project,
     persistence: data.persistence === 'cookieless' ? 'cookieless' : 'localStorage',
@@ -57,6 +62,6 @@ if (script && data?.project) {
 }
 
 for (const [method, ...args] of queued) {
-  const fn = (glass as unknown as Record<string, (...a: unknown[]) => unknown>)[method];
-  if (typeof fn === 'function') fn.apply(glass, args);
+  const fn = (anately as unknown as Record<string, (...a: unknown[]) => unknown>)[method];
+  if (typeof fn === 'function') fn.apply(anately, args);
 }

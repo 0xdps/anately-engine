@@ -1,7 +1,7 @@
 /**
  * The pricing calculator. It turns slider values into the same inputs the
  * dashboard's Usage & cost page measures, and prices them with the same
- * model (`@dataflare/core/usage`), so the site and the product agree.
+ * model (`@anately/core/usage`), so the site and the product agree.
  *
  * Mount points: <div data-calculator="compact"> (homepage) and
  * <div data-calculator="full"> (pricing page).
@@ -208,7 +208,7 @@ function mount(root: HTMLElement): void {
       'Sessions recorded',
       sample,
       sampleOut,
-      full ? 'Replay sampling. Dataflare also records sessions where an error happens.' : undefined,
+      full ? 'Replay sampling. Anately also records sessions where an error happens.' : undefined,
     ),
   );
   if (full) {
@@ -224,7 +224,7 @@ function mount(root: HTMLElement): void {
         'Keep events for',
         retention,
         undefined,
-        'GLASS_RETENTION_DAYS. Older events are deleted hourly.',
+        'ANATELY_RETENTION_DAYS. Older events are deleted hourly.',
       ),
       field('Keep recordings for', replayRetention),
       field('Event store', store),
@@ -284,7 +284,7 @@ function mount(root: HTMLElement): void {
       items.push(`Over the Free plan because of ${r.limits.join(', ')}.`);
     if (s.store === 'd1' && r.d1Gb > PRICES.d1.maxDatabaseGb)
       items.push(
-        `That's more than D1's ${PRICES.d1.maxDatabaseGb} GB database limit. Keep about ${r.fitsRetention} days of events (GLASS_RETENTION_DAYS), or use the lake store.`,
+        `That's more than D1's ${PRICES.d1.maxDatabaseGb} GB database limit. Keep about ${r.fitsRetention} days of events (ANATELY_RETENTION_DAYS), or use the lake store.`,
       );
     else if (s.store === 'd1' && !s.retention && r.fillMonths < 36)
       items.push(
@@ -357,7 +357,7 @@ function mount(root: HTMLElement): void {
     clearTimeout(timer);
     timer = setTimeout(
       () =>
-        window.glass?.capture('pricing_calculated', {
+        window.anately?.capture('pricing_calculated', {
           pageviews: s.volume,
           replay: s.sample,
           full,
@@ -372,7 +372,7 @@ function mount(root: HTMLElement): void {
 
 declare global {
   interface Window {
-    glass?: { capture(event: string, props?: Record<string, unknown>): void };
+    anately?: { capture(event: string, props?: Record<string, unknown>): void };
   }
 }
 

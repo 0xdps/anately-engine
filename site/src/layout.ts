@@ -1,6 +1,6 @@
 /** The page shell: head tags for search and sharing, header, footer. */
 
-import { GLASS_HOST, GLASS_PROJECT, INSTALL, META_PIXEL_ID, REPO, SITE_URL } from './config.ts';
+import { ANATELY_HOST, ANATELY_PROJECT, INSTALL, META_PIXEL_ID, REPO, SITE_URL } from './config.ts';
 
 export function esc(text: string): string {
   return text
@@ -33,7 +33,6 @@ const NAV: [string, string][] = [
   ['Demo', '/demo/'],
   ['Docs', '/docs/'],
   ['Pricing', '/pricing/'],
-  ['Compare', '/vs/'],
   ['Guides', '/guides/'],
 ];
 
@@ -57,18 +56,6 @@ export const FOOTER: { title: string; links: [string, string][] }[] = [
       ['Flags and experiments', '/docs/experiments/'],
       ['Privacy', '/docs/privacy/'],
       ['Architecture', '/docs/architecture/'],
-    ],
-  },
-  {
-    title: 'Compare',
-    links: [
-      ['Dataflare vs PostHog', '/vs/posthog/'],
-      ['Dataflare vs Google Analytics', '/vs/google-analytics/'],
-      ['Dataflare vs Plausible', '/vs/plausible/'],
-      ['Dataflare vs Amplitude', '/vs/amplitude/'],
-      ['Dataflare vs Mixpanel', '/vs/mixpanel/'],
-      ['Dataflare vs Umami', '/vs/umami/'],
-      ['Dataflare vs Cloudflare Web Analytics', '/vs/cloudflare-web-analytics/'],
     ],
   },
   {
@@ -115,7 +102,7 @@ export function layout(o: PageOptions): string {
     ? {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
-        itemListElement: [{ name: 'Dataflare', path: '/' }, ...o.crumbs].map((c, i) => ({
+        itemListElement: [{ name: 'Anately', path: '/' }, ...o.crumbs].map((c, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           name: c.name,
@@ -129,8 +116,8 @@ export function layout(o: PageOptions): string {
         `<script type="application/ld+json">${JSON.stringify(d).replaceAll('<', '\\u003c')}</script>`,
     )
     .join('\n');
-  const glass = GLASS_HOST
-    ? `<script defer src="${GLASS_HOST}/s.js" data-project="${GLASS_PROJECT}" data-persistence="cookieless" data-replay-sample-rate="1" data-replay-cookieless="true"></script>`
+  const anately = ANATELY_HOST
+    ? `<script defer src="${ANATELY_HOST}/s.js" data-project="${ANATELY_PROJECT}" data-persistence="cookieless" data-replay-sample-rate="1" data-replay-cookieless="true"></script>`
     : '';
   const active = (href: string) => (o.path.startsWith(href) ? ' aria-current="page"' : '');
   return `<!doctype html>
@@ -143,7 +130,7 @@ export function layout(o: PageOptions): string {
 <link rel="canonical" href="${url}">
 ${o.noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Dataflare Analytics">
+<meta property="og:site_name" content="Anately Analytics">
 <meta property="og:title" content="${esc(o.title)}">
 <meta property="og:description" content="${esc(o.description)}">
 <meta property="og:url" content="${url}">
@@ -157,7 +144,7 @@ ${o.noindex ? '<meta name="robots" content="noindex">' : ''}
 ${o.markdown ? `<link rel="alternate" type="text/markdown" href="${o.markdown}" title="This page as markdown">` : ''}
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 ${ld}
-${glass}
+${anately}
 ${pixel.head}
 <script type="module" src="/main.js"></script>
 ${(o.scripts ?? []).map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
@@ -167,12 +154,12 @@ ${pixel.body}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/">${MARK}<span>Dataflare</span></a>
+    <a class="brand" href="/">${MARK}<span>Anately</span></a>
     <nav class="nav" aria-label="Site">
       ${NAV.map(([label, href]) => `<a href="${href}"${active(href)}>${label}</a>`).join('\n      ')}
     </nav>
     <div class="header-actions">
-      <a class="icon-link" href="${REPO}" aria-label="Dataflare on GitHub">${GITHUB_ICON}</a>
+      <a class="icon-link" href="${REPO}" aria-label="Anately on GitHub">${GITHUB_ICON}</a>
       <a class="button small primary" href="/docs/getting-started/">Get started</a>
     </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><span></span><span></span></button>
@@ -188,7 +175,7 @@ ${o.body}
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="/">${MARK}<span>Dataflare</span></a>
+      <a class="brand" href="/">${MARK}<span>Anately</span></a>
       <p>Open-source analytics that runs in your own Cloudflare account. MIT licensed.</p>
       <div class="command small" data-copy-source><code><span class="prompt" aria-hidden="true">$ </span>${INSTALL}</code><button type="button" class="copy" data-copy="${INSTALL}" data-event="install_command_copied">Copy</button></div>
     </div>
@@ -199,7 +186,7 @@ ${o.body}
           .join('')}</ul></div>`,
     ).join('\n    ')}
   </div>
-  <p class="footer-note">Dataflare is an independent open-source project, not affiliated with Cloudflare. Prices on this site are Cloudflare's list prices; your bill comes from Cloudflare.</p>
+  <p class="footer-note">Anately is an independent open-source project, not affiliated with Cloudflare. Prices on this site are Cloudflare's list prices; your bill comes from Cloudflare.</p>
 </footer>
 </body>
 </html>

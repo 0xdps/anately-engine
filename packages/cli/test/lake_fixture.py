@@ -1,6 +1,6 @@
 """Test fixture for the lake maintenance job: a local Iceberg catalog (SQLite + files).
 
-  python lake_fixture.py seed <dir>   create glass.events / glass.identities, partitioned
+  python lake_fixture.py seed <dir>   create anately.events / anately.identities, partitioned
                                       by day like the tables Pipelines creates, with rows
   python lake_fixture.py dump <dir>   print the remaining rows as JSON
 """
@@ -22,13 +22,13 @@ NOW = 1_790_000_000_000
 
 def catalog(root):
     return load_catalog(
-        "dataflare", type="sql", uri=f"sqlite:///{root}/catalog.db", warehouse=f"file://{root}/warehouse"
+        "anately", type="sql", uri=f"sqlite:///{root}/catalog.db", warehouse=f"file://{root}/warehouse"
     )
 
 
 def seed(root):
     cat = catalog(root)
-    cat.create_namespace("glass")
+    cat.create_namespace("anately")
     events_schema = Schema(
         NestedField(1, "__ingest_ts", TimestamptzType(), required=False),
         NestedField(2, "project", StringType(), required=False),
@@ -39,7 +39,7 @@ def seed(root):
         NestedField(7, "person_id", StringType(), required=False),
     )
     spec = PartitionSpec(PartitionField(1, 1000, DayTransform(), "__ingest_ts_day"))
-    events = cat.create_table("glass.events", schema=events_schema, partition_spec=spec)
+    events = cat.create_table("anately.events", schema=events_schema, partition_spec=spec)
     rows = [
         # project, event, ts_ms, distinct_id, user_id, person_id
         ("acme", "$pageview", NOW - DAY, "dev-alice", None, "dev-alice"),
@@ -64,7 +64,7 @@ def seed(root):
         )
     )
     # A later schema version's table (see LAKE_SCHEMA_CHANGES): alice has a row here too.
-    v2 = cat.create_table("glass.events_v2", schema=events_schema, partition_spec=spec)
+    v2 = cat.create_table("anately.events_v2", schema=events_schema, partition_spec=spec)
     v2.append(
         pa.table(
             {
@@ -84,7 +84,7 @@ def seed(root):
         NestedField(3, "person_id", StringType(), required=False),
         NestedField(4, "created_at", LongType(), required=False),
     )
-    identities = cat.create_table("glass.identities", schema=identities_schema)
+    identities = cat.create_table("anately.identities", schema=identities_schema)
     identities.append(
         pa.table(
             {
@@ -101,7 +101,7 @@ def dump(root):
     cat = catalog(root)
     out = {}
     for name in ("events", "events_v2", "identities"):
-        out[name] = cat.load_table(f"glass.{name}").scan().to_arrow().drop_columns(
+        out[name] = cat.load_table(f"anately.{name}").scan().to_arrow().drop_columns(
             [c for c in ("__ingest_ts",) if name.startswith("events")]
         ).to_pylist()
     json.dump(out, sys.stdout)

@@ -1,11 +1,11 @@
 {
-  "name": "dataflare-cli",
+  "name": "anately-cli",
   "version": "0.8.4",
-  "description": "Agent-first analytics in your own Cloudflare account. `npx dataflare-cli init` deploys it.",
+  "description": "Agent-first analytics in your own Cloudflare account. `npx anately-cli init` deploys it.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "dataflare": "dist/glass.js"
+    "anately": "dist/anately.js"
   },
   "files": [
     "dist",
@@ -16,7 +16,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ISNIT0/glass-analytics.git",
+    "url": "git+https://github.com/0xdps/anately.git",
     "directory": "packages/cli"
   },
   "keywords": [
@@ -32,8 +32,8 @@
     "wrangler": "^4.0.0"
   },
   "devDependencies": {
-    "@dataflare/core": "workspace:*",
-    "@dataflare/worker": "workspace:*"
+    "@anately/core": "workspace:*",
+    "@anately/worker": "workspace:*"
   },
   "publishConfig": {
     "access": "public"

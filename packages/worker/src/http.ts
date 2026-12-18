@@ -1,7 +1,7 @@
 /**
  * HTTP helpers and a tiny router.
  *
- * Dataflare deliberately has no web framework dependency: the routing it needs is
+ * Anately deliberately has no web framework dependency: the routing it needs is
  * a few dozen lines, and fewer dependencies make the Worker easier to audit.
  */
 
@@ -67,7 +67,7 @@ export function errorResponse(err: unknown): Response {
   ) {
     return json({ error: err.message }, { status: 400 });
   }
-  console.error('[glass] unhandled error', err);
+  console.error('[anately] unhandled error', err);
   return json(
     { error: 'Internal error', detail: err instanceof Error ? err.message : String(err) },
     { status: 500 },

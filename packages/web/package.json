@@ -1,7 +1,7 @@
 {
-  "name": "dataflare-web",
+  "name": "anately-web",
   "version": "0.8.4",
-  "description": "Dataflare browser SDK: pageviews, custom events, identify, feature flags and session replay.",
+  "description": "Anately browser SDK: pageviews, custom events, identify, feature flags and session replay.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -19,7 +19,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ISNIT0/glass-analytics.git",
+    "url": "git+https://github.com/0xdps/anately.git",
     "directory": "packages/web"
   },
   "keywords": [
@@ -31,7 +31,7 @@
     "ab-testing"
   ],
   "devDependencies": {
-    "@dataflare/core": "workspace:*",
+    "@anately/core": "workspace:*",
     "rrweb": "^2.0.0"
   },
   "publishConfig": {

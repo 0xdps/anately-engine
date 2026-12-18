@@ -168,7 +168,7 @@ function collectCoverage(root: string, quiet: boolean) {
   const dir = join(root, 'coverage');
   mkdirSync(dir, { recursive: true });
   const path = join(dir, 'lcov.info');
-  const python = hasUv() || process.env.DATAFLARE_REQUIRE_PYTHON === '1';
+  const python = hasUv() || process.env.ANATELY_REQUIRE_PYTHON === '1';
   runTests(root, path, quiet);
   const lcov = existsSync(path) ? parseLcov(readFileSync(path, 'utf8'), root) : new Map();
   return { lcov: lcov as Map<string, LcovFile>, python };

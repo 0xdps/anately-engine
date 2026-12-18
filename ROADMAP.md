@@ -1,10 +1,10 @@
 # Roadmap
 
-What Dataflare does today, and what's next. Items marked _good first issue_ are self-contained and a good way to start contributing.
+What Anately does today, and what's next. Items marked _good first issue_ are self-contained and a good way to start contributing.
 
 ## Shipped in 0.1
 
-- `dataflare init` / `upgrade` / `status`, with agent files (AGENTS.md, skill, `.mcp.json`)
+- `anately init` / `upgrade` / `status`, with agent files (AGENTS.md, skill, `.mcp.json`)
 - Browser SDK: autocapture (pageviews incl. SPA navigation, clicks, errors, web vitals), custom events, identify, person properties, cookieless mode, consent
 - Web analytics, trends, funnels, retention, raw SQL; filters and breakdowns on any event or person property
 - Session replay with sampling, error-triggered buffering, console and network capture, frustration signals (rage, dead and error clicks), search, cross-session patterns, notes and text transcripts with what-was-on-screen snapshots
@@ -25,6 +25,6 @@ What Dataflare does today, and what's next. Items marked _good first issue_ are 
 - **Cloudflare Access** support for the dashboard, as an alternative to API keys.
 - **Materialised property columns** for frequently filtered lake properties (a lake schema change; see docs/lake.md).
 - **Analytics Engine accelerator** for real-time tiles at high volume.
-- **`glass cost`:** estimate monthly Cloudflare spend from current volume. _good first issue_
+- **`anately cost`:** estimate monthly Cloudflare spend from current volume. _good first issue_
 - **Opt-in install telemetry** for the landing page's conversion funnel (off by default).
 - **More framework snippets and detection:** Qwik, SolidStart, Eleventy, Hugo. _good first issue_

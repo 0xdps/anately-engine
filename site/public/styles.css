@@ -1,5 +1,5 @@
 /*
- * The Dataflare website. Same tokens as the dashboard: a cool clear field, ink,
+ * The Anately website. Same tokens as the dashboard: a cool clear field, ink,
  * float-glass green. The hero is always dark (the dashboard's rail colour);
  * everything else follows the visitor's light or dark preference.
  */
@@ -643,8 +643,8 @@ h3 {
   }
 }
 
-/* The chart turns to glass: frosted, tinted, with its query on top. */
-.sql-glass {
+/* The chart turns to anately: frosted, tinted, with its query on top. */
+.sql-pane {
   position: absolute;
   left: var(--chart-l);
   top: var(--chart-t);
@@ -673,11 +673,11 @@ h3 {
   }
 }
 
-.sql-glass[hidden] {
+.sql-pane[hidden] {
   display: none;
 }
 
-.sql-glass-head {
+.sql-pane-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -700,7 +700,7 @@ h3 {
   line-height: 1;
 }
 
-.sql-glass pre {
+.sql-pane pre {
   margin: 0;
   padding: 4px 16px 14px;
   overflow: auto;
@@ -1301,62 +1301,6 @@ html:not(.tabs-ready) .tabs {
   -webkit-overflow-scrolling: touch;
 }
 
-.compare-table {
-  width: 100%;
-  min-width: 720px;
-  border-collapse: separate;
-  border-spacing: 0;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-  font-size: 14.5px;
-  overflow: hidden;
-}
-
-.compare-table th,
-.compare-table td {
-  padding: 13px 16px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.compare-table tbody tr:last-child > * {
-  border-bottom: 0;
-}
-
-.compare-table thead th {
-  font-size: 14px;
-  background: var(--surface-2);
-}
-
-.compare-table thead a {
-  color: var(--ink);
-}
-
-.compare-table tbody th {
-  font-weight: 600;
-  color: var(--ink-2);
-  width: 17%;
-}
-
-.compare-table .glass-col {
-  background: color-mix(in srgb, var(--green) 7%, var(--surface));
-  font-weight: 550;
-}
-
-.compare-table thead .glass-col {
-  color: var(--green);
-}
-
-.compare-more {
-  text-align: center;
-  color: var(--muted);
-  font-size: 14.5px;
-  margin-top: 20px;
-  line-height: 2;
-}
-
 /* ── FAQ ──────────────────────────────────────────────────────────────────── */
 
 .faq-list {
@@ -1489,9 +1433,7 @@ main > .table-wrap,
 main > .card-grid,
 main > .fine,
 main > .group-title,
-main > .narrow,
-.vs > section,
-.vs > .cta-box {
+main > .narrow {
   max-width: var(--page);
   margin-left: auto;
   margin-right: auto;
@@ -1568,70 +1510,6 @@ main > .narrow {
 
 .cta-box a {
   color: #7fd6bd;
-}
-
-.vs > section {
-  margin-top: 40px;
-}
-
-.vs h2 {
-  font-size: 26px;
-}
-
-.verdict p {
-  font-size: 18px;
-  color: var(--ink-2);
-  max-width: 75ch;
-}
-
-.vs .compare-table {
-  min-width: 560px;
-}
-
-.vs .compare-table tbody th {
-  width: 26%;
-}
-
-.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.two-col .col {
-  padding: 24px;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-}
-
-.two-col .col.glass {
-  border-color: color-mix(in srgb, var(--green) 45%, var(--hairline));
-  background: color-mix(in srgb, var(--green) 5%, var(--surface));
-}
-
-.two-col h2 {
-  font-size: 19px;
-}
-
-.two-col ul,
-.numbered {
-  margin: 0;
-  padding-left: 20px;
-  display: grid;
-  gap: 8px;
-}
-
-.numbered {
-  max-width: 75ch;
-}
-
-.link-list {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
 }
 
 /* Docs and guides */
@@ -1933,8 +1811,7 @@ main > .narrow {
   .agents-grid,
   .cost-grid,
   .calc.full,
-  .oss-card,
-  .two-col {
+  .oss-card {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1994,12 +1871,12 @@ main > .narrow {
     display: none;
   }
 
-  .sql-glass-head {
+  .sql-pane-head {
     padding: 6px 8px 2px;
     font-size: 10px;
   }
 
-  .sql-glass pre {
+  .sql-pane pre {
     padding: 2px 8px 8px;
   }
 
@@ -2050,11 +1927,4 @@ main > .narrow {
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* Comparison pages: keep the call-to-action in the content column. */
-.vs > .cta-box {
-  max-width: calc(var(--page) - 2 * var(--gutter));
-  margin: 48px auto;
-  padding: 28px;
 }

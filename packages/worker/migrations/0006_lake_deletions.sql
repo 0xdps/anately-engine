@@ -1,5 +1,5 @@
 -- Lake mode can't delete from the Worker (Basin SQL is read-only), so erasing a
--- person queues their ids here. The lake maintenance job (`dataflare lake maintain`,
+-- person queues their ids here. The lake maintenance job (`anately lake maintain`,
 -- run daily by the deploy workflow) deletes their rows from the Iceberg tables and
 -- sets done_at. ids is a JSON array of person and device ids.
 CREATE TABLE IF NOT EXISTS lake_deletions (

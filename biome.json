@@ -6,10 +6,10 @@
       "!**/dist",
       "!**/node_modules",
       "!**/.wrangler",
-      "!**/.glass",
+      "!**/.anately",
       "!**/coverage",
       "!**/.stryker-tmp",
-      "!.github/workflows/glass.yml",
+      "!.github/workflows/anately.yml",
       "!site/public/demo"
     ]
   },

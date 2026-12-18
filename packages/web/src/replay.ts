@@ -16,8 +16,8 @@
  *   going away can't wait for it.
  *
  * Besides the DOM, the recording carries rrweb custom events the player and
- * transcript read: `glass:url` (client-side navigation), `glass:console`
- * (console messages, warn and error by default) and `glass:network` (method,
+ * transcript read: `anately:url` (client-side navigation), `anately:console`
+ * (console messages, warn and error by default) and `anately:network` (method,
  * URL without query string, status and timing of fetch/XHR requests; never
  * headers or bodies).
  *
@@ -139,14 +139,14 @@ function watchNetwork(
   const proto = typeof XMLHttpRequest === 'undefined' ? null : XMLHttpRequest.prototype;
   const originalOpen = proto?.open;
   const originalSend = proto?.send;
-  type Tracked = XMLHttpRequest & { __glass?: { method: string; url: string } };
+  type Tracked = XMLHttpRequest & { __anately?: { method: string; url: string } };
   if (proto && originalOpen && originalSend) {
     proto.open = function (this: Tracked, method: string, url: string | URL, ...rest: unknown[]) {
-      this.__glass = { method, url: String(url) };
+      this.__anately = { method, url: String(url) };
       return (originalOpen as (...a: unknown[]) => void).call(this, method, url, ...rest);
     } as typeof proto.open;
     proto.send = function (this: Tracked, body?: Document | XMLHttpRequestBodyInit | null) {
-      const info = this.__glass;
+      const info = this.__anately;
       if (info && !ignore(info.url)) {
         const started = performance.now();
         this.addEventListener(
@@ -194,7 +194,7 @@ function startReplay(options: ReplayStartOptions): ReplayController {
   let uploadTimer: ReturnType<typeof setTimeout> | undefined;
   // In buffer mode, keep the current and previous 30s segments (each starts with a full snapshot).
   let segments: RecordedEvent[][] = [[]];
-  const glassHost = bare(options.host);
+  const anatelyHost = bare(options.host);
 
   function count(event: RecordedEvent): void {
     if (isClick(event)) {
@@ -207,8 +207,8 @@ function startReplay(options: ReplayStartOptions): ReplayController {
       lastClick = { id, ts: event.timestamp, run };
     } else if (event.type === 5) {
       const tag = event.data?.tag;
-      if (tag === 'glass:console' && event.data.payload?.level === 'error') counts.console++;
-      if (tag === 'glass:network') {
+      if (tag === 'anately:console' && event.data.payload?.level === 'error') counts.console++;
+      if (tag === 'anately:network') {
         const status = event.data.payload?.status;
         if (!status || status >= 400) counts.failed++;
       }
@@ -322,7 +322,7 @@ function startReplay(options: ReplayStartOptions): ReplayController {
     const href = bare(location.href);
     if (href === lastHref) return;
     lastHref = href;
-    custom('glass:url', { href });
+    custom('anately:url', { href });
   }
 
   function onEvent(event: RecordedEvent, isCheckout?: boolean): void {
@@ -367,17 +367,17 @@ function startReplay(options: ReplayStartOptions): ReplayController {
     restore.push(
       watchConsole(options.console, (level, message, stack) => {
         if (++consoleCount > MAX_CONSOLE) return;
-        custom('glass:console', { level, message, stack });
+        custom('anately:console', { level, message, stack });
       }),
     );
   }
   if (options.network) {
     restore.push(
       watchNetwork(
-        (url) => bare(url).startsWith(glassHost),
+        (url) => bare(url).startsWith(anatelyHost),
         (r) => {
           if (++requestCount > MAX_REQUESTS) return;
-          custom('glass:network', {
+          custom('anately:network', {
             method: r.method.toUpperCase(),
             url: bare(r.url),
             status: r.status,
@@ -422,4 +422,4 @@ function startReplay(options: ReplayStartOptions): ReplayController {
 }
 
 const module: ReplayModule = { startReplay };
-window.__glassReplay = module;
+window.__anatelyReplay = module;

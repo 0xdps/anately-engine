@@ -1,22 +1,22 @@
 # Agents: MCP, CLI and HTTP
 
-Everything in Dataflare is available to agents in three equivalent ways. They call the same service, so results match exactly.
+Everything in Anately is available to agents in three equivalent ways. They call the same service, so results match exactly.
 
 ## MCP
 
-`dataflare init` adds this to `.mcp.json`, which Claude Code, Cursor and other MCP clients read:
+`anately init` adds this to `.mcp.json`, which Claude Code, Cursor and other MCP clients read:
 
 ```json
-{ "mcpServers": { "glass": { "command": "npx", "args": ["-y", "dataflare-cli", "mcp"] } } }
+{ "mcpServers": { "anately": { "command": "npx", "args": ["-y", "anately-cli", "mcp"] } } }
 ```
 
-`dataflare mcp` is a small stdio bridge that forwards to your Worker's `/mcp` endpoint with the key from `.glass/credentials.json`, so no secret goes into the config file. Clients that support remote servers can connect directly instead:
+`anately mcp` is a small stdio bridge that forwards to your Worker's `/mcp` endpoint with the key from `.anately/credentials.json`, so no secret goes into the config file. Clients that support remote servers can connect directly instead:
 
 ```sh
-claude mcp add --transport http glass https://glass.<you>.workers.dev/mcp --header "Authorization: Bearer $GLASS_API_KEY"
+claude mcp add --transport http anately https://anately.<you>.workers.dev/mcp --header "Authorization: Bearer $ANATELY_API_KEY"
 ```
 
-Use the read-only key (`npx dataflare-cli key --read`) for agents that shouldn't change flags or experiments; write tools then return a clear error.
+Use the read-only key (`npx anately-cli key --read`) for agents that shouldn't change flags or experiments; write tools then return a clear error.
 
 ### Tools
 
@@ -35,7 +35,7 @@ Use the read-only key (`npx dataflare-cli key --read`) for agents that shouldn't
 | `mark_event`                                                                       | Mark an event as a `conversion` (signup, purchase, pledge) or `important`; Reports and `overview` then show its count and rate, and conversion rates per source                                                                                  |
 | `query_sources`                                                                    | Visitors by channel, referrer, UTM source/medium/campaign, landing page, country or device (first touch in the range), with conversions and bounce                                                                                               |
 | `site_health`                                                                      | Errors over time and the share of sessions they hit, pages where errors happen, likely 404 pages, the slowest pages by LCP, replay frustration                                                                                                   |
-| `usage_and_cost`                                                                   | What Dataflare adds to the Cloudflare bill per month, with recommendations (replay sampling, lake store, retention, noisy events) and a prompt for each                                                                                          |
+| `usage_and_cost`                                                                   | What Anately adds to the Cloudflare bill per month, with recommendations (replay sampling, lake store, retention, noisy events) and a prompt for each                                                                                            |
 | `instrument`                                                                       | The exact code to track an event in a framework                                                                                                                                                                                                  |
 | `search_persons`, `get_person`                                                     | Identified people plus anonymous device counts; one person's properties, devices, events and replays                                                                                                                                             |
 | `property_values`, `list_person_properties`                                        | Top values of a property (with event and people counts) and the person property names, so filters use values that exist                                                                                                                          |
@@ -53,31 +53,31 @@ Every result includes a `summary` sentence, the `sql` that ran, and a `dashboard
 
 ### Recipes
 
-- **"First look at this project."** `overview` → `list_events`. If `upgradeAvailable` is set (also on `/health` and in MCP initialize instructions), tell the user. With their go-ahead, run `npx dataflare-cli@latest upgrade`, which stages `.glass/` when `.github/workflows/glass.yml` exists, then commit and push so CI deploys it. Don't deploy Dataflare from a laptop. For every name in `undocumented`, find the capture site in code (or ask), then `define_event` with a how/when description and property meanings before building queries on those events.
+- **"First look at this project."** `overview` → `list_events`. If `upgradeAvailable` is set (also on `/health` and in MCP initialize instructions), tell the user. With their go-ahead, run `npx anately-cli@latest upgrade`, which stages `.anately/` when `.github/workflows/anately.yml` exists, then commit and push so CI deploys it. Don't deploy Anately from a laptop. For every name in `undocumented`, find the capture site in code (or ask), then `define_event` with a how/when description and property meanings before building queries on those events.
 - **"Why did X drop?"** `overview` → `query_funnel` with `breakdown: "browser"` (or `utm_source`, `device`) → `list_replays` with `did_event` (the step before) and `not_event` (the step after), `sort: "most_frustrated"` → `summarise_replay` → `replay_snapshot` at the moment it goes wrong → grep the selector in the code → `annotate_replay` with what you found.
 - **"What's annoying users?"** `analyse_replays` for the period → open the top findings' example links with `summarise_replay`.
 - **"Add tracking for Y."** `instrument` with the event name → add the code → deploy → `describe_event` to confirm it arrives → `define_event` with how/when it fires and what each property means → if it means success (a signup, purchase, pledge), `mark_event` with role `conversion`.
 - **"Which campaigns work?"** `query_sources` with `dimension: "utm_campaign"` and `"channel"`. Filter anything to whole visits from a source with `{"property":"session.utm_source","value":"google"}`.
-- **"Test Z."** `create_experiment` with a goal → branch on `glass.flag(key)` in code → `update_experiment` with `start` → later `experiment_results` → `update_experiment` with `ship`.
+- **"Test Z."** `create_experiment` with a goal → branch on `anately.flag(key)` in code → `update_experiment` with `start` → later `experiment_results` → `update_experiment` with `ship`.
 
 ## CLI
 
-All commands accept `--json`. In a project set up with `dataflare init` they need no configuration; elsewhere set `GLASS_HOST`, `GLASS_API_KEY` and optionally `GLASS_PROJECT`.
+All commands accept `--json`. In a project set up with `anately init` they need no configuration; elsewhere set `ANATELY_HOST`, `ANATELY_API_KEY` and optionally `ANATELY_PROJECT`.
 
 ```sh
-npx dataflare-cli query web --from -7d
-npx dataflare-cli query trends --event signup_completed --math unique_persons --interval week --breakdown utm_source
-npx dataflare-cli query funnel --steps '$pageview,signup_started,signup_completed' --window 1d --where 'device=mobile'
-npx dataflare-cli query retention --cohort signup_completed --return '$pageview' --period week
-npx dataflare-cli query funnel --spec '{"steps":[{"event":"a"},{"event":"b"}],"from":"-90d"}' --sql
-npx dataflare-cli sql "SELECT path, COUNT(*) AS n FROM events WHERE event = '\$pageview' GROUP BY path ORDER BY n DESC LIMIT 10"
-npx dataflare-cli events signup_completed
-npx dataflare-cli replays --errors --url /checkout --not purchase
-npx dataflare-cli replays summary <session-id>
-npx dataflare-cli replays snapshot <session-id> --at 01:24
-npx dataflare-cli replays analyse --from -7d
-npx dataflare-cli flags set new-checkout --variants control:50,test:50
-npx dataflare-cli experiments create checkout-v2 --goal purchase_completed
+npx anately-cli query web --from -7d
+npx anately-cli query trends --event signup_completed --math unique_persons --interval week --breakdown utm_source
+npx anately-cli query funnel --steps '$pageview,signup_started,signup_completed' --window 1d --where 'device=mobile'
+npx anately-cli query retention --cohort signup_completed --return '$pageview' --period week
+npx anately-cli query funnel --spec '{"steps":[{"event":"a"},{"event":"b"}],"from":"-90d"}' --sql
+npx anately-cli sql "SELECT path, COUNT(*) AS n FROM events WHERE event = '\$pageview' GROUP BY path ORDER BY n DESC LIMIT 10"
+npx anately-cli events signup_completed
+npx anately-cli replays --errors --url /checkout --not purchase
+npx anately-cli replays summary <session-id>
+npx anately-cli replays snapshot <session-id> --at 01:24
+npx anately-cli replays analyse --from -7d
+npx anately-cli flags set new-checkout --variants control:50,test:50
+npx anately-cli experiments create checkout-v2 --goal purchase_completed
 ```
 
 ## HTTP
@@ -85,8 +85,8 @@ npx dataflare-cli experiments create checkout-v2 --goal purchase_completed
 `GET /api` on your Worker lists every endpoint, `GET /api/schema` returns JSON Schemas for every query spec, and `GET /llms.txt` has these instructions with your real URLs. Authenticate with `Authorization: Bearer <key>`.
 
 ```sh
-curl -s https://glass.<you>.workers.dev/api/query \
-  -H "Authorization: Bearer $GLASS_API_KEY" \
+curl -s https://anately.<you>.workers.dev/api/query \
+  -H "Authorization: Bearer $ANATELY_API_KEY" \
   -d '{"kind":"funnel","steps":[{"event":"$pageview"},{"event":"signup_completed"}],"from":"-30d","breakdown":"utm_source"}'
 ```
 

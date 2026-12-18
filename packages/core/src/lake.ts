@@ -6,7 +6,7 @@
  * Schemas are versioned. A Pipelines stream's schema can't change, and a sink
  * can't write to a table it didn't create, so a new column means a new table:
  * version 2 of `events` is `events_v2`, with its own stream, sink and pipeline
- * (`dataflare upgrade` creates them and points the Worker at them). Old tables
+ * (`anately upgrade` creates them and points the Worker at them). Old tables
  * stay; queries read every version through a UNION ALL, with NULL for columns an
  * older version lacks (see `lakeTableSql`). To change a schema, add an entry to
  * LAKE_SCHEMA_CHANGES and bump LAKE_VERSION. Stream names are per deployment

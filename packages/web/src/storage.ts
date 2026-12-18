@@ -3,7 +3,7 @@
  * and cached flags. In cookieless mode everything lives in memory only.
  */
 
-import { uuidv7 } from '@dataflare/core/ids';
+import { uuidv7 } from '@anately/core/ids';
 import type { Persistence } from './types.ts';
 
 const SESSION_IDLE_MS = 30 * 60_000;
@@ -36,18 +36,32 @@ export class Store {
   }
 
   private key(name: string): string {
-    return `glass:${this.project}:${name}`;
+    return `anately:${this.project}:${name}`;
   }
 
   get(name: string): string | null {
     if (!this.cookieless) {
       try {
-        return localStorage.getItem(this.key(name));
+        return localStorage.getItem(this.key(name)) ?? this.moveLegacy(name);
       } catch {
         // Storage blocked (private mode, sandboxed iframe): fall back to memory.
       }
     }
     return this.memory.get(name) ?? null;
+  }
+
+  /**
+   * Values stored before the rename to Anately move to the new key on first read.
+   * shortcut: covers returning visitors only; drop it a few months after the switch.
+   */
+  private moveLegacy(name: string): string | null {
+    const old = `glass:${this.project}:${name}`;
+    const value = localStorage.getItem(old);
+    if (value !== null) {
+      localStorage.setItem(this.key(name), value);
+      localStorage.removeItem(old);
+    }
+    return value;
   }
 
   set(name: string, value: string | null): void {

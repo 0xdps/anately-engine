@@ -5,7 +5,7 @@
  * `web-vitals` dependency: LCP is the last largest-contentful-paint entry, CLS
  * sums layout shifts not caused by input, INP is the slowest interaction. If you
  * need exact values, use the `web-vitals` package and send them yourself with
- * `glass.capture('$web_vitals', { metric: 'LCP', value })`.
+ * `anately.capture('$web_vitals', { metric: 'LCP', value })`.
  */
 
 export type VitalName = 'LCP' | 'CLS' | 'INP' | 'FCP' | 'TTFB';

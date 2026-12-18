@@ -42,12 +42,12 @@ export interface PropertyValue {
 }
 
 const SYSTEM_DOCS: Record<string, string> = {
-  $pageview: 'Automatic page view captured by the Dataflare snippet whenever the URL changes.',
+  $pageview: 'Automatic page view captured by the Anately snippet whenever the URL changes.',
   $pageleave: 'Fired when the user leaves a page (tab hide or navigation). Used for time-on-page.',
-  $click: 'Automatic click on links, buttons and elements with data-glass-event.',
+  $click: 'Automatic click on links, buttons and elements with data-anately-event.',
   $exception: 'Uncaught JavaScript error or unhandled promise rejection.',
   $web_vitals: 'Core Web Vitals (LCP, CLS, INP) reported by the browser.',
-  $identify: 'Links an anonymous device to your user id via glass.identify().',
+  $identify: 'Links an anonymous device to your user id via anately.identify().',
   $set: 'Updates person properties without changing identity.',
   $exposure: 'Someone was assigned a feature-flag variant (used by experiments).',
 };
@@ -84,7 +84,7 @@ export const COLUMN_OPTIONS: {
     description: 'Anonymous device id (stable across identify).',
     group: 'Identity',
   },
-  { name: 'user_id', description: 'Your user id after glass.identify().', group: 'Identity' },
+  { name: 'user_id', description: 'Your user id after anately.identify().', group: 'Identity' },
   {
     name: 'person_id',
     description: 'Resolved person id (user_id or distinct_id).',

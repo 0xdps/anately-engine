@@ -2,7 +2,7 @@
  * Local development server: the real Worker code on Node, with D1 as a SQLite
  * file and R2 as a folder, plus the demo site on a second port.
  *
- *   pnpm dev            → Dataflare on http://localhost:8787, demo site on http://localhost:8788
+ *   pnpm dev            → Anately on http://localhost:8787, demo site on http://localhost:8788
  *
  * Nothing here talks to Cloudflare. For workerd fidelity use `pnpm dev:wrangler`.
  * The e2e tests start this server with in-memory storage.
@@ -30,7 +30,7 @@ function loadAssets(): Assets {
     }
   };
   return {
-    sdk: read('packages/web/dist/glass.js'),
+    sdk: read('packages/web/dist/anately.js'),
     replay: read('packages/web/dist/replay.js'),
     dashboardJs: read('packages/dashboard/dist/app.js'),
     dashboardCss: read('packages/dashboard/dist/app.css'),
@@ -68,7 +68,7 @@ function listen(server: Server, port: number): Promise<number> {
 }
 
 export interface DevServer {
-  glassUrl: string;
+  anatelyUrl: string;
   demoUrl: string;
   env: Env;
   close(): Promise<void>;
@@ -77,18 +77,18 @@ export interface DevServer {
 export async function startDevServer(
   options: { port?: number; demoPort?: number; memory?: boolean; dataDir?: string } = {},
 ): Promise<DevServer> {
-  const dataDir = options.dataDir ?? join(repo, '.glass-dev');
+  const dataDir = options.dataDir ?? join(repo, '.anately-dev');
   const env: Env = {
-    DB: new SqliteD1(options.memory ? ':memory:' : join(dataDir, 'glass.db')),
+    DB: new SqliteD1(options.memory ? ':memory:' : join(dataDir, 'anately.db')),
     REPLAYS: options.memory ? new MemoryR2() : new DirectoryR2(join(dataDir, 'replays')),
-    GLASS_ADMIN_KEY: 'dev-admin-key',
-    GLASS_READ_KEY: 'dev-read-key',
-    GLASS_SALT_SECRET: 'dev-salt',
+    ANATELY_ADMIN_KEY: 'dev-admin-key',
+    ANATELY_READ_KEY: 'dev-read-key',
+    ANATELY_SALT_SECRET: 'dev-salt',
   };
   await createProject(env.DB, { id: 'demo', name: 'Demo site' });
   const app = createApp({ assets: loadAssets() });
 
-  const glass = createServer(async (req, res) => {
+  const anately = createServer(async (req, res) => {
     try {
       await send(res, await app.fetch(await toRequest(req, `http://${req.headers.host}`), env));
     } catch (err) {
@@ -96,18 +96,18 @@ export async function startDevServer(
       res.end(String(err));
     }
   });
-  const glassPort = await listen(glass, options.port ?? 8787);
-  const glassUrl = `http://127.0.0.1:${glassPort}`;
+  const anatelyPort = await listen(anately, options.port ?? 8787);
+  const anatelyUrl = `http://127.0.0.1:${anatelyPort}`;
 
-  // The demo site, with the Dataflare host filled in.
+  // The demo site, with the Anately host filled in.
   const demoDir = join(repo, 'examples', 'demo-site');
   const demo = createServer((req, res) => {
     const path = (req.url ?? '/').split('?')[0]!.replace(/\/$/, '/index.html');
     const file = join(demoDir, path.replace(/\.\./g, ''));
     try {
       const body = readFileSync(file.endsWith('.html') ? file : `${file}.html`, 'utf8').replaceAll(
-        '{{GLASS_HOST}}',
-        glassUrl,
+        '{{ANATELY_HOST}}',
+        anatelyUrl,
       );
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.end(body);
@@ -119,11 +119,11 @@ export async function startDevServer(
   const demoPort = await listen(demo, options.demoPort ?? 8788);
 
   return {
-    glassUrl,
+    anatelyUrl,
     demoUrl: `http://127.0.0.1:${demoPort}`,
     env,
     close: () =>
-      Promise.all([new Promise((r) => glass.close(r)), new Promise((r) => demo.close(r))]).then(
+      Promise.all([new Promise((r) => anately.close(r)), new Promise((r) => demo.close(r))]).then(
         () => undefined,
       ),
   };
@@ -134,8 +134,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     port: Number(process.env.PORT ?? 8787),
     demoPort: Number(process.env.DEMO_PORT ?? 8788),
   });
-  console.log(`Dataflare      ${server.glassUrl}/app   (key: dev-admin-key)`);
+  console.log(`Anately      ${server.anatelyUrl}/app   (key: dev-admin-key)`);
   console.log(`Demo site  ${server.demoUrl}/`);
-  console.log(`MCP        ${server.glassUrl}/mcp`);
-  console.log('Data is kept in .glass-dev/ (delete it to start fresh).');
+  console.log(`MCP        ${server.anatelyUrl}/mcp`);
+  console.log('Data is kept in .anately-dev/ (delete it to start fresh).');
 }

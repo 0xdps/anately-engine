@@ -290,21 +290,21 @@ describe('replay timelines', () => {
   it('reports failed and slow requests and console errors, hiding routine ones unless asked', () => {
     const recording = [
       page(0),
-      custom(100, 'glass:network', {
+      custom(100, 'anately:network', {
         method: 'post',
         url: 'https://api.acme.com/pay?token=secret',
         status: 500,
         duration: 320,
       }),
-      custom(200, 'glass:network', { method: 'GET', url: '/api/me', status: 200, duration: 40 }),
-      custom(300, 'glass:network', {
+      custom(200, 'anately:network', { method: 'GET', url: '/api/me', status: 200, duration: 40 }),
+      custom(300, 'anately:network', {
         method: 'GET',
         url: '/api/report',
         status: 200,
         duration: 4200,
       }),
-      custom(400, 'glass:console', { level: 'error', message: 'Payment failed' }),
-      custom(500, 'glass:console', { level: 'log', message: 'debug noise' }),
+      custom(400, 'anately:console', { level: 'error', message: 'Payment failed' }),
+      custom(500, 'anately:console', { level: 'log', message: 'debug noise' }),
     ];
     const s = summariseReplay([recording]);
     assert.match(s.text, /Request failed: POST https:\/\/api.acme.com\/pay → 500 \(320 ms\)/);
@@ -422,7 +422,7 @@ describe('replay timelines', () => {
               type: 5,
               timestamp: T + 10,
               data: {
-                tag: 'glass:network',
+                tag: 'anately:network',
                 payload: {
                   method: 'GET',
                   url: 'http://127.0.0.1:57190/api/orders/12345',

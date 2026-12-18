@@ -1,5 +1,5 @@
 /**
- * Client for the Dataflare JSON API. The dashboard uses exactly the endpoints an
+ * Client for the Anately JSON API. The dashboard uses exactly the endpoints an
  * agent would, so anything you can see here, an agent can query too.
  */
 
@@ -26,7 +26,7 @@ async function demoRequest<T>(method: string, url: URL, body?: unknown): Promise
     throw new ApiError(
       403,
       'The demo is read-only.',
-      'Install Dataflare with `npx dataflare-cli init` to save insights, flags and experiments.',
+      'Install Anately with `npx anately-cli init` to save insights, flags and experiments.',
     );
   const path = url.pathname.slice(config.base.length) + url.search;
   const name = fixtureName(method, path, body === undefined ? null : JSON.stringify(body));
@@ -35,7 +35,7 @@ async function demoRequest<T>(method: string, url: URL, body?: unknown): Promise
     throw new ApiError(
       404,
       "This view isn't part of the demo.",
-      'The demo has a fixed set of views. Install Dataflare to explore your own data any way you like.',
+      'The demo has a fixed set of views. Install Anately to explore your own data any way you like.',
     );
   return (await res.json()) as T;
 }
@@ -60,7 +60,7 @@ async function request<T>(
   });
   const data = (await res.json().catch(() => ({}))) as { error?: string; hint?: string };
   if (!res.ok) {
-    if (res.status === 401) window.dispatchEvent(new CustomEvent('glass:unauthorized'));
+    if (res.status === 401) window.dispatchEvent(new CustomEvent('anately:unauthorized'));
     throw new ApiError(res.status, data.error ?? `Request failed (${res.status})`, data.hint);
   }
   return data as T;

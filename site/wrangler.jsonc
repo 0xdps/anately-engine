@@ -2,12 +2,12 @@
 // Built by `pnpm site:build` into ./dist; deployed only by .github/workflows/deploy.yml.
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
-  "name": "glass-site",
+  "name": "anately-site",
   "compatibility_date": "2026-10-01",
-  // Served at dataflare.dev (www too); the zone is in the same Cloudflare account.
+  // Served at anately.app (www too); the zone is in the same Cloudflare account.
   "routes": [
-    { "pattern": "dataflare.dev", "custom_domain": true },
-    { "pattern": "www.dataflare.dev", "custom_domain": true }
+    { "pattern": "anately.app", "custom_domain": true },
+    { "pattern": "www.anately.app", "custom_domain": true }
   ],
   "assets": {
     "directory": "./dist",

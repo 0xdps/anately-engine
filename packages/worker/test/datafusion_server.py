@@ -80,7 +80,7 @@ for f in (
     json_udf("json_contains", None, pa.bool_(), exists=True),
 ):
     ctx.register_udf(f)
-ctx.sql("CREATE SCHEMA IF NOT EXISTS glass").collect()
+ctx.sql("CREATE SCHEMA IF NOT EXISTS anately").collect()
 
 schemas, rows = {}, {}
 
@@ -94,7 +94,7 @@ def register(table):
         if pa.types.is_timestamp(field.type):
             values = [datetime.fromisoformat(v.replace("Z", "+00:00")) if v else None for v in values]
         columns[field.name] = pa.array(values, field.type)
-    name = f"glass.{table}"
+    name = f"anately.{table}"
     ctx.deregister_table(name)
     ctx.register_record_batches(name, [[pa.RecordBatch.from_pydict(columns, schema=schema)]])
 

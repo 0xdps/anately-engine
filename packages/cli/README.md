@@ -1,23 +1,23 @@
-# dataflare
+# anately
 
-The CLI for [Dataflare](https://github.com/ISNIT0/glass-analytics): open-source, agent-first analytics (web, product, session replay, A/B tests) that runs in your own Cloudflare account.
-
-```sh
-CLOUDFLARE_API_TOKEN=… npx dataflare-cli init
-```
-
-`dataflare init` creates a D1 database, an R2 bucket and a Worker in your account, then prints the snippet for your framework and writes `AGENTS.md`, a Claude Code skill and `.mcp.json` so your coding agent can use Dataflare straight away.
+The CLI for [Anately](https://github.com/0xdps/anately): open-source, agent-first analytics (web, product, session replay, A/B tests) that runs in your own Cloudflare account.
 
 ```sh
-npx dataflare-cli status                       # check the deployment end to end
-npx dataflare-cli query web --from -7d         # ask questions from the terminal
-npx dataflare-cli query funnel --steps '$pageview,signup_completed'
-npx dataflare-cli sql "SELECT event, COUNT(*) AS n FROM events GROUP BY event"
-npx dataflare-cli flags set new-checkout --variants control:50,test:50
-npx dataflare-cli mcp                          # MCP server over stdio (what .mcp.json runs)
-npx dataflare-cli@latest upgrade               # stage a new version into .glass/ (CI deploys it)
-npx dataflare-cli ci                           # write the GitHub Actions workflow that deploys .glass/
-npx dataflare-cli --help
+CLOUDFLARE_API_TOKEN=… npx anately-cli init
 ```
 
-Every command takes `--json`. Docs: [getting started](https://github.com/ISNIT0/glass-analytics/blob/main/docs/getting-started.md), [agents](https://github.com/ISNIT0/glass-analytics/blob/main/docs/agents.md). License: MIT.
+`anately init` creates a D1 database, an R2 bucket and a Worker in your account, then prints the snippet for your framework and writes `AGENTS.md`, a Claude Code skill and `.mcp.json` so your coding agent can use Anately straight away.
+
+```sh
+npx anately-cli status                       # check the deployment end to end
+npx anately-cli query web --from -7d         # ask questions from the terminal
+npx anately-cli query funnel --steps '$pageview,signup_completed'
+npx anately-cli sql "SELECT event, COUNT(*) AS n FROM events GROUP BY event"
+npx anately-cli flags set new-checkout --variants control:50,test:50
+npx anately-cli mcp                          # MCP server over stdio (what .mcp.json runs)
+npx anately-cli@latest upgrade               # stage a new version into .anately/ (CI deploys it)
+npx anately-cli ci                           # write the GitHub Actions workflow that deploys .anately/
+npx anately-cli --help
+```
+
+Every command takes `--json`. Docs: [getting started](https://github.com/0xdps/anately/blob/main/docs/getting-started.md), [agents](https://github.com/0xdps/anately/blob/main/docs/agents.md). License: MIT.

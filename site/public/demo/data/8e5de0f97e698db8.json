@@ -1,0 +1,103 @@
+{
+  "project": "demo",
+  "id": "user_1647",
+  "identified": true,
+  "properties": {
+    "signup_source": "header",
+    "plan": "free",
+    "email": "user_1647@example.com",
+    "company_size": "1"
+  },
+  "firstSeen": "2026-12-18T07:06:38.631Z",
+  "lastSeen": "2026-12-18T07:16:17.660Z",
+  "devices": [
+    "99b23c13-e4c0-4ae0-a953-dd358b7f0443"
+  ],
+  "recentEvents": [
+    {
+      "event": "document_created",
+      "time": "2026-12-18T07:16:12.660Z",
+      "path": "/app",
+      "session": "cs_b9173ae45ca9d31bfae2_998654",
+      "properties": {
+        "template": "blank",
+        "words": 820
+      }
+    },
+    {
+      "event": "$exposure",
+      "time": "2026-12-18T07:06:39.631Z",
+      "path": "/app",
+      "session": "cs_b9173ae45ca9d31bfae2_998654",
+      "properties": {
+        "flag": "onboarding-checklist",
+        "variant": "test"
+      }
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-12-18T07:06:38.831Z",
+      "path": "/welcome",
+      "session": "6ee7aedb-9b27-43ee-a84b-54e784950c8b",
+      "properties": {
+        "plan": "free",
+        "method": "google"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-12-18T07:06:38.631Z",
+      "path": "",
+      "session": "6ee7aedb-9b27-43ee-a84b-54e784950c8b",
+      "properties": {
+        "$set": {
+          "plan": "free",
+          "email": "user_1647@example.com",
+          "company_size": "1"
+        },
+        "$set_once": {
+          "signup_source": "header"
+        }
+      }
+    },
+    {
+      "event": "signup_started",
+      "time": "2026-12-18T07:05:29.777Z",
+      "path": "/signup",
+      "session": "6ee7aedb-9b27-43ee-a84b-54e784950c8b",
+      "properties": {
+        "source": "header"
+      }
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-18T07:03:43.222Z",
+      "path": "/blog/writing-every-day",
+      "session": "6ee7aedb-9b27-43ee-a84b-54e784950c8b",
+      "properties": {
+        "metric": "INP",
+        "value": 358.325
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-18T07:03:40.722Z",
+      "path": "/blog/writing-every-day",
+      "session": "6ee7aedb-9b27-43ee-a84b-54e784950c8b",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-18T07:03:32.507Z",
+      "path": "/",
+      "session": "6ee7aedb-9b27-43ee-a84b-54e784950c8b",
+      "properties": {}
+    }
+  ],
+  "replays": [],
+  "summary": "Identified person \"user_1647\": 8 events in 90 days.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789831818356\n    AND e.ts_ms < 1797607878356\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1647' OR distinct_id = 'user_1647'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:53542/app#/users/user_1647?project=demo"
+}

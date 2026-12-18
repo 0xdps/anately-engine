@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest something Dataflare should do.
+description: Suggest something Anately should do.
 labels: [enhancement]
 body:
   - type: textarea

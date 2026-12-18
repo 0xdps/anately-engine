@@ -1,24 +1,24 @@
 /**
- * Local configuration, kept in a `.glass/` folder at the project root:
+ * Local configuration, kept in a `.anately/` folder at the project root:
  *
- *   .glass/config.json       deployment settings (commit this)
- *   .glass/credentials.json  API keys (git-ignored)
- *   .glass/wrangler.jsonc    generated Worker config (commit this)
- *   .glass/worker.js         the deployed Worker bundle (commit this)
- *   .glass/migrations/       D1 migrations
+ *   .anately/config.json       deployment settings (commit this)
+ *   .anately/credentials.json  API keys (git-ignored)
+ *   .anately/wrangler.jsonc    generated Worker config (commit this)
+ *   .anately/worker.js         the deployed Worker bundle (commit this)
+ *   .anately/migrations/       D1 migrations
  *
  * Environment variables override files, for CI and agents:
- * GLASS_HOST, GLASS_API_KEY, GLASS_PROJECT.
+ * ANATELY_HOST, ANATELY_API_KEY, ANATELY_PROJECT.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
-export interface GlassConfig {
+export interface AnatelyConfig {
   /** Worker name. */
   name: string;
   accountId: string;
-  /** Public URL of the Worker, e.g. https://glass.acme.workers.dev */
+  /** Public URL of the Worker, e.g. https://anately.acme.workers.dev */
   host: string;
   /** Default project id. */
   project: string;
@@ -26,7 +26,7 @@ export interface GlassConfig {
   d1: { name: string; id: string };
   /**
    * Session replay storage. `null`: not set up yet (for example R2 was not enabled), and
-   * `dataflare upgrade` tries again. `false`: turned off with `--no-replay`, so it stays off.
+   * `anately upgrade` tries again. `false`: turned off with `--no-replay`, so it stays off.
    */
   replay:
     | {
@@ -51,12 +51,12 @@ export interface GlassConfig {
     /** Table versions that hold data, which queries read together (absent: [1]). */
     versions?: number[];
   } | null;
-  /** Optional route on your own domain, e.g. "acme.com/_glass/*". */
+  /** Optional route on your own domain, e.g. "acme.com/_anately/*". */
   route: string | null;
   /** Delete events older than this many days (D1 store). Unset keeps them. */
   retentionDays?: number | null;
   eu: boolean;
-  /** Dataflare version last deployed. */
+  /** Anately version last deployed. */
   version: string;
 }
 
@@ -66,14 +66,14 @@ export interface Credentials {
   saltSecret: string;
 }
 
-export const GLASS_DIR = '.glass';
+export const ANATELY_DIR = '.anately';
 
-/** The nearest directory (from cwd upwards) containing `.glass/`, else the nearest with package.json, else cwd. */
+/** The nearest directory (from cwd upwards) containing `.anately/`, else the nearest with package.json, else cwd. */
 export function projectRoot(start = process.cwd()): string {
   let dir = resolve(start);
   let pkg: string | null = null;
   for (;;) {
-    if (existsSync(join(dir, GLASS_DIR, 'config.json'))) return dir;
+    if (existsSync(join(dir, ANATELY_DIR, 'config.json'))) return dir;
     if (!pkg && existsSync(join(dir, 'package.json'))) pkg = dir;
     const parent = dirname(dir);
     if (parent === dir) return pkg ?? resolve(start);
@@ -81,8 +81,8 @@ export function projectRoot(start = process.cwd()): string {
   }
 }
 
-export function glassDir(root = projectRoot()): string {
-  return join(root, GLASS_DIR);
+export function anatelyDir(root = projectRoot()): string {
+  return join(root, ANATELY_DIR);
 }
 
 function readJson<T>(path: string): T | null {
@@ -98,41 +98,41 @@ export function writeJson(path: string, value: unknown): void {
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-export function loadConfig(root = projectRoot()): GlassConfig | null {
-  return readJson<GlassConfig>(join(glassDir(root), 'config.json'));
+export function loadConfig(root = projectRoot()): AnatelyConfig | null {
+  return readJson<AnatelyConfig>(join(anatelyDir(root), 'config.json'));
 }
 
-export function saveConfig(config: GlassConfig, root = projectRoot()): void {
-  writeJson(join(glassDir(root), 'config.json'), config);
+export function saveConfig(config: AnatelyConfig, root = projectRoot()): void {
+  writeJson(join(anatelyDir(root), 'config.json'), config);
 }
 
 export function loadCredentials(root = projectRoot()): Credentials | null {
-  return readJson<Credentials>(join(glassDir(root), 'credentials.json'));
+  return readJson<Credentials>(join(anatelyDir(root), 'credentials.json'));
 }
 
 export function saveCredentials(credentials: Credentials, root = projectRoot()): void {
-  const dir = glassDir(root);
+  const dir = anatelyDir(root);
   writeJson(join(dir, 'credentials.json'), credentials);
-  // Keep keys out of git even if the user commits .glass/.
+  // Keep keys out of git even if the user commits .anately/.
   writeFileSync(join(dir, '.gitignore'), 'credentials.json\n');
 }
 
-/** Where to send API calls, from env vars or `.glass/`. */
+/** Where to send API calls, from env vars or `.anately/`. */
 export function connection(): { host: string; key: string; project: string | undefined } {
   const config = loadConfig();
   const credentials = loadCredentials();
-  const host = process.env.GLASS_HOST ?? config?.host;
-  const key = process.env.GLASS_API_KEY ?? credentials?.adminKey;
+  const host = process.env.ANATELY_HOST ?? config?.host;
+  const key = process.env.ANATELY_API_KEY ?? credentials?.adminKey;
   if (!host || !key) {
     throw new UsageError(
-      'No Dataflare deployment found here.',
-      'Run `npx dataflare-cli init` in your project, or set GLASS_HOST and GLASS_API_KEY.',
+      'No Anately deployment found here.',
+      'Run `npx anately-cli init` in your project, or set ANATELY_HOST and ANATELY_API_KEY.',
     );
   }
   return {
     host: host.replace(/\/+$/, ''),
     key,
-    project: process.env.GLASS_PROJECT ?? config?.project,
+    project: process.env.ANATELY_PROJECT ?? config?.project,
   };
 }
 

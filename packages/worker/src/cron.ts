@@ -1,10 +1,10 @@
 /**
  * Hourly housekeeping (Cron Trigger): data retention for events and replays,
  * and summaries of sessions that have finished (for replay search and
- * analysis; see `GlassService.summariseSettled`).
+ * analysis; see `AnatelyService.summariseSettled`).
  */
 
-import { DAY_MS } from '@dataflare/core/time';
+import { DAY_MS } from '@anately/core/time';
 import type { Env } from './env.ts';
 import { resumeErasures } from './erasure.ts';
 import { listProjects } from './projects.ts';
@@ -14,7 +14,7 @@ import {
   REPLAY_DELETE_SLICE,
   sessionsToSummarise,
 } from './replays.ts';
-import { GlassService } from './service.ts';
+import { AnatelyService } from './service.ts';
 import type { EventStore } from './stores/types.ts';
 
 /** Sessions summarised per run: each reads all its chunks, and a run has a subrequest budget. */
@@ -41,7 +41,7 @@ export async function runMaintenance(
   // Erasures someone asked for come before routine retention.
   const erasures = await resumeErasures(env);
   replays += erasures.replays;
-  const eventDays = Number(env.GLASS_RETENTION_DAYS);
+  const eventDays = Number(env.ANATELY_RETENTION_DAYS);
   if (store.kind === 'd1' && eventDays > 0) {
     const cutoff = now - eventDays * DAY_MS;
     // Delete in slices so a big backlog never exceeds a single invocation's limits.
@@ -56,7 +56,7 @@ export async function runMaintenance(
       if (changes < 5000) break;
     }
   }
-  const replayDays = Number(env.GLASS_REPLAY_RETENTION_DAYS ?? 30);
+  const replayDays = Number(env.ANATELY_REPLAY_RETENTION_DAYS ?? 30);
   if (replayDays > 0) {
     const cutoff = now - replayDays * DAY_MS;
     let slices = RETENTION_SLICES_PER_RUN;
@@ -72,7 +72,11 @@ export async function runMaintenance(
   }
   let summarised = 0;
   if (env.REPLAYS) {
-    const service = new GlassService(env, store, env.GLASS_PUBLIC_URL?.replace(/\/+$/, '') ?? '');
+    const service = new AnatelyService(
+      env,
+      store,
+      env.ANATELY_PUBLIC_URL?.replace(/\/+$/, '') ?? '',
+    );
     summarised = await service.summariseSettled(
       await sessionsToSummarise(env.DB, now - SETTLED_MS, SUMMARIES_PER_RUN),
     );

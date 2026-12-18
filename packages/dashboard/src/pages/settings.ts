@@ -27,7 +27,7 @@ export function settingsPage(): Node[] {
   const project = scope().project ?? 'your-project';
   const host = workerUrl();
   return [
-    pageHeader('Settings', 'Install Dataflare on a site, connect an agent, manage projects.'),
+    pageHeader('Settings', 'Install Anately on a site, connect an agent, manage projects.'),
     h(
       'div',
       { class: 'grid-2' },
@@ -42,7 +42,7 @@ export function settingsPage(): Node[] {
           codeBlock(`<script defer src="${host}/s.js" data-project="${project}"></script>`),
           h('p', {}, 'Then track what matters:'),
           codeBlock(
-            `glass.capture('signup_completed', { plan: 'pro' });\nglass.identify(user.id, { plan: user.plan });`,
+            `anately.capture('signup_completed', { plan: 'pro' });\nanately.identify(user.id, { plan: user.plan });`,
           ),
         ],
         { icon: 'code' },
@@ -53,10 +53,10 @@ export function settingsPage(): Node[] {
           h(
             'p',
             {},
-            'In a project set up with dataflare init, agents already have the MCP server. Elsewhere, add it by URL with your key:',
+            'In a project set up with anately init, agents already have the MCP server. Elsewhere, add it by URL with your key:',
           ),
           codeBlock(
-            `claude mcp add --transport http glass ${host}/mcp \\\n  --header "Authorization: Bearer $GLASS_API_KEY"`,
+            `claude mcp add --transport http anately ${host}/mcp \\\n  --header "Authorization: Bearer $ANATELY_API_KEY"`,
           ),
           h('p', {}, 'Agent instructions for this deployment:'),
           codeBlock(`${host}/llms.txt`),
@@ -128,8 +128,8 @@ export function settingsPage(): Node[] {
               ? h(
                   'p',
                   { class: 'notice' },
-                  `Dataflare ${health.latest} is available. Run `,
-                  h('code', {}, health.upgradeCommand ?? 'npx dataflare-cli@latest upgrade'),
+                  `Anately ${health.latest} is available. Run `,
+                  h('code', {}, health.upgradeCommand ?? 'npx anately-cli@latest upgrade'),
                   ` in your project.`,
                 )
               : null,
@@ -186,7 +186,7 @@ export function keyScreen(onDone: () => void): HTMLElement {
     type: 'password',
     required: true,
     autocomplete: 'off',
-    placeholder: 'Paste your Dataflare API key',
+    placeholder: 'Paste your Anately API key',
     'aria-label': 'API key',
   });
   const error = h('div', {});
@@ -218,17 +218,17 @@ export function keyScreen(onDone: () => void): HTMLElement {
         'div',
         { class: 'key-brand' },
         h('span', { class: 'mark large', 'aria-hidden': 'true' }),
-        h('span', {}, 'Dataflare'),
+        h('span', {}, 'Anately'),
       ),
       h('h1', {}, 'Open your dashboard'),
       h(
         'p',
         { class: 'muted' },
         'Paste the API key that ',
-        h('code', {}, 'dataflare init'),
+        h('code', {}, 'anately init'),
         ' created. Print it again any time:',
       ),
-      codeBlock('npx dataflare-cli key'),
+      codeBlock('npx anately-cli key'),
       form,
       h(
         'p',

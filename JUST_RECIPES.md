@@ -1,6 +1,6 @@
-# Dataflare `just` Recipes Guide
+# Anately `just` Recipes Guide
 
-Quick reference for managing your central Dataflare Worker and multiple projects/sites from `/Users/mac/repositories/github/0xdps/dataflare`.
+Quick reference for managing your central Anately Worker and multiple projects/sites from `/Users/mac/repositories/github/0xdps/anately`.
 
 - **Worker / Ingest Host:** `https://analytics.0xlabs.space`
 - **Dashboard:** `https://analytics.0xlabs.space/app`
@@ -12,7 +12,7 @@ Quick reference for managing your central Dataflare Worker and multiple projects
 ```sh
 just            # List all available recipes
 just status     # Check Worker health, recent events, and replay status
-just open       # Open the Dataflare dashboard in your browser
+just open       # Open the Anately dashboard in your browser
 just key        # Print the admin key (for dashboard login & API)
 just key-read   # Print the read-only key (for sharing dashboard access)
 ```
@@ -39,12 +39,12 @@ just rename-project my-app "New Name"     # Alias for update-project
 <script defer src="https://analytics.0xlabs.space/s.js" data-project="my-app"></script>
 ```
 
-### npm (`dataflare-web` for React / Vite / SPAs)
+### npm (`anately-web` for React / Vite / SPAs)
 
 ```ts
-import { glass } from 'dataflare-web';
+import { anately } from 'anately-web';
 
-glass.init({
+anately.init({
   host: 'https://analytics.0xlabs.space',
   project: 'my-app',
 });
@@ -68,5 +68,5 @@ just tail                       # Stream live Worker logs (wrangler tail)
 ```sh
 just build      # Build all packages in the monorepo
 just migrate    # Apply pending D1 migrations remotely
-just deploy     # Build, sync .glass/ artifacts, migrate D1, and deploy Worker
+just deploy     # Build, sync .anately/ artifacts, migrate D1, and deploy Worker
 ```

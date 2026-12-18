@@ -1,6 +1,6 @@
-# Instructions for coding agents working on Dataflare
+# Instructions for coding agents working on Anately
 
-Dataflare is open-source, agent-first analytics that runs in the user's own Cloudflare account. This file is for agents changing Dataflare itself. (Agents _using_ Dataflare in another project get instructions from `dataflare init`.)
+Anately is open-source, agent-first analytics that runs in the user's own Cloudflare account. This file is for agents changing Anately itself. (Agents _using_ Anately in another project get instructions from `anately init`.)
 
 ## Commands
 
@@ -27,11 +27,11 @@ Run `pnpm check` (typecheck, lint, knip, tests, quality) before you finish; afte
 
 ## Rules
 
-1. **New capabilities go in `GlassService`** (`packages/worker/src/service.ts`), validated with zod, then get exposed through `api.ts`, `mcp/tools.ts` and, where useful, the CLI. Don't put logic in route handlers.
+1. **New capabilities go in `AnatelyService`** (`packages/worker/src/service.ts`), validated with zod, then get exposed through `api.ts`, `mcp/tools.ts` and, where useful, the CLI. Don't put logic in route handlers.
 2. **SQL must work on SQLite and Basin SQL.** Use `eventsCte()`, `bucketExpr()`, `filtersSql()` and the `Dialect` methods. Timestamps are integer milliseconds (`ts_ms`). No window functions unless they are unavoidable (they're budget-gated in Basin SQL). Inline values only through `d.str()`/`d.num()`.
 3. **Test SQL by executing it.** Core tests run compiled queries on real SQLite (`packages/core/test/helpers.ts`). Don't assert on SQL strings except for lake-dialect specifics.
 4. **No new runtime dependencies** in the Worker or SDK without the maintainers agreeing in an issue.
-5. **Keep the SDK small.** The SDK must not import from `@dataflare/core`'s barrel (`@dataflare/core`); import specific modules (`@dataflare/core/ids`) so zod never reaches the browser bundle.
+5. **Keep the SDK small.** The SDK must not import from `@anately/core`'s barrel (`@anately/core`); import specific modules (`@anately/core/ids`) so zod never reaches the browser bundle.
 6. **Errors explain the fix.** Use `HttpError(status, message, hint)` in the Worker and `UsageError(message, hint)` in the CLI.
 7. **Migrations are append-only.** Add `packages/worker/migrations/000N_*.sql`; never edit shipped ones.
 8. **Write for agents and humans.** Tool descriptions, `summary` strings and error messages are read by models; make them specific and short.
@@ -58,7 +58,6 @@ Without [uv](https://docs.astral.sh/uv/) the Python-backed lake tests skip, so l
 
 - **Security workflow**: zizmor and actionlint audit `.github/workflows` (pin actions to full commit SHAs, least-privilege `permissions`, `persist-credentials: false` unless the job pushes, untrusted values only through `env`), and dependency review fails a PR that adds a vulnerable dependency. Run `uvx zizmor .github/workflows` locally after editing a workflow.
 - **CodeQL** (repository setting) scans every PR; **secret scanning push protection** rejects pushes that contain credentials.
-- **CodeRabbit** reviews every PR using `.coderabbit.yaml`, which points it at this file. Treat its comments like a reviewer's: fix what is right, reply where it is wrong.
 - **Mutation** comments a mutation score and the surviving mutants for changed core, worker and cli files. It doesn't block merging, but when you add tests, kill the survivors in code you touched.
 
 ## graphify

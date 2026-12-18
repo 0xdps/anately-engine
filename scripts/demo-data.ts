@@ -177,7 +177,7 @@ export interface SeedResult {
 
 /** Fill a dev server's "demo" project with ten weeks of data. */
 export async function seedDemo(server: DevServer, now = Date.now()): Promise<SeedResult> {
-  const G = server.glassUrl;
+  const G = server.anatelyUrl;
   const db = server.env.DB;
   const admin = { Authorization: 'Bearer dev-admin-key', 'Content-Type': 'application/json' };
   let sent = 0;

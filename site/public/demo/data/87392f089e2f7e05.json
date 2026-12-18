@@ -1,0 +1,137 @@
+{
+  "project": "demo",
+  "id": "user_1530",
+  "identified": true,
+  "properties": {
+    "signup_source": "pricing",
+    "plan": "free",
+    "email": "user_1530@example.com",
+    "company_size": "2-10"
+  },
+  "firstSeen": "2026-12-09T05:28:13.844Z",
+  "lastSeen": "2026-12-18T05:17:39.812Z",
+  "devices": [
+    "6f95203d-f1f6-42e0-af52-8968ad309165"
+  ],
+  "recentEvents": [
+    {
+      "event": "document_created",
+      "time": "2026-12-18T05:17:34.813Z",
+      "path": "/app",
+      "session": "92ebbb5e-64da-4a53-aa7c-e283d9158b29",
+      "properties": {
+        "template": "blank",
+        "words": 1093
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-18T05:12:34.813Z",
+      "path": "/app",
+      "session": "92ebbb5e-64da-4a53-aa7c-e283d9158b29",
+      "properties": {
+        "template": "blank",
+        "words": 1388
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-18T05:07:34.813Z",
+      "path": "/app",
+      "session": "92ebbb5e-64da-4a53-aa7c-e283d9158b29",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-11T05:17:39.812Z",
+      "path": "/app",
+      "session": "cs_4c16a0b976143cf5c5f0_998314",
+      "properties": {
+        "template": "novel-chapter",
+        "words": 707
+      }
+    },
+    {
+      "event": "$exposure",
+      "time": "2026-12-11T05:17:39.812Z",
+      "path": "/app",
+      "session": "cs_4c16a0b976143cf5c5f0_998314",
+      "properties": {
+        "flag": "onboarding-checklist",
+        "variant": "control"
+      }
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-12-09T05:28:14.044Z",
+      "path": "/welcome",
+      "session": "0aa6aeb8-4e3a-42dd-a7b6-c7656e697c0c",
+      "properties": {
+        "plan": "free",
+        "method": "google"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-12-09T05:28:13.844Z",
+      "path": "",
+      "session": "0aa6aeb8-4e3a-42dd-a7b6-c7656e697c0c",
+      "properties": {
+        "$set": {
+          "plan": "free",
+          "email": "user_1530@example.com",
+          "company_size": "2-10"
+        },
+        "$set_once": {
+          "signup_source": "pricing"
+        }
+      }
+    },
+    {
+      "event": "signup_started",
+      "time": "2026-12-09T05:27:34.933Z",
+      "path": "/signup",
+      "session": "0aa6aeb8-4e3a-42dd-a7b6-c7656e697c0c",
+      "properties": {
+        "source": "pricing"
+      }
+    },
+    {
+      "event": "$exposure",
+      "time": "2026-12-09T05:27:30.933Z",
+      "path": "/pricing",
+      "session": "0aa6aeb8-4e3a-42dd-a7b6-c7656e697c0c",
+      "properties": {
+        "flag": "pricing-page-v2",
+        "variant": "test"
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-09T05:25:37.157Z",
+      "path": "/templates",
+      "session": "0aa6aeb8-4e3a-42dd-a7b6-c7656e697c0c",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-09T05:25:10.357Z",
+      "path": "/",
+      "session": "0aa6aeb8-4e3a-42dd-a7b6-c7656e697c0c",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-09T05:25:01.974Z",
+      "path": "/pricing",
+      "session": "0aa6aeb8-4e3a-42dd-a7b6-c7656e697c0c",
+      "properties": {}
+    }
+  ],
+  "replays": [],
+  "summary": "Identified person \"user_1530\": 12 events in 90 days.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789831821356\n    AND e.ts_ms < 1797607881356\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1530' OR distinct_id = 'user_1530'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:53542/app#/users/user_1530?project=demo"
+}

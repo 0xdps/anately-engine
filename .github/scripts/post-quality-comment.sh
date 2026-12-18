@@ -13,7 +13,7 @@ repo=$1
 pr=$(printf '%s' "$2" | tr -dc '0-9')
 report=$3
 expected_sha=${4:-}
-marker=${COMMENT_MARKER:-'<!-- dataflare-quality-report -->'}
+marker=${COMMENT_MARKER:-'<!-- anately-quality-report -->'}
 
 if [ -z "$pr" ]; then echo "No pull request number."; exit 0; fi
 if [ -n "$expected_sha" ]; then

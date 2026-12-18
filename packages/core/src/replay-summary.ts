@@ -7,7 +7,7 @@
  *
  * - rrweb events (clicks, inputs, navigation) from the replay,
  * - console messages and network requests the recorder adds as custom events,
- * - Dataflare events for the same session (pageviews, custom events, errors), and
+ * - Anately events for the same session (pageviews, custom events, errors), and
  * - notes people and agents left on the session,
  *
  * resolving click targets to human labels and selectors with a DOM model
@@ -217,7 +217,7 @@ function readPage(
     if (e.type === EventType.Custom) {
       const tag = e.data?.tag;
       const p = e.data?.payload ?? {};
-      if (tag === 'glass:url' && typeof p.href === 'string' && p.href !== lastUrl) {
+      if (tag === 'anately:url' && typeof p.href === 'string' && p.href !== lastUrl) {
         lastUrl = p.href;
         responses.push(e.timestamp);
         if (notePages) {
@@ -229,7 +229,7 @@ function readPage(
             url: p.href,
           });
         }
-      } else if (tag === 'glass:console') {
+      } else if (tag === 'anately:console') {
         const level = p.level === 'error' ? 'error' : p.level === 'warn' ? 'warn' : 'info';
         const message = String(p.message ?? '').replace(/\s+/g, ' ');
         if (level === 'error') stats.consoleErrors++;
@@ -241,7 +241,7 @@ function readPage(
           detail: [String(p.message ?? ''), ...stackFrames(p.stack, 5)].join('\n').slice(0, 2000),
           verbose: level === 'info',
         });
-      } else if (tag === 'glass:network') {
+      } else if (tag === 'anately:network') {
         const status = Number(p.status) || 0;
         const duration = Number(p.duration) || 0;
         const failed = status === 0 || status >= 400;
@@ -373,7 +373,7 @@ export interface SummariseOptions {
  * Summarise a session.
  *
  * @param pages  the rrweb recording, one event list per page load (see `loadReplayPages` in the Worker)
- * @param events Dataflare events from the same session
+ * @param events Anately events from the same session
  */
 export function summariseReplay(
   pages: readonly (readonly RrwebEvent[])[],
@@ -604,7 +604,7 @@ export function snapshotAt(
     } else if (e.type === EventType.FullSnapshot && e.data?.node) {
       dom.reset(e.data.node);
       rootId = e.data.node.id;
-    } else if (e.type === EventType.Custom && e.data?.tag === 'glass:url') {
+    } else if (e.type === EventType.Custom && e.data?.tag === 'anately:url') {
       url = e.data.payload?.href ?? url;
     } else if (e.type === EventType.IncrementalSnapshot && e.data) {
       if (e.data.source === Source.Mutation) dom.mutate(e.data);

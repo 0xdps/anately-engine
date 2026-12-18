@@ -20,10 +20,10 @@ import {
   type StoredEvent,
   type WireBatch,
   type WireEvent,
-} from '@dataflare/core/events';
-import { sha256Hex } from '@dataflare/core/hash';
-import { isBot, parseUserAgent } from '@dataflare/core/ua';
-import { parsePage, referrerHost } from '@dataflare/core/url';
+} from '@anately/core/events';
+import { sha256Hex } from '@anately/core/hash';
+import { isBot, parseUserAgent } from '@anately/core/ua';
+import { parsePage, referrerHost } from '@anately/core/url';
 import type { D1Database, Env } from './env.ts';
 import { HttpError, readJson } from './http.ts';
 import { getProject } from './projects.ts';
@@ -80,7 +80,7 @@ export async function handleIngest(
     throw new HttpError(
       404,
       `Unknown project "${batch.project}"`,
-      'Create it with `dataflare projects add <id>` or check data-project.',
+      'Create it with `anately projects add <id>` or check data-project.',
     );
   }
   if (
@@ -212,7 +212,7 @@ function deriveCookielessIds(ctx: RowContext) {
  */
 export async function cookielessIds(env: Env, project: string, info: RequestInfo, now: number) {
   const day = Math.floor(now / 86_400_000);
-  const salt = `${env.GLASS_SALT_SECRET ?? env.GLASS_ADMIN_KEY ?? 'glass'}:${day}`;
+  const salt = `${env.ANATELY_SALT_SECRET ?? env.ANATELY_ADMIN_KEY ?? 'anately'}:${day}`;
   const visitor = (await sha256Hex(`${salt}:${project}:${info.ip}:${info.userAgent}`)).slice(0, 20);
   return {
     distinctId: `c_${visitor}`,

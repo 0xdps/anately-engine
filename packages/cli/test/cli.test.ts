@@ -1,5 +1,5 @@
 /**
- * CLI tests. `dataflare init` runs against a fake Wrangler (which records the
+ * CLI tests. `anately init` runs against a fake Wrangler (which records the
  * commands and applies secrets to the test Worker) while every HTTP call goes
  * to the real Worker code running in-process. That covers the whole onboarding
  * path: provisioning, deploy, secrets, project creation, test event, agent files.
@@ -22,7 +22,7 @@ import { join } from 'node:path';
 import { PassThrough } from 'node:stream';
 import { beforeEach, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { GLASS_VERSION } from '@dataflare/core/version';
+import { ANATELY_VERSION } from '@anately/core/version';
 import { testApp } from '../../worker/test/harness.ts';
 import { agentsSection, importsAgentsMd, upsertSection } from '../src/agent-files.ts';
 import {
@@ -40,9 +40,9 @@ import { init, normaliseRoute } from '../src/commands/init.ts';
 import { lakeMaintain, PYICEBERG } from '../src/commands/lake.ts';
 import { mcpBridge } from '../src/commands/mcp.ts';
 import { ci, upgrade } from '../src/commands/upgrade.ts';
-import type { GlassConfig } from '../src/config.ts';
+import type { AnatelyConfig } from '../src/config.ts';
 
-const HOST = 'https://glass.test-account.workers.dev';
+const HOST = 'https://anately.test-account.workers.dev';
 
 interface FakeOptions {
   r2Enabled?: boolean;
@@ -76,7 +76,7 @@ function fakeWrangler(worker: ReturnType<typeof testApp>, options: FakeOptions =
             }
           : ok();
       }
-      if (cmd.startsWith('r2 bucket catalog enable')) return ok('Warehouse: acct_glass-data');
+      if (cmd.startsWith('r2 bucket catalog enable')) return ok('Warehouse: acct_anately-data');
       if (cmd.startsWith('basin catalog ')) return ok('Successfully enabled');
       for (const kind of ['streams', 'sinks'] as const) {
         if (cmd.startsWith(`pipelines ${kind} create`)) {
@@ -91,7 +91,7 @@ function fakeWrangler(worker: ReturnType<typeof testApp>, options: FakeOptions =
       if (cmd.startsWith('d1 migrations apply')) return ok('Migrations applied');
       if (args[0] === 'deploy')
         return ok(
-          `Uploaded glass\nDeployed glass triggers (1.2 sec)\n  ${HOST}\nCurrent Version ID: x`,
+          `Uploaded anately\nDeployed anately triggers (1.2 sec)\n  ${HOST}\nCurrent Version ID: x`,
         );
       if (args[0] === 'secret' && args[1] === 'bulk') {
         // Secrets reach the running Worker, as they would on Cloudflare.
@@ -125,7 +125,7 @@ function fetcherFor(
     }
     if (url.startsWith(HOST)) {
       return worker.app.fetch(
-        new Request(url.replace(HOST, 'https://glass.test'), init),
+        new Request(url.replace(HOST, 'https://anately.test'), init),
         worker.env,
       );
     }
@@ -136,14 +136,14 @@ function fetcherFor(
 function tempProject(
   pkg: object = { name: '@acme/web-app', dependencies: { next: '15.0.0' } },
 ): string {
-  const dir = mkdtempSync(join(tmpdir(), 'glass-init-'));
+  const dir = mkdtempSync(join(tmpdir(), 'anately-init-'));
   writeFileSync(join(dir, 'package.json'), JSON.stringify(pkg));
   writeFileSync(join(dir, 'CLAUDE.md'), '# Project notes\n');
   return dir;
 }
 
 function bundleDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'glass-bundle-'));
+  const dir = mkdtempSync(join(tmpdir(), 'anately-bundle-'));
   writeFileSync(join(dir, 'worker.js'), 'export default {}');
   cpSync(
     fileURLToPath(new URL('../../worker/migrations', import.meta.url)),
@@ -155,10 +155,10 @@ function bundleDir(): string {
 
 const BUNDLE = bundleDir();
 
-describe('dataflare init', () => {
+describe('anately init', () => {
   let worker: ReturnType<typeof testApp>;
   beforeEach(() => {
-    worker = testApp({ GLASS_ADMIN_KEY: undefined, GLASS_READ_KEY: undefined });
+    worker = testApp({ ANATELY_ADMIN_KEY: undefined, ANATELY_READ_KEY: undefined });
   });
 
   it('provisions, deploys, creates the project and writes agent files', async () => {
@@ -187,26 +187,28 @@ describe('dataflare init', () => {
         'secret bulk',
       ],
     );
-    const config = JSON.parse(readFileSync(join(root, '.glass', 'config.json'), 'utf8'));
+    const config = JSON.parse(readFileSync(join(root, '.anately', 'config.json'), 'utf8'));
     assert.equal(config.host, HOST);
     assert.equal(config.project, 'web-app');
     // Named after the project, so another site in the same account gets its own Worker.
-    assert.deepEqual(config.d1, { name: 'glass-web-app', id: 'db-uuid-1' });
-    assert.deepEqual(config.replay, { bucket: 'glass-web-app-replays' });
+    assert.deepEqual(config.d1, { name: 'anately-web-app', id: 'db-uuid-1' });
+    assert.deepEqual(config.replay, { bucket: 'anately-web-app-replays' });
 
-    const wranglerConfig = readFileSync(join(root, '.glass', 'wrangler.jsonc'), 'utf8');
+    const wranglerConfig = readFileSync(join(root, '.anately', 'wrangler.jsonc'), 'utf8');
     assert.match(wranglerConfig, /"database_id": "db-uuid-1"/);
     assert.match(wranglerConfig, /"binding": "REPLAYS"/);
-    assert.ok(existsSync(join(root, '.glass', 'worker.js')));
-    assert.ok(existsSync(join(root, '.glass', 'migrations', '0001_init.sql')));
-    assert.equal(readFileSync(join(root, '.glass', '.gitignore'), 'utf8'), 'credentials.json\n');
+    assert.ok(existsSync(join(root, '.anately', 'worker.js')));
+    assert.ok(existsSync(join(root, '.anately', 'migrations', '0001_init.sql')));
+    assert.equal(readFileSync(join(root, '.anately', '.gitignore'), 'utf8'), 'credentials.json\n');
     assert.ok(
-      !existsSync(join(root, '.glass', '.secrets.tmp.json')),
+      !existsSync(join(root, '.anately', '.secrets.tmp.json')),
       'temporary secrets file is removed',
     );
 
-    const credentials = JSON.parse(readFileSync(join(root, '.glass', 'credentials.json'), 'utf8'));
-    assert.equal(worker.env.GLASS_ADMIN_KEY, credentials.adminKey);
+    const credentials = JSON.parse(
+      readFileSync(join(root, '.anately', 'credentials.json'), 'utf8'),
+    );
+    assert.equal(worker.env.ANATELY_ADMIN_KEY, credentials.adminKey);
     assert.match(credentials.adminKey, /^[0-9a-f]{64}$/);
 
     const projects = worker.db.sqlite.prepare('SELECT id FROM projects').all() as { id: string }[];
@@ -223,23 +225,23 @@ describe('dataflare init', () => {
     );
 
     const agents = readFileSync(join(root, 'AGENTS.md'), 'utf8');
-    assert.match(agents, /<!-- glass:start -->/);
+    assert.match(agents, /<!-- anately:start -->/);
     assert.match(agents, /next\/script|Script src=/);
     assert.match(
       readFileSync(join(root, 'CLAUDE.md'), 'utf8'),
-      /^# Project notes\n\n<!-- glass:start -->/,
+      /^# Project notes\n\n<!-- anately:start -->/,
     );
     assert.match(
-      readFileSync(join(root, '.claude', 'skills', 'glass', 'SKILL.md'), 'utf8'),
-      /^---\nname: glass\n/,
+      readFileSync(join(root, '.claude', 'skills', 'anately', 'SKILL.md'), 'utf8'),
+      /^---\nname: anately\n/,
     );
-    assert.deepEqual(JSON.parse(readFileSync(join(root, '.mcp.json'), 'utf8')).mcpServers.glass, {
+    assert.deepEqual(JSON.parse(readFileSync(join(root, '.mcp.json'), 'utf8')).mcpServers.anately, {
       command: 'npx',
-      args: ['-y', 'dataflare-cli', 'mcp'],
+      args: ['-y', 'anately-cli', 'mcp'],
     });
 
-    const workflow = readFileSync(join(root, '.github', 'workflows', 'glass.yml'), 'utf8');
-    assert.match(workflow, /^# Generated by `dataflare ci`\./);
+    const workflow = readFileSync(join(root, '.github', 'workflows', 'anately.yml'), 'utf8');
+    assert.match(workflow, /^# Generated by `anately ci`\./);
     assert.match(workflow, /branches: \[main\]/);
     assert.match(workflow, /upgrade --ci/);
     assert.match(workflow, /secrets\.CLOUDFLARE_API_TOKEN/);
@@ -260,14 +262,14 @@ describe('dataflare init', () => {
       pollMs: 1,
     };
     await init({ token: 'cf-token', json: true }, deps);
-    const key = worker.env.GLASS_ADMIN_KEY;
+    const key = worker.env.ANATELY_ADMIN_KEY;
     fake.commands.length = 0;
     await init({ token: 'cf-token', json: true }, deps);
     assert.ok(!fake.commands.some((c) => c[0] === 'd1' && c[1] === 'create'));
-    assert.equal(worker.env.GLASS_ADMIN_KEY, key, 'keys are kept');
+    assert.equal(worker.env.ANATELY_ADMIN_KEY, key, 'keys are kept');
     const agents = readFileSync(join(root, 'AGENTS.md'), 'utf8');
     assert.equal(
-      agents.match(/glass:start/g)?.length,
+      agents.match(/anately:start/g)?.length,
       1,
       'the AGENTS.md section is replaced, not duplicated',
     );
@@ -286,9 +288,9 @@ describe('dataflare init', () => {
         pollMs: 1,
       },
     );
-    const config = JSON.parse(readFileSync(join(root, '.glass', 'config.json'), 'utf8'));
+    const config = JSON.parse(readFileSync(join(root, '.anately', 'config.json'), 'utf8'));
     assert.equal(config.replay, null);
-    assert.doesNotMatch(readFileSync(join(root, '.glass', 'wrangler.jsonc'), 'utf8'), /REPLAYS/);
+    assert.doesNotMatch(readFileSync(join(root, '.anately', 'wrangler.jsonc'), 'utf8'), /REPLAYS/);
   });
 
   it('provisions Pipelines and Iceberg tables in lake mode', async () => {
@@ -304,10 +306,10 @@ describe('dataflare init', () => {
         pollMs: 1,
       },
     );
-    const config = JSON.parse(readFileSync(join(root, '.glass', 'config.json'), 'utf8'));
+    const config = JSON.parse(readFileSync(join(root, '.anately', 'config.json'), 'utf8'));
     const events = lakeResourceNames(config.name, 'events');
     const identities = lakeResourceNames(config.name, 'identities');
-    assert.match(events.stream, /^glass_[a-z0-9_]+_events$/);
+    assert.match(events.stream, /^anately_[a-z0-9_]+_events$/);
     const created = fake.commands
       .filter((c) => c.includes('create'))
       .map((c) => c.slice(0, 4).join(' '));
@@ -319,20 +321,22 @@ describe('dataflare init', () => {
       '--type',
       'r2-data-catalog',
     ]);
-    const schema = JSON.parse(readFileSync(join(root, '.glass', 'schemas', 'events.json'), 'utf8'));
+    const schema = JSON.parse(
+      readFileSync(join(root, '.anately', 'schemas', 'events.json'), 'utf8'),
+    );
     assert.ok(
       schema.fields.some(
         (f: { name: string; type: string }) => f.name === 'ts_ms' && f.type === 'int64',
       ),
     );
-    const wranglerConfig = readFileSync(join(root, '.glass', 'wrangler.jsonc'), 'utf8');
-    assert.match(wranglerConfig, /"GLASS_STORE": "lake"/);
+    const wranglerConfig = readFileSync(join(root, '.anately', 'wrangler.jsonc'), 'utf8');
+    assert.match(wranglerConfig, /"ANATELY_STORE": "lake"/);
     assert.match(wranglerConfig, new RegExp(`"stream": "streams-${events.stream}"`));
     assert.ok(
       fake.commands.some((c) => c.join(' ').startsWith('basin catalog snapshot-expiration enable')),
       'snapshot expiration removes deleted rows from R2',
     );
-    const workflow = readFileSync(join(root, '.github', 'workflows', 'glass.yml'), 'utf8');
+    const workflow = readFileSync(join(root, '.github', 'workflows', 'anately.yml'), 'utf8');
     assert.match(workflow, /schedule:/);
     assert.match(workflow, /lake maintain/);
     assert.match(workflow, /astral-sh\/setup-uv/);
@@ -343,7 +347,7 @@ describe('dataflare init', () => {
     const root = tempProject();
     const fake = fakeWrangler(worker);
     // Another lake deployment in the same account (and the pre-rename fixed names).
-    for (const name of ['glass_events', 'glass_other_events']) {
+    for (const name of ['anately_events', 'anately_other_events']) {
       fake.state.streams.push({ id: `other-${name}`, name });
       fake.state.sinks.push({ id: `other-${name}-sink`, name: `${name}_sink` });
       fake.state.pipelines.push({ id: `other-${name}-p`, name });
@@ -358,7 +362,7 @@ describe('dataflare init', () => {
         pollMs: 1,
       },
     );
-    const config = JSON.parse(readFileSync(join(root, '.glass', 'config.json'), 'utf8'));
+    const config = JSON.parse(readFileSync(join(root, '.anately', 'config.json'), 'utf8'));
     const { stream, sink } = lakeResourceNames(config.name, 'events');
     assert.equal(config.lake.streams.events, `streams-${stream}`);
     assert.ok(fake.commands.some((c) => c[1] === 'sinks' && c[2] === 'create' && c[3] === sink));
@@ -385,17 +389,17 @@ describe('dataflare init', () => {
       { root, wrangler: () => fake.wrangler, fetcher: fetcherFor(worker), bundleDir: BUNDLE },
     );
     assert.equal(fake.commands.length, 0);
-    assert.ok(!existsSync(join(root, '.glass')));
+    assert.ok(!existsSync(join(root, '.anately')));
   });
 });
 
 describe('agent files', () => {
-  it('replaces the Dataflare section and leaves the rest of the file alone', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'glass-agents-'));
+  it('replaces the Anately section and leaves the rest of the file alone', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'anately-agents-'));
     const path = join(dir, 'AGENTS.md');
     writeFileSync(
       path,
-      '# Rules\n\nBe nice.\n\n<!-- glass:start -->\nold\n<!-- glass:end -->\n\n## Other\n',
+      '# Rules\n\nBe nice.\n\n<!-- anately:start -->\nold\n<!-- anately:end -->\n\n## Other\n',
     );
     const section = agentsSection({
       root: dir,
@@ -405,25 +409,25 @@ describe('agent files', () => {
     });
     upsertSection(path, section, true);
     const text = readFileSync(path, 'utf8');
-    assert.match(text, /^# Rules\n\nBe nice\.\n\n<!-- glass:start -->/);
+    assert.match(text, /^# Rules\n\nBe nice\.\n\n<!-- anately:start -->/);
     assert.match(text, /## Other\n$/);
     assert.doesNotMatch(text, /\nold\n/);
   });
 });
 
-describe('dataflare mcp (stdio bridge)', () => {
+describe('anately mcp (stdio bridge)', () => {
   it('forwards JSON-RPC lines to the Worker with the stored key', async () => {
     const worker = testApp();
     await worker.json('POST', '/api/projects', { body: { id: 'acme' } });
-    const root = mkdtempSync(join(tmpdir(), 'glass-mcp-'));
-    mkdirSync(join(root, '.glass'));
+    const root = mkdtempSync(join(tmpdir(), 'anately-mcp-'));
+    mkdirSync(join(root, '.anately'));
     writeFileSync(
-      join(root, '.glass', 'config.json'),
+      join(root, '.anately', 'config.json'),
       JSON.stringify({ host: HOST, project: 'acme' }),
     );
     writeFileSync(
-      join(root, '.glass', 'credentials.json'),
-      JSON.stringify({ adminKey: worker.env.GLASS_ADMIN_KEY }),
+      join(root, '.anately', 'credentials.json'),
+      JSON.stringify({ adminKey: worker.env.ANATELY_ADMIN_KEY }),
     );
     const cwd = process.cwd();
     process.chdir(root);
@@ -451,7 +455,7 @@ describe('dataflare mcp (stdio bridge)', () => {
         .map((l) => JSON.parse(l));
       assert.equal(messages.length, 3, 'one response per request; none for the notification');
       const byId = new Map(messages.map((m) => [m.id, m]));
-      assert.equal(byId.get(1).result.serverInfo.name, 'glass');
+      assert.equal(byId.get(1).result.serverInfo.name, 'anately');
       assert.match(byId.get(2).result.content[0].text, /acme/);
       assert.equal(byId.get(null).error.code, -32700);
     } finally {
@@ -460,10 +464,10 @@ describe('dataflare mcp (stdio bridge)', () => {
   });
 });
 
-describe('dataflare upgrade', () => {
+describe('anately upgrade', () => {
   let worker: ReturnType<typeof testApp>;
   beforeEach(() => {
-    worker = testApp({ GLASS_ADMIN_KEY: undefined, GLASS_READ_KEY: undefined });
+    worker = testApp({ ANATELY_ADMIN_KEY: undefined, ANATELY_READ_KEY: undefined });
   });
 
   async function installed(): Promise<{ root: string; fake: ReturnType<typeof fakeWrangler> }> {
@@ -483,11 +487,11 @@ describe('dataflare upgrade', () => {
     return { root, fake };
   }
   const setVersion = (root: string, version: string) => {
-    const path = join(root, '.glass', 'config.json');
+    const path = join(root, '.anately', 'config.json');
     writeFileSync(path, JSON.stringify({ ...JSON.parse(readFileSync(path, 'utf8')), version }));
   };
   const version = (root: string) =>
-    JSON.parse(readFileSync(join(root, '.glass', 'config.json'), 'utf8')).version;
+    JSON.parse(readFileSync(join(root, '.anately', 'config.json'), 'utf8')).version;
   const quiet = async (fn: () => Promise<void>) => {
     const write = process.stdout.write;
     process.stdout.write = (() => true) as typeof process.stdout.write;
@@ -532,7 +536,7 @@ describe('dataflare upgrade', () => {
         },
       ),
     );
-    const config = JSON.parse(readFileSync(join(root, '.glass', 'config.json'), 'utf8'));
+    const config = JSON.parse(readFileSync(join(root, '.anately', 'config.json'), 'utf8'));
     const v2 = lakeResourceNames(config.name, 'events', 2);
     assert.match(v2.stream, /_events_v2$/);
     assert.equal(config.lake.version, 2);
@@ -543,15 +547,15 @@ describe('dataflare upgrade', () => {
     )!;
     assert.equal(sink[sink.indexOf('--table') + 1], 'events_v2');
     const schema = JSON.parse(
-      readFileSync(join(root, '.glass', 'schemas', 'events_v2.json'), 'utf8'),
+      readFileSync(join(root, '.anately', 'schemas', 'events_v2.json'), 'utf8'),
     );
     assert.equal(schema.fields.at(-1).name, 'locale');
-    const wranglerConfig = readFileSync(join(root, '.glass', 'wrangler.jsonc'), 'utf8');
+    const wranglerConfig = readFileSync(join(root, '.anately', 'wrangler.jsonc'), 'utf8');
     assert.match(wranglerConfig, /"LAKE_VERSIONS": "1,2"/);
     assert.match(wranglerConfig, new RegExp(`"stream": "streams-${v2.stream}"`));
   });
 
-  it('only stages .glass/ on a laptop when the CI workflow exists', async () => {
+  it('only stages .anately/ on a laptop when the CI workflow exists', async () => {
     const { root, fake } = await installed();
     setVersion(root, '0.0.1');
     await quiet(() =>
@@ -567,12 +571,12 @@ describe('dataflare upgrade', () => {
       ),
     );
     assert.deepEqual(fake.commands, [], 'nothing is deployed');
-    assert.equal(version(root), GLASS_VERSION);
+    assert.equal(version(root), ANATELY_VERSION);
   });
 
   it('deploys in CI without credentials.json and leaves Worker secrets alone', async () => {
     const { root, fake } = await installed();
-    rmSync(join(root, '.glass', 'credentials.json'));
+    rmSync(join(root, '.anately', 'credentials.json'));
     setVersion(root, '0.0.1');
     await quiet(() =>
       upgrade(
@@ -590,7 +594,7 @@ describe('dataflare upgrade', () => {
       fake.commands.map((c) => c.slice(0, 2).join(' ')),
       ['d1 migrations', 'deploy --config'],
     );
-    assert.equal(version(root), GLASS_VERSION);
+    assert.equal(version(root), ANATELY_VERSION);
   });
 
   it('refuses to replace a newer Worker with an older CLI', async () => {
@@ -607,7 +611,7 @@ describe('dataflare upgrade', () => {
           env: { CI: 'true', CLOUDFLARE_API_TOKEN: 'cf-token' },
         },
       ),
-      /runs Dataflare 99\.0\.0, which is newer than this CLI/,
+      /runs Anately 99\.0\.0, which is newer than this CLI/,
     );
     assert.deepEqual(fake.commands, []);
     assert.equal(version(root), '99.0.0');
@@ -624,7 +628,7 @@ describe('dataflare upgrade', () => {
       pollMs: 1,
     };
     await init({ token: 'cf-token', replay: false, json: true }, deps);
-    const config = () => JSON.parse(readFileSync(join(root, '.glass', 'config.json'), 'utf8'));
+    const config = () => JSON.parse(readFileSync(join(root, '.anately', 'config.json'), 'utf8'));
     assert.equal(config().replay, false);
     fake.commands.length = 0;
     setVersion(root, '0.0.1');
@@ -633,7 +637,7 @@ describe('dataflare upgrade', () => {
     );
     assert.ok(!fake.commands.some((c) => c[0] === 'r2'), 'no replay bucket is created');
     assert.equal(config().replay, false);
-    assert.doesNotMatch(readFileSync(join(root, '.glass', 'wrangler.jsonc'), 'utf8'), /REPLAYS/);
+    assert.doesNotMatch(readFileSync(join(root, '.anately', 'wrangler.jsonc'), 'utf8'), /REPLAYS/);
   });
 
   it('upgrade --no-replay stops retrying the replay bucket on an older install', async () => {
@@ -647,7 +651,7 @@ describe('dataflare upgrade', () => {
       pollMs: 1,
     };
     await init({ token: 'cf-token', json: true }, deps);
-    const config = () => JSON.parse(readFileSync(join(root, '.glass', 'config.json'), 'utf8'));
+    const config = () => JSON.parse(readFileSync(join(root, '.anately', 'config.json'), 'utf8'));
     assert.equal(config().replay, null, 'R2 was off, so replay is pending');
     fake.commands.length = 0;
     setVersion(root, '0.0.1');
@@ -672,7 +676,7 @@ describe('dataflare upgrade', () => {
       pollMs: 1,
     };
     await init({ token: 'cf-token', json: true }, deps);
-    const config = () => JSON.parse(readFileSync(join(root, '.glass', 'config.json'), 'utf8'));
+    const config = () => JSON.parse(readFileSync(join(root, '.anately', 'config.json'), 'utf8'));
     const before = config().replay;
     assert.ok(before?.bucket, 'replay is set up');
     fake.commands.length = 0;
@@ -688,47 +692,48 @@ describe('dataflare upgrade', () => {
     assert.deepEqual(config().replay, before);
   });
 
-  it('dataflare ci keeps a hand-written workflow', async () => {
+  it('anately ci refreshes an outdated workflow it generated', async () => {
     const { root } = await installed();
-    writeFileSync(join(root, '.github', 'workflows', 'glass.yml'), 'name: mine\n');
-    await quiet(async () => ci({ json: true }, { root }));
-    assert.equal(
-      readFileSync(join(root, '.github', 'workflows', 'glass.yml'), 'utf8'),
-      'name: mine\n',
-    );
-  });
-
-  it('dataflare ci rewrites a workflow generated before the rename', async () => {
-    const { root } = await installed();
-    const path = join(root, '.github', 'workflows', 'glass.yml');
+    const path = join(root, '.github', 'workflows', 'anately.yml');
     writeFileSync(
       path,
-      '# Generated by `glass ci`. Deploys the Glass analytics Worker from .glass/.\n' +
-        // biome-ignore lint/suspicious/noTemplateCurlyInString: a shell variable in the old workflow
-        'npx -y "@glassanalytics/cli@${version}" upgrade --ci\n',
+      '# Generated by `anately ci`. Deploys the Anately analytics Worker.\nold\n',
     );
     await quiet(async () => ci({ json: true }, { root }));
-    const workflow = readFileSync(path, 'utf8');
-    assert.match(workflow, /npx -y "dataflare-cli@\$\{version\}" upgrade --ci/);
-    assert.doesNotMatch(workflow, /@glassanalytics/);
+    assert.match(readFileSync(path, 'utf8'), /upgrade --ci/);
+  });
+
+  it('anately ci keeps a hand-written workflow', async () => {
+    const { root } = await installed();
+    writeFileSync(join(root, '.github', 'workflows', 'anately.yml'), 'name: mine\n');
+    await quiet(async () => ci({ json: true }, { root }));
+    assert.equal(
+      readFileSync(join(root, '.github', 'workflows', 'anately.yml'), 'utf8'),
+      'name: mine\n',
+    );
   });
 });
 
 describe('the bin', () => {
   it('runs when npm links it under another name', () => {
-    // npm links the bin as `dataflare`; the entry must still run through the symlink.
-    const dir = mkdtempSync(join(tmpdir(), 'glass-bin-'));
-    const link = join(dir, 'dataflare');
+    // npm links the bin as `anately`; the entry must still run through the symlink.
+    const dir = mkdtempSync(join(tmpdir(), 'anately-bin-'));
+    const link = join(dir, 'anately');
     symlinkSync(fileURLToPath(new URL('../src/index.ts', import.meta.url)), link);
     const out = execFileSync(process.execPath, [link, '--help'], { encoding: 'utf8' });
-    assert.match(out, /^dataflare \d+\.\d+\.\d+/);
+    assert.match(out, /^anately \d+\.\d+\.\d+/);
   });
 });
 
 describe('onboarding details', () => {
   it('accepts a route as a bare host, a path, or the full pattern', () => {
-    for (const input of ['acme.com', 'https://acme.com/', 'acme.com/_glass', 'acme.com/_glass/*']) {
-      assert.equal(normaliseRoute(input), 'acme.com/_glass/*', input);
+    for (const input of [
+      'acme.com',
+      'https://acme.com/',
+      'acme.com/_anately',
+      'acme.com/_anately/*',
+    ]) {
+      assert.equal(normaliseRoute(input), 'acme.com/_anately/*', input);
     }
     assert.equal(normaliseRoute(undefined), undefined);
   });
@@ -740,28 +745,28 @@ describe('onboarding details', () => {
   });
 
   it('turns workers.dev off once the Worker has a route, so zone rules cannot be bypassed', () => {
-    const config: GlassConfig = {
-      name: 'glass-web-app',
+    const config: AnatelyConfig = {
+      name: 'anately-web-app',
       accountId: 'acc',
       host: HOST,
       project: 'web-app',
       store: 'd1',
-      d1: { name: 'glass-web-app', id: 'db' },
+      d1: { name: 'anately-web-app', id: 'db' },
       replay: null,
       lake: null,
       route: null,
       eu: false,
-      version: GLASS_VERSION,
+      version: ANATELY_VERSION,
     };
     assert.match(renderWranglerConfig(config), /"workers_dev": true/);
     assert.match(
-      renderWranglerConfig({ ...config, route: 'acme.com/_glass/*' }),
+      renderWranglerConfig({ ...config, route: 'acme.com/_anately/*' }),
       /"workers_dev": false/,
     );
   });
 
-  it("doesn't copy the Dataflare section into a CLAUDE.md that imports AGENTS.md", () => {
-    const dir = mkdtempSync(join(tmpdir(), 'glass-md-'));
+  it("doesn't copy the Anately section into a CLAUDE.md that imports AGENTS.md", () => {
+    const dir = mkdtempSync(join(tmpdir(), 'anately-md-'));
     const claude = join(dir, 'CLAUDE.md');
     writeFileSync(claude, '@AGENTS.md\n');
     assert.equal(importsAgentsMd(claude), true);
@@ -783,7 +788,7 @@ describe('onboarding details', () => {
 
 describe('lake maintenance', () => {
   // Runs the real PyIceberg job against a local Iceberg catalog (SQLite + files). Needs uv;
-  // CI sets DATAFLARE_REQUIRE_PYTHON=1 so a missing uv fails rather than skips.
+  // CI sets ANATELY_REQUIRE_PYTHON=1 so a missing uv fails rather than skips.
   const uv = (() => {
     try {
       execFileSync('uv', ['--version'], { stdio: 'ignore' });
@@ -792,7 +797,7 @@ describe('lake maintenance', () => {
       return false;
     }
   })();
-  const required = process.env.DATAFLARE_REQUIRE_PYTHON === '1';
+  const required = process.env.ANATELY_REQUIRE_PYTHON === '1';
   const fixture = fileURLToPath(new URL('./lake_fixture.py', import.meta.url));
   const uvArgs = [
     'run',
@@ -811,25 +816,25 @@ describe('lake maintenance', () => {
   it('erases queued people and applies retention', {
     skip: !uv && !required && 'uv is not installed',
   }, async () => {
-    const root = mkdtempSync(join(tmpdir(), 'glass-lake-'));
+    const root = mkdtempSync(join(tmpdir(), 'anately-lake-'));
     const warehouse = join(root, 'lake');
     mkdirSync(warehouse);
     python([fixture, 'seed', warehouse]);
-    mkdirSync(join(root, '.glass'));
+    mkdirSync(join(root, '.anately'));
     const now = 1_790_000_000_000;
     writeFileSync(
-      join(root, '.glass', 'config.json'),
+      join(root, '.anately', 'config.json'),
       JSON.stringify({
-        name: 'glass-acme',
+        name: 'anately-acme',
         accountId: 'acct-1',
         host: HOST,
         project: 'acme',
         store: 'lake',
-        d1: { name: 'glass-acme', id: 'db-1' },
+        d1: { name: 'anately-acme', id: 'db-1' },
         replay: null,
         lake: {
-          bucket: 'glass-acme-data',
-          namespace: 'glass',
+          bucket: 'anately-acme-data',
+          namespace: 'anately',
           streams: { events: 's1', identities: 's2' },
           // After a schema change: events_v2 exists, identities_v2 has no table yet.
           version: 2,
@@ -838,7 +843,7 @@ describe('lake maintenance', () => {
         route: null,
         retentionDays: 365,
         eu: false,
-        version: GLASS_VERSION,
+        version: ANATELY_VERSION,
       }),
     );
     const sql: string[] = [];
@@ -895,27 +900,30 @@ describe('lake maintenance', () => {
 
   it('refuses a D1 deployment', async () => {
     const root = tempProject();
-    mkdirSync(join(root, '.glass'));
-    writeFileSync(join(root, '.glass', 'config.json'), JSON.stringify({ store: 'd1', lake: null }));
+    mkdirSync(join(root, '.anately'));
+    writeFileSync(
+      join(root, '.anately', 'config.json'),
+      JSON.stringify({ store: 'd1', lake: null }),
+    );
     await assert.rejects(lakeMaintain({ token: 't' }, { root }), /keeps events in D1/);
   });
 });
 
 describe('generated wrangler config', () => {
-  const base: GlassConfig = {
-    name: 'glass-web-app',
+  const base: AnatelyConfig = {
+    name: 'anately-web-app',
     accountId: 'acc',
     host: HOST,
     project: 'web-app',
     store: 'd1',
-    d1: { name: 'glass-web-app', id: 'db' },
+    d1: { name: 'anately-web-app', id: 'db' },
     replay: null,
     lake: null,
     route: null,
     eu: false,
-    version: GLASS_VERSION,
+    version: ANATELY_VERSION,
   };
-  const render = (config: Partial<GlassConfig>) =>
+  const render = (config: Partial<AnatelyConfig>) =>
     JSON.parse(renderWranglerConfig({ ...base, ...config }).replace(/^\/\/.*\n/, '')) as {
       r2_buckets?: Record<string, string>[];
       routes?: unknown[];
@@ -950,9 +958,9 @@ describe('generated wrangler config', () => {
 
   it('leaves the zone of a route to Wrangler, so multi-label domains work', () => {
     for (const route of [
-      'example.com/_glass/*',
-      'analytics.example.co.uk/_glass/*',
-      'a.team.example.com/_glass/*',
+      'example.com/_anately/*',
+      'analytics.example.co.uk/_anately/*',
+      'a.team.example.com/_anately/*',
     ]) {
       assert.deepEqual(render({ route }).routes, [route]);
     }

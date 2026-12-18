@@ -6,27 +6,148 @@
       "properties": {
         "plan": "team"
       },
-      "firstSeen": "2026-11-05T10:26:03.762Z",
-      "lastSeen": "2026-11-05T10:26:13.854Z"
+      "firstSeen": "2026-12-18T15:27:46.716Z",
+      "lastSeen": "2026-12-18T15:27:56.846Z"
     },
     {
       "id": "user-sam",
       "properties": {
         "plan": "free"
       },
-      "firstSeen": "2026-11-05T10:26:02.172Z",
-      "lastSeen": "2026-11-05T10:26:07.197Z"
+      "firstSeen": "2026-12-18T15:27:45.095Z",
+      "lastSeen": "2026-12-18T15:27:50.123Z"
     },
     {
-      "id": "user_1383",
+      "id": "user_1611",
       "properties": {
         "signup_source": "header",
         "plan": "free",
-        "email": "user_1383@example.com",
+        "email": "user_1611@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-10-14T05:03:41.379Z",
-      "lastSeen": "2026-11-05T10:16:30.173Z"
+      "firstSeen": "2026-12-15T05:53:52.268Z",
+      "lastSeen": "2026-12-18T14:03:07.290Z"
+    },
+    {
+      "id": "user_1250",
+      "properties": {
+        "signup_source": "header",
+        "plan": "pro",
+        "email": "user_1250@example.com",
+        "company_size": "51-200"
+      },
+      "firstSeen": "2026-11-14T08:45:27.180Z",
+      "lastSeen": "2026-12-18T13:47:59.629Z"
+    },
+    {
+      "id": "user_1324",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1324@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-11-21T01:09:40.589Z",
+      "lastSeen": "2026-12-18T13:06:14.738Z"
+    },
+    {
+      "id": "user_1639",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1639@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-18T12:23:47.334Z",
+      "lastSeen": "2026-12-18T12:23:53.333Z"
+    },
+    {
+      "id": "user_1643",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1643@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-18T12:08:34.182Z",
+      "lastSeen": "2026-12-18T12:10:09.182Z"
+    },
+    {
+      "id": "user_1496",
+      "properties": {
+        "signup_source": "header",
+        "plan": "free",
+        "email": "user_1496@example.com",
+        "company_size": "11-50"
+      },
+      "firstSeen": "2026-12-06T07:45:19.885Z",
+      "lastSeen": "2026-12-18T12:04:53.487Z"
+    },
+    {
+      "id": "user_1644",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1644@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-18T11:58:26.135Z",
+      "lastSeen": "2026-12-18T12:03:55.035Z"
+    },
+    {
+      "id": "user_1513",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1513@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-07T02:52:29.102Z",
+      "lastSeen": "2026-12-18T11:40:08.702Z"
+    },
+    {
+      "id": "user_1651",
+      "properties": {
+        "signup_source": "header",
+        "plan": "team",
+        "email": "user_1651@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-12-18T11:24:03.335Z",
+      "lastSeen": "2026-12-18T11:30:03.849Z"
+    },
+    {
+      "id": "user_1150",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1150@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-11-02T23:38:38.188Z",
+      "lastSeen": "2026-12-18T11:19:56.355Z"
+    },
+    {
+      "id": "user_1655",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1655@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-18T11:19:19.261Z",
+      "lastSeen": "2026-12-18T11:19:25.261Z"
+    },
+    {
+      "id": "user_1610",
+      "properties": {
+        "signup_source": "header",
+        "plan": "pro",
+        "email": "user_1610@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-15T10:27:43.949Z",
+      "lastSeen": "2026-12-18T10:11:33.938Z"
     },
     {
       "id": "user_1645",
@@ -36,426 +157,96 @@
         "email": "user_1645@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-10-31T01:00:04.277Z",
-      "lastSeen": "2026-11-05T10:02:34.798Z"
+      "firstSeen": "2026-12-18T09:42:55.146Z",
+      "lastSeen": "2026-12-18T09:54:23.466Z"
     },
     {
-      "id": "user_1618",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1618@example.com",
-        "company_size": "2-10"
-      },
-      "firstSeen": "2026-10-30T05:23:17.342Z",
-      "lastSeen": "2026-11-05T09:19:41.223Z"
-    },
-    {
-      "id": "user_1369",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1369@example.com",
-        "company_size": "2-10"
-      },
-      "firstSeen": "2026-10-13T00:50:11.473Z",
-      "lastSeen": "2026-11-05T08:52:44.086Z"
-    },
-    {
-      "id": "user_1292",
+      "id": "user_1507",
       "properties": {
         "signup_source": "pricing",
         "plan": "pro",
-        "email": "user_1292@example.com",
-        "company_size": "200+"
-      },
-      "firstSeen": "2026-10-06T07:15:05.748Z",
-      "lastSeen": "2026-11-05T08:46:56.270Z"
-    },
-    {
-      "id": "user_1571",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1571@example.com",
+        "email": "user_1507@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-10-27T00:15:00.968Z",
-      "lastSeen": "2026-11-05T08:20:55.029Z"
+      "firstSeen": "2026-12-07T06:19:00.296Z",
+      "lastSeen": "2026-12-18T09:20:21.838Z"
     },
     {
-      "id": "user_1263",
+      "id": "user_1650",
       "properties": {
         "signup_source": "pricing",
         "plan": "free",
-        "email": "user_1263@example.com",
+        "email": "user_1650@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-10-01T23:52:52.743Z",
-      "lastSeen": "2026-11-05T08:12:26.448Z"
+      "firstSeen": "2026-12-18T08:37:24.851Z",
+      "lastSeen": "2026-12-18T08:49:15.745Z"
     },
     {
-      "id": "user_1696",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "pro",
-        "email": "user_1696@example.com",
-        "company_size": "11-50"
-      },
-      "firstSeen": "2026-11-05T07:12:30.440Z",
-      "lastSeen": "2026-11-05T07:21:15.945Z"
-    },
-    {
-      "id": "user_1613",
+      "id": "user_1027",
       "properties": {
         "signup_source": "pricing",
         "plan": "free",
-        "email": "user_1613@example.com",
+        "email": "user_1027@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-10-30T08:07:13.146Z",
-      "lastSeen": "2026-11-05T07:20:23.555Z"
+      "firstSeen": "2026-10-14T03:15:43.565Z",
+      "lastSeen": "2026-12-18T08:13:48.902Z"
     },
     {
-      "id": "user_1698",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1698@example.com",
-        "company_size": "51-200"
-      },
-      "firstSeen": "2026-11-05T06:52:49.153Z",
-      "lastSeen": "2026-11-05T07:04:26.379Z"
-    },
-    {
-      "id": "user_1705",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1705@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-05T06:46:24.405Z",
-      "lastSeen": "2026-11-05T06:57:07.488Z"
-    },
-    {
-      "id": "user_1701",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1701@example.com",
-        "company_size": "2-10"
-      },
-      "firstSeen": "2026-11-05T06:41:52.845Z",
-      "lastSeen": "2026-11-05T06:48:47.904Z"
-    },
-    {
-      "id": "user_1704",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1704@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-05T06:38:37.600Z",
-      "lastSeen": "2026-11-05T06:43:10.204Z"
-    },
-    {
-      "id": "user_1689",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "pro",
-        "email": "user_1689@example.com",
-        "company_size": "11-50"
-      },
-      "firstSeen": "2026-11-05T05:45:00.411Z",
-      "lastSeen": "2026-11-05T05:46:35.410Z"
-    },
-    {
-      "id": "user_1686",
+      "id": "user_1647",
       "properties": {
         "signup_source": "header",
         "plan": "free",
-        "email": "user_1686@example.com",
+        "email": "user_1647@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-04T00:15:05.349Z",
-      "lastSeen": "2026-11-05T05:34:52.647Z"
+      "firstSeen": "2026-12-18T07:06:38.631Z",
+      "lastSeen": "2026-12-18T07:16:17.660Z"
     },
     {
-      "id": "user_1479",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1479@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-20T05:08:04.983Z",
-      "lastSeen": "2026-11-05T05:17:18.692Z"
-    },
-    {
-      "id": "user_1685",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1685@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-04T03:52:41.389Z",
-      "lastSeen": "2026-11-05T04:35:52.686Z"
-    },
-    {
-      "id": "user_1700",
+      "id": "user_1328",
       "properties": {
         "signup_source": "header",
         "plan": "free",
-        "email": "user_1700@example.com",
+        "email": "user_1328@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-05T04:16:44.943Z",
-      "lastSeen": "2026-11-05T04:23:55.942Z"
+      "firstSeen": "2026-11-21T12:49:22.354Z",
+      "lastSeen": "2026-12-18T06:52:45.859Z"
     },
     {
-      "id": "user_1706",
+      "id": "user_1652",
       "properties": {
         "signup_source": "pricing",
         "plan": "free",
-        "email": "user_1706@example.com",
+        "email": "user_1652@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-05T02:58:42.300Z",
-      "lastSeen": "2026-11-05T02:58:48.300Z"
-    },
-    {
-      "id": "user_1702",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1702@example.com",
-        "company_size": "2-10"
-      },
-      "firstSeen": "2026-11-05T02:20:43.350Z",
-      "lastSeen": "2026-11-05T02:29:47.756Z"
-    },
-    {
-      "id": "user_1107",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1107@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-09-13T20:52:41.578Z",
-      "lastSeen": "2026-11-05T01:42:20.065Z"
-    },
-    {
-      "id": "user_1672",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1672@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-03T06:20:26.222Z",
-      "lastSeen": "2026-11-05T01:03:54.289Z"
-    },
-    {
-      "id": "user_1564",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1564@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-26T21:31:27.798Z",
-      "lastSeen": "2026-11-05T00:53:24.744Z"
-    },
-    {
-      "id": "user_1690",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1690@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-04T23:33:01.098Z",
-      "lastSeen": "2026-11-04T23:42:34.583Z"
-    },
-    {
-      "id": "user_1699",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1699@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-04T22:50:49.857Z",
-      "lastSeen": "2026-11-04T23:00:24.030Z"
-    },
-    {
-      "id": "user_1688",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1688@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-04T22:49:23.726Z",
-      "lastSeen": "2026-11-04T22:53:51.012Z"
+      "firstSeen": "2026-12-18T06:28:55.486Z",
+      "lastSeen": "2026-12-18T06:38:28.466Z"
     },
     {
       "id": "user_1642",
       "properties": {
-        "signup_source": "header",
-        "plan": "pro",
+        "signup_source": "pricing",
+        "plan": "free",
         "email": "user_1642@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-10-31T06:30:21.107Z",
-      "lastSeen": "2026-11-04T22:39:17.395Z"
+      "firstSeen": "2026-12-18T05:25:55.640Z",
+      "lastSeen": "2026-12-18T05:26:01.639Z"
     },
     {
-      "id": "user_1342",
+      "id": "user_1530",
       "properties": {
         "signup_source": "pricing",
         "plan": "free",
-        "email": "user_1342@example.com",
+        "email": "user_1530@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-10-10T03:20:32.001Z",
-      "lastSeen": "2026-11-04T22:27:05.387Z"
-    },
-    {
-      "id": "user_1693",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1693@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-04T22:12:00.824Z",
-      "lastSeen": "2026-11-04T22:12:06.823Z"
-    },
-    {
-      "id": "user_1071",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1071@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-09-08T18:20:23.563Z",
-      "lastSeen": "2026-11-04T21:57:43.297Z"
-    },
-    {
-      "id": "user_1694",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "pro",
-        "email": "user_1694@example.com",
-        "company_size": "11-50"
-      },
-      "firstSeen": "2026-11-04T20:09:15.137Z",
-      "lastSeen": "2026-11-04T20:09:21.137Z"
-    },
-    {
-      "id": "user_1695",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1695@example.com",
-        "company_size": "11-50"
-      },
-      "firstSeen": "2026-11-04T19:58:41.373Z",
-      "lastSeen": "2026-11-04T20:02:27.198Z"
-    },
-    {
-      "id": "user_1595",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "pro",
-        "email": "user_1595@example.com",
-        "company_size": "11-50"
-      },
-      "firstSeen": "2026-10-27T18:00:03.077Z",
-      "lastSeen": "2026-11-04T19:44:12.569Z"
-    },
-    {
-      "id": "user_1691",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1691@example.com",
-        "company_size": "2-10"
-      },
-      "firstSeen": "2026-11-04T18:57:12.604Z",
-      "lastSeen": "2026-11-04T19:07:13.855Z"
-    },
-    {
-      "id": "user_1697",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "pro",
-        "email": "user_1697@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-04T19:03:08.736Z",
-      "lastSeen": "2026-11-04T19:04:43.735Z"
-    },
-    {
-      "id": "user_1703",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1703@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-04T18:29:17.565Z",
-      "lastSeen": "2026-11-04T18:29:23.564Z"
-    },
-    {
-      "id": "user_1692",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1692@example.com",
-        "company_size": "2-10"
-      },
-      "firstSeen": "2026-11-04T17:45:55.501Z",
-      "lastSeen": "2026-11-04T17:46:01.500Z"
-    },
-    {
-      "id": "user_1372",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1372@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-12T22:56:38.602Z",
-      "lastSeen": "2026-11-04T16:49:06.093Z"
-    },
-    {
-      "id": "user_1563",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1563@example.com",
-        "company_size": "2-10"
-      },
-      "firstSeen": "2026-10-26T20:17:40.169Z",
-      "lastSeen": "2026-11-04T16:45:27.999Z"
-    },
-    {
-      "id": "user_1442",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1442@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-15T17:43:04.270Z",
-      "lastSeen": "2026-11-04T15:45:00.770Z"
+      "firstSeen": "2026-12-09T05:28:13.844Z",
+      "lastSeen": "2026-12-18T05:17:39.812Z"
     },
     {
       "id": "user_1649",
@@ -465,648 +256,857 @@
         "email": "user_1649@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-01T03:02:26.402Z",
-      "lastSeen": "2026-11-04T14:35:07.895Z"
+      "firstSeen": "2026-12-18T04:51:59.908Z",
+      "lastSeen": "2026-12-18T04:56:32.332Z"
     },
     {
-      "id": "user_1657",
+      "id": "user_1405",
       "properties": {
         "signup_source": "pricing",
         "plan": "free",
-        "email": "user_1657@example.com",
+        "email": "user_1405@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-11-02T00:15:30.563Z",
-      "lastSeen": "2026-11-04T14:23:40.248Z"
-    },
-    {
-      "id": "user_1635",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "pro",
-        "email": "user_1635@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-31T03:52:48.176Z",
-      "lastSeen": "2026-11-04T14:18:02.296Z"
-    },
-    {
-      "id": "user_1427",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1427@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-16T07:03:05.453Z",
-      "lastSeen": "2026-11-04T12:55:24.032Z"
+      "firstSeen": "2026-11-28T10:59:03.540Z",
+      "lastSeen": "2026-12-18T04:43:00.843Z"
     },
     {
       "id": "user_1510",
       "properties": {
-        "signup_source": "header",
+        "signup_source": "pricing",
         "plan": "free",
         "email": "user_1510@example.com",
-        "company_size": "51-200"
-      },
-      "firstSeen": "2026-10-23T06:43:38.341Z",
-      "lastSeen": "2026-11-04T11:38:08.044Z"
-    },
-    {
-      "id": "user_1518",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1518@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-23T08:07:14.601Z",
-      "lastSeen": "2026-11-04T11:17:56.440Z"
-    },
-    {
-      "id": "user_1464",
-      "properties": {
-        "signup_source": "header",
-        "plan": "team",
-        "email": "user_1464@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-17T22:40:27.627Z",
-      "lastSeen": "2026-11-04T09:59:55.262Z"
-    },
-    {
-      "id": "user_1668",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1668@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-03T05:23:29.599Z",
-      "lastSeen": "2026-11-04T09:47:50.830Z"
-    },
-    {
-      "id": "user_1340",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1340@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-09T19:42:57.013Z",
-      "lastSeen": "2026-11-04T09:28:12.431Z"
-    },
-    {
-      "id": "user_1392",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1392@example.com",
-        "company_size": "11-50"
-      },
-      "firstSeen": "2026-10-15T02:36:17.883Z",
-      "lastSeen": "2026-11-04T08:53:38.256Z"
-    },
-    {
-      "id": "user_1481",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1481@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-19T23:32:14.324Z",
-      "lastSeen": "2026-11-04T08:08:02.678Z"
-    },
-    {
-      "id": "user_1435",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1435@example.com",
-        "company_size": "51-200"
-      },
-      "firstSeen": "2026-10-16T07:38:48.486Z",
-      "lastSeen": "2026-11-04T07:57:14.153Z"
-    },
-    {
-      "id": "user_1567",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "pro",
-        "email": "user_1567@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-26T23:00:40.809Z",
-      "lastSeen": "2026-11-04T07:45:42.667Z"
-    },
-    {
-      "id": "user_1621",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1621@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-30T05:02:06.120Z",
-      "lastSeen": "2026-11-04T07:24:00.617Z"
-    },
-    {
-      "id": "user_1679",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1679@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-04T07:11:35.438Z",
-      "lastSeen": "2026-11-04T07:20:51.521Z"
-    },
-    {
-      "id": "user_1018",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "team",
-        "email": "user_1018@example.com",
-        "company_size": "200+"
-      },
-      "firstSeen": "2026-08-30T00:55:30.990Z",
-      "lastSeen": "2026-11-04T07:10:32.136Z"
-    },
-    {
-      "id": "user_1360",
-      "properties": {
-        "signup_source": "header",
-        "plan": "pro",
-        "email": "user_1360@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-11T08:02:15.453Z",
-      "lastSeen": "2026-11-04T07:04:42.969Z"
-    },
-    {
-      "id": "user_1673",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1673@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-02T23:36:14.651Z",
-      "lastSeen": "2026-11-04T04:56:10.519Z"
-    },
-    {
-      "id": "user_1276",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "pro",
-        "email": "user_1276@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-03T22:06:14.834Z",
-      "lastSeen": "2026-11-04T04:48:09.811Z"
-    },
-    {
-      "id": "user_1684",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "pro",
-        "email": "user_1684@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-04T04:06:52.685Z",
-      "lastSeen": "2026-11-04T04:18:56.777Z"
-    },
-    {
-      "id": "user_1139",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1139@example.com",
-        "company_size": "200+"
-      },
-      "firstSeen": "2026-09-18T17:31:15.298Z",
-      "lastSeen": "2026-11-04T04:12:48.140Z"
-    },
-    {
-      "id": "user_1681",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1681@example.com",
-        "company_size": "11-50"
-      },
-      "firstSeen": "2026-11-04T03:55:22.423Z",
-      "lastSeen": "2026-11-04T03:58:09.615Z"
-    },
-    {
-      "id": "user_1597",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1597@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-29T00:02:32.660Z",
-      "lastSeen": "2026-11-04T03:35:03.147Z"
-    },
-    {
-      "id": "user_1682",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1682@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-11-04T02:06:21.233Z",
-      "lastSeen": "2026-11-04T02:13:20.985Z"
+      "firstSeen": "2026-12-07T09:02:01.250Z",
+      "lastSeen": "2026-12-18T04:36:32.657Z"
     },
     {
-      "id": "user_1541",
+      "id": "user_1521",
       "properties": {
         "signup_source": "pricing",
         "plan": "pro",
-        "email": "user_1541@example.com",
+        "email": "user_1521@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-12-08T09:26:07.610Z",
+      "lastSeen": "2026-12-18T04:29:58.356Z"
+    },
+    {
+      "id": "user_1482",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "team",
+        "email": "user_1482@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-10-25T06:21:13.119Z",
-      "lastSeen": "2026-11-04T00:47:16.345Z"
+      "firstSeen": "2026-12-05T12:12:39.460Z",
+      "lastSeen": "2026-12-18T04:04:02.064Z"
     },
     {
       "id": "user_1543",
       "properties": {
         "signup_source": "pricing",
-        "plan": "pro",
+        "plan": "free",
         "email": "user_1543@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-10-24T23:19:50.997Z",
-      "lastSeen": "2026-11-04T00:24:36.383Z"
+      "firstSeen": "2026-12-10T01:42:46.149Z",
+      "lastSeen": "2026-12-18T03:59:58.928Z"
     },
     {
-      "id": "user_1533",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1533@example.com",
-        "company_size": "2-10"
-      },
-      "firstSeen": "2026-10-24T03:20:38.148Z",
-      "lastSeen": "2026-11-03T23:52:34.810Z"
-    },
-    {
-      "id": "user_1678",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1678@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-11-03T23:33:35.305Z",
-      "lastSeen": "2026-11-03T23:39:15.856Z"
-    },
-    {
-      "id": "user_1447",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1447@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-16T22:13:39.992Z",
-      "lastSeen": "2026-11-03T23:17:00.293Z"
-    },
-    {
-      "id": "user_1066",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1066@example.com",
-        "company_size": "11-50"
-      },
-      "firstSeen": "2026-09-08T01:56:33.343Z",
-      "lastSeen": "2026-11-03T23:14:39.133Z"
-    },
-    {
-      "id": "user_1202",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1202@example.com",
-        "company_size": "2-10"
-      },
-      "firstSeen": "2026-09-25T19:28:59.941Z",
-      "lastSeen": "2026-11-03T23:00:43.825Z"
-    },
-    {
-      "id": "user_1625",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "team",
-        "email": "user_1625@example.com",
-        "company_size": "11-50"
-      },
-      "firstSeen": "2026-10-31T04:06:29.693Z",
-      "lastSeen": "2026-11-03T22:52:39.428Z"
-    },
-    {
-      "id": "user_1412",
+      "id": "user_1646",
       "properties": {
         "signup_source": "pricing",
         "plan": "pro",
-        "email": "user_1412@example.com",
+        "email": "user_1646@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-10-14T18:45:29.705Z",
-      "lastSeen": "2026-11-03T22:45:36.870Z"
+      "firstSeen": "2026-12-18T03:07:55.438Z",
+      "lastSeen": "2026-12-18T03:09:30.437Z"
     },
     {
-      "id": "user_1683",
+      "id": "user_1165",
       "properties": {
         "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1683@example.com",
-        "company_size": "11-50"
+        "plan": "pro",
+        "email": "user_1165@example.com",
+        "company_size": "2-10"
       },
-      "firstSeen": "2026-11-03T22:34:48.195Z",
-      "lastSeen": "2026-11-03T22:42:20.970Z"
+      "firstSeen": "2026-11-04T07:54:03.785Z",
+      "lastSeen": "2026-12-18T01:54:09.744Z"
     },
     {
-      "id": "user_1016",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1016@example.com",
-        "company_size": "11-50"
-      },
-      "firstSeen": "2026-08-29T23:43:56.751Z",
-      "lastSeen": "2026-11-03T22:41:20.817Z"
-    },
-    {
-      "id": "user_1508",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1508@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-23T07:56:01.740Z",
-      "lastSeen": "2026-11-03T22:13:14.924Z"
-    },
-    {
-      "id": "user_1659",
+      "id": "user_1654",
       "properties": {
         "signup_source": "header",
         "plan": "free",
-        "email": "user_1659@example.com",
-        "company_size": "51-200"
+        "email": "user_1654@example.com",
+        "company_size": "1"
       },
-      "firstSeen": "2026-11-01T23:50:11.398Z",
-      "lastSeen": "2026-11-03T21:11:35.451Z"
+      "firstSeen": "2026-12-18T01:28:08.030Z",
+      "lastSeen": "2026-12-18T01:28:14.029Z"
     },
     {
-      "id": "user_1677",
+      "id": "user_1641",
+      "properties": {
+        "signup_source": "header",
+        "plan": "pro",
+        "email": "user_1641@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-18T01:11:07.344Z",
+      "lastSeen": "2026-12-18T01:13:35.410Z"
+    },
+    {
+      "id": "user_1460",
       "properties": {
         "signup_source": "pricing",
         "plan": "free",
-        "email": "user_1677@example.com",
+        "email": "user_1460@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-03T21:05:03.201Z",
-      "lastSeen": "2026-11-03T21:08:08.826Z"
+      "firstSeen": "2026-12-02T21:42:57.557Z",
+      "lastSeen": "2026-12-18T00:18:03.706Z"
+    },
+    {
+      "id": "user_1653",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1653@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-17T23:39:24.279Z",
+      "lastSeen": "2026-12-17T23:46:16.119Z"
+    },
+    {
+      "id": "user_1648",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1648@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-17T23:35:31.904Z",
+      "lastSeen": "2026-12-17T23:45:22.215Z"
+    },
+    {
+      "id": "user_1627",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1627@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-17T03:00:28.649Z",
+      "lastSeen": "2026-12-17T23:03:15.043Z"
+    },
+    {
+      "id": "user_1640",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1640@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-12-17T22:37:00.618Z",
+      "lastSeen": "2026-12-17T22:37:06.618Z"
+    },
+    {
+      "id": "user_1497",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1497@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-06T04:16:36.035Z",
+      "lastSeen": "2026-12-17T20:51:15.210Z"
+    },
+    {
+      "id": "user_1354",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1354@example.com",
+        "company_size": "51-200"
+      },
+      "firstSeen": "2026-11-25T10:36:56.122Z",
+      "lastSeen": "2026-12-17T19:33:09.950Z"
     },
     {
       "id": "user_1344",
       "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1344@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-09T21:17:49.343Z",
-      "lastSeen": "2026-11-03T21:07:34.632Z"
-    },
-    {
-      "id": "user_1375",
-      "properties": {
         "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1375@example.com",
+        "plan": "pro",
+        "email": "user_1344@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-10-13T06:39:12.077Z",
-      "lastSeen": "2026-11-03T20:53:42.856Z"
+      "firstSeen": "2026-11-24T06:25:20.343Z",
+      "lastSeen": "2026-12-17T17:37:47.634Z"
     },
     {
-      "id": "user_1680",
+      "id": "user_1434",
       "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1680@example.com",
-        "company_size": "1"
+        "signup_source": "header",
+        "plan": "team",
+        "email": "user_1434@example.com",
+        "company_size": "51-200"
       },
-      "firstSeen": "2026-11-03T20:25:10.683Z",
-      "lastSeen": "2026-11-03T20:34:50.069Z"
+      "firstSeen": "2026-11-30T01:52:42.260Z",
+      "lastSeen": "2026-12-17T17:23:01.264Z"
     },
     {
-      "id": "user_1453",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1453@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-16T18:15:22.903Z",
-      "lastSeen": "2026-11-03T19:11:27.521Z"
-    },
-    {
-      "id": "user_1676",
+      "id": "user_1590",
       "properties": {
         "signup_source": "pricing",
         "plan": "pro",
-        "email": "user_1676@example.com",
+        "email": "user_1590@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-03T19:03:13.102Z",
-      "lastSeen": "2026-11-03T19:09:23.816Z"
+      "firstSeen": "2026-12-14T03:32:11.118Z",
+      "lastSeen": "2026-12-17T14:32:44.097Z"
     },
     {
-      "id": "user_1687",
+      "id": "user_1629",
       "properties": {
         "signup_source": "pricing",
         "plan": "free",
-        "email": "user_1687@example.com",
-        "company_size": "2-10"
+        "email": "user_1629@example.com",
+        "company_size": "200+"
       },
-      "firstSeen": "2026-11-03T18:25:03.214Z",
-      "lastSeen": "2026-11-03T18:27:26.224Z"
+      "firstSeen": "2026-12-17T13:27:09.740Z",
+      "lastSeen": "2026-12-17T13:37:01.748Z"
     },
     {
-      "id": "user_1117",
+      "id": "user_1086",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1086@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-10-24T08:09:29.893Z",
+      "lastSeen": "2026-12-17T12:58:22.972Z"
+    },
+    {
+      "id": "user_1321",
       "properties": {
         "signup_source": "pricing",
         "plan": "free",
-        "email": "user_1117@example.com",
+        "email": "user_1321@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-09-16T07:12:31.796Z",
-      "lastSeen": "2026-11-03T17:35:49.265Z"
+      "firstSeen": "2026-11-21T13:33:11.465Z",
+      "lastSeen": "2026-12-17T12:16:07.126Z"
+    },
+    {
+      "id": "user_1626",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1626@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-17T12:04:18.583Z",
+      "lastSeen": "2026-12-17T12:11:40.426Z"
+    },
+    {
+      "id": "user_1047",
+      "properties": {
+        "signup_source": "header",
+        "plan": "free",
+        "email": "user_1047@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-10-16T23:38:28.971Z",
+      "lastSeen": "2026-12-17T12:08:04.712Z"
+    },
+    {
+      "id": "user_1436",
+      "properties": {
+        "signup_source": "header",
+        "plan": "team",
+        "email": "user_1436@example.com",
+        "company_size": "11-50"
+      },
+      "firstSeen": "2026-11-30T09:24:34.933Z",
+      "lastSeen": "2026-12-17T11:53:47.000Z"
+    },
+    {
+      "id": "user_1589",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1589@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-14T10:15:14.700Z",
+      "lastSeen": "2026-12-17T10:53:36.462Z"
+    },
+    {
+      "id": "user_1634",
+      "properties": {
+        "signup_source": "header",
+        "plan": "free",
+        "email": "user_1634@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-17T10:31:42.013Z",
+      "lastSeen": "2026-12-17T10:39:01.947Z"
+    },
+    {
+      "id": "user_1533",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1533@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-09T08:20:17.271Z",
+      "lastSeen": "2026-12-17T10:11:39.171Z"
+    },
+    {
+      "id": "user_1638",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1638@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-17T09:51:31.222Z",
+      "lastSeen": "2026-12-17T09:51:37.221Z"
+    },
+    {
+      "id": "user_1637",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1637@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-17T08:59:29.083Z",
+      "lastSeen": "2026-12-17T09:08:57.997Z"
+    },
+    {
+      "id": "user_1257",
+      "properties": {
+        "signup_source": "header",
+        "plan": "free",
+        "email": "user_1257@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-11-14T08:23:16.600Z",
+      "lastSeen": "2026-12-17T09:07:02.934Z"
+    },
+    {
+      "id": "user_1316",
+      "properties": {
+        "signup_source": "header",
+        "plan": "free",
+        "email": "user_1316@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-11-20T07:00:12.762Z",
+      "lastSeen": "2026-12-17T07:58:41.172Z"
+    },
+    {
+      "id": "user_1562",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1562@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-11T08:01:44.290Z",
+      "lastSeen": "2026-12-17T07:19:07.863Z"
+    },
+    {
+      "id": "user_1503",
+      "properties": {
+        "signup_source": "header",
+        "plan": "free",
+        "email": "user_1503@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-06T09:44:48.457Z",
+      "lastSeen": "2026-12-17T07:12:15.833Z"
+    },
+    {
+      "id": "user_1576",
+      "properties": {
+        "signup_source": "header",
+        "plan": "pro",
+        "email": "user_1576@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-12T05:25:58.246Z",
+      "lastSeen": "2026-12-17T06:09:14.823Z"
+    },
+    {
+      "id": "user_1180",
+      "properties": {
+        "signup_source": "header",
+        "plan": "pro",
+        "email": "user_1180@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-11-06T01:39:49.134Z",
+      "lastSeen": "2026-12-17T05:30:33.544Z"
+    },
+    {
+      "id": "user_1374",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1374@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-11-27T11:52:15.760Z",
+      "lastSeen": "2026-12-17T05:09:22.542Z"
+    },
+    {
+      "id": "user_1631",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1631@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-17T04:16:57.756Z",
+      "lastSeen": "2026-12-17T04:24:09.160Z"
+    },
+    {
+      "id": "user_1224",
+      "properties": {
+        "signup_source": "header",
+        "plan": "pro",
+        "email": "user_1224@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-11-11T00:47:59.056Z",
+      "lastSeen": "2026-12-17T04:16:36.512Z"
+    },
+    {
+      "id": "user_1635",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1635@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-12-17T01:42:49.506Z",
+      "lastSeen": "2026-12-17T01:52:32.366Z"
+    },
+    {
+      "id": "user_1632",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1632@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-17T01:39:00.563Z",
+      "lastSeen": "2026-12-17T01:45:02.722Z"
+    },
+    {
+      "id": "user_1633",
+      "properties": {
+        "signup_source": "header",
+        "plan": "free",
+        "email": "user_1633@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-17T01:35:47.240Z",
+      "lastSeen": "2026-12-17T01:40:34.769Z"
+    },
+    {
+      "id": "user_1630",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1630@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-17T00:47:31.509Z",
+      "lastSeen": "2026-12-17T00:49:06.509Z"
+    },
+    {
+      "id": "user_1406",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1406@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-11-28T04:07:18.028Z",
+      "lastSeen": "2026-12-17T00:40:40.902Z"
+    },
+    {
+      "id": "user_1628",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1628@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-12-17T00:23:54.178Z",
+      "lastSeen": "2026-12-17T00:35:09.611Z"
+    },
+    {
+      "id": "user_1237",
+      "properties": {
+        "signup_source": "header",
+        "plan": "free",
+        "email": "user_1237@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-11-13T00:12:26.794Z",
+      "lastSeen": "2026-12-17T00:06:50.708Z"
     },
     {
       "id": "user_1569",
       "properties": {
         "signup_source": "pricing",
-        "plan": "pro",
+        "plan": "free",
         "email": "user_1569@example.com",
-        "company_size": "1"
+        "company_size": "51-200"
       },
-      "firstSeen": "2026-10-26T18:23:10.774Z",
-      "lastSeen": "2026-11-03T17:01:21.094Z"
+      "firstSeen": "2026-12-12T08:53:11.459Z",
+      "lastSeen": "2026-12-16T23:28:48.267Z"
     },
     {
-      "id": "user_1628",
+      "id": "user_1600",
       "properties": {
         "signup_source": "header",
         "plan": "free",
-        "email": "user_1628@example.com",
-        "company_size": "1"
+        "email": "user_1600@example.com",
+        "company_size": "200+"
       },
-      "firstSeen": "2026-10-31T03:21:58.482Z",
-      "lastSeen": "2026-11-03T14:25:54.808Z"
+      "firstSeen": "2026-12-14T05:09:50.717Z",
+      "lastSeen": "2026-12-16T23:25:24.860Z"
     },
     {
-      "id": "user_1290",
+      "id": "user_1597",
       "properties": {
         "signup_source": "header",
         "plan": "free",
-        "email": "user_1290@example.com",
+        "email": "user_1597@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-10-05T16:58:07.809Z",
-      "lastSeen": "2026-11-03T12:53:54.124Z"
+      "firstSeen": "2026-12-14T12:46:36.183Z",
+      "lastSeen": "2026-12-16T23:23:38.184Z"
     },
     {
-      "id": "user_1495",
+      "id": "user_1210",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1210@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-11-10T09:25:44.005Z",
+      "lastSeen": "2026-12-16T23:20:12.880Z"
+    },
+    {
+      "id": "user_1625",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1625@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-16T22:50:58.920Z",
+      "lastSeen": "2026-12-16T22:55:51.532Z"
+    },
+    {
+      "id": "user_1636",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1636@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-16T22:38:52.839Z",
+      "lastSeen": "2026-12-16T22:46:42.417Z"
+    },
+    {
+      "id": "user_1402",
+      "properties": {
+        "signup_source": "header",
+        "plan": "pro",
+        "email": "user_1402@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-11-26T22:27:43.083Z",
+      "lastSeen": "2026-12-16T22:32:52.602Z"
+    },
+    {
+      "id": "user_1118",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1118@example.com",
+        "company_size": "200+"
+      },
+      "firstSeen": "2026-10-30T00:15:09.515Z",
+      "lastSeen": "2026-12-16T19:31:22.457Z"
+    },
+    {
+      "id": "user_1318",
       "properties": {
         "signup_source": "pricing",
         "plan": "team",
-        "email": "user_1495@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-22T07:56:49.605Z",
-      "lastSeen": "2026-11-03T12:25:38.712Z"
-    },
-    {
-      "id": "user_1460",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1460@example.com",
+        "email": "user_1318@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-10-17T22:09:35.665Z",
-      "lastSeen": "2026-11-03T11:51:56.546Z"
+      "firstSeen": "2026-11-20T07:42:06.971Z",
+      "lastSeen": "2026-12-16T18:22:16.064Z"
     },
     {
-      "id": "user_1516",
+      "id": "user_1015",
       "properties": {
         "signup_source": "pricing",
         "plan": "free",
-        "email": "user_1516@example.com",
-        "company_size": "2-10"
+        "email": "user_1015@example.com",
+        "company_size": "1"
       },
-      "firstSeen": "2026-10-23T08:27:34.584Z",
-      "lastSeen": "2026-11-03T11:30:18.157Z"
+      "firstSeen": "2026-10-13T12:05:10.052Z",
+      "lastSeen": "2026-12-16T18:07:17.753Z"
     },
     {
-      "id": "user_1041",
+      "id": "user_1393",
       "properties": {
         "signup_source": "pricing",
         "plan": "free",
-        "email": "user_1041@example.com",
-        "company_size": "2-10"
+        "email": "user_1393@example.com",
+        "company_size": "1"
       },
-      "firstSeen": "2026-09-04T03:04:54.034Z",
-      "lastSeen": "2026-11-03T11:24:26.654Z"
+      "firstSeen": "2026-11-27T11:40:23.038Z",
+      "lastSeen": "2026-12-16T17:50:45.698Z"
     },
     {
-      "id": "user_1103",
+      "id": "user_1544",
       "properties": {
         "signup_source": "pricing",
         "plan": "pro",
-        "email": "user_1103@example.com",
+        "email": "user_1544@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-09-13T06:21:57.205Z",
-      "lastSeen": "2026-11-03T10:39:16.831Z"
+      "firstSeen": "2026-12-10T04:30:58.790Z",
+      "lastSeen": "2026-12-16T14:50:48.874Z"
     },
     {
-      "id": "user_1470",
+      "id": "user_1249",
       "properties": {
         "signup_source": "header",
         "plan": "free",
-        "email": "user_1470@example.com",
+        "email": "user_1249@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-10-18T17:23:43.362Z",
-      "lastSeen": "2026-11-03T09:29:40.198Z"
+      "firstSeen": "2026-11-14T02:38:24.453Z",
+      "lastSeen": "2026-12-16T14:24:08.852Z"
     },
     {
-      "id": "user_1154",
+      "id": "user_1143",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1143@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-11-02T12:26:44.155Z",
+      "lastSeen": "2026-12-16T14:04:59.320Z"
+    },
+    {
+      "id": "user_1624",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1624@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-16T13:21:17.391Z",
+      "lastSeen": "2026-12-16T13:28:46.256Z"
+    },
+    {
+      "id": "user_1176",
+      "properties": {
+        "signup_source": "header",
+        "plan": "pro",
+        "email": "user_1176@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-11-05T06:37:43.081Z",
+      "lastSeen": "2026-12-16T13:00:00.445Z"
+    },
+    {
+      "id": "user_1136",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1136@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-11-01T09:40:17.645Z",
+      "lastSeen": "2026-12-16T12:52:50.753Z"
+    },
+    {
+      "id": "user_1462",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1462@example.com",
+        "company_size": "11-50"
+      },
+      "firstSeen": "2026-12-03T04:57:55.921Z",
+      "lastSeen": "2026-12-16T12:50:15.211Z"
+    },
+    {
+      "id": "user_1621",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1621@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-16T09:55:12.391Z",
+      "lastSeen": "2026-12-16T10:06:05.541Z"
+    },
+    {
+      "id": "user_1564",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1564@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-12-12T06:59:56.623Z",
+      "lastSeen": "2026-12-16T08:54:17.641Z"
+    },
+    {
+      "id": "user_1419",
+      "properties": {
+        "signup_source": "header",
+        "plan": "free",
+        "email": "user_1419@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-11-28T01:44:09.645Z",
+      "lastSeen": "2026-12-16T08:35:19.134Z"
+    },
+    {
+      "id": "user_1620",
+      "properties": {
+        "signup_source": "header",
+        "plan": "free",
+        "email": "user_1620@example.com",
+        "company_size": "11-50"
+      },
+      "firstSeen": "2026-12-16T05:32:11.040Z",
+      "lastSeen": "2026-12-16T05:32:17.039Z"
+    },
+    {
+      "id": "user_1522",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1522@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-08T02:22:19.091Z",
+      "lastSeen": "2026-12-16T04:26:33.952Z"
+    },
+    {
+      "id": "user_1277",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1277@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-11-17T05:24:22.885Z",
+      "lastSeen": "2026-12-16T04:18:34.429Z"
+    },
+    {
+      "id": "user_1623",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1623@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-16T04:03:16.345Z",
+      "lastSeen": "2026-12-16T04:14:43.848Z"
+    },
+    {
+      "id": "user_1622",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1622@example.com",
+        "company_size": "51-200"
+      },
+      "firstSeen": "2026-12-16T03:51:37.648Z",
+      "lastSeen": "2026-12-16T04:01:41.872Z"
+    },
+    {
+      "id": "user_1555",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "pro",
+        "email": "user_1555@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-12-11T03:25:58.582Z",
+      "lastSeen": "2026-12-16T03:56:16.861Z"
+    },
+    {
+      "id": "user_1570",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1570@example.com",
+        "company_size": "2-10"
+      },
+      "firstSeen": "2026-12-12T08:17:25.599Z",
+      "lastSeen": "2026-12-16T03:17:15.463Z"
+    },
+    {
+      "id": "user_1239",
+      "properties": {
+        "signup_source": "pricing",
+        "plan": "free",
+        "email": "user_1239@example.com",
+        "company_size": "1"
+      },
+      "firstSeen": "2026-11-13T03:20:58.078Z",
+      "lastSeen": "2026-12-16T02:46:25.416Z"
+    },
+    {
+      "id": "user_1619",
       "properties": {
         "signup_source": "pricing",
         "plan": "team",
-        "email": "user_1154@example.com",
-        "company_size": "1"
+        "email": "user_1619@example.com",
+        "company_size": "11-50"
       },
-      "firstSeen": "2026-09-21T20:26:03.780Z",
-      "lastSeen": "2026-11-03T08:58:58.841Z"
-    },
-    {
-      "id": "user_1478",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "pro",
-        "email": "user_1478@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-19T18:46:33.663Z",
-      "lastSeen": "2026-11-03T07:52:19.960Z"
-    },
-    {
-      "id": "user_1561",
-      "properties": {
-        "signup_source": "header",
-        "plan": "free",
-        "email": "user_1561@example.com",
-        "company_size": "2-10"
-      },
-      "firstSeen": "2026-10-26T19:03:30.935Z",
-      "lastSeen": "2026-11-03T07:40:22.290Z"
-    },
-    {
-      "id": "user_1641",
-      "properties": {
-        "signup_source": "pricing",
-        "plan": "free",
-        "email": "user_1641@example.com",
-        "company_size": "1"
-      },
-      "firstSeen": "2026-10-30T17:46:38.660Z",
-      "lastSeen": "2026-11-03T07:04:06.187Z"
+      "firstSeen": "2026-12-16T02:05:20.001Z",
+      "lastSeen": "2026-12-16T02:15:18.152Z"
     }
   ],
   "stats": {
-    "identified": 708,
-    "anonymousDevices": 2485,
+    "identified": 657,
+    "anonymousDevices": 2591,
     "days": 30,
     "sql": [
-      "SELECT COUNT(DISTINCT e.distinct_id) AS n\nFROM events e\nWHERE e.project = 'demo' AND e.ts_ms >= 1791282495830\n  AND e.distinct_id NOT IN (SELECT distinct_id FROM identities WHERE project = 'demo')\n  AND e.distinct_id NOT IN (SELECT person_id FROM persons WHERE project = 'demo')"
+      "SELECT COUNT(DISTINCT e.distinct_id) AS n\nFROM events e\nWHERE e.project = 'demo' AND e.ts_ms >= 1795015782993\n  AND e.distinct_id NOT IN (SELECT distinct_id FROM identities WHERE project = 'demo')\n  AND e.distinct_id NOT IN (SELECT person_id FROM persons WHERE project = 'demo')"
     ]
   },
-  "summary": "708 identified people, 2485 anonymous devices active in the last 30 days; showing the 100 most recently active.",
+  "summary": "657 identified people, 2591 anonymous devices active in the last 30 days; showing the 100 most recently active.",
   "sql": [
-    "SELECT COUNT(DISTINCT e.distinct_id) AS n\nFROM events e\nWHERE e.project = 'demo' AND e.ts_ms >= 1791282495830\n  AND e.distinct_id NOT IN (SELECT distinct_id FROM identities WHERE project = 'demo')\n  AND e.distinct_id NOT IN (SELECT person_id FROM persons WHERE project = 'demo')"
+    "SELECT COUNT(DISTINCT e.distinct_id) AS n\nFROM events e\nWHERE e.project = 'demo' AND e.ts_ms >= 1795015782993\n  AND e.distinct_id NOT IN (SELECT distinct_id FROM identities WHERE project = 'demo')\n  AND e.distinct_id NOT IN (SELECT person_id FROM persons WHERE project = 'demo')"
   ],
-  "dashboard": "http://127.0.0.1:58904/app#/users?project=demo"
+  "dashboard": "http://127.0.0.1:53542/app#/users?project=demo"
 }

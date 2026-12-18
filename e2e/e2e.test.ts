@@ -12,7 +12,7 @@ import { after, before, describe, it } from 'node:test';
 import { type Browser, type BrowserContext, chromium } from 'playwright';
 import { type DevServer, startDevServer } from '../packages/worker/test/server.ts';
 
-// Headless Chromium says "HeadlessChrome", which Dataflare filters as a bot; look like a real browser.
+// Headless Chromium says "HeadlessChrome", which Anately filters as a bot; look like a real browser.
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const SHOTS = new URL('../test-results/', import.meta.url).pathname;
@@ -26,7 +26,7 @@ async function api<T = Record<string, unknown>>(
   path: string,
   body?: unknown,
 ): Promise<T> {
-  const res = await fetch(`${server.glassUrl}${path}`, {
+  const res = await fetch(`${server.anatelyUrl}${path}`, {
     method,
     headers: { Authorization: 'Bearer dev-admin-key', 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -52,7 +52,7 @@ async function eventually<T>(
   throw new Error(`Timed out waiting for ${label}: ${JSON.stringify(last).slice(0, 500)}`);
 }
 
-describe('Dataflare end to end', { timeout: 120_000 }, () => {
+describe('Anately end to end', { timeout: 120_000 }, () => {
   before(async () => {
     mkdirSync(SHOTS, { recursive: true });
     server = await startDevServer({ port: 0, demoPort: 0, memory: true });
@@ -82,7 +82,7 @@ describe('Dataflare end to end', { timeout: 120_000 }, () => {
 
     await page.goto(`${server.demoUrl}/?utm_source=e2e&utm_campaign=launch`);
     await page.waitForFunction(
-      () => (window as unknown as { glass?: { flags(): object } }).glass?.flags !== undefined,
+      () => (window as unknown as { anately?: { flags(): object } }).anately?.flags !== undefined,
     );
     await page.waitForTimeout(500); // flags load, exposure is logged
     await page.click('#cta a');
@@ -234,7 +234,7 @@ describe('Dataflare end to end', { timeout: 120_000 }, () => {
 
   it('shows it in the dashboard', async () => {
     const page = await context.newPage();
-    await page.goto(`${server.glassUrl}/app`);
+    await page.goto(`${server.anatelyUrl}/app`);
     await page.fill('input[type=password]', 'dev-admin-key');
     await page.click('text=Open dashboard');
     await page.waitForSelector('.kpis');
@@ -248,12 +248,12 @@ describe('Dataflare end to end', { timeout: 120_000 }, () => {
     await page.keyboard.press('s');
 
     await page.goto(
-      `${server.glassUrl}/app#/insights/funnel?project=demo&from=-1h&spec=${encodeURIComponent(JSON.stringify({ steps: [{ event: '$pageview' }, { event: 'plan_selected' }, { event: 'signup_completed' }], window: '1d' }))}`,
+      `${server.anatelyUrl}/app#/insights/funnel?project=demo&from=-1h&spec=${encodeURIComponent(JSON.stringify({ steps: [{ event: '$pageview' }, { event: 'plan_selected' }, { event: 'signup_completed' }], window: '1d' }))}`,
     );
     await page.waitForSelector('.funnel');
     await page.screenshot({ path: `${SHOTS}dashboard-funnel.png`, fullPage: true });
 
-    await page.goto(`${server.glassUrl}/app#/replays?project=demo`);
+    await page.goto(`${server.anatelyUrl}/app#/replays?project=demo`);
     await page.click('table a.replay-link >> nth=0');
     await page.waitForSelector('.activity-item');
     await page.waitForSelector('.scrub-markers .marker.error');
@@ -262,9 +262,9 @@ describe('Dataflare end to end', { timeout: 120_000 }, () => {
     await page.waitForTimeout(1500);
     await page.screenshot({ path: `${SHOTS}dashboard-replay.png`, fullPage: true });
 
-    await page.goto(`${server.glassUrl}/app#/flags?project=demo`);
+    await page.goto(`${server.anatelyUrl}/app#/flags?project=demo`);
     await page.waitForSelector('text=new-cta');
-    await page.goto(`${server.glassUrl}/app#/events?project=demo`);
+    await page.goto(`${server.anatelyUrl}/app#/events?project=demo`);
     await page.waitForSelector('text=signup_completed');
     await page.screenshot({ path: `${SHOTS}dashboard-events.png`, fullPage: true });
     await page.close();
@@ -273,10 +273,10 @@ describe('Dataflare end to end', { timeout: 120_000 }, () => {
   it('signs in from a #key= link and wipes the key from the URL', async () => {
     const fresh = await browser.newContext({ userAgent: UA });
     const page = await fresh.newPage();
-    await page.goto(`${server.glassUrl}/app#key=dev-admin-key`);
+    await page.goto(`${server.anatelyUrl}/app#key=dev-admin-key`);
     await page.waitForSelector('.kpis');
     assert.doesNotMatch(page.url(), /dev-admin-key/);
-    assert.equal(await page.evaluate(() => localStorage.getItem('glass:key')), 'dev-admin-key');
+    assert.equal(await page.evaluate(() => localStorage.getItem('anately:key')), 'dev-admin-key');
     await fresh.close();
   });
 
@@ -309,7 +309,7 @@ describe('Dataflare end to end', { timeout: 120_000 }, () => {
   it('records cookieless visits without storing anything', async () => {
     const visitor = await browser.newContext({ userAgent: UA });
     const page = await visitor.newPage();
-    // The pricing page, with Dataflare loaded the way a site without consent loads it.
+    // The pricing page, with Anately loaded the way a site without consent loads it.
     await page.addInitScript(() => {
       new MutationObserver((_, observer) => {
         const tag = document.querySelector<HTMLScriptElement>('script[src$="/s.js"]');
@@ -322,7 +322,7 @@ describe('Dataflare end to end', { timeout: 120_000 }, () => {
     await page.goto(`${server.demoUrl}/pricing`);
     await page.waitForTimeout(500);
     const stored = await page.evaluate(() =>
-      Object.keys(localStorage).filter((k) => k.startsWith('glass')),
+      Object.keys(localStorage).filter((k) => k.startsWith('anately')),
     );
     assert.deepEqual(stored, [], 'nothing is stored on the device');
     await page.goto('about:blank');

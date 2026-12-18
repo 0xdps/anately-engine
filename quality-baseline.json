@@ -78,7 +78,7 @@
       "packages/dashboard/src/pages/web.ts:kpis": 41,
       "packages/dashboard/src/pages/web.ts:segmentPage": 23,
       "packages/dashboard/src/pages/web.ts:vitalsPanel": 19,
-      "packages/web/src/client.ts:Dataflare.init": 17,
+      "packages/web/src/client.ts:Anately.init": 17,
       "packages/web/src/replay.ts:startReplay.count": 16,
       "packages/web/src/vitals.ts:observeVitals": 25,
       "packages/worker/src/app.ts:createApp.fetch": 19,
@@ -88,10 +88,10 @@
       "packages/worker/src/replays.ts:deleteReplays": 17,
       "packages/worker/src/replays.ts:handleReplayChunk": 19,
       "packages/worker/src/replays.ts:listReplays": 20,
-      "packages/worker/src/service.ts:GlassService.describeEvent": 26,
-      "packages/worker/src/service.ts:GlassService.listPersonProperties": 18,
-      "packages/worker/src/service.ts:GlassService.propertyValues": 20,
-      "packages/worker/src/service.ts:GlassService.usage": 16,
+      "packages/worker/src/service.ts:AnatelyService.describeEvent": 26,
+      "packages/worker/src/service.ts:AnatelyService.listPersonProperties": 18,
+      "packages/worker/src/service.ts:AnatelyService.propertyValues": 20,
+      "packages/worker/src/service.ts:AnatelyService.usage": 16,
       "packages/worker/src/stores/lake.ts:normaliseRows": 19
     }
   }

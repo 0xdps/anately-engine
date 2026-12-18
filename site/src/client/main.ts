@@ -6,7 +6,7 @@
 
 declare global {
   interface Window {
-    glass?: { capture(event: string, props?: Record<string, unknown>): void };
+    anately?: { capture(event: string, props?: Record<string, unknown>): void };
     fbq?: (command: string, event: string, props?: Record<string, unknown>) => void;
   }
 }
@@ -15,7 +15,7 @@ declare global {
 const META_EVENTS = new Set(['install_command_copied', 'agent_prompt_copied', 'demo_opened']);
 
 const track = (event: string, props?: Record<string, unknown>) => {
-  window.glass?.capture(event, props);
+  window.anately?.capture(event, props);
   if (META_EVENTS.has(event)) window.fbq?.('trackCustom', event, { page: location.pathname });
 };
 
@@ -96,11 +96,11 @@ if (tablist) {
   });
 }
 
-// The hero's SQL switch: the chart turns to glass and shows its query.
+// The hero's SQL switch: the chart turns to anately and shows its query.
 const seethrough = document.querySelector<HTMLElement>('[data-seethrough]');
 if (seethrough) {
   const hotspot = seethrough.querySelector<HTMLButtonElement>('.sql-hotspot')!;
-  const pane = seethrough.querySelector<HTMLElement>('.sql-glass')!;
+  const pane = seethrough.querySelector<HTMLElement>('.sql-pane')!;
   const close = seethrough.querySelector<HTMLButtonElement>('.sql-close')!;
   let touched = false;
   const set = (on: boolean) => {

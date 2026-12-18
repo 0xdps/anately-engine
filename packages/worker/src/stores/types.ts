@@ -2,7 +2,7 @@
  * Event stores.
  *
  * An EventStore is where events are written and how SQL against them is run.
- * Dataflare ships two:
+ * Anately ships two:
  *
  * - `D1Store` (default): events in the same D1 database as everything else.
  *   Free-plan friendly, real-time, simple. Good to a few million events a month.
@@ -15,9 +15,9 @@
  * implement this interface and a `Dialect`; see docs/extending.md.
  */
 
-import type { StoredEvent } from '@dataflare/core/events';
-import type { Row } from '@dataflare/core/insights/types';
-import type { Dialect } from '@dataflare/core/sql/dialect';
+import type { StoredEvent } from '@anately/core/events';
+import type { Row } from '@anately/core/insights/types';
+import type { Dialect } from '@anately/core/sql/dialect';
 
 export interface IdentityLink {
   project: string;
@@ -42,7 +42,7 @@ export interface EventStore {
   query(sql: string): Promise<Row[]>;
   /**
    * Delete every event of these persons/devices: 'deleted' when they are gone now, 'queued' when
-   * a later job removes them (the lake: see `dataflare lake maintain`).
+   * a later job removes them (the lake: see `anately lake maintain`).
    */
   deletePersonEvents(project: string, ids: string[]): Promise<'deleted' | 'queued'>;
 }

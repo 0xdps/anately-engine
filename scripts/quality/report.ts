@@ -7,7 +7,7 @@
 import { type Counts, type MeasuredFunction, type Metrics, pct, toRanges } from './measure.ts';
 import { type Baseline, type CheckResult, key, loosenings, type PatchCoverage } from './ratchet.ts';
 
-export const MARKER = '<!-- dataflare-quality-report -->';
+export const MARKER = '<!-- anately-quality-report -->';
 
 export interface ReportInput {
   head: Metrics;

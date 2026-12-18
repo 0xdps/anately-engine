@@ -81,7 +81,7 @@ function peopleKpis(stats: PeopleStats): HTMLElement {
       { class: 'kpi' },
       h('dt', {}, 'Identified people'),
       h('dd', {}, count(stats.identified)),
-      h('div', { class: 'kpi-note muted small' }, 'Called glass.identify()'),
+      h('div', { class: 'kpi-note muted small' }, 'Called anately.identify()'),
     ),
     h(
       'div',
@@ -460,7 +460,7 @@ function list(route: Route): Node[] {
   return [
     pageHeader(
       'People',
-      'Identified users from glass.identify(), and how much traffic is still anonymous.',
+      'Identified users from anately.identify(), and how much traffic is still anonymous.',
       switcher,
     ),
     later(
@@ -476,7 +476,7 @@ function list(route: Route): Node[] {
             ? empty(
                 q
                   ? `No identified people match "${q}".`
-                  : 'Call glass.identify(userId) after login. Anonymous devices still count in the overview above.',
+                  : 'Call anately.identify(userId) after login. Anonymous devices still count in the overview above.',
                 undefined,
                 { icon: 'users', title: q ? 'No matches' : 'No identified people yet' },
               )

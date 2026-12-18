@@ -2,7 +2,7 @@
  * Experiments: list, create, and the results readout.
  */
 
-import type { ExperimentResult } from '@dataflare/core/insights/experiment';
+import type { ExperimentResult } from '@anately/core/insights/experiment';
 import { api } from '../api.ts';
 import { kpiStat } from '../components/charts.ts';
 import { icon } from '../components/icons.ts';
@@ -171,7 +171,7 @@ function results(r: ExperimentResult): HTMLElement {
               'span',
               {
                 class: 'series-tag',
-                style: `--tag:var(--${['smoke', 'glass-cobalt', 'glass-amber', 'glass-ruby'][i % 4]})`,
+                style: `--tag:var(--${['smoke', 'cobalt', 'amber', 'ruby'][i % 4]})`,
               },
               String.fromCharCode(65 + i),
             ),
@@ -324,7 +324,7 @@ function detail(key: string): Node[] {
           e.key,
           e.hypothesis || `Goal: ${e.goal.event}`,
           copyButton(
-            `if (glass.flag('${e.flag}') === 'test') {\n  // show the new variant\n}`,
+            `if (anately.flag('${e.flag}') === 'test') {\n  // show the new variant\n}`,
             'Copy code',
           ),
         ),
@@ -353,7 +353,7 @@ export function experimentsPage(route: Route): Node[] {
     return [
       pageHeader(
         'New experiment',
-        'Dataflare creates a 50/50 control/test flag with the same key and measures your goal event.',
+        'Anately creates a 50/50 control/test flag with the same key and measures your goal event.',
       ),
       panel('Experiment', createForm(), { icon: 'flask' }),
     ];

@@ -68,5 +68,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          COMMENT_MARKER: "<!-- dataflare-mutation-report -->"
+          COMMENT_MARKER: "<!-- anately-mutation-report -->"
         run: .github/scripts/post-quality-comment.sh "$GITHUB_REPOSITORY" "$PR_NUMBER" coverage/mutation/report.md

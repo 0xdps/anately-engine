@@ -3,16 +3,16 @@
  * localStorage (the API key and preferences).
  */
 
-const base = document.querySelector<HTMLMetaElement>('meta[name="glass-base"]')?.content ?? '';
+const base = document.querySelector<HTMLMetaElement>('meta[name="anately-base"]')?.content ?? '';
 
 /**
  * Demo mode: the public site serves the dashboard with recorded API responses
- * (`<meta name="glass-demo" content="/demo/data">`), so nothing needs a key or a Worker.
+ * (`<meta name="anately-demo" content="/demo/data">`), so nothing needs a key or a Worker.
  */
-const demo = document.querySelector<HTMLMetaElement>('meta[name="glass-demo"]')?.content ?? '';
+const demo = document.querySelector<HTMLMetaElement>('meta[name="anately-demo"]')?.content ?? '';
 
 export const config = {
-  /** Path prefix of the Worker, '' or '/_glass'. */
+  /** Path prefix of the Worker, '' or '/_anately'. */
   base,
   /** URL of the recorded responses, when this is the public demo. */
   demo,
@@ -20,7 +20,7 @@ export const config = {
 
 function stored(key: string): string | null {
   try {
-    return localStorage.getItem(`glass:${key}`);
+    return localStorage.getItem(`anately:${key}`);
   } catch {
     return null;
   }
@@ -28,8 +28,8 @@ function stored(key: string): string | null {
 
 function store(key: string, value: string | null): void {
   try {
-    if (value === null) localStorage.removeItem(`glass:${key}`);
-    else localStorage.setItem(`glass:${key}`, value);
+    if (value === null) localStorage.removeItem(`anately:${key}`);
+    else localStorage.setItem(`anately:${key}`, value);
   } catch {
     // ignore
   }

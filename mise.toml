@@ -1,0 +1,5 @@
+[tools]
+# Keep in step with node-version in .github/workflows and "engines" in package.json.
+node = "22"
+# pnpm then switches itself to the exact version in package.json's "packageManager".
+pnpm = "10"

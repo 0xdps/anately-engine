@@ -1,15 +1,15 @@
 /**
- * The Dataflare browser client.
+ * The Anately browser client.
  */
 
-import { uuidv7 } from '@dataflare/core/ids';
-import { GLASS_VERSION } from '@dataflare/core/version';
+import { uuidv7 } from '@anately/core/ids';
+import { ANATELY_VERSION } from '@anately/core/version';
 import { trackClicks, trackErrors, trackPageviews } from './autocapture.ts';
 import { Store } from './storage.ts';
 import { Transport } from './transport.ts';
 import type {
+  AnatelyOptions,
   AutocaptureOptions,
-  GlassOptions,
   ReplayController,
   ReplayModule,
   ReplayOptions,
@@ -22,13 +22,13 @@ type FlagListener = (flags: Readonly<Record<string, string>>) => void;
 declare global {
   interface Window {
     /** Set by replay.js when it loads. */
-    __glassReplay?: ReplayModule;
+    __anatelyReplay?: ReplayModule;
   }
 }
 
-export class Dataflare {
-  readonly version = GLASS_VERSION;
-  private options: GlassOptions | null = null;
+export class Anately {
+  readonly version = ANATELY_VERSION;
+  private options: AnatelyOptions | null = null;
   private host = '';
   private store: Store | null = null;
   private transport: Transport | null = null;
@@ -44,11 +44,11 @@ export class Dataflare {
   private teardown: (() => void)[] = [];
   private pageStart = Date.now();
 
-  /** Start Dataflare. Safe to call once; later calls are ignored. */
-  init(options: GlassOptions): this {
+  /** Start Anately. Safe to call once; later calls are ignored. */
+  init(options: AnatelyOptions): this {
     if (this.options) return this;
     if (!options?.host || !options?.project) {
-      console.warn('[glass] init() needs { host, project }');
+      console.warn('[anately] init() needs { host, project }');
       return this;
     }
     if (typeof window === 'undefined') return this; // SSR: no-op.
@@ -58,7 +58,7 @@ export class Dataflare {
     this.transport = new Transport(
       `${this.host}/e`,
       options.project,
-      `web/${GLASS_VERSION}`,
+      `web/${ANATELY_VERSION}`,
       options.flushIntervalMs ?? 5000,
     );
 
@@ -119,7 +119,7 @@ export class Dataflare {
     return this;
   }
 
-  /** Record an event. Names starting with `$` are reserved for Dataflare. */
+  /** Record an event. Names starting with `$` are reserved for Anately. */
   capture(event: string, props: Record<string, unknown> = {}): void {
     const store = this.store;
     if (!store || !this.transport) return;
@@ -140,7 +140,7 @@ export class Dataflare {
     if (Object.keys(this.flagValues).length > 0) wire.flags = { ...this.flagValues };
     const final = this.options?.beforeSend ? this.options.beforeSend(wire) : wire;
     if (!final) return;
-    if (this.options?.debug) console.debug('[glass]', final.event, final);
+    if (this.options?.debug) console.debug('[anately]', final.event, final);
     this.transport.push(final);
   }
 
@@ -330,8 +330,9 @@ export class Dataflare {
       userId: this.store.userId(),
       mode,
       maskAllText: opts.maskAllText ?? false,
-      maskTextSelector: opts.maskTextSelector ?? '[data-glass-mask]',
-      blockSelector: opts.blockSelector ?? '[data-glass-block]',
+      // The data-glass-* names predate the rename; dropping them would unmask text silently.
+      maskTextSelector: opts.maskTextSelector ?? '[data-anately-mask], [data-glass-mask]',
+      blockSelector: opts.blockSelector ?? '[data-anately-block], [data-glass-block]',
       console:
         opts.console === true
           ? ['log', 'info', 'warn', 'error', 'debug']
@@ -346,17 +347,17 @@ export class Dataflare {
 let replayModule: Promise<ReplayModule | null> | null = null;
 
 /**
- * Load replay.js from the Dataflare Worker with a script tag. A script tag (rather
+ * Load replay.js from the Anately Worker with a script tag. A script tag (rather
  * than `import()`) works the same under every bundler and keeps rrweb out of
  * your app bundle; the recorder always matches your Worker's version.
  */
 function loadReplayModule(host: string): Promise<ReplayModule | null> {
-  if (window.__glassReplay) return Promise.resolve(window.__glassReplay);
+  if (window.__anatelyReplay) return Promise.resolve(window.__anatelyReplay);
   replayModule ??= new Promise((resolve) => {
     const script = document.createElement('script');
     script.src = `${host}/replay.js`;
     script.async = true;
-    script.onload = () => resolve(window.__glassReplay ?? null);
+    script.onload = () => resolve(window.__anatelyReplay ?? null);
     script.onerror = () => {
       replayModule = null;
       resolve(null);

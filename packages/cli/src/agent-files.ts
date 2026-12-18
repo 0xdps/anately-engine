@@ -1,18 +1,18 @@
 /**
- * Files written for coding agents by `dataflare init`, so the next agent session
- * already knows how to track events and query Dataflare:
+ * Files written for coding agents by `anately init`, so the next agent session
+ * already knows how to track events and query Anately:
  *
  * - AGENTS.md (and CLAUDE.md if present): a marked section, replaced on re-run
- * - .claude/skills/glass/SKILL.md: recipes, loaded when relevant
+ * - .claude/skills/anately/SKILL.md: recipes, loaded when relevant
  * - .mcp.json (and .cursor/mcp.json if .cursor/ exists): the MCP server
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { EVENT_DOCUMENTATION_GUIDE, EVENT_NAMING_GUIDE } from '@dataflare/core/instrument';
+import { EVENT_DOCUMENTATION_GUIDE, EVENT_NAMING_GUIDE } from '@anately/core/instrument';
 
-const START = '<!-- glass:start -->';
-const END = '<!-- glass:end -->';
+const START = '<!-- anately:start -->';
+const END = '<!-- anately:end -->';
 
 export interface AgentFileOptions {
   root: string;
@@ -24,31 +24,31 @@ export interface AgentFileOptions {
 
 export function agentsSection(o: AgentFileOptions): string {
   return `${START}
-## Analytics (Dataflare)
+## Analytics (Anately)
 
-This project uses Dataflare for analytics, session replay, feature flags and A/B tests. It runs in our own Cloudflare account; deployment config is in \`.glass/\`.
+This project uses Anately for analytics, session replay, feature flags and A/B tests. It runs in our own Cloudflare account; deployment config is in \`.anately/\`.
 
-- Dashboard: ${o.host}/app (print the key with \`npx dataflare-cli key\`)
-- MCP server \`glass\` is configured in \`.mcp.json\`. Start with the \`overview\` tool, then \`list_events\` for exact event names.
-- Terminal: \`npx dataflare-cli query web --from -7d\`, \`npx dataflare-cli sql "SELECT …"\`, \`npx dataflare-cli --help\`
+- Dashboard: ${o.host}/app (print the key with \`npx anately-cli key\`)
+- MCP server \`anately\` is configured in \`.mcp.json\`. Start with the \`overview\` tool, then \`list_events\` for exact event names.
+- Terminal: \`npx anately-cli query web --from -7d\`, \`npx anately-cli sql "SELECT …"\`, \`npx anately-cli --help\`
 
 Tracking (project \`${o.project}\`):
 - Install (${o.snippet.file}): \`${o.snippet.code.split('\n').pop()}\`
-- Custom events: \`glass.capture('signup_completed', { plan: 'pro' })\`. After login: \`glass.identify(user.id, { plan })\`.
-- Consent: if the site has a cookie banner, load Dataflare with \`data-persistence="cookieless"\` and call \`glass.consent(true)\` when the visitor accepts (\`false\` on reject). Cookieless stores nothing on the device; session replay starts after consent unless you add \`data-replay-cookieless="true"\` (records without storing anything; call \`glass.consent(false)\` on load for visitors who rejected). Mention Dataflare on the privacy page.
-- If the code already has an analytics helper (a \`track()\` that calls gtag, fbq or PostHog), add \`glass.capture\` inside it rather than at every call site.
+- Custom events: \`anately.capture('signup_completed', { plan: 'pro' })\`. After login: \`anately.identify(user.id, { plan })\`.
+- Consent: if the site has a cookie banner, load Anately with \`data-persistence="cookieless"\` and call \`anately.consent(true)\` when the visitor accepts (\`false\` on reject). Cookieless stores nothing on the device; session replay starts after consent unless you add \`data-replay-cookieless="true"\` (records without storing anything; call \`anately.consent(false)\` on load for visitors who rejected). Mention Anately on the privacy page.
+- If the code already has an analytics helper (a \`track()\` that calls gtag, fbq or PostHog), add \`anately.capture\` inside it rather than at every call site.
 - Events that mean success (signup, purchase, pledge): \`mark_event\` with role "conversion" so Reports show conversion rates per source.
 - ${EVENT_NAMING_GUIDE}
-- After adding an event and deploying, confirm it arrives: \`npx dataflare-cli events <name>\` (or MCP \`describe_event\`).
+- After adding an event and deploying, confirm it arrives: \`npx anately-cli events <name>\` (or MCP \`describe_event\`).
 - ${EVENT_DOCUMENTATION_GUIDE}
 - Prefer MCP \`define_event\` so you can set both the event description and each property's meaning in one call.
-- Feature flags: \`glass.flag('key')\` returns "on", a variant key, or null. Create with \`npx dataflare-cli flags set <key> --rollout 10\`.
+- Feature flags: \`anately.flag('key')\` returns "on", a variant key, or null. Create with \`npx anately-cli flags set <key> --rollout 10\`.
 
-Upgrades (the Worker version is pinned in \`.glass/config.json\`):
-- \`.github/workflows/glass.yml\` deploys whatever \`.glass/\` holds when it changes on the default branch. If that file is missing, run \`npx dataflare-cli ci\` and add the \`CLOUDFLARE_API_TOKEN\` repository secret.
-- To upgrade: \`npx dataflare-cli@latest upgrade\` stages the new Worker and migrations into \`.glass/\` without deploying. Commit and push (or open a PR); CI deploys. Ask before pushing if pushes also deploy the site.
-- Do not deploy Dataflare from a laptop (\`dataflare upgrade --local\`, wrangler) once the workflow exists, and never commit \`.glass/credentials.json\`.
-- \`dataflare upgrade\` refuses to replace a newer Worker with an older CLI. If it does, use \`@latest\`; do not pass \`--allow-downgrade\`.
+Upgrades (the Worker version is pinned in \`.anately/config.json\`):
+- \`.github/workflows/anately.yml\` deploys whatever \`.anately/\` holds when it changes on the default branch. If that file is missing, run \`npx anately-cli ci\` and add the \`CLOUDFLARE_API_TOKEN\` repository secret.
+- To upgrade: \`npx anately-cli@latest upgrade\` stages the new Worker and migrations into \`.anately/\` without deploying. Commit and push (or open a PR); CI deploys. Ask before pushing if pushes also deploy the site.
+- Do not deploy Anately from a laptop (\`anately upgrade --local\`, wrangler) once the workflow exists, and never commit \`.anately/credentials.json\`.
+- \`anately upgrade\` refuses to replace a newer Worker with an older CLI. If it does, use \`@latest\`; do not pass \`--allow-downgrade\`.
 ${END}`;
 }
 
@@ -59,7 +59,7 @@ export function importsAgentsMd(path: string): boolean {
   return /^@AGENTS\.md\s*$/m.test(text) && !text.includes(START);
 }
 
-/** Insert or replace the Dataflare section in a markdown file. */
+/** Insert or replace the Anately section in a markdown file. */
 export function upsertSection(path: string, section: string, createIfMissing: boolean): boolean {
   const exists = existsSync(path);
   if (!exists && !createIfMissing) return false;
@@ -74,17 +74,17 @@ export function upsertSection(path: string, section: string, createIfMissing: bo
 
 export function skillFile(o: AgentFileOptions): string {
   return `---
-name: glass
+name: anately
 description: Use when adding analytics events, answering questions about traffic, signups, conversion, retention or errors, debugging what a user did in a session, or creating feature flags and A/B tests in this project.
 ---
 
-# Dataflare analytics
+# Anately analytics
 
-Dataflare is deployed at ${o.host} (project \`${o.project}\`). Prefer the \`glass\` MCP tools; the CLI (\`npx dataflare-cli …\`) does the same things.
+Anately is deployed at ${o.host} (project \`${o.project}\`). Prefer the \`anately\` MCP tools; the CLI (\`npx anately-cli …\`) does the same things.
 
 ## Answer a question about usage
 
-1. \`overview\` for the period (visitors, top pages, errors, events that moved). If it (or MCP init) says an upgrade is available, tell the user; with their go-ahead, follow "Upgrade Dataflare" below.
+1. \`overview\` for the period (visitors, top pages, errors, events that moved). If it (or MCP init) says an upgrade is available, tell the user; with their go-ahead, follow "Upgrade Anately" below.
 2. \`list_events\` to get exact event names — never guess them.
 3. The right query: \`query_trends\` (counts over time), \`query_funnel\` (conversion through steps), \`query_retention\` (who comes back), \`sql\` when nothing else fits.
 4. Report numbers with the dashboard link and SQL from the result.
@@ -93,7 +93,7 @@ Dataflare is deployed at ${o.host} (project \`${o.project}\`). Prefer the \`glas
 
 1. \`instrument\` with the event name returns the exact code for this framework.
 2. ${EVENT_NAMING_GUIDE}
-3. After deploying, \`describe_event\` (or \`npx dataflare-cli events <name>\`) confirms events arrive with the expected properties.
+3. After deploying, \`describe_event\` (or \`npx anately-cli events <name>\`) confirms events arrive with the expected properties.
 4. Always \`define_event\` next. ${EVENT_DOCUMENTATION_GUIDE}
 5. If the event means a visitor succeeded (signup, purchase, pledge, lead), \`mark_event\` with role "conversion"; for engagement worth watching (share, search, download), role "important". Reports show conversion rates overall and per traffic source.
 
@@ -113,17 +113,17 @@ Dataflare is deployed at ${o.host} (project \`${o.project}\`). Prefer the \`glas
 
 For "what's frustrating users?", start with \`analyse_replays\` for the period.
 
-## Upgrade Dataflare
+## Upgrade Anately
 
-1. \`npx dataflare-cli@latest upgrade\`. With \`.github/workflows/glass.yml\` present this only stages \`.glass/\` (Worker, migrations, pinned version); nothing deploys.
-2. No workflow yet? \`npx dataflare-cli ci\` writes it; the repo needs secret \`CLOUDFLARE_API_TOKEN\` (\`gh secret set CLOUDFLARE_API_TOKEN\`).
-3. Commit \`.glass/\` and push to the default branch (or open a PR). The Dataflare workflow migrates D1 and deploys.
-4. \`npx dataflare-cli status\` confirms the new version is live.
+1. \`npx anately-cli@latest upgrade\`. With \`.github/workflows/anately.yml\` present this only stages \`.anately/\` (Worker, migrations, pinned version); nothing deploys.
+2. No workflow yet? \`npx anately-cli ci\` writes it; the repo needs secret \`CLOUDFLARE_API_TOKEN\` (\`gh secret set CLOUDFLARE_API_TOKEN\`).
+3. Commit \`.anately/\` and push to the default branch (or open a PR). The Anately workflow migrates D1 and deploys.
+4. \`npx anately-cli status\` confirms the new version is live.
 
 ## Run an experiment
 
 1. \`create_experiment\` with a goal event (creates a control/test flag).
-2. In code: \`if (glass.flag('<key>') === 'test') { … }\` — reading the flag records the exposure.
+2. In code: \`if (anately.flag('<key>') === 'test') { … }\` — reading the flag records the exposure.
 3. \`update_experiment\` with \`action: "start"\`; later \`experiment_results\`; ship the winner with \`action: "ship"\`.
 `;
 }
@@ -139,7 +139,7 @@ export function upsertMcpConfig(path: string): boolean {
   }
   config.mcpServers = {
     ...config.mcpServers,
-    glass: { command: 'npx', args: ['-y', 'dataflare-cli', 'mcp'] },
+    anately: { command: 'npx', args: ['-y', 'anately-cli', 'mcp'] },
   };
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, `${JSON.stringify(config, null, 2)}\n`);
@@ -157,10 +157,10 @@ export function writeAgentFiles(o: AgentFileOptions): string[] {
     upsertSection(join(o.root, 'CLAUDE.md'), section, false)
   )
     written.push('CLAUDE.md');
-  const skill = join(o.root, '.claude', 'skills', 'glass', 'SKILL.md');
+  const skill = join(o.root, '.claude', 'skills', 'anately', 'SKILL.md');
   mkdirSync(dirname(skill), { recursive: true });
   writeFileSync(skill, skillFile(o));
-  written.push('.claude/skills/glass/SKILL.md');
+  written.push('.claude/skills/anately/SKILL.md');
   if (upsertMcpConfig(join(o.root, '.mcp.json'))) written.push('.mcp.json');
   if (existsSync(join(o.root, '.cursor')) && upsertMcpConfig(join(o.root, '.cursor', 'mcp.json')))
     written.push('.cursor/mcp.json');

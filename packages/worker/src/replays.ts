@@ -23,8 +23,8 @@
  * search, sorting and cross-session analysis don't re-read every chunk.
  */
 
-import type { RrwebEvent } from '@dataflare/core/replay-summary';
-import { parseUserAgent } from '@dataflare/core/ua';
+import type { RrwebEvent } from '@anately/core/replay-summary';
+import { parseUserAgent } from '@anately/core/ua';
 import type { D1Database, Env, R2Bucket } from './env.ts';
 import { HttpError } from './http.ts';
 import { cookielessIds, requestInfo } from './ingest.ts';
@@ -44,7 +44,7 @@ function requireBucket(env: Env): R2Bucket {
     throw new HttpError(
       501,
       'Session replay is not enabled on this deployment',
-      'Enable R2 on your Cloudflare account, then run `dataflare upgrade`.',
+      'Enable R2 on your Cloudflare account, then run `anately upgrade`.',
     );
   }
   return env.REPLAYS;
@@ -471,7 +471,7 @@ export async function loadReplayPages(
         if (!Array.isArray(chunk)) throw new Error('chunk is not an array of rrweb events');
         chunks[i] = chunk as RrwebEvent[];
       } catch (err) {
-        console.warn('[glass] skipping unreadable replay chunk', key, err);
+        console.warn('[anately] skipping unreadable replay chunk', key, err);
       }
     }
   };
@@ -566,7 +566,7 @@ export async function deleteReplays(
 /**
  * Move objects from `REPLAYS_LEGACY` into `REPLAYS`, a few at a time. Before 0.8.1, an EU
  * deployment bound its replay bucket without the jurisdiction, so Wrangler created a bucket of
- * the same name in the default jurisdiction and the Worker wrote there. `dataflare upgrade`
+ * the same name in the default jurisdiction and the Worker wrote there. `anately upgrade`
  * binds the EU bucket and keeps the old one as `REPLAYS_LEGACY`; readers fall back to it and
  * the hourly job empties it with this. Each object costs three R2 calls (get, put, delete).
  */

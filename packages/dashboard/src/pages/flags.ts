@@ -2,7 +2,7 @@
  * Feature flags: list, create and edit.
  */
 
-import type { FlagDefinition } from '@dataflare/core/flags';
+import type { FlagDefinition } from '@anately/core/flags';
 import { api } from '../api.ts';
 import { icon } from '../components/icons.ts';
 import { toggle } from '../components/menu.ts';
@@ -139,8 +139,8 @@ export function flagsPage(route: Route): Node[] {
     return [
       pageHeader(
         target,
-        'Read it in code with glass.flag(key): "on", a variant key, or null.',
-        copyButton(`glass.flag('${target}')`, 'Copy code'),
+        'Read it in code with anately.flag(key): "on", a variant key, or null.',
+        copyButton(`anately.flag('${target}')`, 'Copy code'),
       ),
       later(async () => {
         const { flag } = await api.get<{ flag: FlagDefinition }>(

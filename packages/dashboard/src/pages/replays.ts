@@ -117,7 +117,7 @@ const clock = (ms: number) => {
     : `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 };
 
-const LIST_KEY = 'glass:replay-list';
+const LIST_KEY = 'anately:replay-list';
 
 /** Remember the list the user came from, for previous/next on the player. */
 function rememberList(sessions: string[], query: string): void {
@@ -409,7 +409,7 @@ function list(route: Route): Node[] {
 
   const agentPrompt = () => {
     const parts = [...has].map((x) => x.replace('_', ' '));
-    return `Using the Dataflare MCP tools, run analyse_replays${parts.length ? ` on sessions with ${parts.join(' and ')}` : ''}${state.url ? ` that visited ${state.url}` : ''} for ${scope().from}, then open the worst examples with summarise_replay and replay_snapshot. Tell me what is frustrating users and where in the code to fix it.`;
+    return `Using the Anately MCP tools, run analyse_replays${parts.length ? ` on sessions with ${parts.join(' and ')}` : ''}${state.url ? ` that visited ${state.url}` : ''} for ${scope().from}, then open the worst examples with summarise_replay and replay_snapshot. Tell me what is frustrating users and where in the code to fix it.`;
   };
 
   return [
@@ -444,7 +444,7 @@ function list(route: Route): Node[] {
         );
         if (!r.enabled)
           return empty(
-            'Enable R2 in your Cloudflare account, then run dataflare upgrade.',
+            'Enable R2 in your Cloudflare account, then run anately upgrade.',
             undefined,
             {
               icon: 'replay',
@@ -464,7 +464,7 @@ function list(route: Route): Node[] {
                 { icon: 'search', title: 'No matches' },
               )
             : empty(
-                'Set data-replay-sample-rate="0.1" on the script tag to record 10% of sessions. Inputs are masked. Loading Dataflare cookieless? Replay waits for consent unless you also add data-replay-cookieless="true".',
+                'Set data-replay-sample-rate="0.1" on the script tag to record 10% of sessions. Inputs are masked. Loading Anately cookieless? Replay waits for consent unless you also add data-replay-cookieless="true".',
                 h(
                   'a',
                   { class: 'button', href: href('settings') },
@@ -659,7 +659,7 @@ function patterns(): Node[] {
         });
         if (!a.enabled)
           return empty(
-            'Enable R2 in your Cloudflare account, then run dataflare upgrade.',
+            'Enable R2 in your Cloudflare account, then run anately upgrade.',
             undefined,
             {
               icon: 'replay',
@@ -876,7 +876,7 @@ function detail(session: string, route: Route): Node[] {
   const linkAtNow = () =>
     `${location.origin}${location.pathname}${href(`replays/${session}`, { t: String(Math.round(transcriptTime())) })}`;
   const agentPrompt = () =>
-    `Using the Dataflare MCP tools, read session ${session} with summarise_replay, then use replay_snapshot at ${clock(transcriptTime())} to see what was on screen. Tell me what went wrong and where in the code to fix it.`;
+    `Using the Anately MCP tools, read session ${session} with summarise_replay, then use replay_snapshot at ${clock(transcriptTime())} to see what was on screen. Tell me what went wrong and where in the code to fix it.`;
 
   const loadSummary = async () => {
     summary = await api.get<SummaryResponse>(
@@ -920,7 +920,7 @@ function detail(session: string, route: Route): Node[] {
         const url =
           e.type === 4
             ? e.data?.href
-            : e.type === 5 && e.data?.tag === 'glass:url'
+            : e.type === 5 && e.data?.tag === 'anately:url'
               ? e.data.payload?.href
               : undefined;
         if (url) urlMarks.push({ ts: e.timestamp, href: url });
@@ -1146,7 +1146,7 @@ function detail(session: string, route: Route): Node[] {
         if (current && follow && playing) current.scrollIntoView({ block: 'nearest' });
         lastCurrent = index;
       }
-      // The recording's own URL marks (page loads and client-side navigation), else Dataflare pageviews.
+      // The recording's own URL marks (page loads and client-side navigation), else Anately pageviews.
       const mark =
         urlMarks.filter((m) => m.ts <= now + 50).at(-1)?.href ??
         summary?.timeline.filter((i) => i.kind === 'page' && i.ts <= now + 50).at(-1)?.url ??

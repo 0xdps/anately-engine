@@ -1,7 +1,7 @@
 /**
  * Size budgets for what we ship, checked after `pnpm build` (CI runs it on every PR).
  *
- * The SDK budgets are the tight ones: every visitor of every site that installs Dataflare
+ * The SDK budgets are the tight ones: every visitor of every site that installs Anately
  * downloads them (AGENTS.md rule 5). If a change needs more, raise the budget in the same PR
  * and say why; reviewers see the number move.
  */
@@ -15,12 +15,12 @@ const root = join(import.meta.dirname, '..');
 /** Gzipped size limits in KB. */
 const BUDGETS: Record<string, number> = {
   'packages/web/dist/index.js': 7.5, // npm SDK
-  'packages/web/dist/glass.js': 5.5, // script-tag SDK
+  'packages/web/dist/anately.js': 5.5, // script-tag SDK
   'packages/web/dist/replay.js': 65, // replay recorder, loaded on demand
   'packages/dashboard/dist/app.js': 150,
   'packages/dashboard/dist/app.css': 17,
   'packages/worker/dist/worker.js': 450,
-  'packages/cli/dist/glass.js': 32,
+  'packages/cli/dist/anately.js': 32,
 };
 
 const rows: string[] = [];

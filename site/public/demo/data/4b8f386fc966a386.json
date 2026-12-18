@@ -1,8 +1,8 @@
 {
   "project": "demo",
   "event": "subscription_started",
-  "sampled": 79,
-  "lastSeen": "2026-11-05T07:14:00.440Z",
+  "sampled": 66,
+  "lastSeen": "2026-12-18T12:10:04.182Z",
   "description": "Fired when the first payment succeeds and the plan becomes active.",
   "owner": "Growth",
   "properties": [
@@ -38,15 +38,15 @@
       "coverage": 1,
       "examples": [
         "90",
+        "290",
         "9",
-        "29",
-        "290"
+        "29"
       ],
       "description": "First charge in USD."
     }
   ],
-  "summary": "\"subscription_started\": 3 properties across the latest 79 events.",
+  "summary": "\"subscription_started\": 3 properties across the latest 66 events.",
   "sql": [
-    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = 'subscription_started' AND ts_ms >= 1791282555845\nORDER BY ts_ms DESC LIMIT 500"
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = 'subscription_started' AND ts_ms >= 1795015840922\nORDER BY ts_ms DESC LIMIT 500"
   ]
 }

@@ -1,5 +1,5 @@
 /**
- * One event as sent to the Worker. Mirrors `WireEvent` in @dataflare/core (kept as
+ * One event as sent to the Worker. Mirrors `WireEvent` in @anately/core (kept as
  * a copy so the published type declarations are self-contained; a test fails
  * if the two drift apart).
  */
@@ -22,7 +22,7 @@ export type Persistence = 'localStorage' | 'cookieless';
 export interface AutocaptureOptions {
   /** `$pageview` on load and on client-side navigation. Default true. */
   pageviews?: boolean;
-  /** `$click` on links, buttons and elements with `data-glass-event`. Default true. */
+  /** `$click` on links, buttons and elements with `data-anately-event`. Default true. */
   clicks?: boolean;
   /** `$exception` for uncaught errors and unhandled promise rejections. Default true. */
   errors?: boolean;
@@ -40,9 +40,9 @@ export interface ReplayOptions {
   onErrorSampleRate?: number;
   /** Mask all text, not just inputs. Default false (inputs are always masked). */
   maskAllText?: boolean;
-  /** CSS selector of elements whose text is masked. Default `[data-glass-mask]`. */
+  /** CSS selector of elements whose text is masked. Default `[data-anately-mask]`. */
   maskTextSelector?: string;
-  /** CSS selector of elements to leave out of recordings entirely. Default `[data-glass-block]`. */
+  /** CSS selector of elements to leave out of recordings entirely. Default `[data-anately-block]`. */
   blockSelector?: string;
   /**
    * Console messages to record: `true` for every level, `false` for none, or a
@@ -66,8 +66,8 @@ export interface ReplayOptions {
 
 export type ConsoleLevel = 'log' | 'info' | 'warn' | 'error' | 'debug';
 
-export interface GlassOptions {
-  /** Base URL of your Dataflare Worker, e.g. "https://glass.acme.workers.dev" or "/_glass". */
+export interface AnatelyOptions {
+  /** Base URL of your Anately Worker, e.g. "https://anately.acme.workers.dev" or "/_anately". */
   host: string;
   /** Project id, e.g. "acme-web". */
   project: string;

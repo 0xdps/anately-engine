@@ -147,7 +147,7 @@ function sidebar(route: Route): HTMLElement {
         'a',
         { class: 'brand', href: href('reports') },
         h('span', { class: 'mark', 'aria-hidden': 'true' }),
-        h('span', { class: 'brand-name' }, 'Dataflare'),
+        h('span', { class: 'brand-name' }, 'Anately'),
       ),
       h(
         'button',
@@ -212,7 +212,7 @@ function sidebar(route: Route): HTMLElement {
         icon(theme.icon, 16),
         h('span', { class: 'nav-label' }, theme.label),
       ),
-      version ? h('div', { class: 'sidebar-version nav-label' }, `Dataflare ${version}`) : null,
+      version ? h('div', { class: 'sidebar-version nav-label' }, `Anately ${version}`) : null,
     ),
   );
 }
@@ -267,8 +267,8 @@ function upgradeNotice(): HTMLElement | null {
       h(
         'p',
         {},
-        'A read-only demo with sample data from a made-up writing app. Your own Dataflare runs in your Cloudflare account: ',
-        h('code', {}, 'npx dataflare-cli init'),
+        'A read-only demo with sample data from a made-up writing app. Your own Anately runs in your Cloudflare account: ',
+        h('code', {}, 'npx anately-cli init'),
       ),
       h(
         'a',
@@ -279,7 +279,7 @@ function upgradeNotice(): HTMLElement | null {
   if (!upgradeBanner) return null;
   const dismissedKey = `upgrade-dismissed:${upgradeBanner.latest}`;
   try {
-    if (localStorage.getItem(`glass:${dismissedKey}`) === '1') return null;
+    if (localStorage.getItem(`anately:${dismissedKey}`) === '1') return null;
   } catch {
     // ignore
   }
@@ -291,7 +291,7 @@ function upgradeNotice(): HTMLElement | null {
     h(
       'p',
       {},
-      `Dataflare ${info.latest} is available (this deployment is ${info.version}). Run `,
+      `Anately ${info.latest} is available (this deployment is ${info.version}). Run `,
       h('code', {}, info.command),
       ` in your project to upgrade.`,
     ),
@@ -302,7 +302,7 @@ function upgradeNotice(): HTMLElement | null {
         class: 'ghost small',
         onclick: () => {
           try {
-            localStorage.setItem(`glass:${dismissedKey}`, '1');
+            localStorage.setItem(`anately:${dismissedKey}`, '1');
           } catch {
             // ignore
           }
@@ -529,7 +529,7 @@ function render(): void {
     ),
   );
   mount(content, page.render(route));
-  document.title = `${page.label} · Dataflare`;
+  document.title = `${page.label} · Anately`;
 }
 
 async function start(): Promise<void> {
@@ -563,7 +563,7 @@ async function start(): Promise<void> {
         ? {
             version: health.version,
             latest: health.latest,
-            command: health.upgradeCommand ?? 'npx dataflare-cli@latest upgrade',
+            command: health.upgradeCommand ?? 'npx anately-cli@latest upgrade',
           }
         : null;
   } catch {
@@ -588,7 +588,7 @@ async function start(): Promise<void> {
 }
 
 window.addEventListener('hashchange', () => (prefs.key ? render() : undefined));
-window.addEventListener('glass:unauthorized', () => {
+window.addEventListener('anately:unauthorized', () => {
   prefs.key = null;
   mount(
     root,

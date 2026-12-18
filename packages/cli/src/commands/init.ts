@@ -1,18 +1,18 @@
 /**
- * `dataflare init` — deploy Dataflare into your Cloudflare account and wire it into
+ * `anately init` — deploy Anately into your Cloudflare account and wire it into
  * the current project. Safe to re-run: every step finds existing resources.
  *
  * Init is the only deploy meant to run from a laptop (it has to create the
- * resources and keys). It also writes .github/workflows/glass.yml, so every
- * later upgrade is a commit: `dataflare upgrade` stages, CI deploys (see ci.ts).
+ * resources and keys). It also writes .github/workflows/anately.yml, so every
+ * later upgrade is a commit: `anately upgrade` stages, CI deploys (see ci.ts).
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { randomToken } from '@dataflare/core/ids';
-import { detectFramework, FRAMEWORKS } from '@dataflare/core/instrument';
-import { LAKE_VERSION } from '@dataflare/core/lake';
-import { GLASS_VERSION } from '@dataflare/core/version';
+import { randomToken } from '@anately/core/ids';
+import { detectFramework, FRAMEWORKS } from '@anately/core/instrument';
+import { LAKE_VERSION } from '@anately/core/lake';
+import { ANATELY_VERSION } from '@anately/core/version';
 import { writeAgentFiles } from '../agent-files.ts';
 import { CI_WORKFLOW_PATH, ciNextSteps, writeCiWorkflow } from '../ci.ts';
 import { call } from '../client.ts';
@@ -33,9 +33,9 @@ import {
 } from '../cloudflare/provision.ts';
 import { createWrangler, type Wrangler, WranglerError } from '../cloudflare/wrangler.ts';
 import {
+  type AnatelyConfig,
+  anatelyDir,
   type Credentials,
-  type GlassConfig,
-  glassDir,
   loadConfig,
   loadCredentials,
   projectRoot,
@@ -79,7 +79,7 @@ export interface InitDeps {
 }
 
 /**
- * "acme.com", "acme.com/_glass" and "acme.com/_glass/*" all mean the same route. Accepting the bare
+ * "acme.com", "acme.com/_anately" and "acme.com/_anately/*" all mean the same route. Accepting the bare
  * host also saves people from shells that expand the unquoted `*`.
  */
 export function normaliseRoute(input: string | undefined): string | undefined {
@@ -88,7 +88,7 @@ export function normaliseRoute(input: string | undefined): string | undefined {
     .trim()
     .replace(/^https?:\/\//, '')
     .replace(/\/+$/, '');
-  if (!bare.includes('/')) return `${bare}/_glass/*`;
+  if (!bare.includes('/')) return `${bare}/_anately/*`;
   return bare.endsWith('/*') ? bare : `${bare}/*`;
 }
 
@@ -135,7 +135,7 @@ async function waitForWorker(
   }
   throw new UsageError(
     `The Worker at ${host} did not come up.`,
-    'Run `dataflare status` in a minute; if it persists, `dataflare upgrade` redeploys.',
+    'Run `anately status` in a minute; if it persists, `anately upgrade` redeploys.',
   );
 }
 
@@ -157,7 +157,7 @@ async function settle<T>(fn: () => Promise<T>, pollMs: number, attempts = 8): Pr
 
 export async function init(options: InitOptions, deps: InitDeps = {}): Promise<void> {
   const root = deps.root ?? projectRoot();
-  const dir = glassDir(root);
+  const dir = anatelyDir(root);
   const fetcher = deps.fetcher ?? fetch;
   const existing = loadConfig(root);
   const quiet = Boolean(options.json);
@@ -171,7 +171,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
   };
 
   if (!quiet) {
-    line(color.bold('Dataflare: analytics in your own Cloudflare account'));
+    line(color.bold('Anately: analytics in your own Cloudflare account'));
     line();
   }
 
@@ -205,9 +205,9 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
   report('ok', `Cloudflare token works (account ${account.name})`);
 
   const project = options.project ?? existing?.project ?? defaultProjectId(root);
-  // Named after the project, so several sites can each have their own Dataflare in one account.
+  // Named after the project, so several sites can each have their own Anately in one account.
   // (A shared default would make the second site redeploy, and re-route, the first site's Worker.)
-  const name = options.name ?? existing?.name ?? `glass-${project}`;
+  const name = options.name ?? existing?.name ?? `anately-${project}`;
   const lake = options.lake ?? existing?.store === 'lake';
   const eu = options.eu ?? existing?.eu ?? false;
   if (lake && eu)
@@ -236,13 +236,13 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
           : null,
       ].filter(Boolean),
       files: [
-        '.glass/config.json',
-        '.glass/wrangler.jsonc',
-        '.glass/worker.js',
-        '.glass/migrations/',
-        '.glass/credentials.json (git-ignored)',
+        '.anately/config.json',
+        '.anately/wrangler.jsonc',
+        '.anately/worker.js',
+        '.anately/migrations/',
+        '.anately/credentials.json (git-ignored)',
         'AGENTS.md',
-        '.claude/skills/glass/SKILL.md',
+        '.claude/skills/anately/SKILL.md',
         '.mcp.json',
         ...(options.ci === false ? [] : [CI_WORKFLOW_PATH]),
       ],
@@ -262,7 +262,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
   const wrangler = (deps.wrangler ?? createWrangler)({ token, accountId: account.id }, root);
   try {
     const d1 = await ensureD1(wrangler, name, eu, report);
-    let replay: GlassConfig['replay'] = wantReplay ? null : false;
+    let replay: AnatelyConfig['replay'] = wantReplay ? null : false;
     if (wantReplay) {
       const bucket = `${name}-replays`;
       if (await ensureBucket(wrangler, bucket, eu, report, 'session replay'))
@@ -271,7 +271,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
         report(
           'skipped',
           'Session replay',
-          'R2 is not enabled on this account; enable it in the Cloudflare dashboard, then run `dataflare upgrade`',
+          'R2 is not enabled on this account; enable it in the Cloudflare dashboard, then run `anately upgrade`',
         );
     } else {
       report('skipped', 'Session replay', 'disabled with --no-replay');
@@ -285,7 +285,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
             {
               name,
               bucket: `${name}-data`,
-              namespace: 'glass',
+              namespace: 'anately',
               token,
               dir,
               list: pipelinesLister(fetcher, { token, accountId: account.id }),
@@ -297,7 +297,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
         }
       : null;
 
-    const config: GlassConfig = {
+    const config: AnatelyConfig = {
       name,
       accountId: account.id,
       host: existing?.host ?? '',
@@ -309,7 +309,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
       route,
       retentionDays,
       eu,
-      version: GLASS_VERSION,
+      version: ANATELY_VERSION,
     };
     const credentials: Credentials = loadCredentials(root) ?? {
       adminKey: randomToken(),
@@ -328,14 +328,14 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
     if (!config.host)
       throw new UsageError(
         'Deployed, but could not read the Worker URL.',
-        'Enable a workers.dev subdomain in the Cloudflare dashboard (Workers & Pages), then run `dataflare upgrade`.',
+        'Enable a workers.dev subdomain in the Cloudflare dashboard (Workers & Pages), then run `anately upgrade`.',
       );
     await putSecrets(
       wrangler,
       {
-        GLASS_ADMIN_KEY: credentials.adminKey,
-        GLASS_READ_KEY: credentials.readKey,
-        GLASS_SALT_SECRET: credentials.saltSecret,
+        ANATELY_ADMIN_KEY: credentials.adminKey,
+        ANATELY_READ_KEY: credentials.readKey,
+        ANATELY_SALT_SECRET: credentials.saltSecret,
         ...(lake ? { CF_API_TOKEN: token } : {}),
       },
       configPath,
@@ -346,7 +346,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
 
     await waitForWorker(config.host, credentials.adminKey, fetcher, deps.pollMs ?? 1500);
     // Secrets reach every Cloudflare location a few seconds after the Worker answers somewhere,
-    // so a request can still land where GLASS_ADMIN_KEY isn't set yet: retry those.
+    // so a request can still land where ANATELY_ADMIN_KEY isn't set yet: retry those.
     await settle(
       () =>
         call(
@@ -369,7 +369,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
             id: randomToken(16),
             event: '$install_check',
             ts: Date.now(),
-            distinct_id: 'glass-cli',
+            distinct_id: 'anately-cli',
           },
         ],
       },
@@ -386,7 +386,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
       );
       if (seen.events.some((e) => e.event === '$install_check'))
         report('ok', 'Test event received');
-      else report('skipped', 'Test event not visible yet', 'run `dataflare status` in a minute');
+      else report('skipped', 'Test event not visible yet', 'run `anately status` in a minute');
     }
 
     const framework = detectFramework(readPackageJson(root));
@@ -421,24 +421,24 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
       return;
     }
     line();
-    line(color.bold(`Next: add Dataflare to your site (${FRAMEWORKS[framework].name})`));
+    line(color.bold(`Next: add Anately to your site (${FRAMEWORKS[framework].name})`));
     line();
     line(color.dim(`  ${snippet.file}`));
     for (const l of snippet.code.split('\n')) line(`  ${l}`);
     line();
     line(
-      `Then track what matters: ${color.cyan("glass.capture('signup_completed', { plan: 'pro' })")}`,
+      `Then track what matters: ${color.cyan("anately.capture('signup_completed', { plan: 'pro' })")}`,
     );
     line();
     line(color.bold('Before you ship it'));
     line(
-      `  Cookie banner? Load Dataflare with ${color.cyan('data-persistence="cookieless"')} (it stores nothing on the device) and call ${color.cyan('glass.consent(true)')} on Accept. Session replay starts after consent, or add ${color.cyan('data-replay-cookieless="true"')} to record without storing anything.`,
+      `  Cookie banner? Load Anately with ${color.cyan('data-persistence="cookieless"')} (it stores nothing on the device) and call ${color.cyan('anately.consent(true)')} on Accept. Session replay starts after consent, or add ${color.cyan('data-replay-cookieless="true"')} to record without storing anything.`,
     );
     line(
-      '  Add Dataflare to your privacy page: your own analytics, in your Cloudflare account, cookieless until consent.',
+      '  Add Anately to your privacy page: your own analytics, in your Cloudflare account, cookieless until consent.',
     );
     line(
-      `  Already sending events to GA, Meta or PostHog? Add ${color.cyan('glass.capture')} to that same helper, then mark the events that mean success with the ${color.cyan('mark_event')} tool.`,
+      `  Already sending events to GA, Meta or PostHog? Add ${color.cyan('anately.capture')} to that same helper, then mark the events that mean success with the ${color.cyan('mark_event')} tool.`,
     );
     if (!route)
       line(
@@ -449,7 +449,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
       line(color.bold('Written for your agent'));
       for (const f of written) line(`  ${f}`);
       line(
-        `  .glass/ ${color.dim('(deployment config: commit it; credentials.json is git-ignored)')}`,
+        `  .anately/ ${color.dim('(deployment config: commit it; credentials.json is git-ignored)')}`,
       );
     }
     if (ci) {
@@ -457,14 +457,14 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
       line(color.bold('Upgrades deploy from CI'));
       line(
         color.dim(
-          `  ${ci.workflow} deploys the version pinned in .glass/config.json. Agents: finish these steps now.`,
+          `  ${ci.workflow} deploys the version pinned in .anately/config.json. Agents: finish these steps now.`,
         ),
       );
       for (const [i, step] of ci.next.entries()) line(`  ${i + 1}. ${step}`);
     }
     line();
     line(
-      `Dashboard: ${color.cyan(`${config.host}/app`)} ${color.dim('(sign in with the key from `npx dataflare-cli key`)')}`,
+      `Dashboard: ${color.cyan(`${config.host}/app`)} ${color.dim('(sign in with the key from `npx anately-cli key`)')}`,
     );
   } catch (err) {
     if (

@@ -38,7 +38,7 @@ jobs:
             echo "No changesets: nothing to version."
             exit 0
           fi
-          # changeset version, then GLASS_VERSION follows the CLI version.
+          # changeset version, then ANATELY_VERSION follows the CLI version.
           pnpm version-packages
           version=$(node -p "require('./packages/cli/package.json').version")
           git config user.name "github-actions[bot]"
@@ -54,7 +54,7 @@ jobs:
         if: steps.version.outputs.version
         run: pnpm build && pnpm typecheck && pnpm test
         env:
-          DATAFLARE_REQUIRE_PYTHON: "1"
+          ANATELY_REQUIRE_PYTHON: "1"
 
       - name: Push version commit
         if: steps.version.outputs.version
@@ -67,7 +67,7 @@ jobs:
       - name: Publish
         run: |
           version=$(node -p "require('./packages/cli/package.json').version")
-          if [ -z "$NEW_VERSION" ] && git ls-remote --exit-code --tags origin "refs/tags/dataflare-cli@$version" >/dev/null; then
+          if [ -z "$NEW_VERSION" ] && git ls-remote --exit-code --tags origin "refs/tags/anately-cli@$version" >/dev/null; then
             echo "$version is already tagged: published by an earlier run."
             exit 0
           fi
@@ -86,4 +86,4 @@ jobs:
         run: |
           git push origin --tags
           awk -v v="## $VERSION" '$0==v{on=1;next} /^## /{if(on)exit} on' packages/cli/CHANGELOG.md > notes.md
-          gh release create "dataflare-cli@$VERSION" --title "Dataflare $VERSION" --notes-file notes.md --verify-tag || echo "GitHub release not created (tag missing?)"
+          gh release create "anately-cli@$VERSION" --title "Anately $VERSION" --notes-file notes.md --verify-tag || echo "GitHub release not created (tag missing?)"

@@ -4,14 +4,14 @@
  * Declarative tracking for plain HTML (and for agents adding tracking without
  * touching JavaScript):
  *
- *   <button data-glass-event="pricing_cta_clicked" data-glass-prop-plan="pro">Buy</button>
+ *   <button data-anately-event="pricing_cta_clicked" data-anately-prop-plan="pro">Buy</button>
  *
- * Add `data-glass-no-capture` to any element to exclude it (and its children)
+ * Add `data-anately-no-capture` to any element to exclude it (and its children)
  * from click capture.
  */
 
 const CLICKABLE =
-  'a, button, [role="button"], input[type="submit"], input[type="button"], [data-glass-event]';
+  'a, button, [role="button"], input[type="submit"], input[type="button"], [data-anately-event]';
 const MAX_ERRORS_PER_PAGE = 10;
 
 export interface AutocaptureHooks {
@@ -57,13 +57,14 @@ function elementText(el: Element): string {
 export function trackClicks(hooks: AutocaptureHooks): () => void {
   const onClick = (e: MouseEvent) => {
     const target = e.target instanceof Element ? e.target.closest(CLICKABLE) : null;
-    if (!target || target.closest('[data-glass-no-capture]')) return;
-    const custom = target.getAttribute('data-glass-event');
+    if (!target || target.closest('[data-anately-no-capture]')) return;
+    const custom = target.getAttribute('data-anately-event');
     if (custom) {
       const props: Record<string, unknown> = {};
+      const prefix = 'data-anately-prop-';
       for (const attr of Array.from(target.attributes)) {
-        if (attr.name.startsWith('data-glass-prop-'))
-          props[attr.name.slice(16).replace(/-/g, '_')] = attr.value;
+        if (attr.name.startsWith(prefix))
+          props[attr.name.slice(prefix.length).replace(/-/g, '_')] = attr.value;
       }
       hooks.capture(custom, props);
       return;

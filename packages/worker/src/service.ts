@@ -1,11 +1,11 @@
 /**
- * The Dataflare service: every operation the HTTP API, the MCP server and the
+ * The Anately service: every operation the HTTP API, the MCP server and the
  * dashboard can perform, in one place. Inputs are validated here (with the
  * shared zod schemas), so all three surfaces behave identically and an agent
  * gets the same answer whichever way it asks.
  */
 
-import { COHORT_PROPERTY, type CohortMembers, type Filter, toList } from '@dataflare/core/filters';
+import { COHORT_PROPERTY, type CohortMembers, type Filter, toList } from '@anately/core/filters';
 import {
   experimentSpec,
   filterSchema,
@@ -14,8 +14,8 @@ import {
   isInsightKind,
   sqlSpec,
   webSpec,
-} from '@dataflare/core/insights';
-import { runExperiment } from '@dataflare/core/insights/experiment';
+} from '@anately/core/insights';
+import { runExperiment } from '@anately/core/insights/experiment';
 import {
   type EventRole,
   type KeyEvent,
@@ -24,17 +24,17 @@ import {
   runSources,
   SOURCE_DIMENSIONS,
   type SourceDimension,
-} from '@dataflare/core/insights/report';
-import { runSites } from '@dataflare/core/insights/sites';
-import type { QueryContext, ResultBase } from '@dataflare/core/insights/types';
-import { runWeb } from '@dataflare/core/insights/web';
+} from '@anately/core/insights/report';
+import { runSites } from '@anately/core/insights/sites';
+import type { QueryContext, ResultBase } from '@anately/core/insights/types';
+import { runWeb } from '@anately/core/insights/web';
 import {
   EVENT_DOCUMENTATION_GUIDE,
   EVENT_NAMING_GUIDE,
   FRAMEWORKS,
   type Framework,
-} from '@dataflare/core/instrument';
-import { analyseReplays } from '@dataflare/core/replay-analysis';
+} from '@anately/core/instrument';
+import { analyseReplays } from '@anately/core/replay-analysis';
 import {
   clock,
   parseOffset,
@@ -43,18 +43,18 @@ import {
   snapshotAt,
   summariseReplay,
   type TimelineItem,
-} from '@dataflare/core/replay-summary';
-import { propertyText } from '@dataflare/core/sql/filters';
-import { assertReadOnlySql } from '@dataflare/core/sql/guard';
-import { eventsCte, num, text } from '@dataflare/core/sql/source';
-import { DAY_MS, resolveRange } from '@dataflare/core/time';
-import { estimateUsage } from '@dataflare/core/usage';
+} from '@anately/core/replay-summary';
+import { propertyText } from '@anately/core/sql/filters';
+import { assertReadOnlySql } from '@anately/core/sql/guard';
+import { eventsCte, num, text } from '@anately/core/sql/source';
+import { DAY_MS, resolveRange } from '@anately/core/time';
+import { estimateUsage } from '@anately/core/usage';
 import {
-  GLASS_VERSION,
+  ANATELY_VERSION,
   isNewerThan,
   UPGRADE_COMMAND,
   upgradeMessage,
-} from '@dataflare/core/version';
+} from '@anately/core/version';
 import { z } from 'zod/v4';
 import type { Env } from './env.ts';
 import { continueErasure, ERASURE_SLICES_PER_REQUEST, startErasure } from './erasure.ts';
@@ -492,7 +492,7 @@ export const inputs = {
   deleteInsight: z.object({ project, key: z.string() }),
 };
 
-export class GlassService {
+export class AnatelyService {
   readonly env: Env;
   readonly store: EventStore;
   readonly baseUrl: string;
@@ -520,17 +520,17 @@ export class GlassService {
 
   async health() {
     const latest = await fetchLatestVersion();
-    const upgradeAvailable = latest != null && isNewerThan(latest, GLASS_VERSION);
+    const upgradeAvailable = latest != null && isNewerThan(latest, ANATELY_VERSION);
     return {
       ok: true,
-      version: GLASS_VERSION,
+      version: ANATELY_VERSION,
       latest,
       upgradeAvailable,
       upgradeCommand: UPGRADE_COMMAND,
       store: this.store.kind,
       freshnessSeconds: this.store.freshnessSeconds,
       replay: replaysEnabled(this.env),
-      ...(upgradeAvailable && latest ? { summary: upgradeMessage(GLASS_VERSION, latest) } : {}),
+      ...(upgradeAvailable && latest ? { summary: upgradeMessage(ANATELY_VERSION, latest) } : {}),
     };
   }
 
@@ -563,7 +563,7 @@ export class GlassService {
     const ctx = await this.context(spec.project);
     const safe = this.store.userSql(assertReadOnlySql(spec.query));
     const limit = spec.limit ?? 1000;
-    const wrapped = `SELECT * FROM (${safe}) glass_q LIMIT ${limit}`;
+    const wrapped = `SELECT * FROM (${safe}) anately_q LIMIT ${limit}`;
     const rows = await this.store.query(wrapped);
     return {
       kind: 'sql',
@@ -848,8 +848,10 @@ FROM ${d.table('events')} WHERE ts_ms >= ${since} GROUP BY project`),
         d1Bytes: Number.isFinite(sizeAfter) && sizeAfter > 0 ? sizeAfter : null,
       },
       retentionDays:
-        Number(this.env.GLASS_RETENTION_DAYS) > 0 ? Number(this.env.GLASS_RETENTION_DAYS) : null,
-      replayRetentionDays: Number(this.env.GLASS_REPLAY_RETENTION_DAYS ?? 30) || 30,
+        Number(this.env.ANATELY_RETENTION_DAYS) > 0
+          ? Number(this.env.ANATELY_RETENTION_DAYS)
+          : null,
+      replayRetentionDays: Number(this.env.ANATELY_REPLAY_RETENTION_DAYS ?? 30) || 30,
     });
     return { store: this.store.kind, ...report, dashboard: this.link('usage') };
   }
@@ -1052,15 +1054,17 @@ GROUP BY v ORDER BY n DESC, v ASC LIMIT ${d.num(limit)}`;
     });
     const warnings: string[] = [];
     if (spec.event.startsWith('$'))
-      warnings.push('Names starting with "$" are reserved for Dataflare.');
+      warnings.push('Names starting with "$" are reserved for Anately.');
     if (!/^[a-z][a-z0-9]*(_[a-z0-9]+)+$/.test(spec.event))
       warnings.push(`Consider snake_case object_action names. ${EVENT_NAMING_GUIDE}`);
     return {
       framework: FRAMEWORKS[framework].name,
       install: { file: snippet.file, code: snippet.code },
       capture: snippet.capture(spec.event, spec.properties),
-      declarative: `<button data-glass-event="${spec.event}"${Object.entries(spec.properties ?? {})
-        .map(([k, v]) => ` data-glass-prop-${k.replace(/_/g, '-')}="${String(v)}"`)
+      declarative: `<button data-anately-event="${spec.event}"${Object.entries(
+        spec.properties ?? {},
+      )
+        .map(([k, v]) => ` data-anately-prop-${k.replace(/_/g, '-')}="${String(v)}"`)
         .join('')}>…</button>`,
       warnings,
       summary: `Add the install snippet once, then call capture where "${spec.event}" happens. After deploying, check with describe_event, then define_event with how/when it fires and property meanings.`,
@@ -1191,7 +1195,7 @@ WHERE project = ${d.str(project)} AND ts_ms >= ${d.num(from)}`;
       properties,
       summary: properties.length
         ? `${properties.length} person properties across the ${results.length} most recently active people. Filter on them as "person.<name>".`
-        : 'No person properties yet. Send them with glass.identify(userId, { plan: "pro" }).',
+        : 'No person properties yet. Send them with anately.identify(userId, { plan: "pro" }).',
     };
   }
 
@@ -1649,7 +1653,7 @@ GROUP BY session_id ORDER BY last_ms DESC LIMIT ${SESSION_MATCH_LIMIT}`;
       throw new HttpError(
         501,
         'Session replay is not enabled on this deployment',
-        'Enable R2 on your Cloudflare account, then run `dataflare upgrade`.',
+        'Enable R2 on your Cloudflare account, then run `anately upgrade`.',
       );
     const row = await getReplay(this.env.DB, project, session);
     if (!row)
@@ -1661,7 +1665,7 @@ GROUP BY session_id ORDER BY last_ms DESC LIMIT ${SESSION_MATCH_LIMIT}`;
     return row;
   }
 
-  /** Dataflare events recorded in the same session (pageviews, custom events, errors). */
+  /** Anately events recorded in the same session (pageviews, custom events, errors). */
   private async sessionEvents(project: string, row: ReplayRow) {
     const d = this.store.dialect;
     const sql = `SELECT event, ts_ms, path, url, title, props FROM ${d.table('events')}
@@ -1728,13 +1732,13 @@ ORDER BY ts_ms LIMIT 2000`;
         await this.replaySummary(row.project, row);
         done++;
       } catch (err) {
-        console.warn('[glass] could not summarise replay', row.session_id, err);
+        console.warn('[anately] could not summarise replay', row.session_id, err);
       }
     }
     return done;
   }
 
-  /** Epoch ms that transcript times count from: the first recorded or Dataflare event of the session. */
+  /** Epoch ms that transcript times count from: the first recorded or Anately event of the session. */
   private async sessionStart(project: string, row: ReplayRow): Promise<number> {
     const d = this.store.dialect;
     const first = await this.store.query(`SELECT MIN(ts_ms) AS first_ms FROM ${d.table('events')}
@@ -1945,7 +1949,7 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
     return {
       project: ctx.project,
       ...result,
-      summary: `${result.created ? 'Created' : 'Updated'} flag "${spec.key}"${result.changed.length && !result.created ? ` (${result.changed.join(', ')})` : ''}: ${result.flag.enabled ? `${result.flag.rollout}% rollout` : 'disabled'}. Read it with glass.flag("${spec.key}").`,
+      summary: `${result.created ? 'Created' : 'Updated'} flag "${spec.key}"${result.changed.length && !result.created ? ` (${result.changed.join(', ')})` : ''}: ${result.flag.enabled ? `${result.flag.rollout}% rollout` : 'disabled'}. Read it with anately.flag("${spec.key}").`,
     };
   }
 
@@ -1985,7 +1989,7 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
     return {
       project: ctx.project,
       experiment,
-      summary: `Created experiment "${experiment.key}" on flag "${experiment.flag}" (draft). In code, branch on glass.flag("${experiment.flag}") — it records exposures — then start it with update_experiment.`,
+      summary: `Created experiment "${experiment.key}" on flag "${experiment.flag}" (draft). In code, branch on anately.flag("${experiment.flag}") — it records exposures — then start it with update_experiment.`,
       dashboard: this.link(`experiments/${experiment.key}`, { project: ctx.project }),
     };
   }

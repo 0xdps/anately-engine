@@ -20,7 +20,7 @@ import { parseArgs } from 'node:util';
 import { analyzeFile } from './quality/complexity.ts';
 
 const PACKAGES = ['core', 'worker', 'cli'];
-export const MARKER = '<!-- dataflare-mutation-report -->';
+export const MARKER = '<!-- anately-mutation-report -->';
 const root = join(import.meta.dirname, '..');
 const outDir = join(root, 'coverage', 'mutation');
 
@@ -84,7 +84,7 @@ function runPackage(pkg: string, mutate: string[]): Report | null {
     cwd: root,
     stdio: 'inherit',
     // The Python lake tests would run once per mutant; leave them to CI's normal test job.
-    env: { ...process.env, DATAFLARE_REQUIRE_PYTHON: '' },
+    env: { ...process.env, ANATELY_REQUIRE_PYTHON: '' },
   });
   if (run.status !== 0 || !existsSync(json)) return null;
   return JSON.parse(readFileSync(json, 'utf8')) as Report;

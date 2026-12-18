@@ -1,16 +1,16 @@
 /**
- * The JSON API under `/api`. Every route is a thin wrapper over GlassService;
+ * The JSON API under `/api`. Every route is a thin wrapper over AnatelyService;
  * agents can discover everything from `GET /api`.
  */
 
-import { experimentSpec, filterSchema, INSIGHTS, sqlSpec } from '@dataflare/core/insights';
-import { GLASS_VERSION } from '@dataflare/core/version';
+import { experimentSpec, filterSchema, INSIGHTS, sqlSpec } from '@anately/core/insights';
+import { ANATELY_VERSION } from '@anately/core/version';
 import { z } from 'zod/v4';
 import { requireScope, type Scope } from './auth.ts';
 import type { Env } from './env.ts';
 import { HttpError, json, Router, readJson } from './http.ts';
 import { TOOLS } from './mcp/tools.ts';
-import type { GlassService } from './service.ts';
+import type { AnatelyService } from './service.ts';
 
 const NUMERIC = new Set(['days', 'limit']);
 const BOOLEAN = new Set(['with_errors', 'compare']);
@@ -24,7 +24,7 @@ function params(url: URL): Record<string, unknown> {
   return out;
 }
 
-export function apiRouter(service: GlassService, env: Env, request: Request): Router {
+export function apiRouter(service: AnatelyService, env: Env, request: Request): Router {
   const scope: Scope = requireScope(request, env, 'read');
   const admin = () => {
     if (scope !== 'admin') throw new HttpError(403, 'This action needs the admin key');
@@ -34,8 +34,8 @@ export function apiRouter(service: GlassService, env: Env, request: Request): Ro
 
   r.get('/api', () =>
     json({
-      name: 'Dataflare',
-      version: GLASS_VERSION,
+      name: 'Anately',
+      version: ANATELY_VERSION,
       scope,
       store: service.store.kind,
       docs: `${service.baseUrl}/llms.txt`,
@@ -79,7 +79,7 @@ export function apiRouter(service: GlassService, env: Env, request: Request): Ro
         'POST /api/reports/health':
           'Errors over time, sessions affected, likely 404 pages and the slowest pages',
         'GET /api/usage':
-          'What Dataflare adds to the Cloudflare bill, projected per month, with ways to cut it',
+          'What Anately adds to the Cloudflare bill, projected per month, with ways to cut it',
         'GET /api/replays?has=rage_clicks&url=/checkout&not_event=purchase&sort=most_frustrated':
           'Find recorded sessions',
         'GET /api/replays/analyse?from=-7d':

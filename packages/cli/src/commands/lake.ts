@@ -1,7 +1,7 @@
 /**
- * `dataflare lake maintain` — the deletes the Worker can't do in lake mode.
+ * `anately lake maintain` — the deletes the Worker can't do in lake mode.
  *
- * Basin SQL is read-only, so erasing a person (`dataflare person <id> --delete`)
+ * Basin SQL is read-only, so erasing a person (`anately person <id> --delete`)
  * only queues their ids in D1 (`lake_deletions`), and retention can't run in the
  * Worker's cron. This command reads the queue, runs the bundled PyIceberg script
  * (packages/cli/lake/maintain.py) against Basin Catalog to delete the rows, and
@@ -13,10 +13,10 @@ import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lakeTableName } from '@dataflare/core/lake';
+import { lakeTableName } from '@anately/core/lake';
 import { CI_WORKFLOW_PATH, inCi } from '../ci.ts';
 import { createWrangler, must, parseJsonOutput, type Wrangler } from '../cloudflare/wrangler.ts';
-import { glassDir, loadConfig, projectRoot, UsageError } from '../config.ts';
+import { anatelyDir, loadConfig, projectRoot, UsageError } from '../config.ts';
 import { line, ok, printJson, skip } from '../output.ts';
 
 /** PyIceberg, pinned: the maintenance job must behave the same in every run. */
@@ -99,13 +99,13 @@ export async function lakeMaintain(
   const config = loadConfig(root);
   if (!config)
     throw new UsageError(
-      'No Dataflare deployment in this project.',
-      'Run `npx dataflare-cli init` first.',
+      'No Anately deployment in this project.',
+      'Run `npx anately-cli init` first.',
     );
   if (config.store !== 'lake' || !config.lake)
     throw new UsageError(
       'This deployment keeps events in D1, which deletes them itself.',
-      '`dataflare lake maintain` is only for lake mode (`dataflare init --lake`).',
+      '`anately lake maintain` is only for lake mode (`anately init --lake`).',
     );
   const token = options.token ?? env.CLOUDFLARE_API_TOKEN;
   if (!token)
@@ -116,7 +116,7 @@ export async function lakeMaintain(
         : 'Set it, or pass --token. It needs Workers R2 Data Catalog Edit and Workers R2 Storage Edit.',
     );
   const wrangler = (deps.wrangler ?? createWrangler)({ token, accountId: config.accountId }, root);
-  const wranglerConfig = join(glassDir(root), 'wrangler.jsonc');
+  const wranglerConfig = join(anatelyDir(root), 'wrangler.jsonc');
   const d1 = (sql: string) =>
     must(wrangler, [
       'd1',

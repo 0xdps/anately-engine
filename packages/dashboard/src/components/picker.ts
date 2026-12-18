@@ -530,7 +530,7 @@ export function propertyPicker(options: PropertyPickerOptions): HTMLElement {
         detail.show(
           propertyDetailView({
             name: id,
-            description: `Person property “${id.slice(7)}” as of the event time. Set via glass.identify() or $set.`,
+            description: `Person property “${id.slice(7)}” as of the event time. Set via anately.identify() or $set.`,
           }),
         );
         return;

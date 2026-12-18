@@ -9,7 +9,7 @@
  *   /llms.txt         agent instructions for this deployment
  *   /health           status
  *
- * All paths also work under a `/_glass` prefix, so Dataflare can be mounted on
+ * All paths also work under a `/_anately` prefix, so Anately can be mounted on
  * your own domain (first-party requests are not blocked by ad blockers).
  */
 
@@ -23,12 +23,12 @@ import { handleIngest } from './ingest.ts';
 import { llmsTxt } from './llms.ts';
 import { handleMcp } from './mcp/server.ts';
 import { handleReplayChunk } from './replays.ts';
-import { GlassService } from './service.ts';
+import { AnatelyService } from './service.ts';
 import { D1Store } from './stores/d1.ts';
 import { LakeStore } from './stores/lake.ts';
 import type { EventStore } from './stores/types.ts';
 
-export const MOUNT_PREFIX = '/_glass';
+export const MOUNT_PREFIX = '/_anately';
 
 export interface AppOptions {
   assets: Assets;
@@ -38,7 +38,7 @@ export interface AppOptions {
 }
 
 export function createStore(env: Env): EventStore {
-  return env.GLASS_STORE === 'lake' ? new LakeStore(env) : new D1Store(env.DB);
+  return env.ANATELY_STORE === 'lake' ? new LakeStore(env) : new D1Store(env.DB);
 }
 
 function withCors(response: Response): Response {
@@ -47,7 +47,7 @@ function withCors(response: Response): Response {
   return res;
 }
 
-/** The Dataflare mark, a pane with a green fill line. Keep in sync with site/public/favicon.svg. */
+/** The Anately mark, a pane with a green fill line. Keep in sync with site/public/favicon.svg. */
 const FAVICON = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset=".58" stop-color="#fff"/><stop offset=".58" stop-color="#cfe7df"/><stop offset=".78" stop-color="#cfe7df"/><stop offset=".78" stop-color="#2e7d6b"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="7" fill="url(#g)" stroke="#2e7d6b" stroke-width="2.5"/></svg>',
 )}`;
@@ -58,8 +58,8 @@ function dashboardHtml(base: string): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="glass-base" content="${base}">
-<title>Dataflare</title>
+<meta name="anately-base" content="${base}">
+<title>Anately</title>
 <link rel="icon" href="${FAVICON}">
 <link rel="stylesheet" href="${base}/app/app.css">
 </head>
@@ -73,10 +73,22 @@ function dashboardHtml(base: string): string {
 const DASHBOARD_CSP =
   "default-src 'self'; img-src * data: blob:; style-src * 'unsafe-inline'; font-src * data:; frame-src 'self' blob: about:; connect-src 'self'; script-src 'self'";
 
+/**
+ * Deployments made before the rename to Anately keep working with their GLASS_* secrets and vars.
+ * shortcut: GLASS_X fills in ANATELY_X when unset; drop it once deployments set the new names.
+ */
+export function withLegacyEnv(env: Env): Env {
+  const out = { ...env } as Env & Record<string, unknown>;
+  for (const [key, value] of Object.entries(env))
+    if (key.startsWith('GLASS_')) out[`ANATELY_${key.slice(6)}`] ??= value;
+  return out;
+}
+
 export function createApp(options: AppOptions) {
   const makeStore = options.createStore ?? createStore;
 
-  async function fetch(request: Request, env: Env): Promise<Response> {
+  async function fetch(request: Request, rawEnv: Env): Promise<Response> {
+    const env = withLegacyEnv(rawEnv);
     const url = new URL(request.url);
     const prefix =
       url.pathname === MOUNT_PREFIX || url.pathname.startsWith(`${MOUNT_PREFIX}/`)
@@ -84,10 +96,10 @@ export function createApp(options: AppOptions) {
         : '';
     const path = url.pathname.slice(prefix.length) || '/';
     const base =
-      (env.GLASS_PUBLIC_URL?.replace(/\/+$/, '') ?? url.origin) +
-      (env.GLASS_PUBLIC_URL ? '' : prefix);
+      (env.ANATELY_PUBLIC_URL?.replace(/\/+$/, '') ?? url.origin) +
+      (env.ANATELY_PUBLIC_URL ? '' : prefix);
     const store = makeStore(env);
-    const service = new GlassService(env, store, base);
+    const service = new AnatelyService(env, store, base);
     const now = options.now?.() ?? Date.now();
 
     if (request.method === 'OPTIONS')
@@ -111,9 +123,21 @@ export function createApp(options: AppOptions) {
           if (request.method !== 'POST') break;
           return withCors(json(await handleFlagEvaluation(request, env)));
         case '/s.js':
-          return staticAsset(options.assets.sdk, 'text/javascript; charset=utf-8', 3600, 86_400, true);
+          return staticAsset(
+            options.assets.sdk,
+            'text/javascript; charset=utf-8',
+            3600,
+            86_400,
+            true,
+          );
         case '/replay.js':
-          return staticAsset(options.assets.replay, 'text/javascript; charset=utf-8', 3600, 86_400, true);
+          return staticAsset(
+            options.assets.replay,
+            'text/javascript; charset=utf-8',
+            3600,
+            86_400,
+            true,
+          );
         case '/llms.txt':
           return new Response(llmsTxt(base, store.kind), {
             headers: { 'Content-Type': 'text/plain; charset=utf-8' },
@@ -146,9 +170,10 @@ export function createApp(options: AppOptions) {
     }
   }
 
-  async function scheduled(_controller: unknown, env: Env): Promise<void> {
+  async function scheduled(_controller: unknown, rawEnv: Env): Promise<void> {
+    const env = withLegacyEnv(rawEnv);
     const result = await runMaintenance(env, makeStore(env));
-    console.log('[glass] maintenance', JSON.stringify(result));
+    console.log('[anately] maintenance', JSON.stringify(result));
   }
 
   return { fetch, scheduled };

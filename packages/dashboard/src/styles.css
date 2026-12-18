@@ -1,5 +1,5 @@
 /*
- * Dataflare dashboard styles.
+ * Anately dashboard styles.
  *
  * Palette: a cool clear field, ink, and the colours of glass itself. The accent
  * is the green of float glass seen edge-on; chart series use traditional bottle
@@ -22,12 +22,12 @@
   --hairline-strong: #cfd9d5;
   --pane: #eaf3f0;
   --pane-ink: #24453c;
-  --glass-green: #2a7a67;
-  --glass-green-soft: #d6ebe4;
-  --glass-cobalt: #3459c6;
-  --glass-amber: #b5761a;
-  --glass-ruby: #b23a49;
-  --glass-teal: #24879a;
+  --accent: #2a7a67;
+  --accent-soft: #d6ebe4;
+  --cobalt: #3459c6;
+  --amber: #b5761a;
+  --ruby: #b23a49;
+  --teal: #24879a;
   --smoke: #7b8a84;
   --good: #23785f;
   --bad: #b23a49;
@@ -65,12 +65,12 @@
     --hairline-strong: #2f3d38;
     --pane: #1a2925;
     --pane-ink: #b9dacf;
-    --glass-green: #5cb39d;
-    --glass-green-soft: #1f3d35;
-    --glass-cobalt: #7d9bf0;
-    --glass-amber: #e0a54f;
-    --glass-ruby: #e47a88;
-    --glass-teal: #5cc0cf;
+    --accent: #5cb39d;
+    --accent-soft: #1f3d35;
+    --cobalt: #7d9bf0;
+    --amber: #e0a54f;
+    --ruby: #e47a88;
+    --teal: #5cc0cf;
     --smoke: #93a39d;
     --good: #5cb39d;
     --bad: #e47a88;
@@ -97,12 +97,12 @@
   --hairline-strong: #2f3d38;
   --pane: #1a2925;
   --pane-ink: #b9dacf;
-  --glass-green: #5cb39d;
-  --glass-green-soft: #1f3d35;
-  --glass-cobalt: #7d9bf0;
-  --glass-amber: #e0a54f;
-  --glass-ruby: #e47a88;
-  --glass-teal: #5cc0cf;
+  --accent: #5cb39d;
+  --accent-soft: #1f3d35;
+  --cobalt: #7d9bf0;
+  --amber: #e0a54f;
+  --ruby: #e47a88;
+  --teal: #5cc0cf;
   --smoke: #93a39d;
   --good: #5cb39d;
   --bad: #e47a88;
@@ -133,7 +133,7 @@ body {
 }
 
 a {
-  color: var(--glass-green);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -165,7 +165,7 @@ kbd {
 }
 
 :focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--glass-green) 70%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -606,7 +606,7 @@ button.project-switch:hover {
   border-radius: 8px;
   background: var(--surface);
   border: 1px solid var(--hairline);
-  color: var(--glass-green);
+  color: var(--accent);
   box-shadow: var(--shadow-sm);
 }
 
@@ -708,8 +708,8 @@ button.project-switch:hover {
 }
 
 .search-field:focus-within {
-  border-color: var(--glass-green);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glass-green) 15%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 .search-field input[type] {
@@ -761,8 +761,8 @@ button.project-switch:hover {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--glass-green) 10%, transparent);
-  color: var(--glass-green);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
 }
 
 .panel-head h2 {
@@ -814,7 +814,7 @@ button.project-switch:hover {
   margin: 0 18px 18px;
 }
 
-/* Hidden until "Show SQL" is on; then every panel shows its query beneath, like looking through glass. */
+/* Hidden until "Show SQL" is on; then every panel shows its query beneath, like looking through anately. */
 .sql-pane {
   display: none;
   background: var(--pane);
@@ -918,7 +918,7 @@ pre.sql {
 }
 
 .kpi.selected {
-  background: color-mix(in srgb, var(--glass-green) 6%, var(--surface));
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
 }
 
 .kpi.selected::after {
@@ -928,7 +928,7 @@ pre.sql {
   right: 0;
   top: 0;
   height: 2px;
-  background: var(--glass-green);
+  background: var(--accent);
 }
 
 .kpi dt {
@@ -1075,7 +1075,7 @@ pre.sql {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: var(--glass-green);
+  background: var(--accent);
 }
 
 .kpi .meter {
@@ -1132,8 +1132,8 @@ pre.sql {
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--tag, var(--glass-green)) 16%, transparent);
-  color: var(--tag, var(--glass-green));
+  background: color-mix(in srgb, var(--tag, var(--accent)) 16%, transparent);
+  color: var(--tag, var(--accent));
   font-size: 11px;
   font-weight: 750;
 }
@@ -1359,14 +1359,14 @@ svg.sparkline {
 .bar-fill {
   position: absolute;
   inset: 2px auto 2px 0;
-  background: color-mix(in srgb, var(--glass-green) 13%, transparent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
   border-radius: 6px;
   z-index: 0;
   transition: width 0.3s ease;
 }
 
 .bar-row:hover .bar-fill {
-  background: color-mix(in srgb, var(--glass-green) 20%, transparent);
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .bar-label {
@@ -1387,7 +1387,7 @@ svg.sparkline {
 
 a.bar-label:hover {
   text-decoration: none;
-  color: var(--glass-green);
+  color: var(--accent);
 }
 
 .bar-deco {
@@ -1415,8 +1415,8 @@ a.bar-label:hover {
   width: 16px;
   height: 16px;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--glass-cobalt) 14%, transparent);
-  color: var(--glass-cobalt);
+  background: color-mix(in srgb, var(--cobalt) 14%, transparent);
+  color: var(--cobalt);
   font-size: 10px;
   font-weight: 700;
 }
@@ -1428,7 +1428,7 @@ a.bar-label:hover {
   padding: 4px 2px;
   border: 0;
   background: transparent;
-  color: var(--glass-green);
+  color: var(--accent);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -1481,7 +1481,7 @@ a.bar-label:hover {
   width: 22px;
   height: 22px;
   border-radius: 999px;
-  background: var(--glass-green-soft);
+  background: var(--accent-soft);
   color: var(--pane-ink);
   font-size: 11.5px;
   font-weight: 750;
@@ -1522,8 +1522,8 @@ a.bar-label:hover {
   min-height: 0;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--glass-green) 85%, #fff 15%),
-    var(--glass-green)
+    color-mix(in srgb, var(--accent) 85%, #fff 15%),
+    var(--accent)
   );
   transition: height 0.35s ease;
 }
@@ -1636,7 +1636,7 @@ a.bar-label:hover {
 .funnel-bd-conv-bar {
   position: absolute;
   inset: 0 auto 0 0;
-  background: var(--glass-green);
+  background: var(--accent);
   border-radius: inherit;
   max-width: 100%;
 }
@@ -1656,7 +1656,7 @@ table.retention td {
 
 table.retention td.heat {
   border-radius: 5px;
-  background: color-mix(in srgb, var(--glass-green) calc(var(--heat) * 0.9%), var(--surface-2));
+  background: color-mix(in srgb, var(--accent) calc(var(--heat) * 0.9%), var(--surface-2));
   font-variant-numeric: tabular-nums;
   font-size: 12.5px;
 }
@@ -1837,7 +1837,7 @@ td input {
   display: inline-block;
   padding: 1px 8px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--glass-green) 10%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--pane-ink);
   font-family: var(--mono);
   font-size: 12px;
@@ -1846,8 +1846,8 @@ td input {
 }
 
 .event-pill.system {
-  background: color-mix(in srgb, var(--glass-cobalt) 10%, transparent);
-  color: var(--glass-cobalt);
+  background: color-mix(in srgb, var(--cobalt) 10%, transparent);
+  color: var(--cobalt);
 }
 
 .value-pill {
@@ -1866,7 +1866,7 @@ td input {
 }
 
 .event-link:hover .event-pill {
-  outline: 1px solid color-mix(in srgb, var(--glass-green) 40%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .undocumented {
@@ -1897,7 +1897,7 @@ td input {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: var(--glass-green);
+  background: var(--accent);
   opacity: 0.75;
 }
 
@@ -1943,8 +1943,8 @@ button:disabled {
 }
 
 .primary {
-  background: var(--glass-green);
-  border-color: color-mix(in srgb, var(--glass-green) 80%, #000);
+  background: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 80%, #000);
   color: var(--on-primary);
   box-shadow:
     0 1px 2px rgb(0 0 0 / 0.12),
@@ -1952,8 +1952,8 @@ button:disabled {
 }
 
 .primary:hover {
-  background: color-mix(in srgb, var(--glass-green) 90%, #000);
-  border-color: color-mix(in srgb, var(--glass-green) 70%, #000);
+  background: color-mix(in srgb, var(--accent) 90%, #000);
+  border-color: color-mix(in srgb, var(--accent) 70%, #000);
   color: var(--on-primary);
 }
 
@@ -2007,8 +2007,8 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--glass-green);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glass-green) 15%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 select {
@@ -2065,8 +2065,8 @@ textarea.prose {
 }
 
 .select-trigger.open {
-  border-color: var(--glass-green);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glass-green) 15%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 .select-value {
@@ -2078,7 +2078,7 @@ textarea.prose {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--glass-cobalt);
+  background: var(--cobalt);
 }
 
 /* Switch. */
@@ -2124,7 +2124,7 @@ textarea.prose {
 }
 
 .toggle input:checked + .toggle-track {
-  background: var(--glass-green);
+  background: var(--accent);
 }
 
 .toggle input:checked + .toggle-track .toggle-thumb {
@@ -2132,7 +2132,7 @@ textarea.prose {
 }
 
 .toggle input:focus-visible + .toggle-track {
-  outline: 2px solid color-mix(in srgb, var(--glass-green) 70%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
   outline-offset: 2px;
 }
 
@@ -2152,7 +2152,7 @@ textarea.prose {
 
 .range input {
   flex: 1;
-  accent-color: var(--glass-green);
+  accent-color: var(--accent);
 }
 
 .stack {
@@ -2223,7 +2223,7 @@ textarea.prose {
 }
 
 .tab.active .icon {
-  color: var(--glass-green);
+  color: var(--accent);
 }
 
 .tabs-small {
@@ -2257,7 +2257,7 @@ textarea.prose {
   font-weight: 550;
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--glass-green-soft);
+  background: var(--accent-soft);
   color: var(--pane-ink);
   border-color: transparent;
   box-shadow: none;
@@ -2322,12 +2322,12 @@ textarea.prose {
 }
 
 .status-shipped {
-  background: color-mix(in srgb, var(--glass-cobalt) 13%, transparent);
-  color: var(--glass-cobalt);
+  background: color-mix(in srgb, var(--cobalt) 13%, transparent);
+  color: var(--cobalt);
 }
 
 .status-shipped .status-dot {
-  background: var(--glass-cobalt);
+  background: var(--cobalt);
 }
 
 @keyframes pulse {
@@ -2387,8 +2387,8 @@ textarea.prose {
   height: 46px;
   margin-bottom: 6px;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--glass-green) 11%, transparent);
-  color: var(--glass-green);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  color: var(--accent);
 }
 
 .state.empty h3 {
@@ -2522,8 +2522,8 @@ textarea.prose {
   margin: 0 0 16px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--glass-amber) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--glass-amber) 25%, transparent);
+  background: color-mix(in srgb, var(--amber) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--amber) 25%, transparent);
   color: var(--ink);
 }
 
@@ -2537,8 +2537,8 @@ textarea.prose {
   gap: 12px;
   margin: 12px 32px 0;
   padding: 9px 14px;
-  background: color-mix(in srgb, var(--glass-amber) 12%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--glass-amber) 35%, transparent);
+  background: color-mix(in srgb, var(--amber) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
   border-radius: 10px;
   font-size: 13.5px;
 }
@@ -2558,12 +2558,12 @@ textarea.prose {
 }
 
 .demo-banner {
-  background: color-mix(in srgb, var(--glass-green) 9%, var(--surface));
-  border-color: color-mix(in srgb, var(--glass-green) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .demo-banner > .icon {
-  color: var(--glass-green);
+  color: var(--accent);
 }
 
 .summary {
@@ -2581,7 +2581,7 @@ textarea.prose {
 
 .summary > .icon {
   margin-top: 2px;
-  color: var(--glass-green);
+  color: var(--accent);
 }
 
 .toast {
@@ -2669,12 +2669,12 @@ textarea.prose {
 .menu-item:hover,
 .menu-item:focus-visible,
 .menu-item.active {
-  background: color-mix(in srgb, var(--glass-green) 9%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
   outline: none;
 }
 
 .menu-item.selected {
-  color: var(--glass-green);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -2710,8 +2710,8 @@ textarea.prose {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: color-mix(in srgb, var(--glass-green) 10%, transparent);
-  color: var(--glass-green);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
 }
 
 .menu-rich-text {
@@ -2897,7 +2897,7 @@ input.palette-input:focus {
 
 .insight-card:hover {
   text-decoration: none;
-  border-color: color-mix(in srgb, var(--glass-green) 50%, var(--hairline));
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--hairline));
   box-shadow: var(--shadow-md);
   transform: translateY(-1px);
 }
@@ -2943,20 +2943,20 @@ input.palette-input:focus {
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 650;
-  background: color-mix(in srgb, var(--kind, var(--glass-green)) 12%, transparent);
-  color: var(--kind, var(--glass-green));
+  background: color-mix(in srgb, var(--kind, var(--accent)) 12%, transparent);
+  color: var(--kind, var(--accent));
 }
 
 .kind-trends {
-  --kind: var(--glass-green);
+  --kind: var(--accent);
 }
 
 .kind-funnel {
-  --kind: var(--glass-cobalt);
+  --kind: var(--cobalt);
 }
 
 .kind-retention {
-  --kind: var(--glass-amber);
+  --kind: var(--amber);
 }
 
 .card-preview {
@@ -2992,7 +2992,7 @@ input.palette-input:focus {
 .mini-funnel span {
   flex: 1;
   border-radius: 4px 4px 2px 2px;
-  background: var(--glass-cobalt);
+  background: var(--cobalt);
   opacity: 0.8;
 }
 
@@ -3169,7 +3169,7 @@ input.palette-input:focus {
 }
 
 .person-cell:hover .person-id {
-  color: var(--glass-green);
+  color: var(--accent);
 }
 
 .person-text {
@@ -3476,7 +3476,7 @@ input.palette-input:focus {
   align-items: center;
   gap: 8px;
   padding: 0 6px;
-  color: var(--glass-green);
+  color: var(--accent);
 }
 
 .schema-head strong {
@@ -3508,7 +3508,7 @@ input.palette-input:focus {
 }
 
 .schema-col:hover {
-  background: color-mix(in srgb, var(--glass-green) 8%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .schema-col code {
@@ -3534,8 +3534,8 @@ input.palette-input:focus {
 }
 
 .sql-editor-wrap:focus-within {
-  border-color: var(--glass-green);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glass-green) 15%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 .sql-highlight,
@@ -3576,21 +3576,21 @@ textarea.sql-editor:focus {
 }
 
 textarea.sql-editor::selection {
-  background: color-mix(in srgb, var(--glass-cobalt) 25%, transparent);
+  background: color-mix(in srgb, var(--cobalt) 25%, transparent);
   color: transparent;
 }
 
 .t-kw {
-  color: var(--glass-cobalt);
+  color: var(--cobalt);
   font-weight: 600;
 }
 
 .t-str {
-  color: var(--glass-green);
+  color: var(--accent);
 }
 
 .t-num {
-  color: var(--glass-amber);
+  color: var(--amber);
 }
 
 .t-com {
@@ -3628,7 +3628,7 @@ ul.plain {
   position: relative;
   background: var(--pane);
   color: var(--pane-ink);
-  border: 1px solid color-mix(in srgb, var(--glass-green) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
   border-radius: 10px;
   padding: 10px 12px;
   margin: 8px 0 14px;
@@ -3667,7 +3667,7 @@ ul.plain {
   width: 22px;
   height: 22px;
   border-radius: 999px;
-  background: var(--glass-green);
+  background: var(--accent);
   color: #fff;
   padding-left: 1px;
 }
@@ -3727,8 +3727,8 @@ ul.plain {
 }
 
 .signal-chip.on {
-  background: var(--glass-green-soft);
-  border-color: color-mix(in srgb, var(--glass-green) 45%, transparent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   color: var(--pane-ink);
 }
 
@@ -3748,7 +3748,7 @@ ul.plain {
 }
 
 button.active {
-  color: var(--glass-green);
+  color: var(--accent);
 }
 
 .replay-filters {
@@ -4032,7 +4032,7 @@ button.active {
 }
 
 .scrubber:focus-visible .scrub-track {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glass-green) 25%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .scrub-track {
@@ -4046,7 +4046,7 @@ button.active {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: var(--glass-green);
+  background: var(--accent);
   pointer-events: none;
 }
 
@@ -4083,11 +4083,11 @@ button.active {
 .marker.event {
   height: 8px;
   width: 3px;
-  background: var(--glass-cobalt);
+  background: var(--cobalt);
 }
 
 .marker.page {
-  background: var(--glass-cobalt);
+  background: var(--cobalt);
 }
 
 .marker.warn {
@@ -4100,7 +4100,7 @@ button.active {
 }
 
 .marker.note {
-  background: var(--glass-green);
+  background: var(--accent);
   height: 16px;
   width: 6px;
   border-radius: 3px;
@@ -4140,12 +4140,12 @@ button.active {
   padding: 0;
   border-radius: 999px;
   border: 0;
-  background: var(--glass-green);
+  background: var(--accent);
   color: var(--on-primary);
 }
 
 .play-button:hover {
-  background: color-mix(in srgb, var(--glass-green) 88%, var(--ink));
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
 }
 
 .player-time {
@@ -4196,7 +4196,7 @@ button.active {
 }
 
 .activity-views .tab.active {
-  box-shadow: inset 0 -2px 0 var(--glass-green);
+  box-shadow: inset 0 -2px 0 var(--accent);
   background: transparent;
 }
 
@@ -4245,8 +4245,8 @@ button.active {
 }
 
 .activity-item.current {
-  background: color-mix(in srgb, var(--glass-green) 10%, transparent);
-  border-left-color: var(--glass-green);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-left-color: var(--accent);
 }
 
 .activity-item.warn .activity-icon {
@@ -4259,7 +4259,7 @@ button.active {
 }
 
 .activity-item.note {
-  background: color-mix(in srgb, var(--glass-green) 6%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 .activity-item.kind-idle {
@@ -4280,7 +4280,7 @@ button.active {
 }
 
 .activity-time:hover {
-  color: var(--glass-green);
+  color: var(--accent);
   background: transparent;
 }
 
@@ -4405,7 +4405,7 @@ pre.transcript {
   background:
     radial-gradient(
       1200px 600px at 50% -10%,
-      color-mix(in srgb, var(--glass-green) 14%, transparent),
+      color-mix(in srgb, var(--accent) 14%, transparent),
       transparent 70%
     ),
     var(--field);
@@ -4649,7 +4649,7 @@ pre.transcript {
 
 .picker-trigger:hover,
 .picker.open .picker-trigger {
-  border-color: var(--glass-green);
+  border-color: var(--accent);
 }
 
 .picker-trigger.empty .picker-trigger-value {
@@ -4732,11 +4732,11 @@ pre.transcript {
 
 .picker-item:hover,
 .picker-item.active {
-  background: color-mix(in srgb, var(--glass-green) 10%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .picker-item.selected {
-  background: color-mix(in srgb, var(--glass-green) 16%, transparent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .picker-item-name {
@@ -4932,7 +4932,7 @@ pre.transcript {
 }
 
 .value-trigger:focus-visible {
-  outline: 2px solid var(--glass-green);
+  outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 
@@ -4950,7 +4950,7 @@ pre.transcript {
   max-width: 100%;
   padding: 1px 2px 1px 8px;
   border-radius: 999px;
-  background: var(--glass-green-soft);
+  background: var(--accent-soft);
   color: var(--pane-ink);
   font-family: var(--mono);
   font-size: 12.5px;
@@ -5007,8 +5007,8 @@ pre.transcript {
 }
 
 .value-check.on {
-  background: var(--glass-green);
-  border-color: var(--glass-green);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .value-foot {
@@ -5069,9 +5069,9 @@ pre.transcript {
 .prompt-strip {
   margin: 0 0 16px;
   padding: 12px 14px 14px;
-  border: 1px solid color-mix(in srgb, var(--glass-green) 25%, var(--hairline));
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--hairline));
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--glass-green) 5%, var(--surface));
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
 }
 
 .prompt-strip > header {
@@ -5109,7 +5109,7 @@ pre.transcript {
 
 .prompt-icon {
   grid-row: span 2;
-  color: var(--glass-green);
+  color: var(--accent);
   padding-top: 2px;
 }
 
@@ -5134,7 +5134,7 @@ pre.transcript {
 }
 
 .agent-item .menu-icon {
-  color: var(--glass-green);
+  color: var(--accent);
 }
 
 /* ── Key events ────────────────────────────────────────── */
@@ -5164,11 +5164,11 @@ a.kpi.key-event:hover {
 
 .kpi.key-event.conversion dt .icon,
 .kpi.key-event.overall dt .icon {
-  color: var(--glass-green);
+  color: var(--accent);
 }
 
 .kpi.key-event.important dt .icon {
-  color: var(--glass-amber);
+  color: var(--amber);
 }
 
 .key-events-empty {
@@ -5210,13 +5210,13 @@ a.kpi.key-event:hover {
 
 .role-toggle.conversion {
   color: var(--pane-ink);
-  background: var(--glass-green-soft);
+  background: var(--accent-soft);
   border: 1px solid transparent;
 }
 
 .role-toggle.important {
-  color: var(--glass-amber);
-  background: color-mix(in srgb, var(--glass-amber) 12%, transparent);
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 12%, transparent);
   border: 1px solid transparent;
 }
 
@@ -5233,7 +5233,7 @@ a.kpi.key-event:hover {
   max-width: 280px;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--glass-green) 12%, transparent) var(--w),
+    color-mix(in srgb, var(--accent) 12%, transparent) var(--w),
     transparent var(--w)
   );
 }
@@ -5322,7 +5322,7 @@ a.kpi.key-event:hover {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--glass-green);
+  background: var(--accent);
 }
 
 .usage-meter.high .meter-fill {

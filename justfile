@@ -1,8 +1,9 @@
-# Dataflare central Worker & multi-project management
+# Anately central Worker & multi-project management
 
-cli := "node packages/cli/dist/glass.js"
+cli := "node packages/cli/dist/anately.js"
 wrangler := "npx wrangler"
-wrangler_cfg := ".glass/wrangler.jsonc"
+wrangler_cfg := ".anately/wrangler.jsonc"
+# Cloudflare resource names from before the rename; renaming them would mean new resources.
 d1_name := "dataflare"
 dashboard_url := "https://analytics.0xlabs.space/app"
 
@@ -14,7 +15,7 @@ default:
 status:
     {{cli}} status
 
-# Open the Dataflare dashboard in your browser
+# Open the Anately dashboard in your browser
 open:
     open {{dashboard_url}}
 
@@ -66,9 +67,9 @@ build:
 migrate:
     {{wrangler}} d1 migrations apply {{d1_name}} --remote --config {{wrangler_cfg}}
 
-# Rebuild worker, sync .glass/ artifacts, migrate D1, and deploy
+# Rebuild worker, sync .anately/ artifacts, migrate D1, and deploy
 deploy: build
-    cp packages/worker/dist/worker.js .glass/worker.js
-    cp packages/worker/migrations/*.sql .glass/migrations/
+    cp packages/worker/dist/worker.js .anately/worker.js
+    cp packages/worker/migrations/*.sql .anately/migrations/
     {{wrangler}} d1 migrations apply {{d1_name}} --remote --config {{wrangler_cfg}}
     {{wrangler}} deploy --config {{wrangler_cfg}}

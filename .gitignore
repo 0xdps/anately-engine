@@ -8,6 +8,6 @@ coverage/
 test-results/
 playwright-report/
 # Local data from `pnpm dev` (Node dev server)
-.glass-dev/
+.anately-dev/
 __pycache__/
 .stryker-tmp/

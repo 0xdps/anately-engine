@@ -22,9 +22,8 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import * as esbuild from 'esbuild';
 import { PRICES } from '../packages/core/src/usage.ts';
-import { GLASS_VERSION } from '../packages/core/src/version.ts';
+import { ANATELY_VERSION } from '../packages/core/src/version.ts';
 import { AGENT_PROMPT, INSTALL, REPO, SITE_URL } from './src/config.ts';
-import { COMPETITORS } from './src/content/compare.ts';
 import { GUIDES } from './src/content/guides.ts';
 import { FAQ, type Facts, type HeroLayout, homePage } from './src/home.ts';
 import { metaPixel } from './src/layout.ts';
@@ -37,8 +36,6 @@ import {
   guidesIndex,
   notFoundPage,
   pricingPage,
-  vsIndex,
-  vsPage,
 } from './src/pages.ts';
 
 const site = dirname(fileURLToPath(import.meta.url));
@@ -60,7 +57,7 @@ function write(path: string, html: string): void {
 
 // ── Facts measured from the code, so the homepage never drifts ───────────────
 function sdkKb(): string {
-  const file = join(root, 'packages', 'web', 'dist', 'glass.js');
+  const file = join(root, 'packages', 'web', 'dist', 'anately.js');
   if (!existsSync(file))
     throw new Error('Run `pnpm build` first: the homepage shows the SDK size.');
   return (gzipSync(readFileSync(file)).length / 1024).toFixed(1);
@@ -100,7 +97,7 @@ function heroLayout(): HeroLayout {
 
 const tools = mcpTools();
 const facts: Facts = {
-  version: GLASS_VERSION,
+  version: ANATELY_VERSION,
   sdkKb: sdkKb(),
   mcpTools: tools.length,
   mcpToolNames: tools,
@@ -117,8 +114,6 @@ for (const doc of DOCS) {
   write(`/docs/${doc.slug}/`, docPage(doc, md));
   write(`/docs/${doc.slug}.md`, md);
 }
-write('/vs/', vsIndex());
-for (const c of COMPETITORS) write(`/vs/${c.slug}/`, vsPage(c));
 write('/guides/', guidesIndex());
 for (const g of GUIDES) {
   write(`/guides/${g.slug}/`, guidePage(g));
@@ -213,13 +208,9 @@ ${DOCS.map((d) => `- [${d.title}](${SITE_URL}/docs/${d.slug}.md): ${d.summary}`)
 
 ${GUIDES.map((g) => `- [${g.label}](${SITE_URL}/guides/${g.slug}.md): ${g.description}`).join('\n')}
 
-## Compare
-
-${COMPETITORS.map((c) => `- [Dataflare vs ${c.name}](${SITE_URL}/vs/${c.slug}/): ${c.verdict}`).join('\n')}
-
 ## Cost
 
-Dataflare has no subscription. It runs in the user's Cloudflare account and costs Cloudflare's list prices: small sites fit Workers Free ($0); Workers Paid is $${PRICES.plan.monthly}/month and includes ${PRICES.workers.includedRequests / 1e6}M requests and ${PRICES.d1.includedRowsWritten / 1e6}M D1 rows written. Dataflare uses about 3 Worker requests per page view and 5 D1 row writes per event. Calculator: ${SITE_URL}/pricing/
+Anately has no subscription. It runs in the user's Cloudflare account and costs Cloudflare's list prices: small sites fit Workers Free ($0); Workers Paid is $${PRICES.plan.monthly}/month and includes ${PRICES.workers.includedRequests / 1e6}M requests and ${PRICES.d1.includedRowsWritten / 1e6}M D1 rows written. Anately uses about 3 Worker requests per page view and 5 D1 row writes per event. Calculator: ${SITE_URL}/pricing/
 
 ## Source
 
@@ -231,7 +222,7 @@ writeFileSync(join(dist, 'llms.txt'), llms);
 
 writeFileSync(
   join(dist, 'llms-full.txt'),
-  `# Dataflare documentation\n\n> ${
+  `# Anately documentation\n\n> ${
     llms
       .split('\n')
       .find((l) => l.startsWith('>'))
@@ -241,7 +232,7 @@ writeFileSync(
 
 writeFileSync(
   join(dist, 'index.md'),
-  `# Dataflare Analytics: open-source product analytics in your own Cloudflare account
+  `# Anately Analytics: open-source product analytics in your own Cloudflare account
 
 Web analytics, funnels and retention, session replay, feature flags and A/B tests. Open source (MIT), deployed with one command, and ready for your coding agent. Your data never leaves your Cloudflare account.
 
@@ -256,12 +247,11 @@ Or paste this into your coding agent:
 - Live demo: ${SITE_URL}/demo/
 - Docs: ${SITE_URL}/docs/
 - Pricing calculator: ${SITE_URL}/pricing/
-- Comparisons: ${COMPETITORS.map((c) => `[${c.name}](${SITE_URL}/vs/${c.slug}/)`).join(', ')}
 
 ## At a glance
 
 - MIT licensed; browser SDK ${facts.sdkKb} KB gzipped; ${facts.mcpTools} MCP tools; version ${facts.version}.
-- Runs as a Worker, a D1 database and an R2 bucket in your Cloudflare account. No Dataflare server or account.
+- Runs as a Worker, a D1 database and an R2 bucket in your Cloudflare account. No Anately server or account.
 - Costs Cloudflare's list prices: $0 on Workers Free for small sites, $${PRICES.plan.monthly}/month on Workers Paid for most others.
 
 ## Questions

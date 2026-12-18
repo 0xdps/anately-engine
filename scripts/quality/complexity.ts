@@ -24,7 +24,7 @@ import ts from 'typescript';
 export interface FunctionMetrics {
   /** Repo-relative path with forward slashes. */
   file: string;
-  /** Qualified name, e.g. `GlassService.overview`, `apiRouter`, `FRAMEWORKS.next`. */
+  /** Qualified name, e.g. `AnatelyService.overview`, `apiRouter`, `FRAMEWORKS.next`. */
   name: string;
   line: number;
   endLine: number;

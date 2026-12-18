@@ -1,7 +1,7 @@
 /**
  * SQL dialects.
  *
- * Dataflare compiles every query (trends, funnels, retention, web stats, experiment
+ * Anately compiles every query (trends, funnels, retention, web stats, experiment
  * results) to SQL that runs on two engines:
  *
  * - `sqlite`: Cloudflare D1, the default event store (and the test suite).
@@ -108,7 +108,7 @@ function sqlitePath(path: readonly string[]): string {
  * JSON functions: https://developers.cloudflare.com/basin-sql/sql-reference/scalar-functions/
  */
 export function basin(
-  namespace = 'glass',
+  namespace = 'anately',
   versions: readonly number[] = [1],
   changes: readonly LakeSchemaChange[] = LAKE_SCHEMA_CHANGES,
 ): Dialect {

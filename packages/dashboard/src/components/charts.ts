@@ -4,18 +4,18 @@
  * of bottle glass — float green, cobalt, amber, ruby — defined in styles.css.
  */
 
-import { addMonths } from '@dataflare/core/time';
+import { addMonths } from '@anately/core/time';
 import { type Child, h, mount, s } from '../dom.ts';
 import { bucketLabel, count, duration, percent } from '../format.ts';
 import { href } from '../state.ts';
 import { icon } from './icons.ts';
 
 export const SERIES = [
-  'var(--glass-green)',
-  'var(--glass-cobalt)',
-  'var(--glass-amber)',
-  'var(--glass-ruby)',
-  'var(--glass-teal)',
+  'var(--accent)',
+  'var(--cobalt)',
+  'var(--amber)',
+  'var(--ruby)',
+  'var(--teal)',
   'var(--smoke)',
 ];
 
