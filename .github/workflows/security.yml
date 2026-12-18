@@ -1,4 +1,4 @@
-# Security checks on every PR and on main:
+# Security checks on every PR and on trunk:
 #   - zizmor and actionlint audit the GitHub Actions workflows (script injection, over-broad
 #     tokens, unpinned actions, credential leaks) and catch workflow mistakes;
 #   - dependency review fails a PR that adds a dependency with a known vulnerability.
@@ -10,7 +10,7 @@ name: Security
 
 on:
   push:
-    branches: [main]
+    branches: [trunk]
   pull_request:
 
 concurrency:

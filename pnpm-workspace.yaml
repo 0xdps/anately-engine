@@ -1,9 +1,11 @@
 packages:
+  - apps/*
   - packages/*
-  - site
 
-ignoredBuiltDependencies:
-  - esbuild
+# esbuild ships its binary as an optional dependency, so its install script is not needed.
+allowBuilds:
+  esbuild: false
+  workerd: true
 
 # Dependencies only @stryker-mutator/core (dev) pulls in, pinned past their advisories:
 # minimatch GHSA-g3hv-75wg-m249; qs (via typed-rest-client) GHSA-q8mj-m7cp-5q26,

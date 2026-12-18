@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [trunk]
   pull_request:
 
 permissions:
@@ -38,7 +38,7 @@ jobs:
           ANATELY_REQUIRE_PYTHON: "1"
       - run: pnpm build
       - run: pnpm size
-      - run: node site/build.ts
+      - run: node apps/landing/build.ts
 
   e2e:
     name: Browser end-to-end

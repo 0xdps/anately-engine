@@ -2,7 +2,7 @@
 # quality.yml because GitHub gives them a read-only token. This job has a write token, so it
 # never runs pull request code: it checks out the default branch for the posting script and
 # downloads only the report text. Same-repo pull requests comment from quality.yml instead.
-# workflow_run workflows run from the default branch, so this file takes effect once on main.
+# workflow_run workflows run from the default branch, so this file takes effect once on trunk.
 name: Quality comment
 
 on:

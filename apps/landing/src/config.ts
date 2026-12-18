@@ -4,7 +4,7 @@
  */
 
 export const SITE_URL = 'https://www.anately.app';
-export const REPO = 'https://github.com/0xdps/anately';
+export const REPO = 'https://github.com/0xdps/anately-engine';
 export const INSTALL = 'npx anately-cli init';
 export const AGENT_PROMPT =
   "Add Anately analytics to this project: run `npx anately-cli init`, track signups and purchases, then show me today's visitors.";

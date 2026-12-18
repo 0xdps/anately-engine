@@ -3,7 +3,7 @@
  * statement, change a string) and check a test fails for each. Coverage says a line ran;
  * the mutation score says the tests would notice if it were wrong.
  *
- *   pnpm mutation --changed origin/main   files changed since a commit (what PRs run)
+ *   pnpm mutation --changed origin/trunk   files changed since a commit (what PRs run)
  *   pnpm mutation --files packages/core/src/url.ts,packages/core/src/ua.ts
  *   pnpm mutation --all                   core, worker and cli (weekly; ~30 min on 4 cores)
  *
@@ -19,7 +19,8 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { analyzeFile } from './quality/complexity.ts';
 
-const PACKAGES = ['core', 'worker', 'cli'];
+// Folders whose src/ is mutated; each runs its own test/ suite.
+const PACKAGES = ['packages/core', 'apps/worker', 'packages/cli'];
 export const MARKER = '<!-- anately-mutation-report -->';
 const root = join(import.meta.dirname, '..');
 const outDir = join(root, 'coverage', 'mutation');
@@ -35,19 +36,23 @@ const { values } = parseArgs({
 
 /** Source files worth mutating: in a tested package, with runtime code. */
 function mutable(file: string): boolean {
-  const match = /^packages\/([^/]+)\/src\/.+\.ts$/.exec(file);
+  const match = /^((?:apps|packages)\/[^/]+)\/src\/.+\.ts$/.exec(file);
   if (!match || !PACKAGES.includes(match[1]!) || file.endsWith('.d.ts')) return false;
   return existsSync(join(root, file)) && !analyzeFile(join(root, file), file).typeOnly;
 }
 
 function targets(): string[] {
-  if (values.all) return PACKAGES.map((p) => `packages/${p}/src/**/*.ts`);
+  if (values.all) return PACKAGES.map((p) => `${p}/src/**/*.ts`);
   if (values.files) return values.files.split(',').filter(mutable);
   if (values.changed) {
-    const diff = execFileSync('git', ['diff', '--name-only', values.changed, '--', 'packages'], {
-      cwd: root,
-      encoding: 'utf8',
-    });
+    const diff = execFileSync(
+      'git',
+      ['diff', '--name-only', values.changed, '--', 'apps', 'packages'],
+      {
+        cwd: root,
+        encoding: 'utf8',
+      },
+    );
     return diff.split('\n').filter(mutable);
   }
   console.error('Pass --changed <ref>, --files <a,b> or --all.');
@@ -63,18 +68,19 @@ interface Mutant {
 type Report = { files: Record<string, { mutants: Mutant[] }> };
 
 function runPackage(pkg: string, mutate: string[]): Report | null {
-  const config = join(outDir, `${pkg}.stryker.json`);
-  const json = join(outDir, `${pkg}.json`);
+  const name = pkg.replace('/', '-');
+  const config = join(outDir, `${name}.stryker.json`);
+  const json = join(outDir, `${name}.json`);
   writeFileSync(
     config,
     JSON.stringify({
       testRunner: 'command',
-      commandRunner: { command: `node --test "packages/${pkg}/test/**/*.test.ts"` },
+      commandRunner: { command: `node --test "${pkg}/test/**/*.test.ts"` },
       coverageAnalysis: 'off',
-      mutate: mutate.length ? mutate : [`packages/${pkg}/src/**/*.ts`],
+      mutate: mutate.length ? mutate : [`${pkg}/src/**/*.ts`],
       reporters: ['json', 'html', 'progress'],
       jsonReporter: { fileName: json },
-      htmlReporter: { fileName: join(outDir, `${pkg}.html`) },
+      htmlReporter: { fileName: join(outDir, `${name}.html`) },
       tempDirName: '.stryker-tmp',
       cleanTempDir: 'always',
       timeoutMS: 30_000,
@@ -148,7 +154,7 @@ const files = targets();
 const byPackage = new Map<string, string[]>();
 if (values.all) for (const p of PACKAGES) byPackage.set(p, []);
 for (const f of values.all ? [] : files) {
-  const pkg = f.split('/')[1]!;
+  const pkg = f.split('/').slice(0, 2).join('/');
   byPackage.set(pkg, [...(byPackage.get(pkg) ?? []), f]);
 }
 const results = new Map<string, Report | null>();

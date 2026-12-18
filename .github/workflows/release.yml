@@ -1,13 +1,13 @@
 name: Release
 
-# Every push to main that carries a changeset is released, with no PR step:
-# version the packages, commit that to main, check, then publish to npm.
+# Every push to trunk that carries a changeset is released, with no PR step:
+# version the packages, commit that to trunk, check, then publish to npm.
 # Pushes made with GITHUB_TOKEN never start another workflow run, so the
 # version commit can't trigger a second release.
 
 on:
   push:
-    branches: [main]
+    branches: [trunk]
   workflow_dispatch:
 
 concurrency: release
@@ -58,8 +58,8 @@ jobs:
 
       - name: Push version commit
         if: steps.version.outputs.version
-        # Fails if main moved since checkout; re-run the workflow and it versions on top of the new main.
-        run: git push origin HEAD:main
+        # Fails if trunk moved since checkout; re-run the workflow and it versions on top of the new trunk.
+        run: git push origin HEAD:trunk
 
       # Publishes package versions that aren't on npm yet and tags them. A version that is
       # already tagged was published by an earlier run; npm can take a minute to list it,

@@ -23,7 +23,7 @@ import { PassThrough } from 'node:stream';
 import { beforeEach, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { ANATELY_VERSION } from '@anately/core/version';
-import { testApp } from '../../worker/test/harness.ts';
+import { testApp } from '../../../apps/worker/test/harness.ts';
 import { agentsSection, importsAgentsMd, upsertSection } from '../src/agent-files.ts';
 import {
   lakeResourceNames,
@@ -146,7 +146,7 @@ function bundleDir(): string {
   const dir = mkdtempSync(join(tmpdir(), 'anately-bundle-'));
   writeFileSync(join(dir, 'worker.js'), 'export default {}');
   cpSync(
-    fileURLToPath(new URL('../../worker/migrations', import.meta.url)),
+    fileURLToPath(new URL('../../../apps/worker/migrations', import.meta.url)),
     join(dir, 'migrations'),
     { recursive: true },
   );

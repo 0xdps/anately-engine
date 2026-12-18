@@ -7,7 +7,7 @@
  * <div data-calculator="full"> (pricing page).
  */
 
-import { estimateUsage, PRICES, type UsageInputs } from '../../../packages/core/src/usage.ts';
+import { estimateUsage, PRICES, type UsageInputs } from '../../../../packages/core/src/usage.ts';
 
 const VOLUMES = [1e3, 3e3, 1e4, 3e4, 1e5, 3e5, 1e6, 3e6, 1e7, 3e7, 1e8];
 const SAMPLES = [0, 0.01, 0.05, 0.1, 0.25, 0.5, 1];

@@ -1,25 +1,25 @@
 {
-  "name": "anately-monorepo",
+  "name": "anately",
   "private": true,
   "type": "module",
   "description": "Agent-first, open-source analytics that runs in your own Cloudflare account.",
-  "packageManager": "pnpm@10.28.0",
+  "packageManager": "pnpm@11.8.0",
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
     "build": "node scripts/build.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "node --test \"packages/*/test/**/*.test.ts\" \"scripts/**/*.test.ts\"",
+    "test": "node --test \"apps/*/test/**/*.test.ts\" \"packages/*/test/**/*.test.ts\" \"scripts/**/*.test.ts\"",
     "test:e2e": "node scripts/build.ts && node --test \"e2e/*.test.ts\"",
     "quality": "node scripts/quality.ts check",
     "quality:update": "node scripts/quality.ts update",
     "quality:hotspots": "node scripts/quality.ts hotspots",
     "mutation": "node scripts/mutation.ts",
-    "dev": "node scripts/build.ts && node packages/worker/test/server.ts",
-    "site:build": "node scripts/build.ts && node site/build.ts",
-    "site:assets": "node scripts/site-assets.ts",
-    "site:dev": "node scripts/build.ts && node site/build.ts && pnpm --filter @anately/site exec wrangler dev",
+    "dev": "node scripts/build.ts && node apps/worker/test/server.ts",
+    "landing:build": "node scripts/build.ts && node apps/landing/build.ts",
+    "landing:assets": "node scripts/site-assets.ts",
+    "landing:dev": "node scripts/build.ts && node apps/landing/build.ts && pnpm --filter @anately/landing exec wrangler dev",
     "dev:wrangler": "node scripts/build.ts && pnpm --filter @anately/worker exec wrangler dev",
     "lint": "biome check .",
     "knip": "knip",
@@ -27,7 +27,7 @@
     "format": "biome format --write .",
     "check": "pnpm typecheck && pnpm lint && pnpm knip && pnpm test && pnpm quality",
     "changeset": "changeset",
-    "version-packages": "changeset version && biome format --write packages/cli/CHANGELOG.md packages/web/CHANGELOG.md && node scripts/sync-version.ts",
+    "version-packages": "changeset version && biome format --write packages/cli/CHANGELOG.md packages/sdk/CHANGELOG.md && node scripts/sync-version.ts",
     "release": "pnpm build && changeset publish"
   },
   "devDependencies": {

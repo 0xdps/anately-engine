@@ -7,7 +7,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fromRanges, type MeasuredFunction, type Metrics, pct } from './measure.ts';
+import { fromRanges, type MeasuredFunction, type Metrics, pct, SOURCES } from './measure.ts';
 
 export const BASELINE_FILE = 'quality-baseline.json';
 
@@ -184,12 +184,12 @@ export function loosenings(previous: Baseline | null, next: Baseline): string[] 
 const git = (root: string, args: string[]) =>
   execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
-const SOURCE_PATHSPEC = ':(glob)packages/*/src/**/*.ts';
+const SOURCE_PATHSPEC = SOURCES.map((s) => `:(glob)${s}`);
 
-/** The commit to compare against locally: where this branch left origin/main. */
+/** The commit to compare against locally: where this branch left origin/trunk. */
 export function defaultBase(root: string): string | null {
   try {
-    return git(root, ['merge-base', 'HEAD', 'origin/main']).trim() || null;
+    return git(root, ['merge-base', 'HEAD', 'origin/trunk']).trim() || null;
   } catch {
     return null;
   }
@@ -230,7 +230,15 @@ function codeLines(root: string, file: string, lines: Set<number>): Set<number> 
 export function changedLines(root: string, base: string): Map<string, Set<number>> {
   const raw = new Map<string, Set<number>>();
   parseDiff(
-    git(root, ['diff', '--unified=0', '--no-color', '--no-ext-diff', base, '--', SOURCE_PATHSPEC]),
+    git(root, [
+      'diff',
+      '--unified=0',
+      '--no-color',
+      '--no-ext-diff',
+      base,
+      '--',
+      ...SOURCE_PATHSPEC,
+    ]),
     raw,
   );
   const untracked = git(root, [
@@ -238,7 +246,7 @@ export function changedLines(root: string, base: string): Map<string, Set<number
     '--others',
     '--exclude-standard',
     '--',
-    SOURCE_PATHSPEC,
+    ...SOURCE_PATHSPEC,
   ]);
   for (const f of untracked.split('\n').filter(Boolean)) {
     const count = readFileSync(join(root, f), 'utf8').split('\n').length;

@@ -1,6 +1,6 @@
 # anately
 
-The CLI for [Anately](https://github.com/0xdps/anately): open-source, agent-first analytics (web, product, session replay, A/B tests) that runs in your own Cloudflare account.
+The CLI for [Anately](https://github.com/0xdps/anately-engine): open-source, agent-first analytics (web, product, session replay, A/B tests) that runs in your own Cloudflare account.
 
 ```sh
 CLOUDFLARE_API_TOKEN=… npx anately-cli init
@@ -20,4 +20,4 @@ npx anately-cli ci                           # write the GitHub Actions workflow
 npx anately-cli --help
 ```
 
-Every command takes `--json`. Docs: [getting started](https://github.com/0xdps/anately/blob/main/docs/getting-started.md), [agents](https://github.com/0xdps/anately/blob/main/docs/agents.md). License: MIT.
+Every command takes `--json`. Docs: [getting started](https://github.com/0xdps/anately-engine/blob/main/docs/getting-started.md), [agents](https://github.com/0xdps/anately-engine/blob/main/docs/agents.md). License: MIT.

@@ -10,7 +10,7 @@
       "!**/coverage",
       "!**/.stryker-tmp",
       "!.github/workflows/anately.yml",
-      "!site/public/demo"
+      "!apps/landing/public/demo"
     ]
   },
   "formatter": {

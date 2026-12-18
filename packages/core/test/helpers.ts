@@ -10,7 +10,7 @@ import { EVENT_COLUMNS, type StoredEvent } from '../src/events.ts';
 import type { QueryContext, Row } from '../src/insights/types.ts';
 import { sqlite } from '../src/sql/dialect.ts';
 
-const MIGRATION = new URL('../../worker/migrations/0001_init.sql', import.meta.url);
+const MIGRATION = new URL('../../../apps/worker/migrations/0001_init.sql', import.meta.url);
 
 export const NOW = Date.UTC(2026, 9, 31, 12, 0, 0); // Sat 31 Oct 2026, 12:00 UTC
 export const DAY = 86_400_000;

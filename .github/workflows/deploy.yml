@@ -1,12 +1,11 @@
 name: Deploy site
 
+# Manual, like the other deploys: run it from the Actions tab once trunk is ready to ship.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
-  group: deploy-site-main
+  group: deploy-landing
   cancel-in-progress: true
 
 jobs:
@@ -25,10 +24,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --no-frozen-lockfile
       # Builds the packages (the homepage shows the SDK's real size), then the
-      # site: pages from docs/ and site/src, client scripts, sitemap, llms.txt.
-      - run: pnpm site:build
+      # site: pages from docs/ and apps/landing/src, client scripts, sitemap, llms.txt.
+      - run: pnpm landing:build
       - name: Deploy the site Worker (static assets)
-        working-directory: site
+        working-directory: apps/landing
         run: pnpm exec wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

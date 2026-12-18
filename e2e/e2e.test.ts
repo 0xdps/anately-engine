@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { after, before, describe, it } from 'node:test';
 import { type Browser, type BrowserContext, chromium } from 'playwright';
-import { type DevServer, startDevServer } from '../packages/worker/test/server.ts';
+import { type DevServer, startDevServer } from '../apps/worker/test/server.ts';
 
 // Headless Chromium says "HeadlessChrome", which Anately filters as a bot; look like a real browser.
 const UA =

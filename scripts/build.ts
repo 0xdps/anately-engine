@@ -1,9 +1,9 @@
 /**
  * Build every artifact with esbuild, in dependency order:
  *
- *   1. packages/web/dist        npm SDK (ESM + .d.ts), script-tag SDK, replay recorder
- *   2. packages/dashboard/dist  app.js + app.css
- *   3. packages/worker/dist     worker.js with the SDK and dashboard embedded, + migrations
+ *   1. packages/sdk/dist        npm SDK (ESM + .d.ts), script-tag SDK, replay recorder
+ *   2. apps/dashboard/dist  app.js + app.css
+ *   3. apps/worker/dist     worker.js with the SDK and dashboard embedded, + migrations
  *   4. packages/cli/dist        anately.js with the Worker bundle alongside it
  *
  * Run with `pnpm build`. Add `--watch`-style tooling later if you need it; a
@@ -18,14 +18,15 @@ import { gzipSync } from 'node:zlib';
 import * as esbuild from 'esbuild';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pkg = (name: string, ...parts: string[]) => join(root, 'packages', name, ...parts);
+const pkg = (dir: string, ...parts: string[]) => join(root, dir, ...parts);
 const sizes: [string, number, number][] = [];
 
 // The dashboard upgrade banner compares Worker /health.version to the latest
 // anately on npm. Those must stay in lockstep or upgrades look stuck.
 {
-  const cliVersion = JSON.parse(readFileSync(pkg('cli', 'package.json'), 'utf8')).version as string;
-  const versionSrc = readFileSync(pkg('core', 'src', 'version.ts'), 'utf8');
+  const cliVersion = JSON.parse(readFileSync(pkg('packages/cli', 'package.json'), 'utf8'))
+    .version as string;
+  const versionSrc = readFileSync(pkg('packages/core', 'src', 'version.ts'), 'utf8');
   const match = /export const ANATELY_VERSION = '([^']+)'/.exec(versionSrc);
   if (!match || match[1] !== cliVersion) {
     throw new Error(
@@ -51,17 +52,17 @@ function clean(dir: string): void {
 }
 
 // 1. Browser SDK ───────────────────────────────────────────────────────────
-const webDist = pkg('web', 'dist');
+const webDist = pkg('packages/sdk', 'dist');
 clean(webDist);
 await bundle({
-  entryPoints: [pkg('web', 'src', 'index.ts')],
+  entryPoints: [pkg('packages/sdk', 'src', 'index.ts')],
   outfile: join(webDist, 'index.js'),
   format: 'esm',
   target: 'es2020',
   platform: 'browser',
 });
 await bundle({
-  entryPoints: [pkg('web', 'src', 'script.ts')],
+  entryPoints: [pkg('packages/sdk', 'src', 'script.ts')],
   outfile: join(webDist, 'anately.js'),
   format: 'iife',
   target: 'es2020',
@@ -69,7 +70,7 @@ await bundle({
   minify: true,
 });
 await bundle({
-  entryPoints: [pkg('web', 'src', 'replay.ts')],
+  entryPoints: [pkg('packages/sdk', 'src', 'replay.ts')],
   outfile: join(webDist, 'replay.js'),
   format: 'iife',
   target: 'es2020',
@@ -80,12 +81,16 @@ await bundle({
 // so the emitted .d.ts files never reference the private @anately/core package.
 execFileSync(
   process.execPath,
-  [join(root, 'node_modules', 'typescript', 'bin', 'tsc'), '-p', pkg('web', 'tsconfig.build.json')],
+  [
+    join(root, 'node_modules', 'typescript', 'bin', 'tsc'),
+    '-p',
+    pkg('packages/sdk', 'tsconfig.build.json'),
+  ],
   { stdio: 'inherit' },
 );
 for (const file of ['index.d.ts', 'client.d.ts', 'types.d.ts']) {
   // Declaration output keeps `.ts` specifiers; published files must point at `.js`.
-  const declaration = readFileSync(join(webDist, '.types', 'web', 'src', file), 'utf8').replace(
+  const declaration = readFileSync(join(webDist, '.types', 'sdk', 'src', file), 'utf8').replace(
     /(from\s+'\.{1,2}\/[^']+)\.ts'/g,
     "$1.js'",
   );
@@ -99,10 +104,10 @@ for (const file of ['index.d.ts', 'client.d.ts', 'types.d.ts']) {
 rmSync(join(webDist, '.types'), { recursive: true, force: true });
 
 // 2. Dashboard ─────────────────────────────────────────────────────────────
-const dashDist = pkg('dashboard', 'dist');
+const dashDist = pkg('apps/dashboard', 'dist');
 clean(dashDist);
 await esbuild.build({
-  entryPoints: { app: pkg('dashboard', 'src', 'main.ts') },
+  entryPoints: { app: pkg('apps/dashboard', 'src', 'main.ts') },
   outdir: dashDist,
   bundle: true,
   format: 'esm',
@@ -116,7 +121,7 @@ record(join(dashDist, 'app.js'));
 record(join(dashDist, 'app.css'));
 
 // 3. Worker ────────────────────────────────────────────────────────────────
-const workerDist = pkg('worker', 'dist');
+const workerDist = pkg('apps/worker', 'dist');
 clean(workerDist);
 const assets = {
   sdk: readFileSync(join(webDist, 'anately.js'), 'utf8'),
@@ -125,7 +130,7 @@ const assets = {
   dashboardCss: readFileSync(join(dashDist, 'app.css'), 'utf8'),
 };
 await bundle({
-  entryPoints: [pkg('worker', 'src', 'index.ts')],
+  entryPoints: [pkg('apps/worker', 'src', 'index.ts')],
   outfile: join(workerDist, 'worker.js'),
   format: 'esm',
   target: 'es2022',
@@ -133,13 +138,13 @@ await bundle({
   conditions: ['workerd', 'worker', 'browser'],
   define: { __ANATELY_ASSETS__: JSON.stringify(assets) },
 });
-cpSync(pkg('worker', 'migrations'), join(workerDist, 'migrations'), { recursive: true });
+cpSync(pkg('apps/worker', 'migrations'), join(workerDist, 'migrations'), { recursive: true });
 
 // 4. CLI ───────────────────────────────────────────────────────────────────
-const cliDist = pkg('cli', 'dist');
+const cliDist = pkg('packages/cli', 'dist');
 clean(cliDist);
 await bundle({
-  entryPoints: [pkg('cli', 'src', 'index.ts')],
+  entryPoints: [pkg('packages/cli', 'src', 'index.ts')],
   outfile: join(cliDist, 'anately.js'),
   format: 'esm',
   target: 'node20',
@@ -151,7 +156,7 @@ await bundle({
 });
 cpSync(workerDist, join(cliDist, 'worker'), { recursive: true });
 // The lake maintenance job (PyIceberg), run by `anately lake maintain`.
-cpSync(pkg('cli', 'lake'), join(cliDist, 'lake'), { recursive: true });
+cpSync(pkg('packages/cli', 'lake'), join(cliDist, 'lake'), { recursive: true });
 
 // Report ───────────────────────────────────────────────────────────────────
 const width = Math.max(...sizes.map(([f]) => f.length));

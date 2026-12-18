@@ -85,7 +85,7 @@ ${color.bold('Agents')}
   anately mcp                  MCP server over stdio (what .mcp.json runs)
 
 Environment: ANATELY_HOST, ANATELY_API_KEY and ANATELY_PROJECT override .anately/ settings.
-Docs: https://github.com/0xdps/anately`;
+Docs: https://github.com/0xdps/anately-engine`;
 
 // Every option must be declared: undeclared options would parse as booleans and lose their values.
 const STRING_OPTIONS = [

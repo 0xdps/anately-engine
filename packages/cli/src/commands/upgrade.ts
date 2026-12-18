@@ -48,7 +48,7 @@ import { ask } from '../prompt.ts';
 export function workerBundleDir(): string {
   const candidates = [
     new URL('./worker/', import.meta.url),
-    new URL('../../../worker/dist/', import.meta.url),
+    new URL('../../../../apps/worker/dist/', import.meta.url),
   ];
   for (const c of candidates) {
     const dir = fileURLToPath(c);

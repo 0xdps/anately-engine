@@ -47,7 +47,7 @@ function withCors(response: Response): Response {
   return res;
 }
 
-/** The Anately mark, a pane with a green fill line. Keep in sync with site/public/favicon.svg. */
+/** The Anately mark, a pane with a green fill line. Keep in sync with apps/landing/public/favicon.svg. */
 const FAVICON = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset=".58" stop-color="#fff"/><stop offset=".58" stop-color="#cfe7df"/><stop offset=".78" stop-color="#cfe7df"/><stop offset=".78" stop-color="#2e7d6b"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="7" fill="url(#g)" stroke="#2e7d6b" stroke-width="2.5"/></svg>',
 )}`;

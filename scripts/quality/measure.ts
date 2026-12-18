@@ -8,8 +8,13 @@ import { existsSync, globSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { analyzeFile, type FileComplexity, type FunctionMetrics } from './complexity.ts';
 
-export const SOURCES = 'packages/*/src/**/*.ts';
-export const TESTS = 'packages/*/test/**/*.test.ts';
+// The landing site (apps/landing) is outside the ratchet, as it was before the move.
+export const SOURCES = [
+  'packages/*/src/**/*.ts',
+  'apps/worker/src/**/*.ts',
+  'apps/dashboard/src/**/*.ts',
+];
+export const TESTS = ['packages/*/test/**/*.test.ts', 'apps/*/test/**/*.test.ts'];
 
 export interface Ratio {
   hit: number;
@@ -138,12 +143,12 @@ function runTests(root: string, lcov: string, quiet: boolean): void {
   const args = [
     '--test',
     '--experimental-test-coverage',
-    `--test-coverage-include=${SOURCES}`,
+    ...SOURCES.map((s) => `--test-coverage-include=${s}`),
     '--test-reporter=dot',
     '--test-reporter-destination=stdout',
     '--test-reporter=lcov',
     `--test-reporter-destination=${lcov}`,
-    TESTS,
+    ...TESTS,
   ];
   const run = spawnSync(process.execPath, args, {
     cwd: root,

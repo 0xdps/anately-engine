@@ -40,7 +40,7 @@ Rules for portable SQL: start from `eventsCte()` (it scopes to the project and r
 
 ## Add an MCP tool
 
-Add a method to `AnatelyService` (`packages/worker/src/service.ts`) that validates its input with zod and returns a plain object with a `summary`. Then add an entry to `TOOLS` in `packages/worker/src/mcp/tools.ts`:
+Add a method to `AnatelyService` (`apps/worker/src/service.ts`) that validates its input with zod and returns a plain object with a `summary`. Then add an entry to `TOOLS` in `apps/worker/src/mcp/tools.ts`:
 
 ```ts
 {
@@ -53,16 +53,16 @@ Add a method to `AnatelyService` (`packages/worker/src/service.ts`) that validat
 },
 ```
 
-Add an HTTP route in `packages/worker/src/api.ts` and a CLI command if people will want it from a terminal. Test through `testApp()` in `packages/worker/test/app.test.ts`, which runs the real Worker on SQLite.
+Add an HTTP route in `apps/worker/src/api.ts` and a CLI command if people will want it from a terminal. Test through `testApp()` in `apps/worker/test/app.test.ts`, which runs the real Worker on SQLite.
 
 ## Add a storage engine
 
 Implement two interfaces:
 
 - `Dialect` (`packages/core/src/sql/dialect.ts`): literals, JSON access, month arithmetic and table names for your engine.
-- `EventStore` (`packages/worker/src/stores/types.ts`): `write(events)`, `writeIdentity(link)`, `query(sql)`, `deletePersonEvents(project, ids)`.
+- `EventStore` (`apps/worker/src/stores/types.ts`): `write(events)`, `writeIdentity(link)`, `query(sql)`, `deletePersonEvents(project, ids)`.
 
-Then select it in `createStore()` (`packages/worker/src/app.ts`) from an environment variable, and add a provisioning step to `anately init` if it needs resources. Run the core insight tests against your dialect if your engine can run locally (DuckDB and ClickHouse both can).
+Then select it in `createStore()` (`apps/worker/src/app.ts`) from an environment variable, and add a provisioning step to `anately init` if it needs resources. Run the core insight tests against your dialect if your engine can run locally (DuckDB and ClickHouse both can).
 
 ## Add a framework snippet
 
@@ -70,8 +70,8 @@ Add an entry to `FRAMEWORKS` and a detection rule in `detectFramework()` (`packa
 
 ## Enrich events at ingest
 
-`toRows()` in `packages/worker/src/ingest.ts` is the enrichment step. Add a column through a new migration (and `EVENT_COLUMNS`, and the lake schema), or add derived values to `props`. Keep ingest fast: it runs on every request.
+`toRows()` in `apps/worker/src/ingest.ts` is the enrichment step. Add a column through a new migration (and `EVENT_COLUMNS`, and the lake schema), or add derived values to `props`. Keep ingest fast: it runs on every request.
 
 ## Change the dashboard
 
-Pages are functions from a route to DOM nodes (`packages/dashboard/src/pages/`), built with `h()` from `dom.ts`. Add a page to `PAGES` in `main.ts`. Wrap anything that shows numbers in `panel(…, { sql })` so "Show SQL" works.
+Pages are functions from a route to DOM nodes (`apps/dashboard/src/pages/`), built with `h()` from `dom.ts`. Add a page to `PAGES` in `main.ts`. Wrap anything that shows numbers in `panel(…, { sql })` so "Show SQL" works.

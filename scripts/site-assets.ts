@@ -2,9 +2,9 @@
  * Regenerate the landing page's product images and the public demo from a
  * real Anately build with synthetic data (scripts/demo-data.ts):
  *
- *   site/public/img/*.webp     dashboard screenshots, light and dark
- *   site/public/img/og.png     the social preview card
- *   site/public/demo/          the dashboard, answering from recorded responses
+ *   apps/landing/public/img/*.webp     dashboard screenshots, light and dark
+ *   apps/landing/public/img/og.png     the social preview card
+ *   apps/landing/public/demo/          the dashboard, answering from recorded responses
  *
  *   node scripts/site-assets.ts            # everything
  *   node scripts/site-assets.ts --shots    # screenshots only
@@ -19,14 +19,14 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { type BrowserContext, chromium, type Page } from 'playwright';
-import { fixtureName } from '../packages/dashboard/src/demo.ts';
-import { createStore } from '../packages/worker/src/app.ts';
-import { runMaintenance } from '../packages/worker/src/cron.ts';
-import { startDevServer } from '../packages/worker/test/server.ts';
+import { fixtureName } from '../apps/dashboard/src/demo.ts';
+import { createStore } from '../apps/worker/src/app.ts';
+import { runMaintenance } from '../apps/worker/src/cron.ts';
+import { startDevServer } from '../apps/worker/test/server.ts';
 import { seedDemo } from './demo-data.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const site = join(root, 'site', 'public');
+const site = join(root, 'apps', 'landing', 'public');
 const args = new Set(process.argv.slice(2));
 const all = !args.has('--shots') && !args.has('--demo');
 
@@ -213,7 +213,7 @@ const SHOTS: {
     prepare: async (page) => {
       // The homepage hero: collapse the agent prompts so the chart sits high, then
       // record where the chart and the SQL switch are, so the site can lay its
-      // "see-through" SQL pane exactly over them (site/public/img/web-layout.json).
+      // "see-through" SQL pane exactly over them (apps/landing/public/img/web-layout.json).
       await page
         .getByRole('button', { name: 'Hide', exact: true })
         .first()
@@ -425,7 +425,7 @@ async function demo(): Promise<void> {
 
   // The dashboard bundle, with the clock pinned to the recording time so every
   // relative range ("last 7 days") asks for exactly what was recorded.
-  const dash = join(root, 'packages', 'dashboard', 'dist');
+  const dash = join(root, 'apps', 'dashboard', 'dist');
   writeFileSync(join(dir, 'app.js'), readFileSync(join(dash, 'app.js')));
   writeFileSync(join(dir, 'app.css'), readFileSync(join(dash, 'app.css')));
   writeFileSync(

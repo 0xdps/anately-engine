@@ -9,7 +9,7 @@ on:
   pull_request:
     paths:
       - "packages/core/src/**"
-      - "packages/worker/src/**"
+      - "apps/worker/src/**"
       - "packages/cli/src/**"
   schedule:
     - cron: "41 3 * * 0"

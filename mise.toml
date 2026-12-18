@@ -1,5 +1,5 @@
 [tools]
-# Keep in step with node-version in .github/workflows and "engines" in package.json.
-node = "22"
+# Development runs on Node 24; CI runs Node 22, the oldest the repo supports ("engines" in package.json).
+node = "24"
 # pnpm then switches itself to the exact version in package.json's "packageManager".
-pnpm = "10"
+pnpm = "11"

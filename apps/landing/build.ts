@@ -1,11 +1,11 @@
 /**
- * Build the public site into site/dist: static HTML for every page, the
+ * Build the public site into apps/landing/dist: static HTML for every page, the
  * client scripts, sitemap, robots.txt, llms.txt and markdown twins of the
- * docs. Run with `pnpm site:build` (after `pnpm build`, which it needs for
+ * docs. Run with `pnpm landing:build` (after `pnpm build`, which it needs for
  * the SDK size). No network, no secrets.
  *
  * Product images and the demo come from `node scripts/site-assets.ts` and are
- * committed under site/public.
+ * committed under apps/landing/public.
  */
 
 import {
@@ -21,8 +21,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import * as esbuild from 'esbuild';
-import { PRICES } from '../packages/core/src/usage.ts';
-import { ANATELY_VERSION } from '../packages/core/src/version.ts';
+import { PRICES } from '../../packages/core/src/usage.ts';
+import { ANATELY_VERSION } from '../../packages/core/src/version.ts';
 import { AGENT_PROMPT, INSTALL, REPO, SITE_URL } from './src/config.ts';
 import { GUIDES } from './src/content/guides.ts';
 import { FAQ, type Facts, type HeroLayout, homePage } from './src/home.ts';
@@ -39,7 +39,7 @@ import {
 } from './src/pages.ts';
 
 const site = dirname(fileURLToPath(import.meta.url));
-const root = join(site, '..');
+const root = join(site, '..', '..');
 const dist = join(site, 'dist');
 const read = (...p: string[]) => readFileSync(join(root, ...p), 'utf8');
 
@@ -57,14 +57,14 @@ function write(path: string, html: string): void {
 
 // ── Facts measured from the code, so the homepage never drifts ───────────────
 function sdkKb(): string {
-  const file = join(root, 'packages', 'web', 'dist', 'anately.js');
+  const file = join(root, 'packages', 'sdk', 'dist', 'anately.js');
   if (!existsSync(file))
     throw new Error('Run `pnpm build` first: the homepage shows the SDK size.');
   return (gzipSync(readFileSync(file)).length / 1024).toFixed(1);
 }
 
 function mcpTools(): string[] {
-  const src = read('packages', 'worker', 'src', 'mcp', 'tools.ts');
+  const src = read('apps', 'worker', 'src', 'mcp', 'tools.ts');
   return [...src.matchAll(/^\s{4}name: '([a-z_]+)'/gm)].map((m) => m[1]!);
 }
 
@@ -91,7 +91,7 @@ function heroSql(): string {
 function heroLayout(): HeroLayout {
   const file = join(site, 'public', 'img', 'web-layout.json');
   if (!existsSync(file))
-    throw new Error('Missing site/public/img/web-layout.json: run `pnpm site:assets`.');
+    throw new Error('Missing apps/landing/public/img/web-layout.json: run `pnpm landing:assets`.');
   return JSON.parse(readFileSync(file, 'utf8')) as HeroLayout;
 }
 
@@ -197,7 +197,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `,
 );
 
-const llms = read('site', 'public', 'llms.txt').replace(
+const llms = read('apps', 'landing', 'public', 'llms.txt').replace(
   /## Docs[\s\S]*$/,
   `## Docs
 
@@ -266,4 +266,4 @@ ${FAQ.map(
 `,
 );
 
-console.log(`site: ${pages.length} pages → site/dist`);
+console.log(`site: ${pages.length} pages → apps/landing/dist`);

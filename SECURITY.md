@@ -4,7 +4,7 @@ Anately runs inside people's Cloudflare accounts and handles their users' data, 
 
 ## Reporting a vulnerability
 
-Please **do not open a public issue**. Report privately through [GitHub's private vulnerability reporting](https://github.com/0xdps/anately/security/advisories/new). Include what you found, how to reproduce it, and the impact you expect.
+Please **do not open a public issue**. Report privately through [GitHub's private vulnerability reporting](https://github.com/0xdps/anately-engine/security/advisories/new). Include what you found, how to reproduce it, and the impact you expect.
 
 We'll acknowledge your report, keep you updated while we investigate, and credit you in the release notes unless you'd rather we didn't.
 

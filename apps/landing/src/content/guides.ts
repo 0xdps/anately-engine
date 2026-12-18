@@ -4,7 +4,7 @@
  * few topic guides. Everything here must match the docs; link to them for detail.
  */
 
-import { FRAMEWORKS, type Framework } from '../../../packages/core/src/instrument.ts';
+import { FRAMEWORKS, type Framework } from '../../../../packages/core/src/instrument.ts';
 
 export interface Guide {
   slug: string;
@@ -336,7 +336,7 @@ CLOUDFLARE_API_TOKEN=… npx anately-cli init
 
 ## Read and change everything
 
-The Worker in your account is the code in the [repository](https://github.com/0xdps/anately), MIT licensed. Adding a query type, an MCP tool or a storage engine is a single file each: see [Extending Anately](/docs/extending/).
+The Worker in your account is the code in the [repository](https://github.com/0xdps/anately-engine), MIT licensed. Adding a query type, an MCP tool or a storage engine is a single file each: see [Extending Anately](/docs/extending/).
 `,
   },
 ];

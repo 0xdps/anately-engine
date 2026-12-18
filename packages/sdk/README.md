@@ -1,6 +1,6 @@
 # anately-web
 
-The browser SDK for [Anately](https://github.com/0xdps/anately): open-source, agent-first analytics that runs in your own Cloudflare account.
+The browser SDK for [Anately](https://github.com/0xdps/anately-engine): open-source, agent-first analytics that runs in your own Cloudflare account.
 
 You need a Anately deployment first: run `npx anately-cli init` in your project.
 
@@ -27,4 +27,4 @@ No build step? Use the script tag your Worker serves instead:
 <script defer src="https://anately.acme.workers.dev/s.js" data-project="acme"></script>
 ```
 
-Full reference: [docs/sdk.md](https://github.com/0xdps/anately/blob/main/docs/sdk.md). License: MIT.
+Full reference: [docs/sdk.md](https://github.com/0xdps/anately-engine/blob/main/docs/sdk.md). License: MIT.

@@ -30,10 +30,10 @@ function loadAssets(): Assets {
     }
   };
   return {
-    sdk: read('packages/web/dist/anately.js'),
-    replay: read('packages/web/dist/replay.js'),
-    dashboardJs: read('packages/dashboard/dist/app.js'),
-    dashboardCss: read('packages/dashboard/dist/app.css'),
+    sdk: read('packages/sdk/dist/anately.js'),
+    replay: read('packages/sdk/dist/replay.js'),
+    dashboardJs: read('apps/dashboard/dist/app.js'),
+    dashboardCss: read('apps/dashboard/dist/app.css'),
   };
 }
 

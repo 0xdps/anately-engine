@@ -1,4 +1,4 @@
 credentials.json
-# Build output: `just deploy` copies these from packages/worker before each deploy.
+# Build output: `just deploy` copies these from apps/worker before each deploy.
 worker.js
 migrations/

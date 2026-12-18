@@ -9,7 +9,7 @@ name: Quality
 
 on:
   push:
-    branches: [main]
+    branches: [trunk]
   pull_request:
 
 concurrency:

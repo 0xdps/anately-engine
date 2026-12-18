@@ -7,7 +7,7 @@ Thanks for helping. This guide gets you from clone to pull request, and shows wh
 You need Node 22.18+ and pnpm 10 (`mise install` sets up both from `mise.toml`). You do **not** need a Cloudflare account to work on Anately.
 
 ```sh
-git clone https://github.com/0xdps/anately && cd anately
+git clone https://github.com/0xdps/anately-engine && cd anately
 pnpm install
 pnpm build          # SDK, dashboard, Worker and CLI, about two seconds
 pnpm test           # unit and integration tests
@@ -27,44 +27,45 @@ pnpm dev            # Anately on http://localhost:8787, a demo site on http://lo
 | `pnpm quality:hotspots`     | The most complex, least tested code: good places to improve                                                                             |
 | `pnpm knip`                 | Unused files, dependencies and exports                                                                                                  |
 | `pnpm size`                 | Bundle sizes against their budgets (after `pnpm build`)                                                                                 |
-| `pnpm mutation`             | Mutation testing (`--changed origin/main` for your changes)                                                                             |
+| `pnpm mutation`             | Mutation testing (`--changed origin/trunk` for your changes)                                                                            |
 
 Tests use Node's built-in runner and Node's TypeScript type stripping, so there is no test framework to learn: `node --test packages/core/test/insights.test.ts` runs one file.
 
 ## How the repository is laid out
 
 ```
-packages/
-  core/        Pure logic shared by everything: the event model, SQL dialects and
-               compilers (trends, funnels, retention, web, experiments), stats,
-               flag evaluation, replay summaries, framework snippets. No I/O.
-  web/         The browser SDK (anately-web) and the replay recorder (replay.js).
-  worker/      The Cloudflare Worker: ingest, API, MCP server, flags, replay storage,
-               the dashboard's host. migrations/ holds the D1 schema.
-  dashboard/   The dashboard: dependency-free TypeScript, bundled into the Worker.
-  cli/         The `anately` CLI: init, upgrade, status, queries, and the MCP stdio bridge.
-site/          The landing page (static) and its llms.txt.
-docs/          User documentation.
-e2e/           Browser end-to-end tests.
-examples/      The demo site used by `pnpm dev` and the e2e tests.
-scripts/       The build.
+apps/            What gets deployed.
+  worker/        The Cloudflare Worker: ingest, API, MCP server, flags, replay storage,
+                 the dashboard's host. migrations/ holds the D1 schema.
+  dashboard/     The dashboard: dependency-free TypeScript, bundled into the Worker.
+  landing/       The website (static), its docs pages and llms.txt.
+packages/        Shared code and npm packages.
+  core/          Pure logic shared by everything: the event model, SQL dialects and
+                 compilers (trends, funnels, retention, web, experiments), stats,
+                 flag evaluation, replay summaries, framework snippets. No I/O.
+  sdk/           The browser SDK (anately-web) and the replay recorder (replay.js).
+  cli/           The `anately` CLI: init, upgrade, status, queries, and the MCP stdio bridge.
+docs/            User documentation.
+e2e/             Browser end-to-end tests.
+examples/        The demo site used by `pnpm dev` and the e2e tests.
+scripts/         The build.
 ```
 
-Dependencies point one way: `core` ← `web`, `worker`, `dashboard`, `cli`. `core` never imports from the others, and nothing in `core` touches the network, Cloudflare bindings or the DOM.
+Dependencies point one way: `core` ← `sdk`, `worker`, `dashboard`, `cli`. `core` never imports from the others, and nothing in `core` touches the network, Cloudflare bindings or the DOM.
 
 ## Where to make common changes
 
 **A new query type** (e.g. paths, stickiness, lifecycle). Write `packages/core/src/insights/<kind>.ts` exporting a zod schema and a `run(spec, ctx)` that compiles SQL with `eventsCte()` and shapes the rows. Register it in `packages/core/src/insights/index.ts`. That's all it takes to get `POST /api/query`, a `query_<kind>` MCP tool and `anately query <kind> --spec …`. Add tests in `packages/core/test/` that execute the SQL on SQLite, and a dashboard view if it needs one.
 
-**A new MCP tool.** Add a service method in `packages/worker/src/service.ts` (validated with zod), an entry in `packages/worker/src/mcp/tools.ts`, and usually an HTTP route in `api.ts`. Tool descriptions are what agents read: say what the tool is for and when to use it.
+**A new MCP tool.** Add a service method in `apps/worker/src/service.ts` (validated with zod), an entry in `apps/worker/src/mcp/tools.ts`, and usually an HTTP route in `api.ts`. Tool descriptions are what agents read: say what the tool is for and when to use it.
 
-**A new storage engine** (ClickHouse, Tinybird, DuckDB, Postgres…). Implement `Dialect` (`packages/core/src/sql/dialect.ts`, a dozen small functions) and `EventStore` (`packages/worker/src/stores/types.ts`). See [docs/extending.md](docs/extending.md).
+**A new storage engine** (ClickHouse, Tinybird, DuckDB, Postgres…). Implement `Dialect` (`packages/core/src/sql/dialect.ts`, a dozen small functions) and `EventStore` (`apps/worker/src/stores/types.ts`). See [docs/extending.md](docs/extending.md).
 
 **A framework snippet.** Add an entry to `FRAMEWORKS` and a detection rule in `packages/core/src/instrument.ts`.
 
-**Enriching events at ingest.** `packages/worker/src/ingest.ts` is a documented pipeline (parse, admit, validate, identity, resolve, enrich, write). Add a step there with a test in `packages/worker/test/app.test.ts`.
+**Enriching events at ingest.** `apps/worker/src/ingest.ts` is a documented pipeline (parse, admit, validate, identity, resolve, enrich, write). Add a step there with a test in `apps/worker/test/app.test.ts`.
 
-**A schema change.** Add a new numbered file in `packages/worker/migrations/`; never edit one that has shipped. If events gain a column, the lake's stream schemas (`packages/core/src/lake.ts`) need a versioned migration too, because Pipelines streams can't be altered.
+**A schema change.** Add a new numbered file in `apps/worker/migrations/`; never edit one that has shipped. If events gain a column, the lake's stream schemas (`packages/core/src/lake.ts`) need a versioned migration too, because Pipelines streams can't be altered.
 
 ## Principles
 

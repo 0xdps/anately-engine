@@ -19,8 +19,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/0xdps/anately.git",
-    "directory": "packages/web"
+    "url": "git+https://github.com/0xdps/anately-engine.git",
+    "directory": "packages/sdk"
   },
   "keywords": [
     "analytics",

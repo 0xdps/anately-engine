@@ -10,7 +10,7 @@
  *   await seedDemo(server);
  */
 
-import type { DevServer } from '../packages/worker/test/server.ts';
+import type { DevServer } from '../apps/worker/test/server.ts';
 
 const DAY = 86_400_000;
 const WEEKS = 10;

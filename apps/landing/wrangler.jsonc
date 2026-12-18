@@ -1,7 +1,7 @@
 // The public site, served as Workers static assets (requests to static assets are free).
-// Built by `pnpm site:build` into ./dist; deployed only by .github/workflows/deploy.yml.
+// Built by `pnpm landing:build` into ./dist; deployed only by .github/workflows/deploy.yml.
 {
-  "$schema": "../node_modules/wrangler/config-schema.json",
+  "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "anately-site",
   "compatibility_date": "2026-10-01",
   // Served at anately.app (www too); the zone is in the same Cloudflare account.
