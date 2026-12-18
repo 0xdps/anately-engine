@@ -1,0 +1,102 @@
+apps/dashboard/src/components/ui/dropdown-menu.tsx
+  s_cdd6146614a410::t_a3d12f790ea33e 5-6,8-10,12-14,16-18,20,22-25,27-37,42-45,47-49,51-57,59-64,67-69,71-75,77-78,81-88,90-92,94-96,98-105,107-113,115-120,122-124,126,128-134,139-144,146-154,156-162,164-172,174-177,179-181,183-190,192-198,200-207,209-212,214-215,217-219,221-222,224-225,227-230,233-235,237-240,242-244,247-252
+  s_cdd6146614a410::t_2d2eef809c5980 1-4,7,11,15,19,21,26,38-41,46,50,58,65-66,70,76,79-80,89,93,97,106,114,121,125,127,135-138,145,155,163,173,178,182,191,199,208,213,216,220,223,226,231-232,236,241,245-246,253-255
+apps/dashboard/src/lib/utils.ts
+  s_cdd6146614a410::t_31a81f07b71891 1-6
+apps/dashboard/src/shell/legacy.tsx
+  s_cdd6146614a410::t_2f9e6599eac48f 1-18
+apps/dashboard/tsconfig.json
+  s_cdd6146614a410::t_31a81f07b71891 1-11
+apps/dashboard/src/components/ui/button.tsx
+  s_cdd6146614a410::t_a3d12f790ea33e 4-9,11,13,15,17,20-22,24-25,29,33-35,38,41-43,46-53,55-56
+  s_cdd6146614a410::t_2d2eef809c5980 1-3,10,12,14,16,18-19,23,26-28,30-32,36-37,39-40,44-45,54,57
+apps/dashboard/src/shell/pages.ts
+  s_cdd6146614a410::t_b45d83716ba89a 1-58
+scripts/size.ts
+  s_cdd6146614a410::t_1be8ca744dbc6c 20-23
+apps/dashboard/src/app.css
+  s_cdd6146614a410::t_6d97608abe2ef4 1-16,18-99
+  s_cdd6146614a410::t_e81259fc175479 17
+apps/dashboard/src/shell/use-route.ts
+  s_cdd6146614a410::t_8cd2ce25c543b1 1-17
+apps/dashboard/src/shell/sidebar.tsx
+  s_cdd6146614a410::t_188dbb234e0043 187
+  s_cdd6146614a410::t_0e3ff6483e3a63 1-186,188-215,219-225
+  s_cdd6146614a410::t_2d2eef809c5980 216-218
+apps/dashboard/src/shell/topbar.tsx
+  s_cdd6146614a410::t_dd68c21355ce80 1-113
+apps/dashboard/src/components/ui/kbd.tsx
+  s_cdd6146614a410::t_2d2eef809c5980 1,3,9,13,16,20,23,26
+  s_cdd6146614a410::t_a3d12f790ea33e 2,4-8,10-12,14-15,17-19,21-22,24-25
+scripts/quality/complexity.ts
+  s_cdd6146614a410::t_8b35dcf5c19e36 290-296
+apps/dashboard/src/main.tsx
+  s_cdd6146614a410::t_2d2eef809c5980 3
+  s_cdd6146614a410::t_98d6e78bd7d51d 1-2,4-11
+apps/dashboard/src/components/ui/dialog.tsx
+  s_cdd6146614a410::t_2d2eef809c5980 1-3,5-6,9,13,17,21,24,29-30,34,43,51-52,60,62,68,71,73-74,82-83,89-90,96,99,106,109,112,117-118,122,136
+  s_cdd6146614a410::t_acca1b41831931 4,7-8,10-12,14-16,18-20,22-23,25-28,31-33,35-42,44-50,53-59,61,63-67,69-70,72,75-81,84-88,91-95,97-98,100-105,107-108,110-111,113-116,119-121,123-135
+apps/dashboard/src/components/ui/switch.tsx
+  s_cdd6146614a410::t_2d2eef809c5980 1-2,6,9,16-17,26,29
+  s_cdd6146614a410::t_a3d12f790ea33e 3-5,7-8,10-15,18-25,27-28
+apps/dashboard/src/styles.css
+  s_cdd6146614a410::t_635bef46ba0082 153,1910,1934,1940
+scripts/build.ts
+  s_cdd6146614a410::t_e9849ddcac9eb8 5-6,109-111,116,118-123
+apps/dashboard/src/shell/palette.tsx
+  s_cdd6146614a410::t_0d89247ce522b3 13,127-129
+  s_cdd6146614a410::t_2d2eef809c5980 133,178
+  s_cdd6146614a410::t_9f98f04353e774 163
+  s_cdd6146614a410::t_16f9ea06e4e55d 1-12,14-126,130-132,134-162,164-177,179-209
+apps/dashboard/src/shell/app.tsx
+  s_cdd6146614a410::t_a8eb5d41147906 1-25,34-94,113-114,141-146,148-163,168,176-188,190-211,213-241
+  s_cdd6146614a410::t_5f085c9ac871fb 26-33,95-98,100-110,147,212
+  s_cdd6146614a410::t_9f98f04353e774 189
+  s_cdd6146614a410::t_fd041c43a9e9cc 115-140,169-175
+  s_cdd6146614a410::t_e83c1fed2cbc92 99,111-112
+  s_cdd6146614a410::t_d9045af4228c40 164-167
+package.json
+  s_cdd6146614a410::t_188dbb234e0043 12
+  s_cdd6146614a410::t_05bccda8d07e79 38-39
+docs/extending.md
+  s_cdd6146614a410::t_32da754f6f5b0a 77-79
+tsconfig.json
+  s_cdd6146614a410::t_31a81f07b71891 33-34
+apps/dashboard/components.json
+  s_cdd6146614a410::t_31a81f07b71891 1-21
+pnpm-workspace.yaml
+  s_cdd6146614a410::t_af0375bdf7c0e3 5
+  s_cdd6146614a410::t_2d2eef809c5980 7
+scripts/quality/measure.ts
+  s_cdd6146614a410::t_8b35dcf5c19e36 16
+  s_cdd6146614a410::t_17ff7852dfe0d4 237-238
+apps/dashboard/src/state.ts
+  s_cdd6146614a410::t_af552508e47f85 105-106
+knip.json
+  s_cdd6146614a410::t_3217a3495d5b0c 19-21
+apps/dashboard/package.json
+  s_cdd6146614a410::t_05bccda8d07e79 5,9-22
+pnpm-lock.yaml
+  s_cdd6146614a410::t_fd363f356f3f3a 27-32,51-68,72-87,1753-1834,2120-2123,3321-3323,5686-5741,5878,5993-6002,6010,6405,7130-7131,7475,7552
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f2813eeeacf7c0f00178ccbb9871532bf8aa528a",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
