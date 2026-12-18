@@ -25,9 +25,6 @@
     "packages/cli": {
       "entry": ["src/index.ts", "test/**/*.test.ts"],
       "ignoreDependencies": ["@anately/worker"]
-    },
-    "apps/landing": {
-      "entry": ["src/client/*.ts"]
     }
   }
 }

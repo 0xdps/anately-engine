@@ -28,7 +28,8 @@
     "packages/*/src/**/*.ts",
     "packages/*/test/**/*.ts",
     "scripts/**/*.ts",
-    "e2e/**/*.ts",
-    "apps/landing/build.ts"
-  ]
+    "e2e/**/*.ts"
+  ],
+  // apps/landing has its own tsconfig (Astro, @/ paths); `pnpm typecheck` checks it separately.
+  "exclude": ["apps/landing"]
 }

@@ -1,0 +1,108 @@
+---
+import '@/styles/global.css';
+import Footer from '@/components/site/Footer.astro';
+import Header from '@/components/site/Header.astro';
+import { ANATELY_HOST, ANATELY_PROJECT, SITE_URL } from '@/lib/site';
+
+interface Props {
+  /** Full <title>. */
+  title: string;
+  description: string;
+  /** Structured data objects, each emitted as its own JSON-LD block. */
+  jsonLd?: object[];
+  /** A markdown twin of this page, for agents. */
+  markdown?: string;
+  /** Breadcrumb trail (excluding Home), for structured data. */
+  crumbs?: { name: string; path: string }[];
+  noindex?: boolean;
+}
+const { title, description, jsonLd = [], markdown, crumbs = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const image = `${SITE_URL}/img/og.png`;
+const ld = [
+  ...jsonLd,
+  ...(crumbs.length
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [{ name: 'Anately', path: '/' }, ...crumbs].map((c, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: c.name,
+            item: `${SITE_URL}${c.path}`,
+          })),
+        },
+      ]
+    : []),
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Anately Analytics" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0d1714" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as markdown" />}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+
+    <!-- Set the theme before first paint to avoid a flash -->
+    <script is:inline>
+      (() => {
+        try {
+          const t = localStorage.getItem('anately-theme');
+          const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+        } catch {}
+      })();
+    </script>
+
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replaceAll('<', '\\u003c')} />)}
+    {
+      ANATELY_HOST && (
+        <script
+          is:inline
+          defer
+          src={`${ANATELY_HOST}/s.js`}
+          data-project={ANATELY_PROJECT}
+          data-persistence="cookieless"
+          data-replay-sample-rate="1"
+          data-replay-cookieless="true"
+        />
+      )
+    }
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="bg-primary text-primary-foreground sr-only z-50 rounded-lg px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '@/client/site.ts';
+    </script>
+  </body>
+</html>

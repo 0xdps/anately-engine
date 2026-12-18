@@ -16,7 +16,7 @@
 5. Document every custom event before building funnels or trends on it. Call MCP `define_event` (or `npx anately-cli events <name> --describe "…"`) with:
    - a description of how and when the event is fired (which user action or code path), and
    - a meaning for each property (what it is, and which values to expect).
-   On an existing project, start with `list_events` and clear the `undocumented` list first.
+     On an existing project, start with `list_events` and clear the `undocumented` list first.
 
 `anately init` also writes AGENTS.md instructions, a Claude Code skill (.claude/skills/anately/SKILL.md) and an MCP server entry in .mcp.json (`npx anately-cli mcp`).
 

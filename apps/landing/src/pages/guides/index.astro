@@ -1,0 +1,28 @@
+---
+import CardGrid from '@/components/sections/CardGrid.astro';
+import PageHead from '@/components/sections/PageHead.astro';
+import Container from '@/components/site/Container.astro';
+import Base from '@/layouts/Base.astro';
+import { GUIDES } from '@/lib/guides';
+
+const cards = (kind: 'framework' | 'topic') =>
+  GUIDES.filter((g) => g.kind === kind).map((g) => ({
+    href: `/guides/${g.slug}/`,
+    title: g.label,
+    text: g.description,
+  }));
+---
+
+<Base
+  title="Anately Analytics guides: Next.js, Astro, SvelteKit, agents, replay and A/B tests"
+  description="Step-by-step guides to adding Anately analytics to Next.js, Astro, SvelteKit, Nuxt, Remix, Vite and Cloudflare Workers, plus cookieless analytics, agent-readable replay and A/B tests."
+  crumbs={[{ name: 'Guides', path: '/guides/' }]}
+>
+  <Container class="py-16 md:py-24">
+    <PageHead eyebrow="Guides" title="Guides">Set up Anately in your framework, or go deeper on one topic.</PageHead>
+    <h2 class="mt-14 mb-5 text-2xl font-semibold">By framework</h2>
+    <CardGrid items={cards('framework')} />
+    <h2 class="mt-14 mb-5 text-2xl font-semibold">Topics</h2>
+    <CardGrid items={cards('topic')} />
+  </Container>
+</Base>

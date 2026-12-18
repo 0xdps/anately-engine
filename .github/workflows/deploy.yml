@@ -24,7 +24,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --no-frozen-lockfile
       # Builds the packages (the homepage shows the SDK's real size), then the
-      # site: pages from docs/ and apps/landing/src, client scripts, sitemap, llms.txt.
+      # site (Astro): pages from docs/ and apps/landing/src, sitemap, llms.txt.
       - run: pnpm landing:build
       - name: Deploy the site Worker (static assets)
         working-directory: apps/landing

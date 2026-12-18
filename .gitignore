@@ -11,3 +11,6 @@ playwright-report/
 .anately-dev/
 __pycache__/
 .stryker-tmp/
+
+# Astro generated types (apps/landing)
+.astro/

@@ -1,0 +1,38 @@
+---
+import { FOOTER, INSTALL } from '@/lib/site';
+import Command from './Command.astro';
+import Container from './Container.astro';
+import Logo from './Logo.astro';
+---
+
+<footer class="bg-ink text-ink-foreground">
+  <Container size="wide" class="grid gap-12 py-16 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+    <div class="max-w-sm">
+      <Logo />
+      <p class="text-ink-muted mt-4 text-sm leading-6">
+        Open-source analytics that runs in your own Cloudflare account. MIT licensed.
+      </p>
+      <Command text={INSTALL} class="border-ink-border mt-6 border" />
+    </div>
+    {
+      FOOTER.map((col) => (
+        <div>
+          <h2 class="text-ink-muted font-mono text-xs font-medium tracking-wide uppercase">{col.title}</h2>
+          <ul class="mt-4 grid gap-2.5 text-sm">
+            {col.links.map((l) => (
+              <li>
+                <a href={l.href} class="hover:text-ink-accent transition-colors">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </Container>
+  <Container size="wide" class="border-ink-border text-ink-muted border-t py-6 text-xs leading-5">
+    Anately is an independent open-source project, not affiliated with Cloudflare. Prices on this site are
+    Cloudflare's list prices; your bill comes from Cloudflare.
+  </Container>
+</footer>

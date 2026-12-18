@@ -1,0 +1,261 @@
+---
+import ProductTour from '@/components/islands/ProductTour';
+import Faq from '@/components/sections/Faq.astro';
+import Hero from '@/components/sections/Hero.astro';
+import HowItWorks from '@/components/sections/HowItWorks.astro';
+import Command from '@/components/site/Command.astro';
+import Section from '@/components/site/Section.astro';
+import SectionHeading from '@/components/site/SectionHeading.astro';
+import { buttonVariants } from '@/components/ui/button';
+import Base from '@/layouts/Base.astro';
+import { FAQ, stripTags, TOUR } from '@/lib/content';
+import { facts } from '@/lib/facts';
+import { BLOB, INSTALL, REPO, SITE_URL } from '@/lib/site';
+
+const stats = [
+  { value: 'MIT', label: 'open source' },
+  { value: `${facts.sdkKb} KB`, label: 'browser SDK, gzipped' },
+  { value: String(facts.mcpTools), label: 'MCP tools for agents' },
+  { value: '1', label: 'command to deploy' },
+  { value: '$0', label: 'on Workers Free for small sites' },
+];
+
+const transcript: { kind: 'user' | 'tool' | 'result' | 'agent'; text: string; detail?: string }[] =
+  [
+    { kind: 'user', text: 'Signups dropped this week. Find out why.' },
+    { kind: 'tool', text: 'overview', detail: 'from: "-7d"' },
+    {
+      kind: 'result',
+      text: 'Visitors steady (+2%). signup_completed down 31% vs the previous period.',
+    },
+    {
+      kind: 'tool',
+      text: 'query_funnel',
+      detail: 'steps: pricing → signup_started → signup_completed · breakdown: browser',
+    },
+    {
+      kind: 'result',
+      text: 'Safari: 412 started, 38 completed (9.2%). Chrome 64.0%, Firefox 61.5%.',
+    },
+    {
+      kind: 'tool',
+      text: 'list_replays',
+      detail: 'did_event: signup_started · not_event: signup_completed',
+    },
+    { kind: 'tool', text: 'summarise_replay', detail: 'session: "01a2…"' },
+    {
+      kind: 'result',
+      text: '00:41 Rage-clicked "Create account" (button) ×5\n00:42 ERROR TypeError: crypto.randomUUID is not a function',
+    },
+    {
+      kind: 'agent',
+      text: "Safari 15 has no crypto.randomUUID, so the signup form throws on submit. I've added a fallback and a test. Want me to ship it behind a flag and watch the funnel?",
+    },
+  ];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Anately Analytics',
+    alternateName: 'Anately',
+    url: SITE_URL,
+    description:
+      'Open-source web analytics, product analytics, session replay, feature flags and A/B tests that run in your own Cloudflare account.',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Cloudflare Workers',
+    softwareVersion: facts.version,
+    license: 'https://opensource.org/licenses/MIT',
+    image: `${SITE_URL}/img/og.png`,
+    screenshot: `${SITE_URL}/img/web-light.webp`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    featureList: [
+      'Web analytics',
+      'Funnels, retention and trends',
+      'Session replay with text transcripts',
+      'Feature flags',
+      'A/B testing with Bayesian results',
+      'MCP server for coding agents',
+      'Read-only SQL',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: 'Anately Analytics',
+    codeRepository: REPO,
+    programmingLanguage: 'TypeScript',
+    license: 'https://opensource.org/licenses/MIT',
+    runtimePlatform: 'Cloudflare Workers',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: stripTags(a) },
+    })),
+  },
+];
+---
+
+<Base
+  title="Anately Analytics: open-source product analytics in your own Cloudflare account"
+  description="Open-source web analytics, product analytics, session replay, feature flags and A/B tests that run in your own Cloudflare account. One command to install, queried by your coding agent, $0 for small sites."
+  markdown="/index.md"
+  jsonLd={jsonLd}
+>
+  <Hero version={facts.version} sql={facts.heroSql} layout={facts.heroLayout} />
+
+  <section class="border-b" aria-label="Anately at a glance">
+    <ul class="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-y px-5 sm:grid-cols-3 md:grid-cols-5 md:divide-y-0 md:px-8">
+      {
+        stats.map((s) => (
+          <li class="px-4 py-8 text-center">
+            <strong class="font-display block text-3xl font-semibold tracking-tight">{s.value}</strong>
+            <span class="text-muted-foreground mt-1 block text-sm">{s.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <Section id="product" aria-labelledby="tour-title">
+    <SectionHeading
+      id="tour-title"
+      align="center"
+      eyebrow="One event stream, five tools"
+      title="Everything a product team checks, in one place"
+      description="Anately replaces the separate tools for web stats, product analytics, session replay and experiments. They share one event stream, so a funnel step links to the replays of the people who dropped out, and an experiment reads the same events as your reports."
+    />
+    <div class="mt-14">
+      <ProductTour client:idle items={TOUR} />
+    </div>
+  </Section>
+
+  <HowItWorks />
+
+  <Section tone="ink" aria-labelledby="agents-title">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class="text-ink-accent mb-3 font-mono text-xs font-medium tracking-wide uppercase">Built for coding agents</p>
+        <h2 id="agents-title" class="text-3xl leading-[1.1] font-semibold md:text-5xl">
+          Your agent can install it, query it and act on it
+        </h2>
+        <p class="text-ink-muted mt-5 text-lg leading-8">
+          Analytics usually stops at a dashboard. Anately gives your agent the same access you have, through an MCP
+          server, a CLI with <code class="text-ink-foreground">--json</code> everywhere and an HTTP API. Every answer
+          carries the SQL that produced it and a link to the same view, so you can check its work.
+        </p>
+        <ul class="mt-8 flex flex-wrap gap-2" aria-label="Some of the MCP tools">
+          {
+            facts.mcpToolNames.slice(0, 15).map((t) => (
+              <li class="border-ink-border text-ink-foreground rounded-md border px-2 py-1 font-mono text-xs">{t}</li>
+            ))
+          }
+          <li>
+            <a href="/docs/agents/" class="text-ink-accent block px-2 py-1 font-mono text-xs underline-offset-4 hover:underline"
+              >all {facts.mcpTools} tools →</a
+            >
+          </li>
+        </ul>
+        <p class="mt-8">
+          <a href="/guides/coding-agents/" class="text-ink-accent font-medium underline-offset-4 hover:underline"
+            >Add analytics with your coding agent →</a
+          >
+        </p>
+      </div>
+      <div
+        class="border-ink-border bg-background/5 grid gap-3 rounded-2xl border p-5 font-mono text-[0.8125rem] leading-6 md:p-6"
+        role="log"
+        aria-label="An example session in a coding agent with the Anately MCP server"
+      >
+        {
+          transcript.map((t) =>
+            t.kind === 'user' ? (
+              <p class="bg-ink-border text-ink-foreground justify-self-end rounded-xl rounded-br-sm px-4 py-2 font-sans text-sm">
+                {t.text}
+              </p>
+            ) : t.kind === 'tool' ? (
+              <p class="text-ink-accent">
+                <span aria-hidden="true">● </span>
+                {t.text} <span class="text-ink-muted">{t.detail}</span>
+              </p>
+            ) : t.kind === 'result' ? (
+              <p class="text-ink-muted border-ink-border border-l-2 pl-4 whitespace-pre-line">{t.text}</p>
+            ) : (
+              <p class="text-ink-foreground font-sans text-sm leading-6">{t.text}</p>
+            ),
+          )
+        }
+      </div>
+    </div>
+  </Section>
+
+  <Section aria-labelledby="cost-title">
+    <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+      <SectionHeading
+        id="cost-title"
+        eyebrow="What it costs"
+        title="Your Cloudflare bill. That's it."
+        description="There is no Anately subscription. You pay Cloudflare's list prices for the Worker, database and storage Anately uses, and most sites fit inside the free plan or the $5 Workers Paid plan."
+      >
+        <p class="mt-6">
+          <a href="/pricing/" class="text-primary font-medium underline-offset-4 hover:underline"
+            >Full calculator, line by line →</a
+          >
+        </p>
+      </SectionHeading>
+      <div class="calc compact" data-calculator="compact">
+        <noscript
+          ><p>
+            The calculator needs JavaScript. Short version: $0 for small sites, $5 a month for most others. <a
+              href="/pricing/">See the pricing page.</a
+            >
+          </p></noscript
+        >
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="muted" size="narrow" aria-labelledby="faq-title">
+    <SectionHeading id="faq-title" align="center" eyebrow="Questions" title="Frequently asked" />
+    <div class="mt-12"><Faq items={FAQ} /></div>
+  </Section>
+
+  <Section aria-labelledby="oss-title">
+    <div class="bg-card shadow-pane grid items-center gap-8 rounded-2xl border p-8 md:grid-cols-[minmax(0,1fr)_auto] md:p-12">
+      <div>
+        <p class="text-primary-muted-foreground mb-3 font-mono text-xs font-medium tracking-wide uppercase">Open source</p>
+        <h2 id="oss-title" class="text-3xl font-semibold md:text-4xl">Read it, fork it, add to it</h2>
+        <p class="text-muted-foreground mt-4 max-w-xl text-lg leading-8">
+          Anately is MIT licensed. Adding a query type, an MCP tool, a storage engine or a framework snippet is one file
+          each, and the roadmap marks good first issues.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 md:flex-col">
+        <a href={REPO} class={buttonVariants({ size: 'xl' })}>Star on GitHub</a>
+        <a href={`${BLOB}/CONTRIBUTING.md`} class={buttonVariants({ variant: 'outline', size: 'xl' })}>Contributing guide</a>
+        <a href={`${BLOB}/ROADMAP.md`} class={buttonVariants({ variant: 'outline', size: 'xl' })}>Roadmap</a>
+      </div>
+    </div>
+  </Section>
+
+  <section class="bg-primary-muted border-t" aria-labelledby="start-title">
+    <div class="mx-auto max-w-3xl px-5 py-20 text-center md:py-28">
+      <h2 id="start-title" class="text-3xl font-semibold md:text-5xl">Two minutes from here to your first chart</h2>
+      <p class="text-muted-foreground mt-4 text-lg">You need a Cloudflare account and an API token.</p>
+      <Command text={INSTALL} class="mx-auto mt-8 max-w-md text-left" />
+      <p class="text-muted-foreground mt-6 text-sm">
+        <a href="/docs/getting-started/" class="hover:text-foreground underline underline-offset-4">Getting started</a> ·
+        <a href="/demo/" class="hover:text-foreground underline underline-offset-4">Live demo</a> ·
+        <a href="/guides/" class="hover:text-foreground underline underline-offset-4">Framework guides</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '@/client/calculator.ts';
+</script>

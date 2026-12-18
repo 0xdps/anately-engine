@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "node scripts/build.ts",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && pnpm --filter @anately/landing typecheck",
     "test": "node --test \"apps/*/test/**/*.test.ts\" \"packages/*/test/**/*.test.ts\" \"scripts/**/*.test.ts\"",
     "test:e2e": "node scripts/build.ts && node --test \"e2e/*.test.ts\"",
     "quality": "node scripts/quality.ts check",
@@ -17,9 +17,9 @@
     "quality:hotspots": "node scripts/quality.ts hotspots",
     "mutation": "node scripts/mutation.ts",
     "dev": "node scripts/build.ts && node apps/worker/test/server.ts",
-    "landing:build": "node scripts/build.ts && node apps/landing/build.ts",
+    "landing:build": "node scripts/build.ts && pnpm --filter @anately/landing build",
     "landing:assets": "node scripts/site-assets.ts",
-    "landing:dev": "node scripts/build.ts && node apps/landing/build.ts && pnpm --filter @anately/landing exec wrangler dev",
+    "landing:dev": "node scripts/build.ts && pnpm --filter @anately/landing dev",
     "dev:wrangler": "node scripts/build.ts && pnpm --filter @anately/worker exec wrangler dev",
     "lint": "biome check .",
     "knip": "knip",
@@ -37,7 +37,6 @@
     "@types/node": "^22.18.0",
     "esbuild": "^0.28.0",
     "knip": "6.45.1",
-    "marked": "^15.0.12",
     "playwright": "^1.63.0",
     "typescript": "^6.0.0"
   }

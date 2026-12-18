@@ -1,0 +1,92 @@
+---
+import Section from '@/components/site/Section.astro';
+import SectionHeading from '@/components/site/SectionHeading.astro';
+import { INSTALL } from '@/lib/site';
+
+const steps = [
+  {
+    title: 'Run one command',
+    text: `<code class="code-chip">${INSTALL}</code> creates the database, the replay bucket and the Worker, sends a test event, and writes agent instructions and an MCP config into your project.`,
+  },
+  {
+    title: 'Add one script tag',
+    text: 'Or let your agent do it. Page views, clicks, errors and Core Web Vitals arrive straight away. Custom events are one line: <code class="code-chip">anately.capture(\'signup_completed\')</code>.',
+  },
+  {
+    title: 'Ask',
+    text: 'Open the dashboard, or ask your agent <em>“Why did signups drop last week?”</em> Upgrades ship from your CI, never from a laptop.',
+  },
+];
+---
+
+<Section id="how" aria-labelledby="how-title">
+  <SectionHeading
+    id="how-title"
+    eyebrow="How it works"
+    title="No Anately server. No Anately account. No Anately bill."
+    description="Anately is a Worker, a D1 database and an R2 bucket in your own Cloudflare account. The Worker that runs is the open-source code in the repository."
+  />
+  <div class="mt-14 grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+    <ol class="grid gap-8">
+      {
+        steps.map((s, i) => (
+          <li class="flex gap-5">
+            <span class="bg-primary-muted text-primary-muted-foreground grid size-9 shrink-0 place-items-center rounded-full font-mono text-sm font-semibold">
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="text-xl font-semibold">{s.title}</h3>
+              <p class="text-muted-foreground mt-2 leading-7" set:html={s.text} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="bg-card shadow-pane rounded-2xl border p-4 md:p-6">
+      <svg class="w-full" viewBox="0 0 760 330" role="img" aria-labelledby="diagram-title diagram-desc">
+        <title id="diagram-title">How Anately is deployed</title>
+        <desc id="diagram-desc">
+          Browsers, coding agents and you talk to an Anately Worker inside your own Cloudflare account. The Worker
+          stores events, people, flags and experiments in D1 and session recordings in R2.
+        </desc>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" class="fill-muted-foreground"></path>
+          </marker>
+        </defs>
+        <g font-size="14" class="fill-foreground">
+          <rect x="8" y="34" width="170" height="64" rx="12" class="fill-muted stroke-border"></rect>
+          <text x="93" y="62" text-anchor="middle" font-weight="600">Your site</text>
+          <text x="93" y="82" text-anchor="middle" class="fill-muted-foreground">/s.js · events · replays</text>
+          <rect x="8" y="133" width="170" height="64" rx="12" class="fill-muted stroke-border"></rect>
+          <text x="93" y="161" text-anchor="middle" font-weight="600">Your coding agent</text>
+          <text x="93" y="181" text-anchor="middle" class="fill-muted-foreground">MCP · CLI · HTTP</text>
+          <rect x="8" y="232" width="170" height="64" rx="12" class="fill-muted stroke-border"></rect>
+          <text x="93" y="260" text-anchor="middle" font-weight="600">You</text>
+          <text x="93" y="280" text-anchor="middle" class="fill-muted-foreground">the dashboard</text>
+        </g>
+        <rect x="236" y="10" width="516" height="310" rx="18" class="fill-primary-muted/40 stroke-primary/40" stroke-dasharray="6 6"></rect>
+        <text x="256" y="38" font-size="12" letter-spacing="1.5" class="fill-primary-muted-foreground font-mono">YOUR CLOUDFLARE ACCOUNT</text>
+        <g class="stroke-muted-foreground" fill="none" stroke-width="1.5">
+          <path d="M178 66 C 230 66, 240 160, 296 160" marker-end="url(#arrow)"></path>
+          <path d="M178 165 L 296 165" marker-end="url(#arrow)"></path>
+          <path d="M178 264 C 230 264, 240 170, 296 170" marker-end="url(#arrow)"></path>
+          <path d="M466 150 C 510 150, 520 96, 560 96" marker-end="url(#arrow)"></path>
+          <path d="M466 180 C 510 180, 520 238, 560 238" marker-end="url(#arrow)"></path>
+        </g>
+        <g font-size="14">
+          <rect x="298" y="118" width="168" height="94" rx="14" class="fill-primary"></rect>
+          <text x="382" y="152" text-anchor="middle" font-weight="700" class="fill-primary-foreground">Anately Worker</text>
+          <text x="382" y="174" text-anchor="middle" class="fill-primary-foreground/80">ingest · flags · API</text>
+          <text x="382" y="193" text-anchor="middle" class="fill-primary-foreground/80">dashboard · MCP</text>
+          <rect x="562" y="62" width="172" height="70" rx="12" class="fill-card stroke-border"></rect>
+          <text x="648" y="91" text-anchor="middle" font-weight="600" class="fill-foreground">D1</text>
+          <text x="648" y="112" text-anchor="middle" class="fill-muted-foreground">events · people · flags</text>
+          <rect x="562" y="204" width="172" height="70" rx="12" class="fill-card stroke-border"></rect>
+          <text x="648" y="233" text-anchor="middle" font-weight="600" class="fill-foreground">R2</text>
+          <text x="648" y="254" text-anchor="middle" class="fill-muted-foreground">session recordings</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,26 @@
+---
+import CardGrid from '@/components/sections/CardGrid.astro';
+import CtaBox from '@/components/sections/CtaBox.astro';
+import PageHead from '@/components/sections/PageHead.astro';
+import Container from '@/components/site/Container.astro';
+import Base from '@/layouts/Base.astro';
+import { DOCS } from '@/lib/docs';
+---
+
+<Base
+  title="Anately Analytics documentation"
+  description="Documentation for Anately: install it in your Cloudflare account, the browser SDK, MCP tools for agents, queries, experiments, privacy and architecture."
+  crumbs={[{ name: 'Docs', path: '/docs/' }]}
+>
+  <Container class="py-16 md:py-24">
+    <PageHead eyebrow="Documentation" title="Anately docs">
+      Everything about installing, using and extending Anately. Agents can read the same docs as one file at <a
+        href="/llms-full.txt">/llms-full.txt</a
+      >.
+    </PageHead>
+    <div class="mt-12">
+      <CardGrid items={DOCS.map((d) => ({ href: `/docs/${d.slug}/`, title: d.title, text: d.summary }))} />
+    </div>
+    <div class="max-w-3xl"><CtaBox /></div>
+  </Container>
+</Base>

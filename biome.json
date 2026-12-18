@@ -9,9 +9,15 @@
       "!**/.anately",
       "!**/coverage",
       "!**/.stryker-tmp",
+      "!**/.astro",
       "!.github/workflows/anately.yml",
       "!apps/landing/public/demo"
     ]
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
   },
   "formatter": {
     "enabled": true,
@@ -37,5 +43,18 @@
         "noExplicitAny": "error"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
+          }
+        }
+      }
+    }
+  ]
 }
