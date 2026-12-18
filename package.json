@@ -31,15 +31,15 @@
     "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.0.0",
+    "@biomejs/biome": "^2.6.10",
     "@changesets/cli": "^2.29.0",
     "@stryker-mutator/core": "10.1.1",
     "@types/node": "^22.18.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "esbuild": "^0.28.0",
-    "knip": "6.45.1",
-    "playwright": "^1.63.0",
+    "knip": "6.55.0",
+    "playwright": "^1.66.0",
     "typescript": "^6.0.0"
   }
 }
