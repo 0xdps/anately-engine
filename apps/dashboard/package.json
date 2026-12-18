@@ -6,6 +6,6 @@
   "type": "module",
   "dependencies": {
     "@anately/core": "workspace:*",
-    "rrweb": "^2.0.0"
+    "rrweb": "^2.4.0"
   }
 }
