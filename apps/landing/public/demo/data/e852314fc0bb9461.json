@@ -1,0 +1,49 @@
+{
+  "project": "demo",
+  "experiments": [
+    {
+      "key": "annual-billing-nudge",
+      "flag": "annual-billing-nudge",
+      "status": "draft",
+      "goal": {
+        "event": "subscription_started"
+      },
+      "secondary": [],
+      "hypothesis": "Showing the annual saving at checkout increases paid conversion.",
+      "startedAt": null,
+      "endedAt": null,
+      "shippedVariant": null,
+      "createdAt": 1797657065643
+    },
+    {
+      "key": "onboarding-checklist",
+      "flag": "onboarding-checklist",
+      "status": "running",
+      "goal": {
+        "event": "document_created"
+      },
+      "secondary": [],
+      "hypothesis": "A three-step checklist gets new writers to their first document.",
+      "startedAt": 1796620265609,
+      "endedAt": null,
+      "shippedVariant": null,
+      "createdAt": 1797657065637
+    },
+    {
+      "key": "pricing-page-v2",
+      "flag": "pricing-page-v2",
+      "status": "running",
+      "goal": {
+        "event": "signup_completed"
+      },
+      "secondary": [],
+      "hypothesis": "A shorter pricing page with one highlighted plan lifts signups.",
+      "startedAt": 1796015465609,
+      "endedAt": null,
+      "shippedVariant": null,
+      "createdAt": 1797657065633
+    }
+  ],
+  "summary": "3 experiments: annual-billing-nudge (draft), onboarding-checklist (running), pricing-page-v2 (running).",
+  "dashboard": "http://127.0.0.1:61155/app#/experiments?project=demo"
+}

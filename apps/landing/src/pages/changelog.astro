@@ -1,0 +1,23 @@
+---
+import PageHead from '@/components/sections/PageHead.astro';
+import Container from '@/components/site/Container.astro';
+import Base from '@/layouts/Base.astro';
+import { markdown } from '@/lib/docs';
+import { read } from '@/lib/facts';
+
+const { html } = markdown(read('packages', 'cli', 'CHANGELOG.md').replace(/^# .*\n/, ''));
+---
+
+<Base
+  title="Changelog · Anately Analytics"
+  description="What changed in each Anately release: the CLI, Worker, dashboard and SDK share one version."
+  crumbs={[{ name: 'Changelog', path: '/changelog/' }]}
+>
+  <Container size="narrow" class="py-16 md:py-24">
+    <PageHead eyebrow="Changelog" title="What's new in Anately">
+      The CLI, Worker, dashboard and SDK share one version. Upgrade with <code>npx anately-cli@latest upgrade</code>,
+      then let CI deploy it.
+    </PageHead>
+    <article class="prose mt-12" set:html={html} />
+  </Container>
+</Base>

@@ -1,0 +1,134 @@
+{
+  "project": "demo",
+  "id": "user_1685",
+  "identified": true,
+  "properties": {
+    "signup_source": "pricing",
+    "plan": "free",
+    "email": "user_1685@example.com",
+    "company_size": "51-200"
+  },
+  "firstSeen": "2026-12-19T01:38:07.784Z",
+  "lastSeen": "2026-12-19T01:47:53.640Z",
+  "devices": [
+    "861aeeba-2176-4a80-aabb-4dc9450060a5"
+  ],
+  "recentEvents": [
+    {
+      "event": "document_created",
+      "time": "2026-12-19T01:47:48.640Z",
+      "path": "/app",
+      "session": "cs_6c04e6121c99e4a1d412_998691",
+      "properties": {
+        "template": "blank",
+        "words": 699
+      }
+    },
+    {
+      "event": "$exposure",
+      "time": "2026-12-19T01:38:08.784Z",
+      "path": "/app",
+      "session": "cs_6c04e6121c99e4a1d412_998691",
+      "properties": {
+        "flag": "onboarding-checklist",
+        "variant": "control"
+      }
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-12-19T01:38:07.984Z",
+      "path": "/welcome",
+      "session": "c95107a1-34ec-43d1-a747-3795409002c8",
+      "properties": {
+        "plan": "free",
+        "method": "email"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-12-19T01:38:07.784Z",
+      "path": "",
+      "session": "c95107a1-34ec-43d1-a747-3795409002c8",
+      "properties": {
+        "$set": {
+          "plan": "free",
+          "email": "user_1685@example.com",
+          "company_size": "51-200"
+        },
+        "$set_once": {
+          "signup_source": "pricing"
+        }
+      }
+    },
+    {
+      "event": "signup_started",
+      "time": "2026-12-19T01:37:35.425Z",
+      "path": "/signup",
+      "session": "c95107a1-34ec-43d1-a747-3795409002c8",
+      "properties": {
+        "source": "pricing"
+      }
+    },
+    {
+      "event": "$exposure",
+      "time": "2026-12-19T01:37:31.425Z",
+      "path": "/pricing",
+      "session": "c95107a1-34ec-43d1-a747-3795409002c8",
+      "properties": {
+        "flag": "pricing-page-v2",
+        "variant": "control"
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-19T01:36:50.882Z",
+      "path": "/docs",
+      "session": "c95107a1-34ec-43d1-a747-3795409002c8",
+      "properties": {}
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-19T01:36:45.381Z",
+      "path": "/pricing",
+      "session": "c95107a1-34ec-43d1-a747-3795409002c8",
+      "properties": {
+        "metric": "FCP",
+        "value": 637.995
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-19T01:36:42.881Z",
+      "path": "/pricing",
+      "session": "c95107a1-34ec-43d1-a747-3795409002c8",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-19T01:35:11.151Z",
+      "path": "/templates",
+      "session": "c95107a1-34ec-43d1-a747-3795409002c8",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-19T01:34:57.029Z",
+      "path": "/blog/writing-every-day",
+      "session": "c95107a1-34ec-43d1-a747-3795409002c8",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-19T01:33:24.847Z",
+      "path": "/changelog",
+      "session": "c95107a1-34ec-43d1-a747-3795409002c8",
+      "properties": {}
+    }
+  ],
+  "replays": [],
+  "summary": "Identified person \"user_1685\": 12 events in 90 days.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789881180116\n    AND e.ts_ms < 1797657240116\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1685' OR distinct_id = 'user_1685'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:61155/app#/users/user_1685?project=demo"
+}

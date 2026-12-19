@@ -1,0 +1,29 @@
+---
+/** Questions as native <details>: no JavaScript, and every answer is in the HTML for search engines. */
+interface Props {
+  items: [string, string][];
+}
+const { items } = Astro.props;
+---
+
+<div class="bg-card divide-y rounded-2xl border">
+  {
+    items.map(([q, a]) => (
+      <details class="group px-6 py-5 [&_summary::-webkit-details-marker]:hidden">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-medium">
+          {q}
+          <span
+            class="text-muted-foreground group-open:text-primary text-xl leading-none transition-transform group-open:rotate-45"
+            aria-hidden="true"
+          >
+            +
+          </span>
+        </summary>
+        <p
+          class="text-muted-foreground [&_a]:text-primary [&_code]:bg-muted mt-3 leading-7 [&_a]:underline [&_a]:underline-offset-4 [&_code]:rounded-md [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[0.85em]"
+          set:html={a}
+        />
+      </details>
+    ))
+  }
+</div>

@@ -1,0 +1,70 @@
+{
+  "project": "demo",
+  "conversions": [
+    "signup_completed",
+    "subscription_started"
+  ],
+  "dimension": "channel",
+  "rows": [
+    {
+      "value": "Direct",
+      "visitors": 336,
+      "sessions": 433,
+      "converted": 32,
+      "rate": 0.09523809523809523,
+      "bounceRate": 0.375
+    },
+    {
+      "value": "Organic search",
+      "visitors": 240,
+      "sessions": 251,
+      "converted": 26,
+      "rate": 0.10833333333333334,
+      "bounceRate": 0.30833333333333335
+    },
+    {
+      "value": "Social",
+      "visitors": 134,
+      "sessions": 136,
+      "converted": 10,
+      "rate": 0.07462686567164178,
+      "bounceRate": 0.4626865671641791
+    },
+    {
+      "value": "Paid",
+      "visitors": 42,
+      "sessions": 42,
+      "converted": 5,
+      "rate": 0.11904761904761904,
+      "bounceRate": 0.40476190476190477
+    },
+    {
+      "value": "Email",
+      "visitors": 41,
+      "sessions": 42,
+      "converted": 9,
+      "rate": 0.21951219512195122,
+      "bounceRate": 0.34146341463414637
+    },
+    {
+      "value": "Other campaigns",
+      "visitors": 30,
+      "sessions": 30,
+      "converted": 3,
+      "rate": 0.1,
+      "bounceRate": 0.4
+    },
+    {
+      "value": "Referral",
+      "visitors": 23,
+      "sessions": 23,
+      "converted": 3,
+      "rate": 0.13043478260869565,
+      "bounceRate": 0.391304347826087
+    }
+  ],
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797052305421\n    AND e.ts_ms < 1797657105421\n    AND e.event IN ('$pageview', 'signup_completed', 'subscription_started')\n),\nfirsts AS (SELECT distinct_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY distinct_id),\ntouch AS (\n  SELECT ev.distinct_id, MIN(CASE\n    WHEN LOWER(COALESCE(ev.utm_medium, '')) IN ('cpc', 'ppc', 'paid', 'paidsearch', 'paid_search', 'paid-search', 'paidsocial', 'paid_social', 'paid-social', 'display', 'cpm', 'banner', 'ads') THEN 'Paid'\n    WHEN LOWER(COALESCE(ev.utm_medium, '')) IN ('email', 'e-mail', 'newsletter') OR LOWER(COALESCE(ev.utm_source, '')) IN ('email', 'newsletter') THEN 'Email'\n    WHEN LOWER(COALESCE(ev.utm_medium, '')) IN ('social', 'social-media', 'social_media', 'sm', 'organic_social') THEN 'Social'\n    WHEN LOWER(COALESCE(ev.referrer_host, '')) LIKE '%chatgpt.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%openai.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%perplexity.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%claude.ai' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%gemini.google.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%copilot.microsoft.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%you.com' OR LOWER(COALESCE(ev.utm_source, '')) LIKE '%chatgpt.%' OR LOWER(COALESCE(ev.utm_source, '')) LIKE '%openai.%' OR LOWER(COALESCE(ev.utm_source, '')) LIKE '%perplexity.%' OR LOWER(COALESCE(ev.utm_source, '')) LIKE '%claude.ai' OR LOWER(COALESCE(ev.utm_source, '')) LIKE '%gemini.google.%' OR LOWER(COALESCE(ev.utm_source, '')) LIKE '%copilot.microsoft.%' OR LOWER(COALESCE(ev.utm_source, '')) LIKE '%you.com' OR LOWER(COALESCE(ev.utm_source, '')) LIKE 'chatgpt' OR LOWER(COALESCE(ev.utm_source, '')) LIKE 'openai' OR LOWER(COALESCE(ev.utm_source, '')) LIKE 'perplexity' OR LOWER(COALESCE(ev.utm_source, '')) LIKE 'claude' OR LOWER(COALESCE(ev.utm_source, '')) LIKE 'gemini' OR LOWER(COALESCE(ev.utm_source, '')) LIKE 'copilot' THEN 'AI assistants'\n    WHEN LOWER(COALESCE(ev.referrer_host, '')) LIKE '%google.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%bing.com%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%duckduckgo.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%yahoo.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%ecosia.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%baidu.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%yandex.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%search.brave.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%startpage.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%qwant.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%kagi.%' THEN 'Organic search'\n    WHEN LOWER(COALESCE(ev.referrer_host, '')) LIKE '%facebook.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE 'fb.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%instagram.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE 't.co' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%twitter.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE 'x.com' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%linkedin.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE 'lnkd.in' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%reddit.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%youtube.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE 'youtu.be' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%tiktok.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%pinterest.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%threads.net' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%bsky.app' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%mastodon%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%whatsapp.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%telegram.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%news.ycombinator.%' OR LOWER(COALESCE(ev.referrer_host, '')) LIKE '%substack.%' THEN 'Social'\n    WHEN LOWER(COALESCE(ev.utm_source, '')) <> '' OR LOWER(COALESCE(ev.utm_campaign, '')) <> '' THEN 'Other campaigns'\n    WHEN LOWER(COALESCE(ev.referrer_host, '')) <> '' THEN 'Referral'\n    ELSE 'Direct'\n  END) AS val\n  FROM ev JOIN firsts ON firsts.distinct_id = ev.distinct_id AND ev.ts_ms = firsts.t AND ev.event = '$pageview'\n  GROUP BY ev.distinct_id\n),\nvisits AS (SELECT distinct_id, COUNT(DISTINCT session_id) AS sessions, COUNT(*) AS views FROM ev WHERE event = '$pageview' GROUP BY distinct_id),\nconv AS (SELECT DISTINCT distinct_id FROM ev WHERE event IN ('signup_completed', 'subscription_started'))\nSELECT touch.val AS val, COUNT(*) AS visitors, SUM(visits.sessions) AS sessions,\n  SUM(CASE WHEN conv.distinct_id IS NULL THEN 0 ELSE 1 END) AS converted,\n  SUM(CASE WHEN visits.views = 1 THEN 1 ELSE 0 END) AS bounced\nFROM touch\nJOIN visits ON visits.distinct_id = touch.distinct_id\nLEFT JOIN conv ON conv.distinct_id = touch.distinct_id\nGROUP BY touch.val ORDER BY visitors DESC, touch.val ASC LIMIT 20"
+  ],
+  "summary": "Top channels by visitors: Direct 336 (9.5% converted), Organic search 240 (10.8% converted), Social 134 (7.5% converted), Paid 42 (11.9% converted), Email 41 (22.0% converted)."
+}

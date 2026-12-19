@@ -1,0 +1,27 @@
+{
+  "project": "demo",
+  "event": "document_shared",
+  "sampled": 270,
+  "lastSeen": "2026-12-19T04:39:48.164Z",
+  "description": "Fired when a writer shares a document by link, email or export.",
+  "owner": "Growth",
+  "properties": [
+    {
+      "name": "via",
+      "types": [
+        "string"
+      ],
+      "coverage": 1,
+      "examples": [
+        "export",
+        "email",
+        "link"
+      ],
+      "description": "link, email or export."
+    }
+  ],
+  "summary": "\"document_shared\": 1 properties across the latest 270 events.",
+  "sql": [
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = 'document_shared' AND ts_ms >= 1795065207782\nORDER BY ts_ms DESC LIMIT 500"
+  ]
+}

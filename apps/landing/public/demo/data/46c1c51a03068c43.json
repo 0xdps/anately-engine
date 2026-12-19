@@ -1,0 +1,232 @@
+{
+  "project": "demo",
+  "id": "user_1460",
+  "identified": true,
+  "properties": {
+    "signup_source": "pricing",
+    "plan": "free",
+    "email": "user_1460@example.com",
+    "company_size": "1"
+  },
+  "firstSeen": "2026-12-02T12:18:30.689Z",
+  "lastSeen": "2026-12-18T22:50:34.685Z",
+  "devices": [
+    "57f65f51-2b21-4f60-a246-c05465269f0a"
+  ],
+  "recentEvents": [
+    {
+      "event": "$exception",
+      "time": "2026-12-18T22:50:29.686Z",
+      "path": "/app",
+      "session": "f3234315-ff8d-49a1-aac5-9313a6d60160",
+      "properties": {
+        "type": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'wordCount')"
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-18T22:40:29.686Z",
+      "path": "/app",
+      "session": "f3234315-ff8d-49a1-aac5-9313a6d60160",
+      "properties": {
+        "template": "blank",
+        "words": 428
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-18T22:35:29.686Z",
+      "path": "/app",
+      "session": "f3234315-ff8d-49a1-aac5-9313a6d60160",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-17T02:45:05.819Z",
+      "path": "/app",
+      "session": "b8934779-c5f5-48bb-aee2-83ad94b71c17",
+      "properties": {
+        "template": "newsletter",
+        "words": 2173
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-17T02:40:05.819Z",
+      "path": "/app",
+      "session": "b8934779-c5f5-48bb-aee2-83ad94b71c17",
+      "properties": {
+        "template": "newsletter",
+        "words": 925
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-17T02:35:05.819Z",
+      "path": "/app",
+      "session": "b8934779-c5f5-48bb-aee2-83ad94b71c17",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-11T22:50:34.685Z",
+      "path": "/app",
+      "session": "0cebb16d-fd33-44be-a641-3c7f458753a8",
+      "properties": {
+        "template": "daily-journal",
+        "words": 927
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-11T22:50:34.685Z",
+      "path": "/app",
+      "session": "0cebb16d-fd33-44be-a641-3c7f458753a8",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-11T22:50:34.685Z",
+      "path": "/app",
+      "session": "296146b7-be7d-4942-a930-581a659c9ddd",
+      "properties": {
+        "template": "novel-chapter",
+        "words": 941
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-11T22:50:34.685Z",
+      "path": "/app",
+      "session": "296146b7-be7d-4942-a930-581a659c9ddd",
+      "properties": {
+        "template": "blank",
+        "words": 1534
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-11T22:50:34.685Z",
+      "path": "/app",
+      "session": "296146b7-be7d-4942-a930-581a659c9ddd",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-11T22:50:34.685Z",
+      "path": "/app",
+      "session": "cs_528e96e5f4f1d3e50f55_998349",
+      "properties": {
+        "template": "blank",
+        "words": 167
+      }
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-12-02T12:18:30.889Z",
+      "path": "/welcome",
+      "session": "de800a2d-9182-4675-a610-86cc8f896090",
+      "properties": {
+        "plan": "free",
+        "method": "email"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-12-02T12:18:30.689Z",
+      "path": "",
+      "session": "de800a2d-9182-4675-a610-86cc8f896090",
+      "properties": {
+        "$set": {
+          "plan": "free",
+          "email": "user_1460@example.com",
+          "company_size": "1"
+        },
+        "$set_once": {
+          "signup_source": "pricing"
+        }
+      }
+    },
+    {
+      "event": "signup_started",
+      "time": "2026-12-02T12:17:38.417Z",
+      "path": "/signup",
+      "session": "de800a2d-9182-4675-a610-86cc8f896090",
+      "properties": {
+        "source": "pricing"
+      }
+    },
+    {
+      "event": "$exposure",
+      "time": "2026-12-02T12:17:34.417Z",
+      "path": "/pricing",
+      "session": "de800a2d-9182-4675-a610-86cc8f896090",
+      "properties": {
+        "flag": "pricing-page-v2",
+        "variant": "test"
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-02T12:16:13.036Z",
+      "path": "/templates",
+      "session": "de800a2d-9182-4675-a610-86cc8f896090",
+      "properties": {}
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-02T12:15:45.572Z",
+      "path": "/docs",
+      "session": "de800a2d-9182-4675-a610-86cc8f896090",
+      "properties": {
+        "metric": "CLS",
+        "value": 0.038
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-02T12:15:43.072Z",
+      "path": "/docs",
+      "session": "de800a2d-9182-4675-a610-86cc8f896090",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-02T12:15:35.072Z",
+      "path": "/templates",
+      "session": "de800a2d-9182-4675-a610-86cc8f896090",
+      "properties": {}
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-02T12:14:43.292Z",
+      "path": "/pricing",
+      "session": "de800a2d-9182-4675-a610-86cc8f896090",
+      "properties": {
+        "metric": "CLS",
+        "value": 0.005
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-02T12:14:40.792Z",
+      "path": "/pricing",
+      "session": "de800a2d-9182-4675-a610-86cc8f896090",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-02T12:14:02.388Z",
+      "path": "/",
+      "session": "de800a2d-9182-4675-a610-86cc8f896090",
+      "properties": {}
+    }
+  ],
+  "replays": [],
+  "summary": "Identified person \"user_1460\": 23 events in 90 days.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789881186817\n    AND e.ts_ms < 1797657246817\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1460' OR distinct_id = 'user_1460'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:61155/app#/users/user_1460?project=demo"
+}

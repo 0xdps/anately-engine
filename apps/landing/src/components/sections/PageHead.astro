@@ -1,0 +1,18 @@
+---
+import { cn } from '@/lib/utils';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  align?: 'left' | 'center';
+}
+const { eyebrow, title, align = 'left' } = Astro.props;
+---
+
+<div class={cn('max-w-3xl', align === 'center' && 'mx-auto text-center')}>
+  <p class="text-primary-muted-foreground mb-3 font-mono text-xs font-medium tracking-wide uppercase">{eyebrow}</p>
+  <h1 class="text-4xl leading-[1.05] font-semibold md:text-6xl">{title}</h1>
+  <p class="text-muted-foreground [&_a]:text-primary [&_code]:bg-muted mt-5 text-lg leading-8 [&_a]:underline [&_a]:underline-offset-4 [&_code]:rounded-md [&_code]:px-1.5 [&_code]:text-[0.85em]">
+    <slot />
+  </p>
+</div>

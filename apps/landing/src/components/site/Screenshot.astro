@@ -1,0 +1,54 @@
+---
+/** A dashboard screenshot in a browser frame, switching with the site's theme when a dark one exists. */
+import { cn } from '@/lib/utils';
+
+interface Props {
+  name: string;
+  alt: string;
+  dark?: boolean;
+  eager?: boolean;
+  url?: string;
+  class?: string;
+}
+const { name, alt, dark = false, eager = false, url, class: className } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<div class={cn('bg-card shadow-pane overflow-hidden rounded-xl border', className)}>
+  {
+    url && (
+      <div class="bg-muted/70 flex items-center gap-2 border-b px-4 py-2.5" aria-hidden="true">
+        <span class="bg-border size-2.5 rounded-full" />
+        <span class="bg-border size-2.5 rounded-full" />
+        <span class="bg-border size-2.5 rounded-full" />
+        <span class="text-muted-foreground ml-3 truncate font-mono text-xs">{url}</span>
+      </div>
+    )
+  }
+  <div class="relative">
+    <img
+      src={`/img/${name}-light.webp`}
+      alt={alt}
+      width="1440"
+      height="900"
+      loading={loading}
+      decoding="async"
+      fetchpriority={eager ? 'high' : undefined}
+      class:list={['block w-full', dark && 'dark:hidden']}
+    />
+    {
+      dark && (
+        <img
+          src={`/img/${name}-dark.webp`}
+          alt={alt}
+          width="1440"
+          height="900"
+          loading={loading}
+          decoding="async"
+          class="hidden w-full dark:block"
+        />
+      )
+    }
+    <slot />
+  </div>
+</div>

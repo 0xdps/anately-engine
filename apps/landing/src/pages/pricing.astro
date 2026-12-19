@@ -1,0 +1,62 @@
+---
+import CtaBox from '@/components/sections/CtaBox.astro';
+import Faq from '@/components/sections/Faq.astro';
+import PageHead from '@/components/sections/PageHead.astro';
+import Container from '@/components/site/Container.astro';
+import Base from '@/layouts/Base.astro';
+import { pricingFaq, stripTags } from '@/lib/content';
+import { PRICES } from '../../../../packages/core/src/usage.ts';
+
+const faq = pricingFaq(PRICES.checked);
+const link = 'text-primary underline underline-offset-4';
+---
+
+<Base
+  title="Anately pricing: what analytics costs on your Cloudflare bill"
+  description="Anately is free and open source; it runs in your Cloudflare account, so you pay Cloudflare's list prices. Estimate your monthly bill from page views, events and session replay."
+  crumbs={[{ name: 'Pricing', path: '/pricing/' }]}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: stripTags(a) },
+      })),
+    },
+  ]}
+>
+  <Container class="py-16 md:py-24">
+    <PageHead eyebrow="Pricing" title="Anately is free. Cloudflare bills you for what it uses." align="center">
+      There's no Anately subscription and no per-event price. Move the sliders to see what your traffic would add to
+      your Cloudflare bill, line by line.
+    </PageHead>
+    <div class="calc full mt-14" data-calculator="full">
+      <noscript
+        ><p>
+          The calculator needs JavaScript. Short version: a small site fits Workers Free ($0); most others fit the
+          $5/month Workers Paid plan.
+        </p></noscript
+      >
+    </div>
+    <p class="text-muted-foreground mx-auto mt-6 max-w-3xl text-center text-sm leading-6">
+      Indicative only: Cloudflare list prices checked {PRICES.checked} (<a
+        class={link}
+        href="https://developers.cloudflare.com/workers/platform/pricing/">Workers</a
+      >, <a class={link} href="https://developers.cloudflare.com/d1/platform/pricing/">D1</a>, <a
+        class={link}
+        href="https://developers.cloudflare.com/r2/pricing/">R2</a
+      >). Your Cloudflare dashboard has the real numbers.
+    </p>
+    <section class="mx-auto mt-24 max-w-3xl" aria-labelledby="numbers-title">
+      <h2 id="numbers-title" class="mb-8 text-3xl font-semibold">About the numbers</h2>
+      <Faq items={faq} />
+      <CtaBox />
+    </section>
+  </Container>
+</Base>
+
+<script>
+  import '@/client/calculator.ts';
+</script>

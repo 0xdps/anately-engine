@@ -1,0 +1,73 @@
+{
+  "project": "demo",
+  "experiment": {
+    "key": "onboarding-checklist",
+    "flag": "onboarding-checklist",
+    "status": "running",
+    "goal": {
+      "event": "document_created"
+    },
+    "secondary": [],
+    "hypothesis": "A three-step checklist gets new writers to their first document.",
+    "startedAt": 1796620265609,
+    "endedAt": null,
+    "shippedVariant": null,
+    "createdAt": 1797657065637
+  },
+  "results": {
+    "kind": "experiment",
+    "flag": "onboarding-checklist",
+    "goal": "document_created",
+    "variants": [
+      {
+        "variant": "control",
+        "exposures": 92,
+        "conversions": 74,
+        "conversionRate": 0.8043478260869565,
+        "rateInterval": [
+          0.7117948361760426,
+          0.872502587907028
+        ],
+        "vsControl": null,
+        "mean": null
+      },
+      {
+        "variant": "test",
+        "exposures": 85,
+        "conversions": 70,
+        "conversionRate": 0.8235294117647058,
+        "rateInterval": [
+          0.7290420197764076,
+          0.8900373304379063
+        ],
+        "vsControl": {
+          "probabilityToBeatControl": 0.6191,
+          "expectedLift": 0.025308748588853326,
+          "liftInterval": [
+            -0.11520443561752236,
+            0.18162484622897768
+          ]
+        },
+        "mean": null
+      }
+    ],
+    "excludedMultipleVariants": 0,
+    "srm": {
+      "chiSquare": 0.2768361581920904,
+      "pValue": 0.5987824488287117,
+      "mismatch": false
+    },
+    "winner": null,
+    "estimatedDaysToSignificance": 31,
+    "sql": [
+      "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1796619665609\n    AND e.ts_ms < 1797657201123\n    AND e.event IN ('$exposure', 'document_created')\n),\nx AS (\n  SELECT pid, MIN(ts_ms) AS t0, MIN((CASE json_type(props, '$.\"variant\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"variant\"') AS TEXT) END)) AS variant, COUNT(DISTINCT (CASE json_type(props, '$.\"variant\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"variant\"') AS TEXT) END)) AS nv\n  FROM ev\n  WHERE event = '$exposure' AND (CASE json_type(props, '$.\"flag\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"flag\"') AS TEXT) END) = 'onboarding-checklist'\n  GROUP BY pid\n),\nxe AS (SELECT pid, t0, variant FROM x WHERE nv = 1),\ng AS (\n  SELECT xe.pid, SUM(0) AS total\n  FROM xe JOIN ev ON ev.pid = xe.pid\n  WHERE ev.event = 'document_created' AND ev.ts_ms >= xe.t0 AND 1 = 1\n  GROUP BY xe.pid\n)\nSELECT xe.variant AS variant,\n  COUNT(*) AS exposures,\n  SUM(CASE WHEN g.pid IS NULL THEN 0 ELSE 1 END) AS conversions,\n  SUM(COALESCE(g.total, 0)) AS value_sum,\n  SUM(COALESCE(g.total, 0) * COALESCE(g.total, 0)) AS value_sumsq,\n  MIN(xe.t0) AS first_exposure,\n  (SELECT COUNT(*) FROM x WHERE nv > 1) AS multi\nFROM xe LEFT JOIN g ON g.pid = xe.pid\nGROUP BY xe.variant"
+    ],
+    "range": {
+      "from": "2026-12-07T05:01:05.609Z",
+      "to": "2026-12-19T05:13:21.123Z"
+    },
+    "summary": "control: 74/92 = 80.4% (control); test: 70/85 = 82.4%, 61.9% chance to beat control (lift 2.5%). No winner yet; roughly 31 more days to detect a 10% lift at the current pace."
+  },
+  "summary": "[running] control: 74/92 = 80.4% (control); test: 70/85 = 82.4%, 61.9% chance to beat control (lift 2.5%). No winner yet; roughly 31 more days to detect a 10% lift at the current pace.",
+  "dashboard": "http://127.0.0.1:61155/app#/experiments/onboarding-checklist?project=demo"
+}

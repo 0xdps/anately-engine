@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+*.tsbuildinfo
+
+# Tests, coverage and mutation testing
+coverage/
+test-results/
+playwright-report/
+.stryker-tmp/
+__pycache__/
+
+# Local runtime data
+.wrangler/
+.anately-dev/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# A maintainer's own Anately deployment (`anately init` writes it here) and its runbook
+.anately/
+docs/RECIPES.md
+
+# Personal agent and editor settings
+.claude/
+CLAUDE.local.md
+graphify-out/
+.vscode/
+.idea/
+mise.local.toml
+.mise.local.toml
+
+# OS and logs
+.DS_Store
+*.log

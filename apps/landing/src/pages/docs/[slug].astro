@@ -1,0 +1,58 @@
+---
+import DocLayout from '@/layouts/DocLayout.astro';
+import { DOCS, type Doc, lead, markdown } from '@/lib/docs';
+import { read } from '@/lib/facts';
+import { DOCS_NAV } from '@/lib/nav';
+import { REPO } from '@/lib/site';
+
+export function getStaticPaths() {
+  return DOCS.map((doc) => ({ params: { slug: doc.slug }, props: { doc } }));
+}
+
+const { doc } = Astro.props as { doc: Doc };
+const md = read('docs', doc.file);
+const { html, headings } = markdown(md);
+const i = DOCS.indexOf(doc);
+const prev = DOCS[i - 1];
+const next = DOCS[i + 1];
+---
+
+<DocLayout
+  title={`${doc.title} · Anately Analytics docs`}
+  description={lead(md, doc.summary)}
+  heading={doc.title}
+  html={html}
+  headings={headings}
+  nav={DOCS_NAV}
+  markdown={`/docs/${doc.slug}.md`}
+  crumbs={[
+    { name: 'Docs', path: '/docs/' },
+    { name: doc.title, path: `/docs/${doc.slug}/` },
+  ]}
+>
+  <nav class="mt-16 grid gap-4 border-t pt-8 sm:grid-cols-2" aria-label="Previous and next">
+    {
+      prev ? (
+        <a href={`/docs/${prev.slug}/`} class="hover:border-primary/50 rounded-xl border p-4 transition-colors">
+          <span class="text-muted-foreground block text-xs">Previous</span>
+          <span class="font-medium">{prev.title}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next && (
+        <a href={`/docs/${next.slug}/`} class="hover:border-primary/50 rounded-xl border p-4 text-right transition-colors">
+          <span class="text-muted-foreground block text-xs">Next</span>
+          <span class="font-medium">{next.title}</span>
+        </a>
+      )
+    }
+  </nav>
+  <p class="text-muted-foreground mt-6 text-sm">
+    <a href={`${REPO}/edit/trunk/docs/${doc.file}`} class="hover:text-foreground underline underline-offset-4"
+      >Edit this page on GitHub</a
+    > · <a href={`/docs/${doc.slug}.md`} class="hover:text-foreground underline underline-offset-4">Markdown</a>
+  </p>
+</DocLayout>

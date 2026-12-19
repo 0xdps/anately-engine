@@ -1,0 +1,106 @@
+{
+  "project": "demo",
+  "enabled": true,
+  "matching": 3,
+  "analysed": 3,
+  "skipped": 0,
+  "totals": {
+    "rageClicks": 1,
+    "deadClicks": 1,
+    "errorClicks": 2,
+    "errors": 1,
+    "consoleErrors": 6,
+    "failedRequests": 6
+  },
+  "rageClicks": [
+    {
+      "what": "\"Upgrade now\" (button) · #pay",
+      "occurrences": 5,
+      "sessions": 1,
+      "examples": [
+        {
+          "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+          "t": 16623,
+          "at": "00:16",
+          "link": "http://127.0.0.1:61155/app#/replays/01a28cb6-278b-77e1-b9cb-99586731a6c0?project=demo&t=16623"
+        }
+      ]
+    }
+  ],
+  "deadClicks": [
+    {
+      "what": "\"Upgrade now\" (button) · #pay",
+      "occurrences": 1,
+      "sessions": 1,
+      "examples": [
+        {
+          "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+          "t": 14590,
+          "at": "00:14",
+          "link": "http://127.0.0.1:61155/app#/replays/01a28cb6-278b-77e1-b9cb-99586731a6c0?project=demo&t=14590"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "what": "TypeError: Cannot read properties of undefined (reading 'number')",
+      "occurrences": 1,
+      "sessions": 1,
+      "examples": [
+        {
+          "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+          "t": 14595,
+          "at": "00:14",
+          "link": "http://127.0.0.1:61155/app#/replays/01a28cb6-278b-77e1-b9cb-99586731a6c0?project=demo&t=14595"
+        }
+      ]
+    }
+  ],
+  "failedRequests": [
+    {
+      "what": "POST http://inkwell.example/api/billing → 404",
+      "occurrences": 6,
+      "sessions": 1,
+      "examples": [
+        {
+          "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+          "t": 14603,
+          "at": "00:14",
+          "link": "http://127.0.0.1:61155/app#/replays/01a28cb6-278b-77e1-b9cb-99586731a6c0?project=demo&t=14603"
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [
+    {
+      "what": "Billing request failed: 404",
+      "occurrences": 6,
+      "sessions": 1,
+      "examples": [
+        {
+          "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+          "t": 14603,
+          "at": "00:14",
+          "link": "http://127.0.0.1:61155/app#/replays/01a28cb6-278b-77e1-b9cb-99586731a6c0?project=demo&t=14603"
+        }
+      ]
+    }
+  ],
+  "exitPages": [
+    {
+      "what": "http://inkwell.example/app",
+      "occurrences": 1,
+      "sessions": 1,
+      "examples": [
+        {
+          "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+          "t": 11527,
+          "at": "00:11",
+          "link": "http://127.0.0.1:61155/app#/replays/01a28cb6-278b-77e1-b9cb-99586731a6c0?project=demo&t=11527"
+        }
+      ]
+    }
+  ],
+  "summary": "3 sessions analysed: 1 rage clicks, 1 dead clicks, 2 clicks followed by an error, 1 errors, 6 console errors, 6 failed requests.\n\nRage-clicked elements:\n- \"Upgrade now\" (button) · #pay — 1 session, 5× (e.g. 01a28cb6-278b-77e1-b9cb-99586731a6c0)\n\nDead clicks (nothing happened):\n- \"Upgrade now\" (button) · #pay — 1 session, 1× (e.g. 01a28cb6-278b-77e1-b9cb-99586731a6c0)\n\nErrors:\n- TypeError: Cannot read properties of undefined (reading 'number') — 1 session, 1× (e.g. 01a28cb6-278b-77e1-b9cb-99586731a6c0)\n\nFailed requests:\n- POST http://inkwell.example/api/billing → 404 — 1 session, 6× (e.g. 01a28cb6-278b-77e1-b9cb-99586731a6c0)\n\nConsole errors:\n- Billing request failed: 404 — 1 session, 6× (e.g. 01a28cb6-278b-77e1-b9cb-99586731a6c0)\n\nLast page of sessions with problems:\n- http://inkwell.example/app — 1 session, 1× (e.g. 01a28cb6-278b-77e1-b9cb-99586731a6c0)"
+}

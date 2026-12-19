@@ -1,0 +1,208 @@
+{
+  "project": "demo",
+  "id": "user_1513",
+  "identified": true,
+  "properties": {
+    "signup_source": "pricing",
+    "plan": "team",
+    "email": "user_1513@example.com",
+    "company_size": "11-50"
+  },
+  "firstSeen": "2026-12-06T19:40:50.440Z",
+  "lastSeen": "2026-12-19T05:01:16.007Z",
+  "devices": [
+    "e7c53e15-5017-43bb-a845-bb7f856b80cb"
+  ],
+  "recentEvents": [
+    {
+      "event": "document_created",
+      "time": "2026-12-19T05:01:11.007Z",
+      "path": "/app",
+      "session": "81a1d8ac-1cb3-44bd-a920-e29988271261",
+      "properties": {
+        "template": "blank",
+        "words": 2344
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-19T04:56:11.007Z",
+      "path": "/app",
+      "session": "81a1d8ac-1cb3-44bd-a920-e29988271261",
+      "properties": {}
+    },
+    {
+      "event": "document_shared",
+      "time": "2026-12-17T23:45:30.330Z",
+      "path": "/app",
+      "session": "62280a6c-50cb-4d72-a060-fde6f4b18a48",
+      "properties": {
+        "via": "email"
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-17T23:25:30.330Z",
+      "path": "/app",
+      "session": "62280a6c-50cb-4d72-a060-fde6f4b18a48",
+      "properties": {
+        "template": "novel-chapter",
+        "words": 1022
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-17T23:20:30.330Z",
+      "path": "/app",
+      "session": "62280a6c-50cb-4d72-a060-fde6f4b18a48",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-12T05:01:16.007Z",
+      "path": "/app",
+      "session": "cs_2c253bf3f30ee394684f_998362",
+      "properties": {
+        "template": "blank",
+        "words": 763
+      }
+    },
+    {
+      "event": "subscription_started",
+      "time": "2026-12-06T19:42:20.440Z",
+      "path": "/app/billing",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {
+        "plan": "team",
+        "interval": "month",
+        "amount": 29
+      }
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-12-06T19:40:50.640Z",
+      "path": "/welcome",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {
+        "plan": "team",
+        "method": "google"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-12-06T19:40:50.440Z",
+      "path": "",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {
+        "$set": {
+          "plan": "team",
+          "email": "user_1513@example.com",
+          "company_size": "11-50"
+        },
+        "$set_once": {
+          "signup_source": "pricing"
+        }
+      }
+    },
+    {
+      "event": "signup_started",
+      "time": "2026-12-06T19:40:14.375Z",
+      "path": "/signup",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {
+        "source": "pricing"
+      }
+    },
+    {
+      "event": "$exposure",
+      "time": "2026-12-06T19:40:10.375Z",
+      "path": "/pricing",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {
+        "flag": "pricing-page-v2",
+        "variant": "test"
+      }
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-06T19:39:53.503Z",
+      "path": "/pricing",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {
+        "metric": "TTFB",
+        "value": 457.157
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-06T19:39:51.003Z",
+      "path": "/pricing",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {}
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-06T19:38:08.099Z",
+      "path": "/templates",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {
+        "metric": "CLS",
+        "value": 0.296
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-06T19:38:05.599Z",
+      "path": "/templates",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {}
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-06T19:36:40.349Z",
+      "path": "/pricing",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {
+        "metric": "CLS",
+        "value": 0.023
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-06T19:36:37.849Z",
+      "path": "/pricing",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-06T19:36:20.044Z",
+      "path": "/changelog",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {}
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-06T19:35:53.142Z",
+      "path": "/blog/markdown-for-writers",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {
+        "metric": "INP",
+        "value": 47.604
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-06T19:35:50.642Z",
+      "path": "/blog/markdown-for-writers",
+      "session": "dfe0cf9f-3f40-4d6b-a9b9-d6ae17e88deb",
+      "properties": {}
+    }
+  ],
+  "replays": [],
+  "summary": "Identified person \"user_1513\": 20 events in 90 days.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789881174117\n    AND e.ts_ms < 1797657234117\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1513' OR distinct_id = 'user_1513'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:61155/app#/users/user_1513?project=demo"
+}

@@ -1,0 +1,95 @@
+---
+import Command from '@/components/site/Command.astro';
+import Container from '@/components/site/Container.astro';
+import Screenshot from '@/components/site/Screenshot.astro';
+import { buttonVariants } from '@/components/ui/button';
+import type { Box, HeroLayout } from '@/lib/facts';
+import { AGENT_PROMPT, INSTALL } from '@/lib/site';
+
+interface Props {
+  version: string;
+  sql: string;
+  layout: HeroLayout;
+}
+const { version, sql, layout } = Astro.props;
+const vars = (name: string, b: Box) =>
+  `--${name}-l:${b.left}%;--${name}-t:${b.top}%;--${name}-w:${b.width}%;--${name}-h:${b.height}%`;
+---
+
+<section class="relative isolate overflow-hidden border-b">
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_50%_-10%,var(--primary-muted),transparent_70%)]"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [mask-image:radial-gradient(50rem_24rem_at_50%_0%,black,transparent)] bg-[size:4rem_4rem] opacity-50"
+    aria-hidden="true"
+  >
+  </div>
+  <Container class="pt-16 pb-20 text-center md:pt-24">
+    <a
+      href="/changelog/"
+      class="bg-card hover:border-primary/50 inline-flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm transition-colors"
+    >
+      <span class="bg-primary text-primary-foreground rounded-full px-2 py-0.5 text-xs font-medium">New</span>
+      <span class="text-muted-foreground">Anately {version}: explorable reports, key events and a cost page</span>
+    </a>
+    <h1 class="mx-auto mt-8 max-w-4xl text-5xl leading-[1.02] font-semibold md:text-7xl">
+      Product analytics that lives in <em class="text-primary not-italic">your</em> Cloudflare account.
+    </h1>
+    <p class="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg leading-8 md:text-xl">
+      Web analytics, funnels and retention, session replay, feature flags and A/B tests. Open source, deployed with
+      one command, and ready for your coding agent. Your data never leaves your account.
+    </p>
+    <div class="mx-auto mt-10 flex max-w-xl flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+      <Command text={INSTALL} class="flex-1 text-left" />
+      <a href="/demo/" data-event="demo_opened" class={buttonVariants({ variant: 'outline', size: 'xl' })}>
+        Try the live demo <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div
+      class="bg-card mx-auto mt-4 flex max-w-xl items-start gap-3 rounded-xl border p-3 pl-4 text-left text-sm leading-6"
+    >
+      <p class="flex-1">
+        <span class="text-muted-foreground block text-xs font-medium">Or paste this into your coding agent</span>
+        <span id="agent-prompt">{AGENT_PROMPT}</span>
+      </p>
+      <button
+        type="button"
+        class="hover:bg-muted data-[copied]:text-primary rounded-lg px-3 py-1.5 text-xs font-medium transition-colors"
+        data-copy-from="agent-prompt"
+        data-event="agent_prompt_copied">Copy</button
+      >
+    </div>
+
+    <figure class="seethrough mx-auto mt-16 max-w-5xl text-left" data-seethrough>
+      <Screenshot
+        name="web"
+        dark
+        eager
+        url="anately.your-domain.workers.dev/app"
+        alt="The Anately dashboard: a web analytics report with visitors, page views, sessions and bounce rate, a 30-day chart, and tables of pages, countries and devices."
+      >
+        <div class="absolute inset-0" style={`${vars('sql', layout.sql)};${vars('chart', layout.chart)}`}>
+          <button type="button" class="sql-hotspot" aria-pressed="false" aria-controls="hero-sql">
+            <span class="sr-only">Show the SQL behind this chart</span>
+          </button>
+          <div class="sql-pane" id="hero-sql" hidden>
+            <div class="mb-2 flex items-center justify-between gap-4 font-sans">
+              <span class="text-ink-accent text-xs font-medium">The query behind this chart</span>
+              <button type="button" class="sql-close hover:text-ink-accent px-1 text-base leading-none" aria-label="Hide the SQL">×</button>
+            </div>
+            <pre class="whitespace-pre-wrap"><code>{sql}</code></pre>
+          </div>
+        </div>
+      </Screenshot>
+      <figcaption class="text-muted-foreground mt-5 flex items-center justify-center gap-2 text-center text-sm">
+        <span class="bg-primary hotspot-ping size-2 animate-pulse rounded-full" aria-hidden="true"></span>
+        Every number in Anately comes with the SQL that produced it. Flip the <strong class="text-foreground"
+          >SQL</strong
+        > switch to look through the chart.
+      </figcaption>
+    </figure>
+  </Container>
+</section>

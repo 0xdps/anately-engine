@@ -1,0 +1,15 @@
+---
+import PageHead from '@/components/sections/PageHead.astro';
+import Container from '@/components/site/Container.astro';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base title="Not found · Anately Analytics" description="This page does not exist." noindex>
+  <Container class="py-24 md:py-32">
+    <PageHead eyebrow="404" title="Nothing here" align="center">
+      The page you asked for doesn't exist, or it moved. Try the <a href="/docs/">docs</a>, the <a href="/guides/"
+        >guides</a
+      > or the <a href="/">homepage</a>.
+    </PageHead>
+  </Container>
+</Base>

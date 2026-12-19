@@ -1,0 +1,120 @@
+{
+  "project": "demo",
+  "days": 90,
+  "events": [
+    {
+      "event": "$pageview",
+      "count": 14375,
+      "lastSeen": "2026-12-19T05:11:29.442Z",
+      "description": "",
+      "role": null,
+      "system": true
+    },
+    {
+      "event": "$web_vitals",
+      "count": 5968,
+      "lastSeen": "2026-12-19T03:10:47.853Z",
+      "description": "",
+      "role": null,
+      "system": true
+    },
+    {
+      "event": "document_created",
+      "count": 2573,
+      "lastSeen": "2026-12-19T05:01:11.007Z",
+      "description": "Fired when a writer creates a document, blank or from a template.",
+      "role": null,
+      "system": false
+    },
+    {
+      "event": "signup_started",
+      "count": 1117,
+      "lastSeen": "2026-12-19T01:56:50.623Z",
+      "description": "Fired when someone opens the signup form, from the header button or the pricing page.",
+      "role": null,
+      "system": false
+    },
+    {
+      "event": "$exposure",
+      "count": 873,
+      "lastSeen": "2026-12-19T02:33:26.572Z",
+      "description": "",
+      "role": null,
+      "system": true
+    },
+    {
+      "event": "$identify",
+      "count": 695,
+      "lastSeen": "2026-12-19T05:11:29.160Z",
+      "description": "",
+      "role": null,
+      "system": true
+    },
+    {
+      "event": "signup_completed",
+      "count": 695,
+      "lastSeen": "2026-12-19T05:11:29.161Z",
+      "description": "Fired once the account exists and the person is signed in, right after identify().",
+      "role": "conversion",
+      "system": false
+    },
+    {
+      "event": "document_shared",
+      "count": 322,
+      "lastSeen": "2026-12-19T04:39:48.164Z",
+      "description": "Fired when a writer shares a document by link, email or export.",
+      "role": "important",
+      "system": false
+    },
+    {
+      "event": "subscription_started",
+      "count": 127,
+      "lastSeen": "2026-12-19T01:59:19.071Z",
+      "description": "Fired when the first payment succeeds and the plan becomes active.",
+      "role": "conversion",
+      "system": false
+    },
+    {
+      "event": "$exception",
+      "count": 84,
+      "lastSeen": "2026-12-19T05:11:32.256Z",
+      "description": "",
+      "role": null,
+      "system": true
+    },
+    {
+      "event": "invite_sent",
+      "count": 29,
+      "lastSeen": "2026-12-18T04:00:36.402Z",
+      "description": "Fired when a team admin invites someone to their workspace.",
+      "role": null,
+      "system": false
+    },
+    {
+      "event": "$click",
+      "count": 8,
+      "lastSeen": "2026-12-19T05:11:35.021Z",
+      "description": "",
+      "role": null,
+      "system": true
+    },
+    {
+      "event": "upgrade_clicked",
+      "count": 6,
+      "lastSeen": "2026-12-19T05:11:35.021Z",
+      "description": "",
+      "role": null,
+      "system": false
+    }
+  ],
+  "undocumented": [
+    "upgrade_clicked"
+  ],
+  "summary": "13 distinct events in the last 90 days; 1 custom events have no description (use define_event).",
+  "namingGuide": "Name events object_action in snake_case and past tense (signup_completed, plan_upgraded, invite_sent). Put variable details in properties ({ plan: \"pro\" }), never in the event name. Never send emails, names or other personal data as properties.",
+  "documentationGuide": "After a custom event is shipping, call define_event (or `anately events <name> --describe \"…\"`). The description must say how and when the event is fired (which user action or code path). Document every property with what it means and which values to expect (e.g. description: \"Fired when the user finishes checkout after payment succeeds.\"; properties: { plan: \"Chosen plan id (free|pro|enterprise)\", amount: \"Charge in the account currency\" }). list_events returns undocumented custom events — document those before relying on them in funnels or trends.",
+  "sql": [
+    "SELECT event, COUNT(*) AS n, MAX(ts_ms) AS last_seen FROM events\nWHERE project = 'demo' AND ts_ms >= 1789881155555\nGROUP BY event ORDER BY n DESC, event ASC LIMIT 500"
+  ],
+  "dashboard": "http://127.0.0.1:61155/app#/events?project=demo"
+}

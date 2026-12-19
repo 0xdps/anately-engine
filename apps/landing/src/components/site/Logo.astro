@@ -1,0 +1,12 @@
+---
+/** The Anately logo and name. The image is made from images/logo.webp at the repository root. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<a href="/" class:list={['flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight', className]}>
+  <img src="/logo.webp" alt="" width="33" height="28" class="h-7 w-auto" />
+  <span>Anately</span>
+</a>

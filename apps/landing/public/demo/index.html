@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demo · Anately Analytics</title>
+<meta name="description" content="Click through a Anately Analytics dashboard with sample data: web analytics, funnels, retention, session replay, feature flags and A/B tests.">
+<link rel="canonical" href="/demo/">
+<meta name="anately-base" content="">
+<meta name="anately-demo" content="/demo/data">
+<link rel="icon" href="/favicon.png" type="image/png">
+<script>
+(() => {
+  const NOW = 1797657103268;
+  const Real = Date;
+  class DemoDate extends Real {
+    constructor(...args) { super(...(args.length ? args : [NOW])); }
+    static now() { return NOW; }
+  }
+  globalThis.Date = DemoDate;
+  // The recordings were made with the demo project selected; a fresh visitor has none.
+  try { localStorage.setItem('anately:project', 'demo'); } catch {}
+})();
+</script>
+<link rel="stylesheet" href="/demo/app.css">
+<script type="module" src="/demo/app.js"></script>
+</head>
+<body><div id="app"></div></body>
+</html>

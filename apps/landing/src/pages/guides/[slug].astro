@@ -1,0 +1,50 @@
+---
+import CtaBox from '@/components/sections/CtaBox.astro';
+import DocLayout from '@/layouts/DocLayout.astro';
+import { markdown } from '@/lib/docs';
+import { GUIDES, type Guide } from '@/lib/guides';
+import { GUIDES_NAV } from '@/lib/nav';
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+const { guide: g } = Astro.props as { guide: Guide };
+const { html, headings } = markdown(g.body);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': g.kind === 'framework' ? 'HowTo' : 'TechArticle',
+    name: g.title,
+    description: g.description,
+    ...(g.kind === 'framework'
+      ? {
+          step: headings
+            .filter((h) => /^\d\./.test(h.text))
+            .map((h, i) => ({
+              '@type': 'HowToStep',
+              position: i + 1,
+              name: h.text.replace(/^\d\.\s*/, ''),
+            })),
+        }
+      : {}),
+  },
+];
+---
+
+<DocLayout
+  title={`${g.title} · Anately`}
+  description={g.description}
+  heading={g.title}
+  html={html}
+  headings={headings}
+  nav={GUIDES_NAV}
+  markdown={`/guides/${g.slug}.md`}
+  crumbs={[
+    { name: 'Guides', path: '/guides/' },
+    { name: g.label, path: `/guides/${g.slug}/` },
+  ]}
+  jsonLd={jsonLd}
+>
+  <CtaBox />
+</DocLayout>

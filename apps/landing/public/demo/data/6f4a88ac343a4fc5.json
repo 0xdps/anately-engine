@@ -1,0 +1,85 @@
+{
+  "project": "demo",
+  "event": "$exception",
+  "sampled": 55,
+  "lastSeen": "2026-12-19T05:11:32.256Z",
+  "description": "",
+  "owner": "",
+  "properties": [
+    {
+      "name": "type",
+      "types": [
+        "string"
+      ],
+      "coverage": 1,
+      "examples": [
+        "TypeError",
+        "Error"
+      ],
+      "description": ""
+    },
+    {
+      "name": "message",
+      "types": [
+        "string"
+      ],
+      "coverage": 1,
+      "examples": [
+        "Cannot read properties of undefined (reading 'number')",
+        "Cannot read properties of undefined (reading 'wordCount')",
+        "Failed to fetch",
+        "ResizeObserver loop limit exceeded",
+        "crypto.randomUUID is not a function"
+      ],
+      "description": ""
+    },
+    {
+      "name": "stack",
+      "types": [
+        "string"
+      ],
+      "coverage": 0.01818181818181818,
+      "examples": [
+        "TypeError: Cannot read properties of undefined (reading 'number')\n    at HTMLBut"
+      ],
+      "description": ""
+    },
+    {
+      "name": "source",
+      "types": [
+        "string"
+      ],
+      "coverage": 0.01818181818181818,
+      "examples": [
+        "http://inkwell.example/app"
+      ],
+      "description": ""
+    },
+    {
+      "name": "line",
+      "types": [
+        "number"
+      ],
+      "coverage": 0.01818181818181818,
+      "examples": [
+        "24"
+      ],
+      "description": ""
+    },
+    {
+      "name": "column",
+      "types": [
+        "number"
+      ],
+      "coverage": 0.01818181818181818,
+      "examples": [
+        "19"
+      ],
+      "description": ""
+    }
+  ],
+  "summary": "\"$exception\": 6 properties across the latest 55 events.",
+  "sql": [
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$exception' AND ts_ms >= 1795065209229\nORDER BY ts_ms DESC LIMIT 500"
+  ]
+}

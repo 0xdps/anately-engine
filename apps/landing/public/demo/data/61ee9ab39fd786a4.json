@@ -1,0 +1,243 @@
+{
+  "kind": "retention",
+  "period": "week",
+  "periods": 7,
+  "cohorts": [
+    {
+      "start": 1792368000000,
+      "size": 4,
+      "counts": [
+        4,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rates": [
+        1,
+        0,
+        0,
+        0.25,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "start": 1792972800000,
+      "size": 47,
+      "counts": [
+        47,
+        4,
+        5,
+        4,
+        9,
+        6,
+        6,
+        4
+      ],
+      "rates": [
+        1,
+        0.0851063829787234,
+        0.10638297872340426,
+        0.0851063829787234,
+        0.19148936170212766,
+        0.1276595744680851,
+        0.1276595744680851,
+        0.0851063829787234
+      ]
+    },
+    {
+      "start": 1793577600000,
+      "size": 64,
+      "counts": [
+        64,
+        11,
+        10,
+        11,
+        11,
+        8,
+        5,
+        0
+      ],
+      "rates": [
+        1,
+        0.171875,
+        0.15625,
+        0.171875,
+        0.171875,
+        0.125,
+        0.078125,
+        0
+      ]
+    },
+    {
+      "start": 1794182400000,
+      "size": 67,
+      "counts": [
+        67,
+        13,
+        12,
+        16,
+        12,
+        6,
+        0,
+        0
+      ],
+      "rates": [
+        1,
+        0.19402985074626866,
+        0.1791044776119403,
+        0.23880597014925373,
+        0.1791044776119403,
+        0.08955223880597014,
+        0,
+        0
+      ]
+    },
+    {
+      "start": 1794787200000,
+      "size": 55,
+      "counts": [
+        55,
+        14,
+        13,
+        9,
+        5,
+        0,
+        0,
+        0
+      ],
+      "rates": [
+        1,
+        0.2545454545454545,
+        0.23636363636363636,
+        0.16363636363636364,
+        0.09090909090909091,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "start": 1795392000000,
+      "size": 107,
+      "counts": [
+        107,
+        33,
+        41,
+        27,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rates": [
+        1,
+        0.308411214953271,
+        0.38317757009345793,
+        0.2523364485981308,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "start": 1795996800000,
+      "size": 88,
+      "counts": [
+        88,
+        32,
+        27,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rates": [
+        1,
+        0.36363636363636365,
+        0.3068181818181818,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "start": 1796601600000,
+      "size": 107,
+      "counts": [
+        107,
+        31,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rates": [
+        1,
+        0.2897196261682243,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "start": 1797206400000,
+      "size": 73,
+      "counts": [
+        73,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rates": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "average": [
+    1,
+    0.2560296846011132,
+    0.25,
+    0.19767441860465115,
+    0.15611814345991562,
+    0.10989010989010989,
+    0.09565217391304348,
+    0.0784313725490196
+  ],
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1792818771897\n    AND e.ts_ms < 1797743571897\n    AND e.event IN ('signup_completed', 'document_created')\n),\nfirst_seen AS (\n  SELECT pid, MIN(ts_ms) AS t0\n  FROM ev\n  WHERE event = 'signup_completed' AND ts_ms < 1797657171897 AND 1 = 1\n  GROUP BY pid\n),\nc AS (SELECT pid, (((t0 / 86400000) - (((t0 / 86400000) + 3) % 7)) * 86400000) AS cbucket FROM first_seen),\na AS (\n  SELECT DISTINCT pid, (((ts_ms / 86400000) - (((ts_ms / 86400000) + 3) % 7)) * 86400000) AS abucket\n  FROM ev\n  WHERE event = 'document_created' AND 1 = 1\n)\nSELECT c.cbucket AS cohort, (a.abucket - c.cbucket) / 604800000 AS k, COUNT(DISTINCT c.pid) AS n\nFROM c JOIN a ON a.pid = c.pid\nWHERE a.abucket > c.cbucket AND (a.abucket - c.cbucket) / 604800000 <= 7\nGROUP BY c.cbucket, (a.abucket - c.cbucket) / 604800000\nUNION ALL\nSELECT cbucket AS cohort, 0 AS k, COUNT(*) AS n FROM c GROUP BY cbucket"
+  ],
+  "range": {
+    "from": "2026-10-24T05:12:51.897Z",
+    "to": "2026-12-19T05:12:51.897Z"
+  },
+  "summary": "612 people in 9 weekly cohorts. Average retention: week 1 25.6%, week 4 15.6%.",
+  "project": "demo",
+  "dashboard": "http://127.0.0.1:61155/app#/insights/retention?project=demo&spec=%7B%22from%22%3A%22-56d%22%2C%22cohortEvent%22%3A%7B%22event%22%3A%22signup_completed%22%7D%2C%22returnEvent%22%3A%7B%22event%22%3A%22document_created%22%7D%2C%22period%22%3A%22week%22%2C%22periods%22%3A7%7D"
+}

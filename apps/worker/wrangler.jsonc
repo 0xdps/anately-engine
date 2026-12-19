@@ -1,0 +1,26 @@
+// Configuration for running the Anately Worker locally with `pnpm dev:wrangler`
+// (from the repo root, after `pnpm build`). Deployments made by `anately init`
+// generate their own config in the user's `.anately/` folder; see
+// packages/cli/src/cloudflare/config.ts.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "anately-dev",
+  "main": "dist/worker.js",
+  "compatibility_date": "2026-10-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "anately",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "REPLAYS", "bucket_name": "anately-replays" }],
+  "vars": {
+    "ANATELY_STORE": "d1"
+  },
+  "triggers": { "crons": ["17 * * * *"] }
+  // Secrets: create a .dev.vars file containing
+  //   ANATELY_ADMIN_KEY=dev-admin-key
+  //   ANATELY_READ_KEY=dev-read-key
+}

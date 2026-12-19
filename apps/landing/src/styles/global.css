@@ -1,0 +1,355 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/bricolage-grotesque/wdth.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens. This is the only file that defines colour.
+ * Components use semantic utilities (bg-background, text-muted-foreground,
+ * bg-primary, border-border) and never raw palette classes.
+ *
+ * Identity: a pane of float glass. Cool paper, deep green-black ink, and the
+ * green you see on the edge of a sheet of glass as the one accent.
+ */
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.21 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+
+  --primary: oklch(0.2 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0 0);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.962 0 0);
+  --muted-foreground: oklch(0.46 0 0);
+  --accent: oklch(0.95 0 0);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.55 0.2 27);
+
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: oklch(0.2 0 0);
+
+  /* Glass wash behind the hero and calls to action */
+  --primary-muted: oklch(0.94 0 0);
+  --primary-muted-foreground: oklch(0.25 0 0);
+  /* Ink: the always-dark surface (terminal blocks, the agent transcript, the footer) */
+  --ink: oklch(0.19 0 0);
+  --ink-foreground: oklch(0.94 0 0);
+  --ink-muted: oklch(0.72 0 0);
+  --ink-border: oklch(1 0 0 / 12%);
+  --ink-accent: oklch(0.97 0 0);
+  --success: oklch(0.55 0.12 160);
+  --warning: oklch(0.72 0.15 75);
+
+  --shadow-pane: 0 30px 70px -30px oklch(0.2 0 0 / 35%), 0 2px 6px oklch(0.2 0 0 / 8%);
+}
+
+.dark {
+  --background: oklch(0.155 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.195 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.195 0 0);
+  --popover-foreground: var(--foreground);
+
+  --primary: oklch(0.96 0 0);
+  --primary-foreground: oklch(0.17 0 0);
+  --secondary: oklch(0.24 0 0);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.26 0 0);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.7 0.18 25);
+
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.96 0 0);
+
+  --primary-muted: oklch(0.25 0 0);
+  --primary-muted-foreground: oklch(0.92 0 0);
+  --ink: oklch(0.12 0 0);
+  --ink-foreground: oklch(0.94 0 0);
+  --ink-muted: oklch(0.7 0 0);
+  --ink-border: oklch(1 0 0 / 10%);
+  --ink-accent: oklch(0.97 0 0);
+  --success: oklch(0.75 0.13 160);
+  --warning: oklch(0.8 0.14 80);
+
+  --shadow-pane: 0 30px 70px -24px oklch(0 0 0 / 70%), 0 2px 6px oklch(0 0 0 / 40%);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Bricolage Grotesque Variable", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-muted: var(--primary-muted);
+  --color-primary-muted-foreground: var(--primary-muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-border: var(--ink-border);
+  --color-ink-accent: var(--ink-accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --shadow-pane: var(--shadow-pane);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+    letter-spacing: -0.025em;
+  }
+  code,
+  kbd,
+  pre {
+    @apply font-mono;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    /* !important must beat every component's own transition. */
+    *,
+    *::before,
+    *::after {
+      /* biome-ignore lint/complexity/noImportantStyles: see above */
+      animation-duration: 0.01ms !important;
+      /* biome-ignore lint/complexity/noImportantStyles: see above */
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Inline code outside prose */
+  .code-chip {
+    @apply bg-muted rounded-md px-1.5 py-0.5 font-mono text-[0.85em];
+  }
+
+  /* ── Docs and guides, rendered from markdown ─────────────────────────────── */
+  .prose {
+    @apply text-foreground max-w-none text-[1.0625rem] leading-8;
+  }
+  .prose > * + * {
+    @apply mt-5;
+  }
+  .prose h2 {
+    @apply mt-14 scroll-mt-24 text-2xl font-semibold md:text-3xl;
+  }
+  .prose h3 {
+    @apply mt-10 scroll-mt-24 text-xl font-semibold;
+  }
+  .prose h4 {
+    @apply mt-8 font-semibold;
+  }
+  .prose .anchor {
+    @apply text-muted-foreground/60 hover:text-primary -ml-5 inline-block w-5 no-underline opacity-0 transition-opacity;
+  }
+  .prose :is(h2, h3, h4):hover .anchor {
+    @apply opacity-100;
+  }
+  .prose a:not(.anchor) {
+    @apply text-primary decoration-primary/40 hover:decoration-primary underline underline-offset-4;
+  }
+  .prose :not(pre) > code {
+    @apply bg-muted rounded-md px-1.5 py-0.5 text-[0.85em];
+  }
+  .prose :is(h2, h3, h4) code {
+    @apply bg-transparent p-0 text-[0.95em];
+  }
+  .prose pre {
+    @apply bg-ink text-ink-foreground overflow-x-auto rounded-xl p-5 text-sm leading-6;
+  }
+  .prose ul {
+    @apply list-disc pl-6;
+  }
+  .prose ol {
+    @apply list-decimal pl-6;
+  }
+  .prose li + li {
+    @apply mt-2;
+  }
+  .prose li::marker {
+    @apply text-muted-foreground;
+  }
+  .prose blockquote {
+    @apply border-primary/50 text-muted-foreground border-l-2 pl-5 italic;
+  }
+  .prose hr {
+    @apply my-12;
+  }
+  .prose strong {
+    @apply font-semibold;
+  }
+  .table-wrap {
+    @apply bg-card overflow-x-auto rounded-xl border;
+  }
+  .table-wrap table {
+    @apply w-full text-left text-sm leading-6;
+  }
+  .table-wrap th {
+    @apply bg-muted/60 text-muted-foreground px-4 py-2.5 font-medium;
+  }
+  .table-wrap td {
+    @apply border-t px-4 py-2.5 align-top;
+  }
+  .table-wrap tbody th {
+    @apply bg-transparent border-t text-foreground;
+  }
+
+  /* ── The pricing calculator (built by src/client/calculator.ts) ──────────── */
+  .calc {
+    @apply bg-card shadow-pane grid gap-6 rounded-2xl border p-6 md:p-8;
+  }
+  .calc.full {
+    @apply lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-10;
+  }
+  .calc-controls {
+    @apply grid content-start gap-6;
+  }
+  .calc-field {
+    @apply grid gap-2;
+  }
+  .calc-label {
+    @apply flex items-baseline justify-between gap-4 text-sm font-medium;
+  }
+  .calc-label output {
+    @apply text-primary font-mono text-sm tabular-nums;
+  }
+  .calc input[type="range"] {
+    @apply accent-primary w-full;
+  }
+  .calc select {
+    @apply bg-background focus-visible:ring-ring/50 h-9 rounded-lg border px-3 text-sm;
+  }
+  .calc-hint {
+    @apply text-muted-foreground text-xs leading-5;
+  }
+  .calc-check {
+    @apply flex items-start gap-3 text-sm;
+  }
+  .calc-check input {
+    @apply accent-primary mt-1;
+  }
+  .calc-result {
+    @apply bg-primary-muted grid content-start gap-3 rounded-xl p-6;
+  }
+  .calc-result-label {
+    @apply text-primary-muted-foreground font-mono text-xs font-medium tracking-wide uppercase;
+  }
+  .calc-total {
+    @apply font-display text-5xl font-semibold tracking-tight tabular-nums;
+  }
+  .calc-total span {
+    @apply text-muted-foreground font-sans text-base font-normal tracking-normal;
+  }
+  .calc-plan {
+    @apply font-medium;
+  }
+  .calc-notes {
+    @apply text-muted-foreground grid list-disc gap-1.5 pl-5 text-sm leading-6;
+  }
+  .calc-result > a {
+    @apply text-primary mt-2 text-sm font-medium underline-offset-4 hover:underline;
+  }
+  .calc-table .num {
+    @apply text-right tabular-nums whitespace-nowrap;
+  }
+  .calc-basis {
+    @apply text-muted-foreground block text-xs font-normal;
+  }
+  .meter {
+    @apply bg-border relative mr-2 inline-block h-1.5 w-12 overflow-hidden rounded-full align-middle;
+  }
+  .meter > span {
+    @apply bg-primary absolute inset-y-0 left-0 rounded-full;
+    width: var(--w);
+  }
+  .calc-recs h3 {
+    @apply mt-4 mb-2 text-base font-semibold;
+  }
+  .calc-recs ul {
+    @apply text-muted-foreground grid list-disc gap-2 pl-5 text-sm leading-6;
+  }
+  .calc-recs strong {
+    @apply text-foreground;
+  }
+
+  /* ── The hero's SQL see-through (src/client/site.ts) ─────────────────────── */
+  .seethrough .sql-hotspot {
+    position: absolute;
+    left: var(--sql-l);
+    top: var(--sql-t);
+    width: var(--sql-w);
+    height: var(--sql-h);
+    @apply ring-primary/0 hover:ring-primary/60 cursor-pointer rounded-md ring-2 transition;
+  }
+  .seethrough .sql-pane {
+    position: absolute;
+    left: var(--chart-l);
+    top: var(--chart-t);
+    width: var(--chart-w);
+    height: var(--chart-h);
+    @apply bg-ink/85 text-ink-foreground overflow-auto rounded-lg p-4 text-xs leading-5 backdrop-blur-md;
+  }
+  .seethrough .sql-pane[hidden] {
+    display: none;
+  }
+  .seethrough.sql-on .hotspot-ping {
+    display: none;
+  }
+}

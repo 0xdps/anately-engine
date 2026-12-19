@@ -1,0 +1,38 @@
+{
+  "project": "demo",
+  "event": "$exposure",
+  "sampled": 500,
+  "lastSeen": "2026-12-19T02:33:26.572Z",
+  "description": "",
+  "owner": "",
+  "properties": [
+    {
+      "name": "flag",
+      "types": [
+        "string"
+      ],
+      "coverage": 1,
+      "examples": [
+        "pricing-page-v2",
+        "onboarding-checklist"
+      ],
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "types": [
+        "string"
+      ],
+      "coverage": 1,
+      "examples": [
+        "control",
+        "test"
+      ],
+      "description": ""
+    }
+  ],
+  "summary": "\"$exposure\": 2 properties across the latest 500 events.",
+  "sql": [
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$exposure' AND ts_ms >= 1795065204866\nORDER BY ts_ms DESC LIMIT 500"
+  ]
+}

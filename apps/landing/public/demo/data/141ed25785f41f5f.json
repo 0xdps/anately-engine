@@ -1,0 +1,96 @@
+{
+  "project": "demo",
+  "id": "user_1688",
+  "identified": true,
+  "properties": {
+    "signup_source": "pricing",
+    "plan": "free",
+    "email": "user_1688@example.com",
+    "company_size": "2-10"
+  },
+  "firstSeen": "2026-12-19T01:27:11.476Z",
+  "lastSeen": "2026-12-19T01:36:13.410Z",
+  "devices": [
+    "fdc81539-1631-413c-ae8b-986e0629cfed"
+  ],
+  "recentEvents": [
+    {
+      "event": "document_created",
+      "time": "2026-12-19T01:36:08.410Z",
+      "path": "/app",
+      "session": "cs_c415d417ce50385fceea_998691",
+      "properties": {
+        "template": "blank",
+        "words": 834
+      }
+    },
+    {
+      "event": "$exposure",
+      "time": "2026-12-19T01:27:12.476Z",
+      "path": "/app",
+      "session": "cs_c415d417ce50385fceea_998690",
+      "properties": {
+        "flag": "onboarding-checklist",
+        "variant": "control"
+      }
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-12-19T01:27:11.676Z",
+      "path": "/welcome",
+      "session": "ada07291-7d3a-4f4c-a0cd-8d38da873b34",
+      "properties": {
+        "plan": "free",
+        "method": "github"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-12-19T01:27:11.476Z",
+      "path": "",
+      "session": "ada07291-7d3a-4f4c-a0cd-8d38da873b34",
+      "properties": {
+        "$set": {
+          "plan": "free",
+          "email": "user_1688@example.com",
+          "company_size": "2-10"
+        },
+        "$set_once": {
+          "signup_source": "pricing"
+        }
+      }
+    },
+    {
+      "event": "signup_started",
+      "time": "2026-12-19T01:26:37.699Z",
+      "path": "/signup",
+      "session": "ada07291-7d3a-4f4c-a0cd-8d38da873b34",
+      "properties": {
+        "source": "pricing"
+      }
+    },
+    {
+      "event": "$exposure",
+      "time": "2026-12-19T01:26:33.699Z",
+      "path": "/pricing",
+      "session": "ada07291-7d3a-4f4c-a0cd-8d38da873b34",
+      "properties": {
+        "flag": "pricing-page-v2",
+        "variant": "control"
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-19T01:24:56.832Z",
+      "path": "/pricing",
+      "session": "ada07291-7d3a-4f4c-a0cd-8d38da873b34",
+      "properties": {}
+    }
+  ],
+  "replays": [],
+  "summary": "Identified person \"user_1688\": 7 events in 90 days.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789881182342\n    AND e.ts_ms < 1797657242342\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1688' OR distinct_id = 'user_1688'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:61155/app#/users/user_1688?project=demo"
+}

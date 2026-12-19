@@ -1,0 +1,11 @@
+{
+  // The dashboard adds JSX and the shadcn `@/` alias to the repo's settings;
+  // `pnpm typecheck` checks it separately from the root project.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": []
+}
