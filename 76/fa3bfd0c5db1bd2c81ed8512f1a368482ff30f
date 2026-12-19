@@ -1,0 +1,28 @@
+apps/dashboard/src/shell/topbar.tsx
+  s_cdd6146614a410::t_aecf9a33b07e36 17-19
+apps/dashboard/src/pages/people.tsx
+  s_cdd6146614a410::t_46657d4736a71c 28,299,302,473,487,496,518,542-543,562,565,596
+apps/dashboard/src/components/report.tsx
+  s_cdd6146614a410::t_46657d4736a71c 13,20,46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "76fa3bfd0c5db1bd2c81ed8512f1a368482ff30f",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
