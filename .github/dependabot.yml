@@ -27,3 +27,7 @@ updates:
           production:
               dependency-type: production
               update-types: [minor, patch]
+      ignore:
+          # The repo supports Node 22, so its types stay on 22.
+          - dependency-name: "@types/node"
+            update-types: ["version-update:semver-major"]
