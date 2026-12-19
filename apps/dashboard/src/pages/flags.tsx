@@ -3,7 +3,7 @@
  */
 
 import type { FlagDefinition } from "@anately/core/flags";
-import { Flag, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { type FormEvent, type ReactNode, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { useApi } from "@/lib/use-api";
 import { api } from "../api.ts";
-import { CopyButton, Empty, ErrorState, Field, Loading, Meter, PageHeader, Panel } from "../components/blocks.tsx";
+import { CopyButton, Empty, ErrorState, Field, Loading, Meter, PageHeader } from "../components/blocks.tsx";
+import { Section } from "../components/report.tsx";
 import { toast } from "../components/ui.ts";
 import { go, href, type Route, scope } from "../state.ts";
 
@@ -66,7 +67,7 @@ function FlagEditor({ flag }: { flag: FlagDefinition | null }) {
 	};
 
 	return (
-		<form className="grid max-w-2xl gap-4" onSubmit={submit}>
+		<form className="mt-4 grid max-w-2xl gap-4" onSubmit={submit}>
 			<Field label="Key">
 				<Input
 					required
@@ -144,9 +145,9 @@ function FlagDetail({ flagKey }: { flagKey: string }) {
 			{error ? (
 				<ErrorState error={error} />
 			) : data ? (
-				<Panel title="Definition" Icon={Flag}>
+				<Section title="Definition">
 					<FlagEditor flag={data.flag} />
-				</Panel>
+				</Section>
 			) : (
 				<Loading label="Loading flag" />
 			)}
@@ -237,7 +238,6 @@ function FlagList() {
 	else if (!data.flags.length)
 		body = (
 			<Empty
-				Icon={Flag}
 				title="No flags yet"
 				message="Create one here, or ask your agent to use the save_flag tool."
 				action={newFlagButton}
@@ -246,10 +246,9 @@ function FlagList() {
 	else {
 		const on = data.flags.filter((f) => f.enabled).length;
 		body = (
-			<Panel
+			<Section
 				title={`${data.flags.length} ${data.flags.length === 1 ? "flag" : "flags"}`}
 				subtitle={`${on} on, ${data.flags.length - on} off`}
-				Icon={Flag}
 			>
 				<Table>
 					<TableHeader>
@@ -265,7 +264,7 @@ function FlagList() {
 						))}
 					</TableBody>
 				</Table>
-			</Panel>
+			</Section>
 		);
 	}
 	return (
@@ -289,9 +288,9 @@ export function FlagsPage({ route }: { route: Route }) {
 					title="New flag"
 					description="Ship code dark, then roll it out by percentage or to people who match a rule."
 				/>
-				<Panel title="Definition" Icon={Flag}>
+				<Section title="Definition">
 					<FlagEditor flag={null} />
-				</Panel>
+				</Section>
 			</>
 		);
 	if (target) return <FlagDetail key={target} flagKey={target} />;

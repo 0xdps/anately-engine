@@ -3,7 +3,7 @@
  */
 
 import type { ExperimentResult } from "@anately/core/insights/experiment";
-import { Bot, FlaskConical, Plus } from "lucide-react";
+import { Bot, Plus } from "lucide-react";
 import { type FormEvent, type ReactNode, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,17 +12,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useApi } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
-import {
-	CopyButton,
-	Empty,
-	ErrorState,
-	Field,
-	Loading,
-	Meter,
-	PageHeader,
-	Panel,
-	Stat,
-} from "../components/blocks.tsx";
+import { CopyButton, Empty, ErrorState, Field, Loading, Meter, PageHeader, Stat } from "../components/blocks.tsx";
+import { Section } from "../components/report.tsx";
 import { toast } from "../components/ui.ts";
 import { count, dateTime, percent } from "../format.ts";
 import { go, href, type Route, scope } from "../state.ts";
@@ -101,8 +92,8 @@ function NewExperiment() {
 				title="New experiment"
 				description="Anately creates a 50/50 control/test flag with the same key and measures your goal event."
 			/>
-			<Panel title="Experiment" Icon={FlaskConical}>
-				<form className="grid max-w-2xl gap-4" onSubmit={submit}>
+			<Section title="Experiment">
+				<form className="mt-4 grid max-w-2xl gap-4" onSubmit={submit}>
 					<Field label="Key (also the flag key)">
 						<Input
 							required
@@ -131,7 +122,7 @@ function NewExperiment() {
 						<Button type="submit">Create experiment</Button>
 					</div>
 				</form>
-			</Panel>
+			</Section>
 		</>
 	);
 }
@@ -391,9 +382,9 @@ function ExperimentDetail({ experimentKey }: { experimentKey: string }) {
 						))
 					: null}
 			</div>
-			<Panel title="Results" Icon={FlaskConical} sql={data.results.sql}>
+			<Section title="Results" sql={data.results.sql}>
 				<Results r={data.results} />
-			</Panel>
+			</Section>
 		</>
 	);
 }
@@ -445,7 +436,6 @@ function ExperimentList() {
 	else if (!data.experiments.length)
 		body = (
 			<Empty
-				Icon={FlaskConical}
 				title="No experiments yet"
 				message="Create one here, or ask your agent to use create_experiment."
 				action={newButton}
