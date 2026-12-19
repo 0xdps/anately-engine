@@ -4,401 +4,364 @@
  * agents and scripts.
  */
 
-import type { FunnelResult } from '@anately/core/insights/funnel';
-import type { RetentionResult } from '@anately/core/insights/retention';
-import type { TrendsResult } from '@anately/core/insights/trends';
-import type { WebResult } from '@anately/core/insights/web';
-import { call, withProject } from '../client.ts';
-import { UsageError } from '../config.ts';
-import { color, line, pct, printJson, table } from '../output.ts';
+import type { FunnelResult } from "@anately/core/insights/funnel";
+import type { RetentionResult } from "@anately/core/insights/retention";
+import type { TrendsResult } from "@anately/core/insights/trends";
+import type { WebResult } from "@anately/core/insights/web";
+import { call, withProject } from "../client.ts";
+import { UsageError } from "../config.ts";
+import { color, line, pct, printJson, table } from "../output.ts";
 
 export type Flags = Record<string, string | boolean | undefined>;
 
-const str = (v: string | boolean | undefined) => (typeof v === 'string' ? v : undefined);
+const str = (v: string | boolean | undefined) => (typeof v === "string" ? v : undefined);
 
 function showSql(sql: string[] | undefined, flags: Flags): void {
-  if (!flags.sql || !sql) return;
-  line();
-  for (const q of sql) line(color.dim(q));
+	if (!flags.sql || !sql) return;
+	line();
+	for (const q of sql) line(color.dim(q));
 }
 
 /** Build a spec from flags, or take `--spec '{...}'` verbatim. */
 function specFromFlags(kind: string, flags: Flags): Record<string, unknown> {
-  if (typeof flags.spec === 'string') {
-    try {
-      return JSON.parse(flags.spec) as Record<string, unknown>;
-    } catch {
-      throw new UsageError('--spec is not valid JSON.');
-    }
-  }
-  const common = { from: str(flags.from), to: str(flags.to), breakdown: str(flags.breakdown) };
-  const filters =
-    typeof flags.where === 'string'
-      ? flags.where.split(',').map((w) => {
-          const [property, value] = w.split('=');
-          if (!property || value === undefined)
-            throw new UsageError(`--where expects property=value pairs, got "${w}".`);
-          return { property: property.trim(), value: value.trim() };
-        })
-      : undefined;
-  switch (kind) {
-    case 'web':
-      return { from: common.from, to: common.to, filters };
-    case 'trends': {
-      const events = str(flags.event)?.split(',') ?? [];
-      if (!events.length)
-        throw new UsageError('`anately query trends` needs --event <name>[,<name>…]');
-      return {
-        ...common,
-        filters,
-        interval: str(flags.interval),
-        series: events.map((event) => ({
-          event,
-          math: str(flags.math),
-          property: str(flags.property),
-        })),
-      };
-    }
-    case 'funnel': {
-      const steps = str(flags.steps)?.split(',') ?? [];
-      if (steps.length < 2) throw new UsageError('`anately query funnel` needs --steps a,b[,c…]');
-      return {
-        ...common,
-        filters,
-        window: str(flags.window),
-        steps: steps.map((event) => ({ event: event.trim() })),
-      };
-    }
-    case 'retention': {
-      const cohort = str(flags.cohort);
-      if (!cohort)
-        throw new UsageError(
-          '`anately query retention` needs --cohort <event> (and optionally --return <event>)',
-        );
-      return {
-        from: common.from,
-        to: common.to,
-        filters,
-        cohortEvent: { event: cohort },
-        returnEvent: { event: str(flags.return) ?? cohort },
-        period: str(flags.period),
-        periods: flags.periods ? Number(flags.periods) : undefined,
-      };
-    }
-    default:
-      throw new UsageError(
-        `Unknown query "${kind}".`,
-        'Use web, trends, funnel or retention (or `anately sql`).',
-      );
-  }
+	if (typeof flags.spec === "string") {
+		try {
+			return JSON.parse(flags.spec) as Record<string, unknown>;
+		} catch {
+			throw new UsageError("--spec is not valid JSON.");
+		}
+	}
+	const common = { from: str(flags.from), to: str(flags.to), breakdown: str(flags.breakdown) };
+	const filters =
+		typeof flags.where === "string"
+			? flags.where.split(",").map((w) => {
+					const [property, value] = w.split("=");
+					if (!property || value === undefined)
+						throw new UsageError(`--where expects property=value pairs, got "${w}".`);
+					return { property: property.trim(), value: value.trim() };
+				})
+			: undefined;
+	switch (kind) {
+		case "web":
+			return { from: common.from, to: common.to, filters };
+		case "trends": {
+			const events = str(flags.event)?.split(",") ?? [];
+			if (!events.length) throw new UsageError("`anately query trends` needs --event <name>[,<name>…]");
+			return {
+				...common,
+				filters,
+				interval: str(flags.interval),
+				series: events.map((event) => ({
+					event,
+					math: str(flags.math),
+					property: str(flags.property),
+				})),
+			};
+		}
+		case "funnel": {
+			const steps = str(flags.steps)?.split(",") ?? [];
+			if (steps.length < 2) throw new UsageError("`anately query funnel` needs --steps a,b[,c…]");
+			return {
+				...common,
+				filters,
+				window: str(flags.window),
+				steps: steps.map((event) => ({ event: event.trim() })),
+			};
+		}
+		case "retention": {
+			const cohort = str(flags.cohort);
+			if (!cohort)
+				throw new UsageError(
+					"`anately query retention` needs --cohort <event> (and optionally --return <event>)",
+				);
+			return {
+				from: common.from,
+				to: common.to,
+				filters,
+				cohortEvent: { event: cohort },
+				returnEvent: { event: str(flags.return) ?? cohort },
+				period: str(flags.period),
+				periods: flags.periods ? Number(flags.periods) : undefined,
+			};
+		}
+		default:
+			throw new UsageError(
+				`Unknown query "${kind}".`,
+				"Use web, trends, funnel or retention (or `anately sql`).",
+			);
+	}
 }
 
 export async function query(kind: string | undefined, flags: Flags): Promise<void> {
-  if (!kind)
-    throw new UsageError(
-      'Which query?',
-      'anately query web|trends|funnel|retention [options]; see `anately help query`.',
-    );
-  const result = await call<
-    Record<string, unknown> & { summary: string; sql: string[]; dashboard: string }
-  >(
-    'POST',
-    '/api/query',
-    withProject({ kind, ...specFromFlags(kind, flags), project: str(flags.project) }),
-  );
-  if (flags.json) return printJson(result);
-  line(color.bold(result.summary));
-  line();
-  if (kind === 'web') {
-    const r = result as unknown as WebResult;
-    table(
-      ['Metric', 'Value', 'Previous'],
-      [
-        ['Visitors', r.totals.visitors, r.previous?.visitors ?? 0],
-        ['Pageviews', r.totals.pageviews, r.previous?.pageviews ?? 0],
-        ['Sessions', r.totals.sessions, r.previous?.sessions ?? 0],
-        ['Bounce rate', pct(r.totals.bounceRate), r.previous ? pct(r.previous.bounceRate) : '–'],
-      ],
-    );
-    line();
-    table(
-      ['Top page', 'Visitors'],
-      r.breakdowns.pages.slice(0, 8).map((p) => [p.value, p.visitors]),
-    );
-    line();
-    table(
-      ['Referrer', 'Visitors'],
-      r.breakdowns.referrers.slice(0, 8).map((p) => [p.value, p.visitors]),
-    );
-  } else if (kind === 'trends') {
-    const r = result as unknown as TrendsResult;
-    table(
-      ['Series', 'Total'],
-      r.series.map((s) => [s.label, s.total]),
-    );
-  } else if (kind === 'funnel') {
-    const r = result as unknown as FunnelResult;
-    table(
-      ['Step', 'People', 'From start', 'From previous'],
-      r.steps.map((s) => [
-        s.label,
-        s.count,
-        pct(s.conversionFromStart),
-        pct(s.conversionFromPrevious),
-      ]),
-    );
-  } else if (kind === 'retention') {
-    const r = result as unknown as RetentionResult;
-    table(
-      ['Cohort', 'People', ...r.average.map((_, k) => `${r.period[0]}${k}`)],
-      r.cohorts.map((c) => [
-        new Date(c.start).toISOString().slice(0, 10),
-        c.size,
-        ...c.rates.map((x) => `${Math.round(x * 100)}%`),
-      ]),
-    );
-  }
-  line();
-  line(color.dim(`Open in dashboard: ${result.dashboard}`));
-  showSql(result.sql, flags);
+	if (!kind)
+		throw new UsageError(
+			"Which query?",
+			"anately query web|trends|funnel|retention [options]; see `anately help query`.",
+		);
+	const result = await call<Record<string, unknown> & { summary: string; sql: string[]; dashboard: string }>(
+		"POST",
+		"/api/query",
+		withProject({ kind, ...specFromFlags(kind, flags), project: str(flags.project) }),
+	);
+	if (flags.json) return printJson(result);
+	line(color.bold(result.summary));
+	line();
+	if (kind === "web") {
+		const r = result as unknown as WebResult;
+		table(
+			["Metric", "Value", "Previous"],
+			[
+				["Visitors", r.totals.visitors, r.previous?.visitors ?? 0],
+				["Pageviews", r.totals.pageviews, r.previous?.pageviews ?? 0],
+				["Sessions", r.totals.sessions, r.previous?.sessions ?? 0],
+				["Bounce rate", pct(r.totals.bounceRate), r.previous ? pct(r.previous.bounceRate) : "–"],
+			],
+		);
+		line();
+		table(
+			["Top page", "Visitors"],
+			r.breakdowns.pages.slice(0, 8).map((p) => [p.value, p.visitors]),
+		);
+		line();
+		table(
+			["Referrer", "Visitors"],
+			r.breakdowns.referrers.slice(0, 8).map((p) => [p.value, p.visitors]),
+		);
+	} else if (kind === "trends") {
+		const r = result as unknown as TrendsResult;
+		table(
+			["Series", "Total"],
+			r.series.map((s) => [s.label, s.total]),
+		);
+	} else if (kind === "funnel") {
+		const r = result as unknown as FunnelResult;
+		table(
+			["Step", "People", "From start", "From previous"],
+			r.steps.map((s) => [s.label, s.count, pct(s.conversionFromStart), pct(s.conversionFromPrevious)]),
+		);
+	} else if (kind === "retention") {
+		const r = result as unknown as RetentionResult;
+		table(
+			["Cohort", "People", ...r.average.map((_, k) => `${r.period[0]}${k}`)],
+			r.cohorts.map((c) => [
+				new Date(c.start).toISOString().slice(0, 10),
+				c.size,
+				...c.rates.map((x) => `${Math.round(x * 100)}%`),
+			]),
+		);
+	}
+	line();
+	line(color.dim(`Open in dashboard: ${result.dashboard}`));
+	showSql(result.sql, flags);
 }
 
 export async function sql(statement: string | undefined, flags: Flags): Promise<void> {
-  if (!statement)
-    throw new UsageError(
-      'Pass a query: anately sql "SELECT event, COUNT(*) AS n FROM events GROUP BY event"',
-    );
-  const r = await call<{ columns: string[]; rows: Record<string, unknown>[]; summary: string }>(
-    'POST',
-    '/api/sql',
-    withProject({
-      query: statement,
-      limit: flags.limit ? Number(flags.limit) : undefined,
-      project: str(flags.project),
-    }),
-  );
-  if (flags.json) return printJson(r);
-  table(
-    r.columns,
-    r.rows.map((row) =>
-      r.columns.map((c) =>
-        typeof row[c] === 'number' ? (row[c] as number) : String(row[c] ?? ''),
-      ),
-    ),
-  );
-  line(color.dim(r.summary));
+	if (!statement)
+		throw new UsageError('Pass a query: anately sql "SELECT event, COUNT(*) AS n FROM events GROUP BY event"');
+	const r = await call<{ columns: string[]; rows: Record<string, unknown>[]; summary: string }>(
+		"POST",
+		"/api/sql",
+		withProject({
+			query: statement,
+			limit: flags.limit ? Number(flags.limit) : undefined,
+			project: str(flags.project),
+		}),
+	);
+	if (flags.json) return printJson(r);
+	table(
+		r.columns,
+		r.rows.map((row) =>
+			r.columns.map((c) => (typeof row[c] === "number" ? (row[c] as number) : String(row[c] ?? ""))),
+		),
+	);
+	line(color.dim(r.summary));
 }
 
 export async function events(name: string | undefined, flags: Flags): Promise<void> {
-  const project = str(flags.project);
-  if (name && typeof flags.describe === 'string') {
-    const r = await call(
-      'PUT',
-      `/api/events/${encodeURIComponent(name)}`,
-      withProject({ description: flags.describe, project }),
-    );
-    return flags.json ? printJson(r) : line(`Saved the description of "${name}".`);
-  }
-  if (name) {
-    const q = project ? `?project=${encodeURIComponent(project)}` : '';
-    const r = await call<{
-      summary: string;
-      description: string;
-      properties: { name: string; types: string[]; coverage: number; examples: string[] }[];
-    }>('GET', `/api/events/${encodeURIComponent(name)}${q}`);
-    if (flags.json) return printJson(r);
-    line(color.bold(r.summary));
-    if (r.description) line(r.description);
-    line();
-    if (r.properties.length)
-      table(
-        ['Property', 'Type', 'Coverage', 'Examples'],
-        r.properties.map((p) => [
-          p.name,
-          p.types.join('|'),
-          pct(p.coverage),
-          p.examples.join(', '),
-        ]),
-      );
-    return;
-  }
-  const r = await call<{
-    summary: string;
-    events: { event: string; count: number; lastSeen: string; description: string }[];
-  }>(
-    'GET',
-    `/api/events?days=${Number(flags.days ?? 30)}${project ? `&project=${encodeURIComponent(project)}` : ''}`,
-  );
-  if (flags.json) return printJson(r);
-  line(color.bold(r.summary));
-  line();
-  table(
-    ['Event', 'Count', 'Last seen', 'Description'],
-    r.events.map((e) => [
-      e.event,
-      e.count,
-      e.lastSeen.slice(0, 16).replace('T', ' '),
-      e.description,
-    ]),
-  );
+	const project = str(flags.project);
+	if (name && typeof flags.describe === "string") {
+		const r = await call(
+			"PUT",
+			`/api/events/${encodeURIComponent(name)}`,
+			withProject({ description: flags.describe, project }),
+		);
+		return flags.json ? printJson(r) : line(`Saved the description of "${name}".`);
+	}
+	if (name) {
+		const q = project ? `?project=${encodeURIComponent(project)}` : "";
+		const r = await call<{
+			summary: string;
+			description: string;
+			properties: { name: string; types: string[]; coverage: number; examples: string[] }[];
+		}>("GET", `/api/events/${encodeURIComponent(name)}${q}`);
+		if (flags.json) return printJson(r);
+		line(color.bold(r.summary));
+		if (r.description) line(r.description);
+		line();
+		if (r.properties.length)
+			table(
+				["Property", "Type", "Coverage", "Examples"],
+				r.properties.map((p) => [p.name, p.types.join("|"), pct(p.coverage), p.examples.join(", ")]),
+			);
+		return;
+	}
+	const r = await call<{
+		summary: string;
+		events: { event: string; count: number; lastSeen: string; description: string }[];
+	}>(
+		"GET",
+		`/api/events?days=${Number(flags.days ?? 30)}${project ? `&project=${encodeURIComponent(project)}` : ""}`,
+	);
+	if (flags.json) return printJson(r);
+	line(color.bold(r.summary));
+	line();
+	table(
+		["Event", "Count", "Last seen", "Description"],
+		r.events.map((e) => [e.event, e.count, e.lastSeen.slice(0, 16).replace("T", " "), e.description]),
+	);
 }
 
 export async function person(id: string | undefined, flags: Flags): Promise<void> {
-  if (!id) throw new UsageError('Pass a person id: anately person <user-id>');
-  const q = str(flags.project) ? `?project=${encodeURIComponent(str(flags.project)!)}` : '';
-  if (flags.delete) {
-    const r = await call<{ summary: string }>(
-      'DELETE',
-      `/api/persons/${encodeURIComponent(id)}${q}`,
-    );
-    return flags.json ? printJson(r) : line(r.summary);
-  }
-  const r = await call<{
-    summary: string;
-    properties: Record<string, unknown>;
-    recentEvents: { time: string; event: string; path: string }[];
-  }>('GET', `/api/persons/${encodeURIComponent(id)}${q}`);
-  if (flags.json) return printJson(r);
-  line(color.bold(r.summary));
-  for (const [k, v] of Object.entries(r.properties)) line(`  ${k}: ${JSON.stringify(v)}`);
-  line();
-  table(
-    ['Time', 'Event', 'Page'],
-    r.recentEvents
-      .slice(0, 25)
-      .map((e) => [e.time.slice(0, 19).replace('T', ' '), e.event, e.path]),
-  );
+	if (!id) throw new UsageError("Pass a person id: anately person <user-id>");
+	const q = str(flags.project) ? `?project=${encodeURIComponent(str(flags.project)!)}` : "";
+	if (flags.delete) {
+		const r = await call<{ summary: string }>("DELETE", `/api/persons/${encodeURIComponent(id)}${q}`);
+		return flags.json ? printJson(r) : line(r.summary);
+	}
+	const r = await call<{
+		summary: string;
+		properties: Record<string, unknown>;
+		recentEvents: { time: string; event: string; path: string }[];
+	}>("GET", `/api/persons/${encodeURIComponent(id)}${q}`);
+	if (flags.json) return printJson(r);
+	line(color.bold(r.summary));
+	for (const [k, v] of Object.entries(r.properties)) line(`  ${k}: ${JSON.stringify(v)}`);
+	line();
+	table(
+		["Time", "Event", "Page"],
+		r.recentEvents.slice(0, 25).map((e) => [e.time.slice(0, 19).replace("T", " "), e.event, e.path]),
+	);
 }
 
-export async function replays(
-  sub: string | undefined,
-  arg: string | undefined,
-  flags: Flags,
-): Promise<void> {
-  const project = str(flags.project);
-  const q = (extra: Record<string, string | undefined> = {}) => {
-    const params = new URLSearchParams();
-    for (const [k, v] of Object.entries({ project, ...extra })) if (v) params.set(k, v);
-    const text = params.toString();
-    return text ? `?${text}` : '';
-  };
-  const session = (usage: string) => {
-    if (!arg) throw new UsageError(`Pass a session id: ${usage}`);
-    return encodeURIComponent(arg);
-  };
-  if (sub === 'summary' || sub === 'show') {
-    const r = await call<{ transcript: string }>(
-      'GET',
-      `/api/replays/${session('anately replays summary <session>')}/summary${q({ detail: flags.full ? 'full' : undefined })}`,
-    );
-    return flags.json ? printJson(r) : line(r.transcript);
-  }
-  if (sub === 'snapshot') {
-    const at = str(flags.at);
-    if (!at)
-      throw new UsageError(
-        'Pass a time: anately replays snapshot <session> --at 01:24',
-        'Times are mm:ss from the start of the transcript.',
-      );
-    const r = await call<{ summary: string; screen: string }>(
-      'GET',
-      `/api/replays/${session('anately replays snapshot <session> --at 01:24')}/snapshot${q({ at })}`,
-    );
-    if (flags.json) return printJson(r);
-    line(color.bold(r.summary));
-    line();
-    return line(r.screen);
-  }
-  if (sub === 'note') {
-    const at = str(flags.at);
-    const text = str(flags.text);
-    if (!at || !text)
-      throw new UsageError(
-        'Pass a time and text: anately replays note <session> --at 00:14 --text "…"',
-      );
-    const r = await call<{ summary: string }>(
-      'POST',
-      `/api/replays/${session('anately replays note <session> --at 00:14 --text "…"')}/notes${q()}`,
-      { at, text, author: str(flags.author) },
-    );
-    return flags.json ? printJson(r) : line(r.summary);
-  }
-  const filters = {
-    from: str(flags.from),
-    to: str(flags.to),
-    person: str(flags.person),
-    search: str(flags.search),
-    url: str(flags.url),
-    did_event: str(flags.did),
-    not_event: str(flags.not),
-    has:
-      [
-        str(flags.has),
-        flags.errors ? 'errors' : undefined,
-        flags.rage ? 'rage_clicks' : undefined,
-        flags.dead ? 'dead_clicks' : undefined,
-      ]
-        .filter(Boolean)
-        .join(',') || undefined,
-    limit: str(flags.limit),
-  };
-  if (sub === 'analyse' || sub === 'analyze' || sub === 'patterns') {
-    const r = await call<{ summary: string }>('GET', `/api/replays/analyse${q(filters)}`);
-    return flags.json ? printJson(r) : line(r.summary);
-  }
-  if (sub)
-    throw new UsageError(
-      `Unknown replays command "${sub}"`,
-      'Use: anately replays [summary|snapshot|note|analyse].',
-    );
-  const r = await call<{
-    summary: string;
-    replays: {
-      session: string;
-      started: string;
-      person: string;
-      durationSeconds: number;
-      errors: number;
-      rageClicks: number;
-      failedRequests: number;
-      url: string;
-    }[];
-  }>('GET', `/api/replays${q({ ...filters, sort: str(flags.sort) })}`);
-  if (flags.json) return printJson(r);
-  line(color.bold(r.summary));
-  line();
-  table(
-    ['Session', 'Started', 'Person', 'Seconds', 'Errors', 'Rage', 'Failed req', 'First page'],
-    r.replays.map((x) => [
-      x.session,
-      x.started.slice(0, 16).replace('T', ' '),
-      x.person,
-      x.durationSeconds,
-      x.errors,
-      x.rageClicks,
-      x.failedRequests,
-      x.url,
-    ]),
-  );
+export async function replays(sub: string | undefined, arg: string | undefined, flags: Flags): Promise<void> {
+	const project = str(flags.project);
+	const q = (extra: Record<string, string | undefined> = {}) => {
+		const params = new URLSearchParams();
+		for (const [k, v] of Object.entries({ project, ...extra })) if (v) params.set(k, v);
+		const text = params.toString();
+		return text ? `?${text}` : "";
+	};
+	const session = (usage: string) => {
+		if (!arg) throw new UsageError(`Pass a session id: ${usage}`);
+		return encodeURIComponent(arg);
+	};
+	if (sub === "summary" || sub === "show") {
+		const r = await call<{ transcript: string }>(
+			"GET",
+			`/api/replays/${session("anately replays summary <session>")}/summary${q({ detail: flags.full ? "full" : undefined })}`,
+		);
+		return flags.json ? printJson(r) : line(r.transcript);
+	}
+	if (sub === "snapshot") {
+		const at = str(flags.at);
+		if (!at)
+			throw new UsageError(
+				"Pass a time: anately replays snapshot <session> --at 01:24",
+				"Times are mm:ss from the start of the transcript.",
+			);
+		const r = await call<{ summary: string; screen: string }>(
+			"GET",
+			`/api/replays/${session("anately replays snapshot <session> --at 01:24")}/snapshot${q({ at })}`,
+		);
+		if (flags.json) return printJson(r);
+		line(color.bold(r.summary));
+		line();
+		return line(r.screen);
+	}
+	if (sub === "note") {
+		const at = str(flags.at);
+		const text = str(flags.text);
+		if (!at || !text)
+			throw new UsageError('Pass a time and text: anately replays note <session> --at 00:14 --text "…"');
+		const r = await call<{ summary: string }>(
+			"POST",
+			`/api/replays/${session('anately replays note <session> --at 00:14 --text "…"')}/notes${q()}`,
+			{ at, text, author: str(flags.author) },
+		);
+		return flags.json ? printJson(r) : line(r.summary);
+	}
+	const filters = {
+		from: str(flags.from),
+		to: str(flags.to),
+		person: str(flags.person),
+		search: str(flags.search),
+		url: str(flags.url),
+		did_event: str(flags.did),
+		not_event: str(flags.not),
+		has:
+			[
+				str(flags.has),
+				flags.errors ? "errors" : undefined,
+				flags.rage ? "rage_clicks" : undefined,
+				flags.dead ? "dead_clicks" : undefined,
+			]
+				.filter(Boolean)
+				.join(",") || undefined,
+		limit: str(flags.limit),
+	};
+	if (sub === "analyse" || sub === "analyze" || sub === "patterns") {
+		const r = await call<{ summary: string }>("GET", `/api/replays/analyse${q(filters)}`);
+		return flags.json ? printJson(r) : line(r.summary);
+	}
+	if (sub)
+		throw new UsageError(
+			`Unknown replays command "${sub}"`,
+			"Use: anately replays [summary|snapshot|note|analyse].",
+		);
+	const r = await call<{
+		summary: string;
+		replays: {
+			session: string;
+			started: string;
+			person: string;
+			durationSeconds: number;
+			errors: number;
+			rageClicks: number;
+			failedRequests: number;
+			url: string;
+		}[];
+	}>("GET", `/api/replays${q({ ...filters, sort: str(flags.sort) })}`);
+	if (flags.json) return printJson(r);
+	line(color.bold(r.summary));
+	line();
+	table(
+		["Session", "Started", "Person", "Seconds", "Errors", "Rage", "Failed req", "First page"],
+		r.replays.map((x) => [
+			x.session,
+			x.started.slice(0, 16).replace("T", " "),
+			x.person,
+			x.durationSeconds,
+			x.errors,
+			x.rageClicks,
+			x.failedRequests,
+			x.url,
+		]),
+	);
 }
 
-export async function projects(
-  sub: string | undefined,
-  arg: string | undefined,
-  flags: Flags,
-): Promise<void> {
-  if (sub === 'add') {
-    if (!arg) throw new UsageError('Pass an id: anately projects add <id>');
-    const r = await call<{ summary: string }>('POST', '/api/projects', {
-      id: arg,
-      name: str(flags.name),
-    });
-    return flags.json ? printJson(r) : line(r.summary);
-  }
-  const r = await call<{ projects: { id: string; name: string }[] }>('GET', '/api/projects');
-  if (flags.json) return printJson(r);
-  table(
-    ['Project', 'Name'],
-    r.projects.map((p) => [p.id, p.name]),
-  );
+export async function projects(sub: string | undefined, arg: string | undefined, flags: Flags): Promise<void> {
+	if (sub === "add") {
+		if (!arg) throw new UsageError("Pass an id: anately projects add <id>");
+		const r = await call<{ summary: string }>("POST", "/api/projects", {
+			id: arg,
+			name: str(flags.name),
+		});
+		return flags.json ? printJson(r) : line(r.summary);
+	}
+	const r = await call<{ projects: { id: string; name: string }[] }>("GET", "/api/projects");
+	if (flags.json) return printJson(r);
+	table(
+		["Project", "Name"],
+		r.projects.map((p) => [p.id, p.name]),
+	);
 }

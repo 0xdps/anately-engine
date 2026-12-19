@@ -25,85 +25,85 @@
 
 /* Dark when pinned with data-theme="dark", or when the system is dark and nothing pins light. */
 @custom-variant dark {
-  &:where([data-theme="dark"], [data-theme="dark"] *) {
-    @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
-      @slot;
-    }
-  }
+	&:where([data-theme="dark"], [data-theme="dark"] *) {
+		@slot;
+	}
+	@media (prefers-color-scheme: dark) {
+		&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+			@slot;
+		}
+	}
 }
 
 :root {
-  --foreground: var(--ink);
-  --secondary: var(--pane);
-  --tint: color-mix(in srgb, var(--ink) 6%, transparent);
+	--foreground: var(--ink);
+	--secondary: var(--pane);
+	--tint: color-mix(in srgb, var(--ink) 6%, transparent);
 }
 
 @theme inline {
-  --font-sans: var(--sans);
-  --font-mono: var(--mono);
+	--font-sans: var(--sans);
+	--font-mono: var(--mono);
 
-  --color-background: var(--field);
-  --color-foreground: var(--ink);
-  --color-card: var(--surface);
-  --color-card-foreground: var(--ink);
-  --color-popover: var(--surface);
-  --color-popover-foreground: var(--ink);
-  --color-primary: var(--accent);
-  --color-primary-foreground: var(--on-primary);
-  --color-secondary: var(--pane);
-  --color-secondary-foreground: var(--pane-ink);
-  --color-muted: var(--tint);
-  --color-muted-foreground: var(--muted);
-  --color-accent: var(--tint);
-  --color-accent-foreground: var(--ink);
-  --color-destructive: var(--bad);
-  --color-border: var(--hairline);
-  --color-input: var(--hairline-strong);
-  --color-ring: var(--accent);
+	--color-background: var(--field);
+	--color-foreground: var(--ink);
+	--color-card: var(--surface);
+	--color-card-foreground: var(--ink);
+	--color-popover: var(--surface);
+	--color-popover-foreground: var(--ink);
+	--color-primary: var(--accent);
+	--color-primary-foreground: var(--on-primary);
+	--color-secondary: var(--pane);
+	--color-secondary-foreground: var(--pane-ink);
+	--color-muted: var(--tint);
+	--color-muted-foreground: var(--muted);
+	--color-accent: var(--tint);
+	--color-accent-foreground: var(--ink);
+	--color-destructive: var(--bad);
+	--color-border: var(--hairline);
+	--color-input: var(--hairline-strong);
+	--color-ring: var(--accent);
 
-  /* Status and chart series colours. */
-  --color-good: var(--good);
-  --color-bad: var(--bad);
-  --color-warn: var(--warn);
-  --color-cobalt: var(--cobalt);
-  --color-amber: var(--amber);
-  --color-ruby: var(--ruby);
-  --color-teal: var(--teal);
-  --color-smoke: var(--smoke);
+	/* Status and chart series colours. */
+	--color-good: var(--good);
+	--color-bad: var(--bad);
+	--color-warn: var(--warn);
+	--color-cobalt: var(--cobalt);
+	--color-amber: var(--amber);
+	--color-ruby: var(--ruby);
+	--color-teal: var(--teal);
+	--color-smoke: var(--smoke);
 
-  /* The sidebar is black in both themes. */
-  --color-rail: var(--rail);
-  --color-rail-2: var(--rail-2);
-  --color-rail-foreground: var(--rail-ink);
-  --color-rail-muted: var(--rail-muted);
-  --color-rail-line: var(--rail-line);
-  --color-rail-hover: var(--rail-hover);
-  --color-rail-active: var(--rail-active);
+	/* The sidebar is black in both themes. */
+	--color-rail: var(--rail);
+	--color-rail-2: var(--rail-2);
+	--color-rail-foreground: var(--rail-ink);
+	--color-rail-muted: var(--rail-muted);
+	--color-rail-line: var(--rail-line);
+	--color-rail-hover: var(--rail-hover);
+	--color-rail-active: var(--rail-active);
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 14px;
+	--radius-sm: 6px;
+	--radius-md: 8px;
+	--radius-lg: 10px;
+	--radius-xl: 14px;
 }
 
 @layer base {
-  [data-slot],
-  [data-slot]::before,
-  [data-slot]::after {
-    box-sizing: border-box;
-    border: 0 solid;
-    margin: 0;
-  }
-  :is(button, input, textarea, select)[data-slot] {
-    font: inherit;
-    color: inherit;
-    background-color: transparent;
-    padding: 0;
-  }
-  [data-slot] svg {
-    display: block;
-  }
+	[data-slot],
+	[data-slot]::before,
+	[data-slot]::after {
+		box-sizing: border-box;
+		border: 0 solid;
+		margin: 0;
+	}
+	:is(button, input, textarea, select)[data-slot] {
+		font: inherit;
+		color: inherit;
+		background-color: transparent;
+		padding: 0;
+	}
+	[data-slot] svg {
+		display: block;
+	}
 }

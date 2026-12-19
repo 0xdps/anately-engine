@@ -24,22 +24,22 @@ Or paste this into your coding agent:
 1. **Create a Cloudflare API token** at [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens) with _Workers Scripts: Edit_, _D1: Edit_, _Workers R2 Storage: Edit_ and _Account Settings: Read_.
 2. **Deploy** from your project directory. This creates the database, the replay bucket and the Worker, then prints the snippet for your framework.
 
-   ```sh
-   CLOUDFLARE_API_TOKEN=… npx anately-cli init
-   ```
+    ```sh
+    CLOUDFLARE_API_TOKEN=… npx anately-cli init
+    ```
 
 3. **Add the snippet** to every page:
 
-   ```html
-   <script defer src="https://anately.<you>.workers.dev/s.js" data-project="my-app"></script>
-   ```
+    ```html
+    <script defer src="https://anately.<you>.workers.dev/s.js" data-project="my-app"></script>
+    ```
 
 4. **Track what matters:**
 
-   ```js
-   anately.capture('signup_completed', { plan: 'pro' });
-   anately.identify(user.id, { plan: user.plan }); // after login
-   ```
+    ```js
+    anately.capture('signup_completed', { plan: 'pro' });
+    anately.identify(user.id, { plan: user.plan }); // after login
+    ```
 
 5. **Ask.** Open `https://anately.<you>.workers.dev/app` (sign in with `npx anately-cli key`), or ask your agent: _"Which traffic source converts best to signup?"_
 

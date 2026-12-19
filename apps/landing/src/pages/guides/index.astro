@@ -1,16 +1,16 @@
 ---
-import CardGrid from '@/components/sections/CardGrid.astro';
-import PageHead from '@/components/sections/PageHead.astro';
-import Container from '@/components/site/Container.astro';
-import Base from '@/layouts/Base.astro';
-import { GUIDES } from '@/lib/guides';
+import CardGrid from "@/components/sections/CardGrid.astro";
+import PageHead from "@/components/sections/PageHead.astro";
+import Container from "@/components/site/Container.astro";
+import Base from "@/layouts/Base.astro";
+import { GUIDES } from "@/lib/guides";
 
-const cards = (kind: 'framework' | 'topic') =>
-  GUIDES.filter((g) => g.kind === kind).map((g) => ({
-    href: `/guides/${g.slug}/`,
-    title: g.label,
-    text: g.description,
-  }));
+const cards = (kind: "framework" | "topic") =>
+	GUIDES.filter((g) => g.kind === kind).map((g) => ({
+		href: `/guides/${g.slug}/`,
+		title: g.label,
+		text: g.description,
+	}));
 ---
 
 <Base

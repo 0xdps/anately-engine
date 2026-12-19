@@ -6,56 +6,54 @@
  * and say why; reviewers see the number move.
  */
 
-import { appendFileSync, existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 
-const root = join(import.meta.dirname, '..');
+const root = join(import.meta.dirname, "..");
 
 /** Gzipped size limits in KB. */
 const BUDGETS: Record<string, number> = {
-  'packages/sdk/dist/index.js': 7.5, // npm SDK
-  'packages/sdk/dist/anately.js': 5.5, // script-tag SDK
-  'packages/sdk/dist/replay.js': 65, // replay recorder, loaded on demand
-  // React, react-dom and Base UI (shadcn) add ~145 KB; rrweb (~75 KB) is the next thing to split out.
-  // +20 while old (h()) and new (React) page code both ship; lower it when Phase 3 ends.
-  'apps/dashboard/dist/app.js': 320,
-  'apps/dashboard/dist/app.css': 26, // Tailwind utilities on top of the legacy styles.css
-  'apps/worker/dist/worker.js': 600, // embeds the dashboard
-  'packages/cli/dist/anately.js': 32,
+	"packages/sdk/dist/index.js": 7.5, // npm SDK
+	"packages/sdk/dist/anately.js": 5.5, // script-tag SDK
+	"packages/sdk/dist/replay.js": 65, // replay recorder, loaded on demand
+	// React, react-dom and Base UI (shadcn) add ~145 KB; rrweb (~75 KB) is the next thing to split out.
+	// +20 while old (h()) and new (React) page code both ship; lower it when Phase 3 ends.
+	"apps/dashboard/dist/app.js": 320,
+	"apps/dashboard/dist/app.css": 26, // Tailwind utilities on top of the legacy styles.css
+	"apps/worker/dist/worker.js": 600, // embeds the dashboard
+	"packages/cli/dist/anately.js": 32,
 };
 
 const rows: string[] = [];
 const over: string[] = [];
 for (const [file, budget] of Object.entries(BUDGETS)) {
-  const path = join(root, file);
-  if (!existsSync(path)) {
-    console.error(`${file} is missing: run \`pnpm build\` first.`);
-    process.exit(1);
-  }
-  const kb = gzipSync(readFileSync(path)).length / 1024;
-  const ok = kb <= budget;
-  if (!ok) over.push(`${file} is ${kb.toFixed(1)} KB gzipped, over its ${budget} KB budget.`);
-  const used = `${Math.round((kb / budget) * 100)}%`;
-  rows.push(`| \`${file}\` | ${kb.toFixed(1)} KB | ${budget} KB | ${used} | ${ok ? '✅' : '❌'} |`);
-  console.log(
-    `${ok ? '✓' : '✗'} ${file.padEnd(34)} ${kb.toFixed(1).padStart(6)} KB / ${budget} KB`,
-  );
+	const path = join(root, file);
+	if (!existsSync(path)) {
+		console.error(`${file} is missing: run \`pnpm build\` first.`);
+		process.exit(1);
+	}
+	const kb = gzipSync(readFileSync(path)).length / 1024;
+	const ok = kb <= budget;
+	if (!ok) over.push(`${file} is ${kb.toFixed(1)} KB gzipped, over its ${budget} KB budget.`);
+	const used = `${Math.round((kb / budget) * 100)}%`;
+	rows.push(`| \`${file}\` | ${kb.toFixed(1)} KB | ${budget} KB | ${used} | ${ok ? "✅" : "❌"} |`);
+	console.log(`${ok ? "✓" : "✗"} ${file.padEnd(34)} ${kb.toFixed(1).padStart(6)} KB / ${budget} KB`);
 }
 
 if (process.env.GITHUB_STEP_SUMMARY) {
-  const table = [
-    '### Bundle sizes (gzip)',
-    '',
-    '| File | Size | Budget | Used | |',
-    '| --- | ---: | ---: | ---: | --- |',
-    ...rows,
-  ];
-  appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${table.join('\n')}\n`);
+	const table = [
+		"### Bundle sizes (gzip)",
+		"",
+		"| File | Size | Budget | Used | |",
+		"| --- | ---: | ---: | ---: | --- |",
+		...rows,
+	];
+	appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${table.join("\n")}\n`);
 }
 if (over.length) {
-  console.error(
-    `\n${over.join('\n')}\nShrink the change, or raise the budget in scripts/size.ts and say why in the PR.`,
-  );
-  process.exit(1);
+	console.error(
+		`\n${over.join("\n")}\nShrink the change, or raise the budget in scripts/size.ts and say why in the PR.`,
+	);
+	process.exit(1);
 }

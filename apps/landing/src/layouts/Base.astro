@@ -1,40 +1,40 @@
 ---
-import '@/styles/global.css';
-import Footer from '@/components/site/Footer.astro';
-import Header from '@/components/site/Header.astro';
-import { ANATELY_HOST, ANATELY_PROJECT, SITE_URL } from '@/lib/site';
+import "@/styles/global.css";
+import Footer from "@/components/site/Footer.astro";
+import Header from "@/components/site/Header.astro";
+import { ANATELY_HOST, ANATELY_PROJECT, SITE_URL } from "@/lib/site";
 
 interface Props {
-  /** Full <title>. */
-  title: string;
-  description: string;
-  /** Structured data objects, each emitted as its own JSON-LD block. */
-  jsonLd?: object[];
-  /** A markdown twin of this page, for agents. */
-  markdown?: string;
-  /** Breadcrumb trail (excluding Home), for structured data. */
-  crumbs?: { name: string; path: string }[];
-  noindex?: boolean;
+	/** Full <title>. */
+	title: string;
+	description: string;
+	/** Structured data objects, each emitted as its own JSON-LD block. */
+	jsonLd?: object[];
+	/** A markdown twin of this page, for agents. */
+	markdown?: string;
+	/** Breadcrumb trail (excluding Home), for structured data. */
+	crumbs?: { name: string; path: string }[];
+	noindex?: boolean;
 }
 const { title, description, jsonLd = [], markdown, crumbs = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
 const image = `${SITE_URL}/img/og.png`;
 const ld = [
-  ...jsonLd,
-  ...(crumbs.length
-    ? [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [{ name: 'Anately', path: '/' }, ...crumbs].map((c, i) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            name: c.name,
-            item: `${SITE_URL}${c.path}`,
-          })),
-        },
-      ]
-    : []),
+	...jsonLd,
+	...(crumbs.length
+		? [
+				{
+					"@context": "https://schema.org",
+					"@type": "BreadcrumbList",
+					itemListElement: [{ name: "Anately", path: "/" }, ...crumbs].map((c, i) => ({
+						"@type": "ListItem",
+						position: i + 1,
+						name: c.name,
+						item: `${SITE_URL}${c.path}`,
+					})),
+				},
+			]
+		: []),
 ];
 ---
 

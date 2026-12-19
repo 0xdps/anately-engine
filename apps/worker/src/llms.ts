@@ -3,13 +3,13 @@
  * instrument and query Anately, with this Worker's real URLs filled in.
  */
 
-import { INSIGHTS } from '@anately/core/insights';
-import { EVENT_DOCUMENTATION_GUIDE, EVENT_NAMING_GUIDE } from '@anately/core/instrument';
-import { ANATELY_VERSION } from '@anately/core/version';
-import { TOOLS } from './mcp/tools.ts';
+import { INSIGHTS } from "@anately/core/insights";
+import { EVENT_DOCUMENTATION_GUIDE, EVENT_NAMING_GUIDE } from "@anately/core/instrument";
+import { ANATELY_VERSION } from "@anately/core/version";
+import { TOOLS } from "./mcp/tools.ts";
 
 export function llmsTxt(base: string, store: string): string {
-  return `# Anately analytics (${base})
+	return `# Anately analytics (${base})
 
 > Agent-first analytics running in this Cloudflare account. Anately ${ANATELY_VERSION}, ${store} event store.
 
@@ -39,7 +39,7 @@ MCP endpoint: ${base}/mcp (Streamable HTTP, header "Authorization: Bearer <key>"
 stdio clients: \`npx anately-cli mcp\` in a project set up with \`anately init\`.
 
 Tools:
-${TOOLS.map((t) => `- ${t.name}: ${t.description}`).join('\n')}
+${TOOLS.map((t) => `- ${t.name}: ${t.description}`).join("\n")}
 
 ## Keep Anately up to date
 
@@ -53,8 +53,8 @@ All /api routes need "Authorization: Bearer <key>". \`GET ${base}/api\` lists th
     curl -s ${base}/api/query -H "Authorization: Bearer $ANATELY_KEY" -d '{"kind":"funnel","steps":[{"event":"$pageview"},{"event":"signup_completed"}],"from":"-30d"}'
 
 Insight kinds: ${Object.entries(INSIGHTS)
-    .map(([k, d]) => `\n- ${k}: ${d.description}`)
-    .join('')}
+		.map(([k, d]) => `\n- ${k}: ${d.description}`)
+		.join("")}
 
 ## Properties and filters
 

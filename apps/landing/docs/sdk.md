@@ -26,7 +26,7 @@ Script tag equivalents: `data-project`, `data-host`, `data-persistence="cookiele
 ## Events
 
 ```js
-anately.capture('invite_sent', { role: 'editor', count: 3 });
+anately.capture("invite_sent", { role: "editor", count: 3 });
 ```
 
 Events are batched and sent every few seconds, when 20 are waiting, and when the page is hidden (with `sendBeacon`, so nothing is lost on navigation). Names starting with `$` are reserved.
@@ -47,9 +47,9 @@ Add `data-anately-no-capture` to an element to exclude it from click capture. Ad
 ## People
 
 ```js
-anately.identify(user.id, { plan: 'pro' }); // after login: links this device to the user
-anately.setPersonProperties({ plan: 'team' }); // update properties
-anately.setPersonProperties({ first_source: 'ad' }, true); // only if not already set
+anately.identify(user.id, { plan: "pro" }); // after login: links this device to the user
+anately.setPersonProperties({ plan: "team" }); // update properties
+anately.setPersonProperties({ first_source: "ad" }, true); // only if not already set
 anately.reset(); // on logout: new anonymous id
 ```
 
@@ -59,9 +59,9 @@ Events sent before `identify()` on the same device count towards that user in ev
 
 ```js
 anately.onFlags(() => {
-  if (anately.flag('new-checkout') === 'test') showNewCheckout();
+	if (anately.flag("new-checkout") === "test") showNewCheckout();
 });
-anately.isEnabled('beta-editor'); // true / false
+anately.isEnabled("beta-editor"); // true / false
 anately.flags(); // all values, without recording exposures
 ```
 
@@ -92,7 +92,7 @@ Each session gets a timeline: labelled clicks (with a CSS selector you can searc
 ## Consent
 
 ```js
-anately.init({ host, project, persistence: 'cookieless' }); // before consent
+anately.init({ host, project, persistence: "cookieless" }); // before consent
 anately.consent(true); // after the user agrees: switch to a persistent id, allow replay
 anately.consent(false); // delete stored ids, stop replay, go back to cookieless
 ```
@@ -104,20 +104,20 @@ Replay normally waits for consent. With `replay: { sampleRate: 1, cookieless: tr
 Send events from your backend with a plain POST:
 
 ```js
-await fetch('https://anately.acme.workers.dev/e', {
-  method: 'POST',
-  body: JSON.stringify({
-    project: 'my-app',
-    events: [
-      {
-        id: crypto.randomUUID(),
-        event: 'invoice_paid',
-        ts: Date.now(),
-        distinct_id: user.id,
-        user_id: user.id,
-        props: { amount: 49 },
-      },
-    ],
-  }),
+await fetch("https://anately.acme.workers.dev/e", {
+	method: "POST",
+	body: JSON.stringify({
+		project: "my-app",
+		events: [
+			{
+				id: crypto.randomUUID(),
+				event: "invoice_paid",
+				ts: Date.now(),
+				distinct_id: user.id,
+				user_id: user.id,
+				props: { amount: 49 },
+			},
+		],
+	}),
 });
 ```

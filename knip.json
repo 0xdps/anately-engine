@@ -1,32 +1,32 @@
 {
-  "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreBinaries": ["uv"],
-  "ignore": ["apps/landing/public/demo/**"],
-  "rules": {
-    "exports": "warn",
-    "types": "warn"
-  },
-  "workspaces": {
-    ".": {
-      "entry": ["scripts/*.ts", "scripts/**/*.test.ts"],
-      "project": ["scripts/**/*.ts"],
-      "ignoreDependencies": ["@stryker-mutator/core"]
-    },
-    "packages/sdk": {
-      "entry": ["src/index.ts", "src/script.ts", "src/replay.ts", "test/**/*.test.ts"]
-    },
-    "apps/dashboard": {
-      "entry": ["src/main.tsx"],
-      "project": ["src/**/*.{ts,tsx}"],
-      "ignoreDependencies": ["@tailwindcss/cli", "tailwindcss", "tw-animate-css", "shadcn"]
-    },
-    "apps/worker": {
-      "entry": ["src/index.ts", "test/**/*.test.ts", "e2e/*.test.ts"],
-      "ignoreDependencies": ["@anately/dashboard", "anately-web", "rrweb"]
-    },
-    "packages/cli": {
-      "entry": ["src/index.ts", "test/**/*.test.ts"],
-      "ignoreDependencies": ["@anately/worker"]
-    }
-  }
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"ignoreBinaries": ["uv"],
+	"ignore": ["apps/landing/public/demo/**"],
+	"rules": {
+		"exports": "warn",
+		"types": "warn"
+	},
+	"workspaces": {
+		".": {
+			"entry": ["scripts/*.ts", "scripts/**/*.test.ts"],
+			"project": ["scripts/**/*.ts"],
+			"ignoreDependencies": ["@stryker-mutator/core"]
+		},
+		"packages/sdk": {
+			"entry": ["src/index.ts", "src/script.ts", "src/replay.ts", "test/**/*.test.ts"]
+		},
+		"apps/dashboard": {
+			"entry": ["src/main.tsx"],
+			"project": ["src/**/*.{ts,tsx}"],
+			"ignoreDependencies": ["@tailwindcss/cli", "tailwindcss", "tw-animate-css", "shadcn"]
+		},
+		"apps/worker": {
+			"entry": ["src/index.ts", "test/**/*.test.ts", "e2e/*.test.ts"],
+			"ignoreDependencies": ["@anately/dashboard", "anately-web", "rrweb"]
+		},
+		"packages/cli": {
+			"entry": ["src/index.ts", "test/**/*.test.ts"],
+			"ignoreDependencies": ["@anately/worker"]
+		}
+	}
 }

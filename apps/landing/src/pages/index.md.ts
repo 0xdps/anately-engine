@@ -1,8 +1,8 @@
-import type { APIRoute } from 'astro';
-import { FAQ } from '@/lib/content';
-import { facts } from '@/lib/facts';
-import { AGENT_PROMPT, INSTALL, SITE_URL } from '@/lib/site';
-import { PRICES } from '../../../../packages/core/src/usage.ts';
+import type { APIRoute } from "astro";
+import { FAQ } from "@/lib/content";
+import { facts } from "@/lib/facts";
+import { AGENT_PROMPT, INSTALL, SITE_URL } from "@/lib/site";
+import { PRICES } from "../../../../packages/core/src/usage.ts";
 
 /** The homepage as markdown, for agents. */
 const text = `# Anately Analytics: open-source product analytics in your own Cloudflare account
@@ -30,13 +30,12 @@ Or paste this into your coding agent:
 ## Questions
 
 ${FAQ.map(
-  ([q, a]) =>
-    `### ${q}\n\n${a
-      .replace(/<code>(.*?)<\/code>/g, '`$1`')
-      .replace(/<a href="(.*?)">(.*?)<\/a>/g, `[$2](${SITE_URL}$1)`)
-      .replace(/<[^>]+>/g, '')}`,
-).join('\n\n')}
+	([q, a]) =>
+		`### ${q}\n\n${a
+			.replace(/<code>(.*?)<\/code>/g, "`$1`")
+			.replace(/<a href="(.*?)">(.*?)<\/a>/g, `[$2](${SITE_URL}$1)`)
+			.replace(/<[^>]+>/g, "")}`,
+).join("\n\n")}
 `;
 
-export const GET: APIRoute = () =>
-  new Response(text, { headers: { 'content-type': 'text/markdown; charset=utf-8' } });
+export const GET: APIRoute = () => new Response(text, { headers: { "content-type": "text/markdown; charset=utf-8" } });

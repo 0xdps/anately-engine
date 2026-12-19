@@ -1,17 +1,17 @@
 ---
 /** A dashboard screenshot in a browser frame, switching with the site's theme when a dark one exists. */
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 interface Props {
-  name: string;
-  alt: string;
-  dark?: boolean;
-  eager?: boolean;
-  url?: string;
-  class?: string;
+	name: string;
+	alt: string;
+	dark?: boolean;
+	eager?: boolean;
+	url?: string;
+	class?: string;
 }
 const { name, alt, dark = false, eager = false, url, class: className } = Astro.props;
-const loading = eager ? 'eager' : 'lazy';
+const loading = eager ? "eager" : "lazy";
 ---
 
 <div class={cn('bg-card shadow-pane overflow-hidden rounded-xl border', className)}>

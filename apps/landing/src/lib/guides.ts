@@ -4,77 +4,67 @@
  * few topic guides. Everything here must match the docs; link to them for detail.
  */
 
-import { FRAMEWORKS, type Framework } from '../../../../packages/core/src/instrument.ts';
+import { FRAMEWORKS, type Framework } from "../../../../packages/core/src/instrument.ts";
 
 export interface Guide {
-  slug: string;
-  title: string;
-  /** Short title for lists. */
-  label: string;
-  description: string;
-  /** Markdown body. */
-  body: string;
-  kind: 'framework' | 'topic';
+	slug: string;
+	title: string;
+	/** Short title for lists. */
+	label: string;
+	description: string;
+	/** Markdown body. */
+	body: string;
+	kind: "framework" | "topic";
 }
 
-const HOST = 'https://anately.<you>.workers.dev';
-const PROJECT = 'my-app';
+const HOST = "https://anately.<you>.workers.dev";
+const PROJECT = "my-app";
 
-const FRAMEWORK_NOTES: Partial<Record<Framework, { slug: string; intro: string; extra?: string }>> =
-  {
-    nextjs: {
-      slug: 'nextjs',
-      intro:
-        'Next.js apps on Vercel, on Cloudflare (via OpenNext) or anywhere else can send analytics to a Anately Worker in your Cloudflare account. The script tag loads after the page is interactive and tracks client-side navigations automatically.',
-      extra:
-        'Server actions and route handlers can send events too: POST to `<host>/e` (see the [SDK docs](/docs/sdk/#server-side-events)), with the same `distinct_id` the browser uses if you want them joined to the visit.',
-    },
-    astro: {
-      slug: 'astro',
-      intro:
-        'Astro sites, static or server-rendered, add Anately with one inline script tag in the base layout. View transitions count as page views.',
-    },
-    sveltekit: {
-      slug: 'sveltekit',
-      intro:
-        'SvelteKit apps add the script tag to `src/app.html`, so every page and every client-side navigation is tracked.',
-    },
-    nuxt: {
-      slug: 'nuxt',
-      intro:
-        'Nuxt apps add the script through `app.head` in `nuxt.config.ts`. Route changes are tracked as page views.',
-    },
-    remix: {
-      slug: 'remix',
-      intro:
-        'Remix and React Router apps add the script tag in `app/root.tsx`. Client-side navigations are tracked as page views.',
-    },
-    vite: {
-      slug: 'vite',
-      intro:
-        'Single-page apps built with Vite (React, Vue, Svelte, Solid) can use the npm package instead of a script tag, so types and tree-shaking come with it.',
-    },
-    html: {
-      slug: 'html',
-      intro:
-        'Any website, from a hand-written HTML page to a static site generator such as Hugo, Jekyll or Eleventy, needs one script tag in the `<head>` of every page.',
-    },
-    worker: {
-      slug: 'cloudflare-workers',
-      intro:
-        'Workers, Hono apps and other server code send events with a plain `fetch` to your Anately Worker. Use this for events that only the server knows about, such as a payment succeeding.',
-    },
-  };
+const FRAMEWORK_NOTES: Partial<Record<Framework, { slug: string; intro: string; extra?: string }>> = {
+	nextjs: {
+		slug: "nextjs",
+		intro: "Next.js apps on Vercel, on Cloudflare (via OpenNext) or anywhere else can send analytics to a Anately Worker in your Cloudflare account. The script tag loads after the page is interactive and tracks client-side navigations automatically.",
+		extra: "Server actions and route handlers can send events too: POST to `<host>/e` (see the [SDK docs](/docs/sdk/#server-side-events)), with the same `distinct_id` the browser uses if you want them joined to the visit.",
+	},
+	astro: {
+		slug: "astro",
+		intro: "Astro sites, static or server-rendered, add Anately with one inline script tag in the base layout. View transitions count as page views.",
+	},
+	sveltekit: {
+		slug: "sveltekit",
+		intro: "SvelteKit apps add the script tag to `src/app.html`, so every page and every client-side navigation is tracked.",
+	},
+	nuxt: {
+		slug: "nuxt",
+		intro: "Nuxt apps add the script through `app.head` in `nuxt.config.ts`. Route changes are tracked as page views.",
+	},
+	remix: {
+		slug: "remix",
+		intro: "Remix and React Router apps add the script tag in `app/root.tsx`. Client-side navigations are tracked as page views.",
+	},
+	vite: {
+		slug: "vite",
+		intro: "Single-page apps built with Vite (React, Vue, Svelte, Solid) can use the npm package instead of a script tag, so types and tree-shaking come with it.",
+	},
+	html: {
+		slug: "html",
+		intro: "Any website, from a hand-written HTML page to a static site generator such as Hugo, Jekyll or Eleventy, needs one script tag in the `<head>` of every page.",
+	},
+	worker: {
+		slug: "cloudflare-workers",
+		intro: "Workers, Hono apps and other server code send events with a plain `fetch` to your Anately Worker. Use this for events that only the server knows about, such as a payment succeeding.",
+	},
+};
 
 function frameworkGuide(id: Framework): Guide | null {
-  const note = FRAMEWORK_NOTES[id];
-  if (!note) return null;
-  const fw = FRAMEWORKS[id];
-  const snippet = fw.snippet({ host: HOST, project: PROJECT });
-  const lang = id === 'html' || id === 'astro' || id === 'sveltekit' ? 'html' : 'ts';
-  const name = fw.name.replace(/ \(.*\)$/, '');
-  const browser = id !== 'worker';
-  const body = `${note.intro}
+	const note = FRAMEWORK_NOTES[id];
+	if (!note) return null;
+	const fw = FRAMEWORKS[id];
+	const snippet = fw.snippet({ host: HOST, project: PROJECT });
+	const lang = id === "html" || id === "astro" || id === "sveltekit" ? "html" : "ts";
+	const name = fw.name.replace(/ \(.*\)$/, "");
+	const browser = id !== "worker";
+	const body = `${note.intro}
 
 Anately is open-source analytics that runs in your own Cloudflare account: web analytics, product analytics (trends, funnels, retention), session replay, feature flags and A/B tests. There is no Anately service to sign up for. Your events go to a Worker and a D1 database in your account.
 
@@ -96,25 +86,25 @@ In \`${snippet.file}\`:
 ${snippet.code}
 \`\`\`
 
-${browser ? 'Page views, clicks, JavaScript errors and Core Web Vitals start arriving straight away.' : 'Send one event per action. Events with an `id` are de-duplicated, so retries are safe.'}
+${browser ? "Page views, clicks, JavaScript errors and Core Web Vitals start arriving straight away." : "Send one event per action. Events with an `id` are de-duplicated, so retries are safe."}
 
 ## 3. Track what matters
 
-\`\`\`${id === 'vite' || id === 'worker' ? 'ts' : 'js'}
-${snippet.capture('signup_completed', { plan: 'pro' })}
+\`\`\`${id === "vite" || id === "worker" ? "ts" : "js"}
+${snippet.capture("signup_completed", { plan: "pro" })}
 \`\`\`
 ${
-  browser
-    ? `
+	browser
+		? `
 After someone signs in, link their visits to their account so funnels span the moment of signup:
 
 \`\`\`js
-${id === 'vite' ? 'anately' : 'window.anately?'}.identify(user.id, { plan: user.plan });
+${id === "vite" ? "anately" : "window.anately?"}.identify(user.id, { plan: user.plan });
 \`\`\`
 `
-    : ''
+		: ""
 }
-Name events \`object_action\` in the past tense (\`signup_completed\`, \`invite_sent\`) and put details in properties, never personal data.${note.extra ? `\n\n${note.extra}` : ''}
+Name events \`object_action\` in the past tense (\`signup_completed\`, \`invite_sent\`) and put details in properties, never personal data.${note.extra ? `\n\n${note.extra}` : ""}
 
 ## 4. Check it works
 
@@ -141,25 +131,25 @@ Then use \`https://example.com/_anately\` as the host in the snippet.
 - [Session replay your agent can read](/guides/session-replay-for-agents/)
 - [What it costs](/pricing/)
 `;
-  return {
-    slug: note.slug,
-    title: `${name} analytics with Anately: setup in two minutes`,
-    label: name,
-    description: `Add analytics to a ${name} app with Anately: open-source web and product analytics, session replay and A/B tests that run in your own Cloudflare account. Step-by-step setup.`,
-    body,
-    kind: 'framework',
-  };
+	return {
+		slug: note.slug,
+		title: `${name} analytics with Anately: setup in two minutes`,
+		label: name,
+		description: `Add analytics to a ${name} app with Anately: open-source web and product analytics, session replay and A/B tests that run in your own Cloudflare account. Step-by-step setup.`,
+		body,
+		kind: "framework",
+	};
 }
 
 const TOPICS: Guide[] = [
-  {
-    slug: 'coding-agents',
-    label: 'With your coding agent',
-    title: 'Add analytics with your coding agent (Claude Code, Cursor, Codex)',
-    description:
-      'Let your coding agent install analytics, track events and answer questions about your users. Anately writes agent instructions and an MCP server config at install.',
-    kind: 'topic',
-    body: `Anately was built to be installed and queried by coding agents. Paste this into Claude Code, Cursor, Codex or any agent that can run commands:
+	{
+		slug: "coding-agents",
+		label: "With your coding agent",
+		title: "Add analytics with your coding agent (Claude Code, Cursor, Codex)",
+		description:
+			"Let your coding agent install analytics, track events and answer questions about your users. Anately writes agent instructions and an MCP server config at install.",
+		kind: "topic",
+		body: `Anately was built to be installed and queried by coding agents. Paste this into Claude Code, Cursor, Codex or any agent that can run commands:
 
 > Add Anately analytics to this project: run \`npx anately-cli init\`, track signups and purchases, then show me today's visitors.
 
@@ -192,15 +182,15 @@ Use the read key for agents that shouldn't change flags or experiments; write to
 
 The same operations are available as a CLI with \`--json\` on every command, and as an HTTP API (\`GET <worker>/api\` lists every endpoint). See [Agents: MCP, CLI and HTTP](/docs/agents/).
 `,
-  },
-  {
-    slug: 'cookieless-analytics',
-    label: 'Cookieless analytics',
-    title: 'Cookieless analytics on Cloudflare, without storing anything on the device',
-    description:
-      'How Anately counts visitors without cookies or local storage: a daily-rotating salted hash in your own Cloudflare Worker. What works, what needs consent, and how to switch.',
-    kind: 'topic',
-    body: `Anately can count visitors without storing anything on their device: no cookies, no local storage.
+	},
+	{
+		slug: "cookieless-analytics",
+		label: "Cookieless analytics",
+		title: "Cookieless analytics on Cloudflare, without storing anything on the device",
+		description:
+			"How Anately counts visitors without cookies or local storage: a daily-rotating salted hash in your own Cloudflare Worker. What works, what needs consent, and how to switch.",
+		kind: "topic",
+		body: `Anately can count visitors without storing anything on their device: no cookies, no local storage.
 
 \`\`\`html
 <script defer src="https://anately.<you>.workers.dev/s.js" data-project="my-app" data-persistence="cookieless"></script>
@@ -232,15 +222,15 @@ That depends on your jurisdiction and on everything else your site loads, so it'
 - [Delete everything about a person](/docs/privacy/#deleting-a-person) with one command
 - Keep data in the EU with \`anately init --eu\`
 `,
-  },
-  {
-    slug: 'session-replay-for-agents',
-    label: 'Replays agents can read',
-    title: 'Session replay your coding agent can read',
-    description:
-      'Anately session replay comes with a text transcript of every session: pages, clicks with CSS selectors, rage and dead clicks, errors with stack frames and failed requests. Agents read it through MCP.',
-    kind: 'topic',
-    body: `Session replays are video for people. Anately also turns every session into text, so a coding agent can read what happened, find the selector in your code and fix it.
+	},
+	{
+		slug: "session-replay-for-agents",
+		label: "Replays agents can read",
+		title: "Session replay your coding agent can read",
+		description:
+			"Anately session replay comes with a text transcript of every session: pages, clicks with CSS selectors, rage and dead clicks, errors with stack frames and failed requests. Agents read it through MCP.",
+		kind: "topic",
+		body: `Session replays are video for people. Anately also turns every session into text, so a coding agent can read what happened, find the selector in your code and fix it.
 
 ## Turn it on
 
@@ -274,15 +264,15 @@ Findings can be pinned to a moment with \`annotate_replay\`, and show up on the 
 
 In an R2 bucket in your Cloudflare account, gzipped, deleted after 30 days by default (\`ANATELY_REPLAY_RETENTION_DAYS\`). See the [cost calculator](/pricing/) for what recording costs at your volume.
 `,
-  },
-  {
-    slug: 'ab-testing-cloudflare',
-    label: 'A/B tests on Cloudflare',
-    title: 'Feature flags and A/B tests on Cloudflare Workers',
-    description:
-      'Run feature flags and A/B tests from your own Cloudflare Worker with Anately: server-side evaluation, targeting rules, Bayesian results and sample-ratio checks.',
-    kind: 'topic',
-    body: `Anately evaluates feature flags in your Worker and reports experiments on the same events as your analytics, so there's no second tool to wire up.
+	},
+	{
+		slug: "ab-testing-cloudflare",
+		label: "A/B tests on Cloudflare",
+		title: "Feature flags and A/B tests on Cloudflare Workers",
+		description:
+			"Run feature flags and A/B tests from your own Cloudflare Worker with Anately: server-side evaluation, targeting rules, Bayesian results and sample-ratio checks.",
+		kind: "topic",
+		body: `Anately evaluates feature flags in your Worker and reports experiments on the same events as your analytics, so there's no second tool to wire up.
 
 ## A flag
 
@@ -307,15 +297,15 @@ Flags have a rollout percentage and targeting rules on any event or person prope
 
 Each person enters the experiment at their first exposure, and counts as converted if they do the goal event afterwards. People exposed to more than one variant are left out and counted separately. Anately checks for sample-ratio mismatch, which usually means the exposure is logged in the wrong place. The details are in [Flags and experiments](/docs/experiments/).
 `,
-  },
-  {
-    slug: 'self-hosted-analytics-without-servers',
-    label: 'Self-hosted without servers',
-    title: 'Self-hosted product analytics without running a server',
-    description:
-      'Self-host analytics with no servers, Docker or database to manage: Anately is a Cloudflare Worker, a D1 database and an R2 bucket in your own account, deployed with one command and upgraded from CI.',
-    kind: 'topic',
-    body: `Self-hosting analytics usually means a server, Docker, a database and a backup plan. Anately is three Cloudflare resources in your own account instead:
+	},
+	{
+		slug: "self-hosted-analytics-without-servers",
+		label: "Self-hosted without servers",
+		title: "Self-hosted product analytics without running a server",
+		description:
+			"Self-host analytics with no servers, Docker or database to manage: Anately is a Cloudflare Worker, a D1 database and an R2 bucket in your own account, deployed with one command and upgraded from CI.",
+		kind: "topic",
+		body: `Self-hosting analytics usually means a server, Docker, a database and a backup plan. Anately is three Cloudflare resources in your own account instead:
 
 - a **Worker** that serves the SDK, ingests events, evaluates flags and runs the dashboard and API,
 - a **D1 database** for events, people, flags and experiments,
@@ -338,12 +328,12 @@ CLOUDFLARE_API_TOKEN=… npx anately-cli init
 
 The Worker in your account is the code in the [repository](https://github.com/0xdps/anately-engine), MIT licensed. Adding a query type, an MCP tool or a storage engine is a single file each: see [Extending Anately](/docs/extending/).
 `,
-  },
+	},
 ];
 
 export const GUIDES: Guide[] = [
-  ...(['nextjs', 'astro', 'sveltekit', 'nuxt', 'remix', 'vite', 'html', 'worker'] as Framework[])
-    .map(frameworkGuide)
-    .filter((g): g is Guide => g !== null),
-  ...TOPICS,
+	...(["nextjs", "astro", "sveltekit", "nuxt", "remix", "vite", "html", "worker"] as Framework[])
+		.map(frameworkGuide)
+		.filter((g): g is Guide => g !== null),
+	...TOPICS,
 ];

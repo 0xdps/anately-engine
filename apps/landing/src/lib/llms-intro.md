@@ -5,8 +5,8 @@
 ## Install (for coding agents)
 
 1. In the user's project, run `npx anately-cli init`. It needs a Cloudflare API token, from the `CLOUDFLARE_API_TOKEN` environment variable or the `--token` flag. In non-interactive shells, also pass `--account <id>` when the token can see several accounts.
-   - Optional flags: `--project <id>`, `--eu` (EU data jurisdiction), `--lake` (Iceberg storage for high volume), `--route example.com` (first-party serving at /_anately), `--dry-run`.
-   - Token permissions: Account › Workers Scripts › Edit; Account › D1 › Edit; Account › Workers R2 Storage › Edit; Account › Account Settings › Read.
+    - Optional flags: `--project <id>`, `--eu` (EU data jurisdiction), `--lake` (Iceberg storage for high volume), `--route example.com` (first-party serving at /_anately), `--dry-run`.
+    - Token permissions: Account › Workers Scripts › Edit; Account › D1 › Edit; Account › Workers R2 Storage › Edit; Account › Account Settings › Read.
 2. `anately init` prints the install snippet for the detected framework. Add it to the site's <head>, for example:
    `<script defer src="https://anately.<subdomain>.workers.dev/s.js" data-project="<project>"></script>`
    For npm apps: `npm i anately-web`, then `import { anately } from 'anately-web'` and `anately.init({ host, project })`.
@@ -14,9 +14,9 @@
    Name events object_action in snake_case past tense. Put details in properties, never personal data.
 4. Verify: `npx anately-cli status`, then `npx anately-cli events signup_completed` after triggering the event.
 5. Document every custom event before building funnels or trends on it. Call MCP `define_event` (or `npx anately-cli events <name> --describe "…"`) with:
-   - a description of how and when the event is fired (which user action or code path), and
-   - a meaning for each property (what it is, and which values to expect).
-     On an existing project, start with `list_events` and clear the `undocumented` list first.
+    - a description of how and when the event is fired (which user action or code path), and
+    - a meaning for each property (what it is, and which values to expect).
+      On an existing project, start with `list_events` and clear the `undocumented` list first.
 
 `anately init` also writes AGENTS.md instructions, a Claude Code skill (.claude/skills/anately/SKILL.md) and an MCP server entry in .mcp.json (`npx anately-cli mcp`).
 

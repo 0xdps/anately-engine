@@ -7,23 +7,23 @@
  * - .mcp.json (and .cursor/mcp.json if .cursor/ exists): the MCP server
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { EVENT_DOCUMENTATION_GUIDE, EVENT_NAMING_GUIDE } from '@anately/core/instrument';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { EVENT_DOCUMENTATION_GUIDE, EVENT_NAMING_GUIDE } from "@anately/core/instrument";
 
-const START = '<!-- anately:start -->';
-const END = '<!-- anately:end -->';
+const START = "<!-- anately:start -->";
+const END = "<!-- anately:end -->";
 
 export interface AgentFileOptions {
-  root: string;
-  host: string;
-  project: string;
-  /** The install snippet for this project's framework. */
-  snippet: { file: string; code: string };
+	root: string;
+	host: string;
+	project: string;
+	/** The install snippet for this project's framework. */
+	snippet: { file: string; code: string };
 }
 
 export function agentsSection(o: AgentFileOptions): string {
-  return `${START}
+	return `${START}
 ## Analytics (Anately)
 
 This project uses Anately for analytics, session replay, feature flags and A/B tests. It runs in our own Cloudflare account; deployment config is in \`.anately/\`.
@@ -33,7 +33,7 @@ This project uses Anately for analytics, session replay, feature flags and A/B t
 - Terminal: \`npx anately-cli query web --from -7d\`, \`npx anately-cli sql "SELECT …"\`, \`npx anately-cli --help\`
 
 Tracking (project \`${o.project}\`):
-- Install (${o.snippet.file}): \`${o.snippet.code.split('\n').pop()}\`
+- Install (${o.snippet.file}): \`${o.snippet.code.split("\n").pop()}\`
 - Custom events: \`anately.capture('signup_completed', { plan: 'pro' })\`. After login: \`anately.identify(user.id, { plan })\`.
 - Consent: if the site has a cookie banner, load Anately with \`data-persistence="cookieless"\` and call \`anately.consent(true)\` when the visitor accepts (\`false\` on reject). Cookieless stores nothing on the device; session replay starts after consent unless you add \`data-replay-cookieless="true"\` (records without storing anything; call \`anately.consent(false)\` on load for visitors who rejected). Mention Anately on the privacy page.
 - If the code already has an analytics helper (a \`track()\` that calls gtag, fbq or PostHog), add \`anately.capture\` inside it rather than at every call site.
@@ -54,26 +54,26 @@ ${END}`;
 
 /** True when CLAUDE.md pulls in AGENTS.md (`@AGENTS.md`), so it needs no copy of the section. */
 export function importsAgentsMd(path: string): boolean {
-  if (!existsSync(path)) return false;
-  const text = readFileSync(path, 'utf8');
-  return /^@AGENTS\.md\s*$/m.test(text) && !text.includes(START);
+	if (!existsSync(path)) return false;
+	const text = readFileSync(path, "utf8");
+	return /^@AGENTS\.md\s*$/m.test(text) && !text.includes(START);
 }
 
 /** Insert or replace the Anately section in a markdown file. */
 export function upsertSection(path: string, section: string, createIfMissing: boolean): boolean {
-  const exists = existsSync(path);
-  if (!exists && !createIfMissing) return false;
-  const current = exists ? readFileSync(path, 'utf8') : '';
-  const pattern = new RegExp(`${START}[\\s\\S]*?${END}`);
-  const next = pattern.test(current)
-    ? current.replace(pattern, section)
-    : `${current.trimEnd()}${current.trim() ? '\n\n' : ''}${section}\n`;
-  writeFileSync(path, next);
-  return true;
+	const exists = existsSync(path);
+	if (!exists && !createIfMissing) return false;
+	const current = exists ? readFileSync(path, "utf8") : "";
+	const pattern = new RegExp(`${START}[\\s\\S]*?${END}`);
+	const next = pattern.test(current)
+		? current.replace(pattern, section)
+		: `${current.trimEnd()}${current.trim() ? "\n\n" : ""}${section}\n`;
+	writeFileSync(path, next);
+	return true;
 }
 
 export function skillFile(o: AgentFileOptions): string {
-  return `---
+	return `---
 name: anately
 description: Use when adding analytics events, answering questions about traffic, signups, conversion, retention or errors, debugging what a user did in a session, or creating feature flags and A/B tests in this project.
 ---
@@ -129,40 +129,37 @@ For "what's frustrating users?", start with \`analyse_replays\` for the period.
 }
 
 export function upsertMcpConfig(path: string): boolean {
-  let config: { mcpServers?: Record<string, unknown> } = {};
-  if (existsSync(path)) {
-    try {
-      config = JSON.parse(readFileSync(path, 'utf8')) as typeof config;
-    } catch {
-      return false; // don't overwrite a file we can't parse
-    }
-  }
-  config.mcpServers = {
-    ...config.mcpServers,
-    anately: { command: 'npx', args: ['-y', 'anately-cli', 'mcp'] },
-  };
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, `${JSON.stringify(config, null, 2)}\n`);
-  return true;
+	let config: { mcpServers?: Record<string, unknown> } = {};
+	if (existsSync(path)) {
+		try {
+			config = JSON.parse(readFileSync(path, "utf8")) as typeof config;
+		} catch {
+			return false; // don't overwrite a file we can't parse
+		}
+	}
+	config.mcpServers = {
+		...config.mcpServers,
+		anately: { command: "npx", args: ["-y", "anately-cli", "mcp"] },
+	};
+	mkdirSync(dirname(path), { recursive: true });
+	writeFileSync(path, `${JSON.stringify(config, null, 2)}\n`);
+	return true;
 }
 
 /** Write all agent files. Returns the paths written, relative to root. */
 export function writeAgentFiles(o: AgentFileOptions): string[] {
-  const written: string[] = [];
-  const section = agentsSection(o);
-  if (upsertSection(join(o.root, 'AGENTS.md'), section, true)) written.push('AGENTS.md');
-  // A CLAUDE.md that only imports AGENTS.md already gets the section; writing it twice duplicates it.
-  if (
-    !importsAgentsMd(join(o.root, 'CLAUDE.md')) &&
-    upsertSection(join(o.root, 'CLAUDE.md'), section, false)
-  )
-    written.push('CLAUDE.md');
-  const skill = join(o.root, '.claude', 'skills', 'anately', 'SKILL.md');
-  mkdirSync(dirname(skill), { recursive: true });
-  writeFileSync(skill, skillFile(o));
-  written.push('.claude/skills/anately/SKILL.md');
-  if (upsertMcpConfig(join(o.root, '.mcp.json'))) written.push('.mcp.json');
-  if (existsSync(join(o.root, '.cursor')) && upsertMcpConfig(join(o.root, '.cursor', 'mcp.json')))
-    written.push('.cursor/mcp.json');
-  return written;
+	const written: string[] = [];
+	const section = agentsSection(o);
+	if (upsertSection(join(o.root, "AGENTS.md"), section, true)) written.push("AGENTS.md");
+	// A CLAUDE.md that only imports AGENTS.md already gets the section; writing it twice duplicates it.
+	if (!importsAgentsMd(join(o.root, "CLAUDE.md")) && upsertSection(join(o.root, "CLAUDE.md"), section, false))
+		written.push("CLAUDE.md");
+	const skill = join(o.root, ".claude", "skills", "anately", "SKILL.md");
+	mkdirSync(dirname(skill), { recursive: true });
+	writeFileSync(skill, skillFile(o));
+	written.push(".claude/skills/anately/SKILL.md");
+	if (upsertMcpConfig(join(o.root, ".mcp.json"))) written.push(".mcp.json");
+	if (existsSync(join(o.root, ".cursor")) && upsertMcpConfig(join(o.root, ".cursor", "mcp.json")))
+		written.push(".cursor/mcp.json");
+	return written;
 }

@@ -1,19 +1,19 @@
 ---
-import Command from '@/components/site/Command.astro';
-import Container from '@/components/site/Container.astro';
-import Screenshot from '@/components/site/Screenshot.astro';
-import { buttonVariants } from '@/components/ui/button';
-import type { Box, HeroLayout } from '@/lib/facts';
-import { AGENT_PROMPT, INSTALL } from '@/lib/site';
+import Command from "@/components/site/Command.astro";
+import Container from "@/components/site/Container.astro";
+import Screenshot from "@/components/site/Screenshot.astro";
+import { buttonVariants } from "@/components/ui/button";
+import type { Box, HeroLayout } from "@/lib/facts";
+import { AGENT_PROMPT, INSTALL } from "@/lib/site";
 
 interface Props {
-  version: string;
-  sql: string;
-  layout: HeroLayout;
+	version: string;
+	sql: string;
+	layout: HeroLayout;
 }
 const { version, sql, layout } = Astro.props;
 const vars = (name: string, b: Box) =>
-  `--${name}-l:${b.left}%;--${name}-t:${b.top}%;--${name}-w:${b.width}%;--${name}-h:${b.height}%`;
+	`--${name}-l:${b.left}%;--${name}-t:${b.top}%;--${name}-w:${b.width}%;--${name}-h:${b.height}%`;
 ---
 
 <section class="relative isolate overflow-hidden border-b">

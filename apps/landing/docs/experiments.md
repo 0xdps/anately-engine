@@ -6,17 +6,17 @@ A flag has a rollout percentage, optional variants, and optional targeting rules
 
 ```json
 {
-  "key": "new-checkout",
-  "enabled": true,
-  "rollout": 50,
-  "variants": [{ "key": "control", "weight": 50 }, { "key": "test", "weight": 50 }],
-  "rules": [
-    {
-      "conditions": [{ "property": "person.plan", "value": "enterprise" }],
-      "rollout": 100,
-      "variant": "test"
-    }
-  ]
+	"key": "new-checkout",
+	"enabled": true,
+	"rollout": 50,
+	"variants": [{ "key": "control", "weight": 50 }, { "key": "test", "weight": 50 }],
+	"rules": [
+		{
+			"conditions": [{ "property": "person.plan", "value": "enterprise" }],
+			"rollout": 100,
+			"variant": "test"
+		}
+	]
 }
 ```
 
@@ -41,7 +41,7 @@ npx anately-cli experiments create checkout-v2 --goal purchase_completed --hypot
 This creates the experiment as a draft, plus a `checkout-v2` flag with `control` and `test` at 50/50, disabled until you start. In code, read the flag where the variant is shown:
 
 ```js
-if (anately.flag('checkout-v2') === 'test') renderOnePageCheckout();
+if (anately.flag("checkout-v2") === "test") renderOnePageCheckout();
 ```
 
 Then `npx anately-cli experiments start checkout-v2`, wait, and read `npx anately-cli experiments results checkout-v2`. Ship the winner with `npx anately-cli experiments ship checkout-v2 test`; everyone gets that variant from then on.

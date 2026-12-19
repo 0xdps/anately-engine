@@ -1,12 +1,12 @@
 ---
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 interface Props {
-  eyebrow: string;
-  title: string;
-  align?: 'left' | 'center';
+	eyebrow: string;
+	title: string;
+	align?: "left" | "center";
 }
-const { eyebrow, title, align = 'left' } = Astro.props;
+const { eyebrow, title, align = "left" } = Astro.props;
 ---
 
 <div class={cn('max-w-3xl', align === 'center' && 'mx-auto text-center')}>

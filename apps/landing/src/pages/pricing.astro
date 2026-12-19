@@ -1,14 +1,14 @@
 ---
-import CtaBox from '@/components/sections/CtaBox.astro';
-import Faq from '@/components/sections/Faq.astro';
-import PageHead from '@/components/sections/PageHead.astro';
-import Container from '@/components/site/Container.astro';
-import Base from '@/layouts/Base.astro';
-import { pricingFaq, stripTags } from '@/lib/content';
-import { PRICES } from '../../../../packages/core/src/usage.ts';
+import CtaBox from "@/components/sections/CtaBox.astro";
+import Faq from "@/components/sections/Faq.astro";
+import PageHead from "@/components/sections/PageHead.astro";
+import Container from "@/components/site/Container.astro";
+import Base from "@/layouts/Base.astro";
+import { pricingFaq, stripTags } from "@/lib/content";
+import { PRICES } from "../../../../packages/core/src/usage.ts";
 
 const faq = pricingFaq(PRICES.checked);
-const link = 'text-primary underline underline-offset-4';
+const link = "text-primary underline underline-offset-4";
 ---
 
 <Base

@@ -1,21 +1,21 @@
 ---
-import Section from '@/components/site/Section.astro';
-import SectionHeading from '@/components/site/SectionHeading.astro';
-import { INSTALL } from '@/lib/site';
+import Section from "@/components/site/Section.astro";
+import SectionHeading from "@/components/site/SectionHeading.astro";
+import { INSTALL } from "@/lib/site";
 
 const steps = [
-  {
-    title: 'Run one command',
-    text: `<code class="code-chip">${INSTALL}</code> creates the database, the replay bucket and the Worker, sends a test event, and writes agent instructions and an MCP config into your project.`,
-  },
-  {
-    title: 'Add one script tag',
-    text: 'Or let your agent do it. Page views, clicks, errors and Core Web Vitals arrive straight away. Custom events are one line: <code class="code-chip">anately.capture(\'signup_completed\')</code>.',
-  },
-  {
-    title: 'Ask',
-    text: 'Open the dashboard, or ask your agent <em>“Why did signups drop last week?”</em> Upgrades ship from your CI, never from a laptop.',
-  },
+	{
+		title: "Run one command",
+		text: `<code class="code-chip">${INSTALL}</code> creates the database, the replay bucket and the Worker, sends a test event, and writes agent instructions and an MCP config into your project.`,
+	},
+	{
+		title: "Add one script tag",
+		text: "Or let your agent do it. Page views, clicks, errors and Core Web Vitals arrive straight away. Custom events are one line: <code class=\"code-chip\">anately.capture('signup_completed')</code>.",
+	},
+	{
+		title: "Ask",
+		text: "Open the dashboard, or ask your agent <em>“Why did signups drop last week?”</em> Upgrades ship from your CI, never from a laptop.",
+	},
 ];
 ---
 

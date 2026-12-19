@@ -1,17 +1,17 @@
 // The public site, served as Workers static assets (requests to static assets are free).
 // Built by `pnpm landing:build` into ./dist; deployed only by .github/workflows/deploy.yml.
 {
-  "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "anately-site",
-  "compatibility_date": "2026-10-01",
-  // Served at anately.app (www too); the zone is in the same Cloudflare account.
-  "routes": [
-    { "pattern": "anately.app", "custom_domain": true },
-    { "pattern": "www.anately.app", "custom_domain": true }
-  ],
-  "assets": {
-    "directory": "./dist",
-    "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "anately-site",
+	"compatibility_date": "2026-10-01",
+	// Served at anately.app (www too); the zone is in the same Cloudflare account.
+	"routes": [
+		{ "pattern": "anately.app", "custom_domain": true },
+		{ "pattern": "www.anately.app", "custom_domain": true }
+	],
+	"assets": {
+		"directory": "./dist",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page"
+	}
 }

@@ -1,19 +1,19 @@
 ---
 /** Docs and guides: a side nav, the article, and an "on this page" list. */
-import Container from '@/components/site/Container.astro';
-import type { Heading } from '@/lib/docs';
-import Base from './Base.astro';
+import Container from "@/components/site/Container.astro";
+import type { Heading } from "@/lib/docs";
+import Base from "./Base.astro";
 
 interface Props {
-  title: string;
-  description: string;
-  heading: string;
-  html: string;
-  headings: Heading[];
-  nav: { title: string; links: { label: string; href: string }[] }[];
-  markdown: string;
-  crumbs: { name: string; path: string }[];
-  jsonLd?: object[];
+	title: string;
+	description: string;
+	heading: string;
+	html: string;
+	headings: Heading[];
+	nav: { title: string; links: { label: string; href: string }[] }[];
+	markdown: string;
+	crumbs: { name: string; path: string }[];
+	jsonLd?: object[];
 }
 const { title, description, heading, html, headings, nav, markdown, crumbs, jsonLd } = Astro.props;
 const path = Astro.url.pathname;

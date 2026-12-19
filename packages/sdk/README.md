@@ -11,14 +11,14 @@ npm i anately-web
 ```
 
 ```ts
-import { anately } from 'anately-web';
+import { anately } from "anately-web";
 
-anately.init({ host: 'https://anately.acme.workers.dev', project: 'acme' });
+anately.init({ host: "https://anately.acme.workers.dev", project: "acme" });
 
-anately.capture('signup_completed', { plan: 'pro' });
+anately.capture("signup_completed", { plan: "pro" });
 anately.identify(user.id, { plan: user.plan });
 
-if (anately.flag('new-checkout') === 'test') showNewCheckout();
+if (anately.flag("new-checkout") === "test") showNewCheckout();
 ```
 
 Pageviews (including client-side navigation), clicks, errors and web vitals are captured automatically. About 4 KB gzipped, no dependencies. Session replay loads a separate recorder from your Worker only for recorded sessions.

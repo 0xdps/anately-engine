@@ -1,45 +1,45 @@
 {
-  "name": "anately",
-  "private": true,
-  "type": "module",
-  "description": "Agent-first, open-source analytics that runs in your own Cloudflare account.",
-  "packageManager": "pnpm@11.8.0",
-  "engines": {
-    "node": ">=22.18"
-  },
-  "scripts": {
-    "build": "node scripts/build.ts",
-    "typecheck": "tsc -p tsconfig.json && tsc -p apps/dashboard/tsconfig.json && pnpm --filter @anately/landing typecheck",
-    "test": "node --test \"apps/*/test/**/*.test.ts\" \"packages/*/test/**/*.test.ts\" \"scripts/**/*.test.ts\"",
-    "test:e2e": "node scripts/build.ts && node --test \"apps/*/e2e/*.test.ts\"",
-    "quality": "node scripts/quality.ts check",
-    "quality:update": "node scripts/quality.ts update",
-    "quality:hotspots": "node scripts/quality.ts hotspots",
-    "mutation": "node scripts/mutation.ts",
-    "dev": "node scripts/build.ts && node apps/worker/test/server.ts",
-    "landing:build": "node scripts/build.ts && pnpm --filter @anately/landing build",
-    "landing:assets": "node scripts/site-assets.ts",
-    "landing:dev": "node scripts/build.ts && pnpm --filter @anately/landing dev",
-    "dev:wrangler": "node scripts/build.ts && pnpm --filter @anately/worker exec wrangler dev",
-    "lint": "biome check .",
-    "knip": "knip",
-    "size": "node scripts/size.ts",
-    "format": "biome format --write .",
-    "check": "pnpm typecheck && pnpm lint && pnpm knip && pnpm test && pnpm quality",
-    "changeset": "changeset",
-    "version-packages": "changeset version && biome format --write packages/cli/CHANGELOG.md packages/sdk/CHANGELOG.md && node scripts/sync-version.ts",
-    "release": "pnpm build && changeset publish"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
-    "@changesets/cli": "^3.2.0",
-    "@stryker-mutator/core": "10.1.1",
-    "@types/node": "^22.18.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "esbuild": "^0.28.0",
-    "knip": "6.56.2",
-    "playwright": "^1.66.1",
-    "typescript": "^6.0.3"
-  }
+	"name": "anately",
+	"private": true,
+	"type": "module",
+	"description": "Agent-first, open-source analytics that runs in your own Cloudflare account.",
+	"packageManager": "pnpm@11.8.0",
+	"engines": {
+		"node": ">=22.18"
+	},
+	"scripts": {
+		"build": "node scripts/build.ts",
+		"typecheck": "tsc -p tsconfig.json && tsc -p apps/dashboard/tsconfig.json && pnpm --filter @anately/landing typecheck",
+		"test": "node --test \"apps/*/test/**/*.test.ts\" \"packages/*/test/**/*.test.ts\" \"scripts/**/*.test.ts\"",
+		"test:e2e": "node scripts/build.ts && node --test \"apps/*/e2e/*.test.ts\"",
+		"quality": "node scripts/quality.ts check",
+		"quality:update": "node scripts/quality.ts update",
+		"quality:hotspots": "node scripts/quality.ts hotspots",
+		"mutation": "node scripts/mutation.ts",
+		"dev": "node scripts/build.ts && node apps/worker/test/server.ts",
+		"landing:build": "node scripts/build.ts && pnpm --filter @anately/landing build",
+		"landing:assets": "node scripts/site-assets.ts",
+		"landing:dev": "node scripts/build.ts && pnpm --filter @anately/landing dev",
+		"dev:wrangler": "node scripts/build.ts && pnpm --filter @anately/worker exec wrangler dev",
+		"lint": "biome check .",
+		"knip": "knip",
+		"size": "node scripts/size.ts",
+		"format": "biome format --write .",
+		"check": "pnpm typecheck && pnpm lint && pnpm knip && pnpm test && pnpm quality",
+		"changeset": "changeset",
+		"version-packages": "changeset version && biome format --write packages/cli/CHANGELOG.md packages/sdk/CHANGELOG.md && node scripts/sync-version.ts",
+		"release": "pnpm build && changeset publish"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@changesets/cli": "^3.2.0",
+		"@stryker-mutator/core": "10.1.1",
+		"@types/node": "^22.18.0",
+		"@types/react": "^19.2.0",
+		"@types/react-dom": "^19.2.0",
+		"esbuild": "^0.28.0",
+		"knip": "6.56.2",
+		"playwright": "^1.66.1",
+		"typescript": "^6.0.3"
+	}
 }

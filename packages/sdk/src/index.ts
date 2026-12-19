@@ -14,16 +14,16 @@
  * `<script defer src="https://anately.acme.workers.dev/s.js" data-project="acme"></script>`
  */
 
-import { Anately } from './client.ts';
+import { Anately } from "./client.ts";
 
 export type {
-  AnatelyOptions,
-  AutocaptureOptions,
-  ConsoleLevel,
-  Persistence,
-  ReplayOptions,
-  WireEvent,
-} from './types.ts';
+	AnatelyOptions,
+	AutocaptureOptions,
+	ConsoleLevel,
+	Persistence,
+	ReplayOptions,
+	WireEvent,
+} from "./types.ts";
 export { Anately };
 
 /** The default client. Call `anately.init()` once, as early as possible. */

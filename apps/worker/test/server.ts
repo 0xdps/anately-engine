@@ -8,134 +8,133 @@
  * The e2e tests start this server with in-memory storage.
  */
 
-import { readFileSync } from 'node:fs';
-import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
-import type { AddressInfo } from 'node:net';
-import { join } from 'node:path';
-import { Readable } from 'node:stream';
-import { fileURLToPath } from 'node:url';
-import { createApp } from '../src/app.ts';
-import type { Assets, Env } from '../src/env.ts';
-import { createProject } from '../src/projects.ts';
-import { DirectoryR2, MemoryR2, SqliteD1 } from './harness.ts';
+import { readFileSync } from "node:fs";
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import type { AddressInfo } from "node:net";
+import { join } from "node:path";
+import { Readable } from "node:stream";
+import { fileURLToPath } from "node:url";
+import { createApp } from "../src/app.ts";
+import type { Assets, Env } from "../src/env.ts";
+import { createProject } from "../src/projects.ts";
+import { DirectoryR2, MemoryR2, SqliteD1 } from "./harness.ts";
 
-const repo = fileURLToPath(new URL('../../../', import.meta.url));
+const repo = fileURLToPath(new URL("../../../", import.meta.url));
 
 function loadAssets(): Assets {
-  const read = (path: string) => {
-    try {
-      return readFileSync(join(repo, path), 'utf8');
-    } catch {
-      throw new Error(`Missing ${path}. Run \`pnpm build\` first.`);
-    }
-  };
-  return {
-    sdk: read('packages/sdk/dist/anately.js'),
-    replay: read('packages/sdk/dist/replay.js'),
-    dashboardJs: read('apps/dashboard/dist/app.js'),
-    dashboardCss: read('apps/dashboard/dist/app.css'),
-  };
+	const read = (path: string) => {
+		try {
+			return readFileSync(join(repo, path), "utf8");
+		} catch {
+			throw new Error(`Missing ${path}. Run \`pnpm build\` first.`);
+		}
+	};
+	return {
+		sdk: read("packages/sdk/dist/anately.js"),
+		replay: read("packages/sdk/dist/replay.js"),
+		dashboardJs: read("apps/dashboard/dist/app.js"),
+		dashboardCss: read("apps/dashboard/dist/app.css"),
+	};
 }
 
 async function toRequest(req: IncomingMessage, origin: string): Promise<Request> {
-  const headers = new Headers();
-  for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
-  if (!headers.has('CF-Connecting-IP'))
-    headers.set('CF-Connecting-IP', req.socket.remoteAddress ?? '127.0.0.1');
-  if (!headers.has('CF-IPCountry')) headers.set('CF-IPCountry', process.env.DEV_COUNTRY ?? 'GB');
-  const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
-  return new Request(new URL(req.url ?? '/', origin), {
-    method: req.method,
-    headers,
-    body: hasBody ? (Readable.toWeb(req) as ReadableStream) : undefined,
-    // @ts-expect-error Node needs duplex for streaming request bodies
-    duplex: 'half',
-  });
+	const headers = new Headers();
+	for (const [k, v] of Object.entries(req.headers)) if (typeof v === "string") headers.set(k, v);
+	if (!headers.has("CF-Connecting-IP")) headers.set("CF-Connecting-IP", req.socket.remoteAddress ?? "127.0.0.1");
+	if (!headers.has("CF-IPCountry")) headers.set("CF-IPCountry", process.env.DEV_COUNTRY ?? "GB");
+	const hasBody = req.method !== "GET" && req.method !== "HEAD";
+	return new Request(new URL(req.url ?? "/", origin), {
+		method: req.method,
+		headers,
+		body: hasBody ? (Readable.toWeb(req) as ReadableStream) : undefined,
+		// @ts-expect-error Node needs duplex for streaming request bodies
+		duplex: "half",
+	});
 }
 
 async function send(res: ServerResponse, response: Response): Promise<void> {
-  res.statusCode = response.status;
-  response.headers.forEach((value, key) => {
-    res.setHeader(key, value);
-  });
-  res.end(Buffer.from(await response.arrayBuffer()));
+	res.statusCode = response.status;
+	response.headers.forEach((value, key) => {
+		res.setHeader(key, value);
+	});
+	res.end(Buffer.from(await response.arrayBuffer()));
 }
 
 function listen(server: Server, port: number): Promise<number> {
-  return new Promise((resolve) =>
-    server.listen(port, '127.0.0.1', () => resolve((server.address() as AddressInfo).port)),
-  );
+	return new Promise((resolve) =>
+		server.listen(port, "127.0.0.1", () => resolve((server.address() as AddressInfo).port)),
+	);
 }
 
 export interface DevServer {
-  anatelyUrl: string;
-  demoUrl: string;
-  env: Env;
-  close(): Promise<void>;
+	anatelyUrl: string;
+	demoUrl: string;
+	env: Env;
+	close(): Promise<void>;
 }
 
 export async function startDevServer(
-  options: { port?: number; demoPort?: number; memory?: boolean; dataDir?: string } = {},
+	options: { port?: number; demoPort?: number; memory?: boolean; dataDir?: string } = {},
 ): Promise<DevServer> {
-  const dataDir = options.dataDir ?? join(repo, '.anately-dev');
-  const env: Env = {
-    DB: new SqliteD1(options.memory ? ':memory:' : join(dataDir, 'anately.db')),
-    REPLAYS: options.memory ? new MemoryR2() : new DirectoryR2(join(dataDir, 'replays')),
-    ANATELY_ADMIN_KEY: 'dev-admin-key',
-    ANATELY_READ_KEY: 'dev-read-key',
-    ANATELY_SALT_SECRET: 'dev-salt',
-  };
-  await createProject(env.DB, { id: 'demo', name: 'Demo site' });
-  const app = createApp({ assets: loadAssets() });
+	const dataDir = options.dataDir ?? join(repo, ".anately-dev");
+	const env: Env = {
+		DB: new SqliteD1(options.memory ? ":memory:" : join(dataDir, "anately.db")),
+		REPLAYS: options.memory ? new MemoryR2() : new DirectoryR2(join(dataDir, "replays")),
+		ANATELY_ADMIN_KEY: "dev-admin-key",
+		ANATELY_READ_KEY: "dev-read-key",
+		ANATELY_SALT_SECRET: "dev-salt",
+	};
+	await createProject(env.DB, { id: "demo", name: "Demo site" });
+	const app = createApp({ assets: loadAssets() });
 
-  const anately = createServer(async (req, res) => {
-    try {
-      await send(res, await app.fetch(await toRequest(req, `http://${req.headers.host}`), env));
-    } catch (err) {
-      res.statusCode = 500;
-      res.end(String(err));
-    }
-  });
-  const anatelyPort = await listen(anately, options.port ?? 8787);
-  const anatelyUrl = `http://127.0.0.1:${anatelyPort}`;
+	const anately = createServer(async (req, res) => {
+		try {
+			await send(res, await app.fetch(await toRequest(req, `http://${req.headers.host}`), env));
+		} catch (err) {
+			res.statusCode = 500;
+			res.end(String(err));
+		}
+	});
+	const anatelyPort = await listen(anately, options.port ?? 8787);
+	const anatelyUrl = `http://127.0.0.1:${anatelyPort}`;
 
-  // The demo site, with the Anately host filled in.
-  const demoDir = join(import.meta.dirname, 'demo-site');
-  const demo = createServer((req, res) => {
-    const path = (req.url ?? '/').split('?')[0]!.replace(/\/$/, '/index.html');
-    const file = join(demoDir, path.replace(/\.\./g, ''));
-    try {
-      const body = readFileSync(file.endsWith('.html') ? file : `${file}.html`, 'utf8').replaceAll(
-        '{{ANATELY_HOST}}',
-        anatelyUrl,
-      );
-      res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.end(body);
-    } catch {
-      res.statusCode = 404;
-      res.end('Not found');
-    }
-  });
-  const demoPort = await listen(demo, options.demoPort ?? 8788);
+	// The demo site, with the Anately host filled in.
+	const demoDir = join(import.meta.dirname, "demo-site");
+	const demo = createServer((req, res) => {
+		const path = (req.url ?? "/").split("?")[0]!.replace(/\/$/, "/index.html");
+		const file = join(demoDir, path.replace(/\.\./g, ""));
+		try {
+			const body = readFileSync(file.endsWith(".html") ? file : `${file}.html`, "utf8").replaceAll(
+				"{{ANATELY_HOST}}",
+				anatelyUrl,
+			);
+			res.setHeader("Content-Type", "text/html; charset=utf-8");
+			res.end(body);
+		} catch {
+			res.statusCode = 404;
+			res.end("Not found");
+		}
+	});
+	const demoPort = await listen(demo, options.demoPort ?? 8788);
 
-  return {
-    anatelyUrl,
-    demoUrl: `http://127.0.0.1:${demoPort}`,
-    env,
-    close: () =>
-      Promise.all([new Promise((r) => anately.close(r)), new Promise((r) => demo.close(r))]).then(
-        () => undefined,
-      ),
-  };
+	return {
+		anatelyUrl,
+		demoUrl: `http://127.0.0.1:${demoPort}`,
+		env,
+		close: () =>
+			Promise.all([new Promise((r) => anately.close(r)), new Promise((r) => demo.close(r))]).then(
+				() => undefined,
+			),
+	};
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const server = await startDevServer({
-    port: Number(process.env.PORT ?? 8787),
-    demoPort: Number(process.env.DEMO_PORT ?? 8788),
-  });
-  console.log(`Anately      ${server.anatelyUrl}/app   (key: dev-admin-key)`);
-  console.log(`Demo site  ${server.demoUrl}/`);
-  console.log(`MCP        ${server.anatelyUrl}/mcp`);
-  console.log('Data is kept in .anately-dev/ (delete it to start fresh).');
+	const server = await startDevServer({
+		port: Number(process.env.PORT ?? 8787),
+		demoPort: Number(process.env.DEMO_PORT ?? 8788),
+	});
+	console.log(`Anately      ${server.anatelyUrl}/app   (key: dev-admin-key)`);
+	console.log(`Demo site  ${server.demoUrl}/`);
+	console.log(`MCP        ${server.anatelyUrl}/mcp`);
+	console.log("Data is kept in .anately-dev/ (delete it to start fresh).");
 }

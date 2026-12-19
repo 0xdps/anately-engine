@@ -6,8 +6,8 @@
  * self-contained file.
  */
 
-import { createApp } from './app.ts';
-import type { Assets } from './env.ts';
+import { createApp } from "./app.ts";
+import type { Assets } from "./env.ts";
 
 declare const __ANATELY_ASSETS__: Assets;
 

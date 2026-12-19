@@ -38,14 +38,14 @@ Visitors are distinct devices; a session ends after 30 minutes of inactivity. Re
 
 ```json
 {
-  "kind": "trends",
-  "series": [
-    { "event": "signup_completed", "math": "unique_persons" },
-    { "event": "order_paid", "math": "sum", "property": "amount" }
-  ],
-  "interval": "week",
-  "breakdown": "utm_source",
-  "from": "-90d"
+	"kind": "trends",
+	"series": [
+		{ "event": "signup_completed", "math": "unique_persons" },
+		{ "event": "order_paid", "math": "sum", "property": "amount" }
+	],
+	"interval": "week",
+	"breakdown": "utm_source",
+	"from": "-90d"
 }
 ```
 
@@ -55,14 +55,14 @@ Visitors are distinct devices; a session ends after 30 minutes of inactivity. Re
 
 ```json
 {
-  "kind": "funnel",
-  "steps": [
-    { "event": "$pageview", "filters": [{ "property": "path", "value": "/pricing" }] },
-    { "event": "signup_started" },
-    { "event": "signup_completed" }
-  ],
-  "window": "7d",
-  "breakdown": "device"
+	"kind": "funnel",
+	"steps": [
+		{ "event": "$pageview", "filters": [{ "property": "path", "value": "/pricing" }] },
+		{ "event": "signup_started" },
+		{ "event": "signup_completed" }
+	],
+	"window": "7d",
+	"breakdown": "device"
 }
 ```
 
@@ -72,12 +72,12 @@ A person enters at their first step-1 event in the range. Each later step must h
 
 ```json
 {
-  "kind": "retention",
-  "cohortEvent": { "event": "signup_completed" },
-  "returnEvent": { "event": "$pageview" },
-  "period": "week",
-  "periods": 8,
-  "from": "-90d"
+	"kind": "retention",
+	"cohortEvent": { "event": "signup_completed" },
+	"returnEvent": { "event": "$pageview" },
+	"period": "week",
+	"periods": 8,
+	"from": "-90d"
 }
 ```
 
@@ -87,8 +87,8 @@ A person's cohort is the period of their first `cohortEvent` in the range. Perio
 
 ```json
 {
-  "query": "SELECT browser, COUNT(DISTINCT distinct_id) AS visitors FROM events WHERE project = 'my-app' AND ts_ms >= 1767225600000 GROUP BY browser",
-  "limit": 100
+	"query": "SELECT browser, COUNT(DISTINCT distinct_id) AS visitors FROM events WHERE project = 'my-app' AND ts_ms >= 1767225600000 GROUP BY browser",
+	"limit": 100
 }
 ```
 

@@ -7,20 +7,20 @@
  * (`pnpm version-packages`), so the "Version packages" PR carries both.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from "node:fs";
 
-const root = new URL('../', import.meta.url);
-const cli = JSON.parse(readFileSync(new URL('packages/cli/package.json', root), 'utf8')) as {
-  version: string;
+const root = new URL("../", import.meta.url);
+const cli = JSON.parse(readFileSync(new URL("packages/cli/package.json", root), "utf8")) as {
+	version: string;
 };
-const file = new URL('packages/core/src/version.ts', root);
-const source = readFileSync(file, 'utf8');
+const file = new URL("packages/core/src/version.ts", root);
+const source = readFileSync(file, "utf8");
 const next = source.replace(
-  /export const ANATELY_VERSION = '[^']+';/,
-  `export const ANATELY_VERSION = '${cli.version}';`,
+	/export const ANATELY_VERSION = "[^"]+";/,
+	`export const ANATELY_VERSION = "${cli.version}";`,
 );
-if (next === source && !source.includes(`ANATELY_VERSION = '${cli.version}'`)) {
-  throw new Error('Could not find ANATELY_VERSION in packages/core/src/version.ts');
+if (next === source && !source.includes(`ANATELY_VERSION = "${cli.version}"`)) {
+	throw new Error("Could not find ANATELY_VERSION in packages/core/src/version.ts");
 }
 writeFileSync(file, next);
 console.log(`ANATELY_VERSION = ${cli.version}`);

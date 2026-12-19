@@ -1,13 +1,13 @@
 ---
 /** A copyable shell command on the ink surface. Copying is handled by src/client/site.ts. */
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 interface Props {
-  text: string;
-  event?: string;
-  class?: string;
+	text: string;
+	event?: string;
+	class?: string;
 }
-const { text, event = 'install_command_copied', class: className } = Astro.props;
+const { text, event = "install_command_copied", class: className } = Astro.props;
 ---
 
 <div

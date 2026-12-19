@@ -1,41 +1,41 @@
 {
-  "name": "anately-cli",
-  "version": "0.8.4",
-  "description": "Agent-first analytics in your own Cloudflare account. `npx anately-cli init` deploys it.",
-  "license": "MIT",
-  "type": "module",
-  "bin": {
-    "anately": "dist/anately.js"
-  },
-  "files": [
-    "dist",
-    "README.md"
-  ],
-  "engines": {
-    "node": ">=20"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/0xdps/anately-engine.git",
-    "directory": "packages/cli"
-  },
-  "keywords": [
-    "analytics",
-    "cloudflare",
-    "mcp",
-    "agents",
-    "product-analytics",
-    "session-replay",
-    "ab-testing"
-  ],
-  "dependencies": {
-    "wrangler": "^4.176.0"
-  },
-  "devDependencies": {
-    "@anately/core": "workspace:*",
-    "@anately/worker": "workspace:*"
-  },
-  "publishConfig": {
-    "access": "public"
-  }
+	"name": "anately-cli",
+	"version": "0.8.4",
+	"description": "Agent-first analytics in your own Cloudflare account. `npx anately-cli init` deploys it.",
+	"license": "MIT",
+	"type": "module",
+	"bin": {
+		"anately": "dist/anately.js"
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"engines": {
+		"node": ">=20"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/0xdps/anately-engine.git",
+		"directory": "packages/cli"
+	},
+	"keywords": [
+		"analytics",
+		"cloudflare",
+		"mcp",
+		"agents",
+		"product-analytics",
+		"session-replay",
+		"ab-testing"
+	],
+	"dependencies": {
+		"wrangler": "^4.176.0"
+	},
+	"devDependencies": {
+		"@anately/core": "workspace:*",
+		"@anately/worker": "workspace:*"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
 }

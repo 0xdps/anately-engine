@@ -15,34 +15,34 @@
  * implement this interface and a `Dialect`; see apps/landing/docs/extending.md.
  */
 
-import type { StoredEvent } from '@anately/core/events';
-import type { Row } from '@anately/core/insights/types';
-import type { Dialect } from '@anately/core/sql/dialect';
+import type { StoredEvent } from "@anately/core/events";
+import type { Row } from "@anately/core/insights/types";
+import type { Dialect } from "@anately/core/sql/dialect";
 
 export interface IdentityLink {
-  project: string;
-  distinct_id: string;
-  person_id: string;
-  created_at: number;
+	project: string;
+	distinct_id: string;
+	person_id: string;
+	created_at: number;
 }
 
 export interface EventStore {
-  readonly kind: string;
-  readonly dialect: Dialect;
-  /** Roughly how long until written events are queryable. */
-  readonly freshnessSeconds: number;
-  write(events: StoredEvent[]): Promise<void>;
-  /** Mirror a new identity link into the store (D1 already has it). */
-  writeIdentity(link: IdentityLink): Promise<void>;
-  /** Table names to show people writing their own SQL. */
-  readonly userTables: string;
-  /** Rewrite people's own SQL for this store (the lake reads every table version). */
-  userSql(sql: string): string;
-  /** Run one read-only statement. */
-  query(sql: string): Promise<Row[]>;
-  /**
-   * Delete every event of these persons/devices: 'deleted' when they are gone now, 'queued' when
-   * a later job removes them (the lake: see `anately lake maintain`).
-   */
-  deletePersonEvents(project: string, ids: string[]): Promise<'deleted' | 'queued'>;
+	readonly kind: string;
+	readonly dialect: Dialect;
+	/** Roughly how long until written events are queryable. */
+	readonly freshnessSeconds: number;
+	write(events: StoredEvent[]): Promise<void>;
+	/** Mirror a new identity link into the store (D1 already has it). */
+	writeIdentity(link: IdentityLink): Promise<void>;
+	/** Table names to show people writing their own SQL. */
+	readonly userTables: string;
+	/** Rewrite people's own SQL for this store (the lake reads every table version). */
+	userSql(sql: string): string;
+	/** Run one read-only statement. */
+	query(sql: string): Promise<Row[]>;
+	/**
+	 * Delete every event of these persons/devices: 'deleted' when they are gone now, 'queued' when
+	 * a later job removes them (the lake: see `anately lake maintain`).
+	 */
+	deletePersonEvents(project: string, ids: string[]): Promise<"deleted" | "queued">;
 }

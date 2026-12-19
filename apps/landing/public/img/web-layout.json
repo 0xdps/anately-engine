@@ -1,14 +1,14 @@
 {
-  "sql": {
-    "left": 92,
-    "top": 0.97,
-    "width": 6.05,
-    "height": 3.72
-  },
-  "chart": {
-    "left": 18.33,
-    "top": 47.45,
-    "width": 79.72,
-    "height": 43.78
-  }
+	"sql": {
+		"left": 92,
+		"top": 0.97,
+		"width": 6.05,
+		"height": 3.72
+	},
+	"chart": {
+		"left": 18.33,
+		"top": 47.45,
+		"width": 79.72,
+		"height": 43.78
+	}
 }

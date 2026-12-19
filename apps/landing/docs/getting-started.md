@@ -84,7 +84,7 @@ The script tag works everywhere and needs no build step ([plain HTML guide](http
 Pageviews, clicks on links and buttons, JavaScript errors and web vitals are captured automatically. Add the events that describe your product:
 
 ```js
-anately.capture('signup_completed', { plan: 'pro' });
+anately.capture("signup_completed", { plan: "pro" });
 anately.identify(user.id, { plan: user.plan, company_size: 12 }); // after login or signup
 ```
 

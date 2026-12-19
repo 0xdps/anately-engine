@@ -1,11 +1,11 @@
 ---
-import PageHead from '@/components/sections/PageHead.astro';
-import Container from '@/components/site/Container.astro';
-import Base from '@/layouts/Base.astro';
-import { markdown } from '@/lib/docs';
-import { read } from '@/lib/facts';
+import PageHead from "@/components/sections/PageHead.astro";
+import Container from "@/components/site/Container.astro";
+import Base from "@/layouts/Base.astro";
+import { markdown } from "@/lib/docs";
+import { read } from "@/lib/facts";
 
-const { html } = markdown(read('packages', 'cli', 'CHANGELOG.md').replace(/^# .*\n/, ''));
+const { html } = markdown(read("packages", "cli", "CHANGELOG.md").replace(/^# .*\n/, ""));
 ---
 
 <Base

@@ -1,102 +1,101 @@
 ---
-import ProductTour from '@/components/islands/ProductTour';
-import Faq from '@/components/sections/Faq.astro';
-import Hero from '@/components/sections/Hero.astro';
-import HowItWorks from '@/components/sections/HowItWorks.astro';
-import Command from '@/components/site/Command.astro';
-import Section from '@/components/site/Section.astro';
-import SectionHeading from '@/components/site/SectionHeading.astro';
-import { buttonVariants } from '@/components/ui/button';
-import Base from '@/layouts/Base.astro';
-import { FAQ, stripTags, TOUR } from '@/lib/content';
-import { facts } from '@/lib/facts';
-import { BLOB, INSTALL, REPO, SITE_URL } from '@/lib/site';
+import ProductTour from "@/components/islands/ProductTour";
+import Faq from "@/components/sections/Faq.astro";
+import Hero from "@/components/sections/Hero.astro";
+import HowItWorks from "@/components/sections/HowItWorks.astro";
+import Command from "@/components/site/Command.astro";
+import Section from "@/components/site/Section.astro";
+import SectionHeading from "@/components/site/SectionHeading.astro";
+import { buttonVariants } from "@/components/ui/button";
+import Base from "@/layouts/Base.astro";
+import { FAQ, stripTags, TOUR } from "@/lib/content";
+import { facts } from "@/lib/facts";
+import { BLOB, INSTALL, REPO, SITE_URL } from "@/lib/site";
 
 const stats = [
-  { value: 'MIT', label: 'open source' },
-  { value: `${facts.sdkKb} KB`, label: 'browser SDK, gzipped' },
-  { value: String(facts.mcpTools), label: 'MCP tools for agents' },
-  { value: '1', label: 'command to deploy' },
-  { value: '$0', label: 'on Workers Free for small sites' },
+	{ value: "MIT", label: "open source" },
+	{ value: `${facts.sdkKb} KB`, label: "browser SDK, gzipped" },
+	{ value: String(facts.mcpTools), label: "MCP tools for agents" },
+	{ value: "1", label: "command to deploy" },
+	{ value: "$0", label: "on Workers Free for small sites" },
 ];
 
-const transcript: { kind: 'user' | 'tool' | 'result' | 'agent'; text: string; detail?: string }[] =
-  [
-    { kind: 'user', text: 'Signups dropped this week. Find out why.' },
-    { kind: 'tool', text: 'overview', detail: 'from: "-7d"' },
-    {
-      kind: 'result',
-      text: 'Visitors steady (+2%). signup_completed down 31% vs the previous period.',
-    },
-    {
-      kind: 'tool',
-      text: 'query_funnel',
-      detail: 'steps: pricing → signup_started → signup_completed · breakdown: browser',
-    },
-    {
-      kind: 'result',
-      text: 'Safari: 412 started, 38 completed (9.2%). Chrome 64.0%, Firefox 61.5%.',
-    },
-    {
-      kind: 'tool',
-      text: 'list_replays',
-      detail: 'did_event: signup_started · not_event: signup_completed',
-    },
-    { kind: 'tool', text: 'summarise_replay', detail: 'session: "01a2…"' },
-    {
-      kind: 'result',
-      text: '00:41 Rage-clicked "Create account" (button) ×5\n00:42 ERROR TypeError: crypto.randomUUID is not a function',
-    },
-    {
-      kind: 'agent',
-      text: "Safari 15 has no crypto.randomUUID, so the signup form throws on submit. I've added a fallback and a test. Want me to ship it behind a flag and watch the funnel?",
-    },
-  ];
+const transcript: { kind: "user" | "tool" | "result" | "agent"; text: string; detail?: string }[] = [
+	{ kind: "user", text: "Signups dropped this week. Find out why." },
+	{ kind: "tool", text: "overview", detail: 'from: "-7d"' },
+	{
+		kind: "result",
+		text: "Visitors steady (+2%). signup_completed down 31% vs the previous period.",
+	},
+	{
+		kind: "tool",
+		text: "query_funnel",
+		detail: "steps: pricing → signup_started → signup_completed · breakdown: browser",
+	},
+	{
+		kind: "result",
+		text: "Safari: 412 started, 38 completed (9.2%). Chrome 64.0%, Firefox 61.5%.",
+	},
+	{
+		kind: "tool",
+		text: "list_replays",
+		detail: "did_event: signup_started · not_event: signup_completed",
+	},
+	{ kind: "tool", text: "summarise_replay", detail: 'session: "01a2…"' },
+	{
+		kind: "result",
+		text: '00:41 Rage-clicked "Create account" (button) ×5\n00:42 ERROR TypeError: crypto.randomUUID is not a function',
+	},
+	{
+		kind: "agent",
+		text: "Safari 15 has no crypto.randomUUID, so the signup form throws on submit. I've added a fallback and a test. Want me to ship it behind a flag and watch the funnel?",
+	},
+];
 
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Anately Analytics',
-    alternateName: 'Anately',
-    url: SITE_URL,
-    description:
-      'Open-source web analytics, product analytics, session replay, feature flags and A/B tests that run in your own Cloudflare account.',
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Cloudflare Workers',
-    softwareVersion: facts.version,
-    license: 'https://opensource.org/licenses/MIT',
-    image: `${SITE_URL}/img/og.png`,
-    screenshot: `${SITE_URL}/img/web-light.webp`,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    featureList: [
-      'Web analytics',
-      'Funnels, retention and trends',
-      'Session replay with text transcripts',
-      'Feature flags',
-      'A/B testing with Bayesian results',
-      'MCP server for coding agents',
-      'Read-only SQL',
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareSourceCode',
-    name: 'Anately Analytics',
-    codeRepository: REPO,
-    programmingLanguage: 'TypeScript',
-    license: 'https://opensource.org/licenses/MIT',
-    runtimePlatform: 'Cloudflare Workers',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map(([q, a]) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: stripTags(a) },
-    })),
-  },
+	{
+		"@context": "https://schema.org",
+		"@type": "SoftwareApplication",
+		name: "Anately Analytics",
+		alternateName: "Anately",
+		url: SITE_URL,
+		description:
+			"Open-source web analytics, product analytics, session replay, feature flags and A/B tests that run in your own Cloudflare account.",
+		applicationCategory: "DeveloperApplication",
+		operatingSystem: "Cloudflare Workers",
+		softwareVersion: facts.version,
+		license: "https://opensource.org/licenses/MIT",
+		image: `${SITE_URL}/img/og.png`,
+		screenshot: `${SITE_URL}/img/web-light.webp`,
+		offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+		featureList: [
+			"Web analytics",
+			"Funnels, retention and trends",
+			"Session replay with text transcripts",
+			"Feature flags",
+			"A/B testing with Bayesian results",
+			"MCP server for coding agents",
+			"Read-only SQL",
+		],
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "SoftwareSourceCode",
+		name: "Anately Analytics",
+		codeRepository: REPO,
+		programmingLanguage: "TypeScript",
+		license: "https://opensource.org/licenses/MIT",
+		runtimePlatform: "Cloudflare Workers",
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: FAQ.map(([q, a]) => ({
+			"@type": "Question",
+			name: q,
+			acceptedAnswer: { "@type": "Answer", text: stripTags(a) },
+		})),
+	},
 ];
 ---
 

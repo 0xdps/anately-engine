@@ -1,40 +1,40 @@
 {
-  "name": "anately-web",
-  "version": "0.8.4",
-  "description": "Anately browser SDK: pageviews, custom events, identify, feature flags and session replay.",
-  "license": "MIT",
-  "type": "module",
-  "sideEffects": false,
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
-  "files": [
-    "dist",
-    "README.md"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/0xdps/anately-engine.git",
-    "directory": "packages/sdk"
-  },
-  "keywords": [
-    "analytics",
-    "cloudflare",
-    "product-analytics",
-    "session-replay",
-    "feature-flags",
-    "ab-testing"
-  ],
-  "devDependencies": {
-    "@anately/core": "workspace:*",
-    "rrweb": "^2.4.0"
-  },
-  "publishConfig": {
-    "access": "public"
-  }
+	"name": "anately-web",
+	"version": "0.8.4",
+	"description": "Anately browser SDK: pageviews, custom events, identify, feature flags and session replay.",
+	"license": "MIT",
+	"type": "module",
+	"sideEffects": false,
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/0xdps/anately-engine.git",
+		"directory": "packages/sdk"
+	},
+	"keywords": [
+		"analytics",
+		"cloudflare",
+		"product-analytics",
+		"session-replay",
+		"feature-flags",
+		"ab-testing"
+	],
+	"devDependencies": {
+		"@anately/core": "workspace:*",
+		"rrweb": "^2.4.0"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
 }

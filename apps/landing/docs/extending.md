@@ -6,33 +6,33 @@ Anately is built from small registries so the common extensions are one file eac
 
 1. Create `packages/core/src/insights/paths.ts`:
 
-   ```ts
-   import { z } from 'zod/v4';
-   import { eventsCte, num, text } from '../sql/source.ts';
-   import { iso, resolveRange } from '../time.ts';
-   import type { QueryContext, ResultBase } from './types.ts';
+    ```ts
+    import { z } from 'zod/v4';
+    import { eventsCte, num, text } from '../sql/source.ts';
+    import { iso, resolveRange } from '../time.ts';
+    import type { QueryContext, ResultBase } from './types.ts';
 
-   export const pathsSpec = z.object({
-     project: z.string().optional(),
-     from: z.union([z.string(), z.number()]).optional(),
-     to: z.union([z.string(), z.number()]).optional(),
-     start: z.string().describe('Page path the paths start from.'),
-   });
+    export const pathsSpec = z.object({
+      project: z.string().optional(),
+      from: z.union([z.string(), z.number()]).optional(),
+      to: z.union([z.string(), z.number()]).optional(),
+      start: z.string().describe('Page path the paths start from.'),
+    });
 
-   export async function runPaths(spec: z.infer<typeof pathsSpec>, ctx: QueryContext): Promise<ResultBase & { next: { path: string; people: number }[] }> {
-     const range = resolveRange(spec.from, spec.to, ctx.now);
-     const d = ctx.dialect;
-     const sql = `WITH ${eventsCte(d, { project: ctx.project, ...range, events: ['$pageview'] })} …`;
-     const rows = await ctx.execute(sql);
-     return { kind: 'paths', sql: [sql], range: { from: iso(range.from), to: iso(range.to) }, summary: '…', next: rows.map((r) => ({ path: text(r.path), people: num(r.n) })) };
-   }
-   ```
+    export async function runPaths(spec: z.infer<typeof pathsSpec>, ctx: QueryContext): Promise<ResultBase & { next: { path: string; people: number }[] }> {
+      const range = resolveRange(spec.from, spec.to, ctx.now);
+      const d = ctx.dialect;
+      const sql = `WITH ${eventsCte(d, { project: ctx.project, ...range, events: ['$pageview'] })} …`;
+      const rows = await ctx.execute(sql);
+      return { kind: 'paths', sql: [sql], range: { from: iso(range.from), to: iso(range.to) }, summary: '…', next: rows.map((r) => ({ path: text(r.path), people: num(r.n) })) };
+    }
+    ```
 
 2. Register it in `packages/core/src/insights/index.ts`:
 
-   ```ts
-   paths: define({ description: 'Where people go next after a page.', schema: pathsSpec, run: runPaths }),
-   ```
+    ```ts
+    paths: define({ description: 'Where people go next after a page.', schema: pathsSpec, run: runPaths }),
+    ```
 
 You now have `POST /api/query {"kind":"paths"}`, an MCP tool `query_paths` and `anately query paths --spec '…'`. Write tests in `packages/core/test/` that insert events with `insert()` and execute your SQL on SQLite (see `insights.test.ts`).
 
