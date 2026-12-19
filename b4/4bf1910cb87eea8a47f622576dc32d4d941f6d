@@ -1,0 +1,923 @@
+.anately/.gitignore
+  s_cdd6146614a410::t_5cff2118356a77 1-4
+.anately/wrangler.jsonc
+  s_cdd6146614a410::t_751de2148cae7c 1-39
+.changeset/README.md
+  s_cdd6146614a410::t_ee756cd960ca7d 1-3
+.changeset/config.json
+  s_cdd6146614a410::t_35107247b872c7 1-11
+.claude/settings.json
+  s_cdd6146614a410::t_35331fde5fe9aa 1-38
+.github/ISSUE_TEMPLATE/bug_report.yml
+  s_cdd6146614a410::t_8d5178e478006a 1-46
+.github/ISSUE_TEMPLATE/config.yml
+  s_cdd6146614a410::t_f06f6123480852 1-8
+.github/ISSUE_TEMPLATE/feature_request.yml
+  s_cdd6146614a410::t_eeebcedce93888 1-22
+.github/PULL_REQUEST_TEMPLATE.md
+  s_cdd6146614a410::t_58ccf03ae4f32c 1-16
+.github/scripts/post-quality-comment.sh
+  s_cdd6146614a410::t_50511edfeb62af 1-39
+.github/workflows/ci.yml
+  s_cdd6146614a410::t_8b82b1ec129b60 1-65
+.github/workflows/deploy.yml
+  s_cdd6146614a410::t_c659deee01515d 1-34
+.github/workflows/mutation.yml
+  s_cdd6146614a410::t_40a0d6ff38cdd0 1-72
+.github/workflows/quality-comment.yml
+  s_cdd6146614a410::t_82624bf57154a2 1-49
+.github/workflows/quality.yml
+  s_cdd6146614a410::t_60bd7bf6e8f5c2 1-103
+.github/workflows/release.yml
+  s_cdd6146614a410::t_35588ccadd7c12 1-89
+.github/workflows/security.yml
+  s_cdd6146614a410::t_845ebb39449df3 1-53
+.gitignore
+  s_cdd6146614a410::t_9226d287f99f47 1-16
+AGENTS.md
+  s_cdd6146614a410::t_fd90aba4bc85b7 1-75
+CODE_OF_CONDUCT.md
+  s_cdd6146614a410::t_562bf0265d6ced 1-9
+CONTRIBUTING.md
+  s_cdd6146614a410::t_b4e3745e68fc6a 1-99
+LICENSE
+  s_cdd6146614a410::t_ab23e2d3abec80 1-22
+README.md
+  s_cdd6146614a410::t_34c7292bb6dfb4 1-76
+ROADMAP.md
+  s_cdd6146614a410::t_6057790558f689 1-30
+SECURITY.md
+  s_cdd6146614a410::t_af42cf98a02b23 1-19
+apps/dashboard/components.json
+  s_cdd6146614a410::t_47747397ff38be 1-21
+apps/dashboard/package.json
+  s_cdd6146614a410::t_8a055380205c61 1-24
+apps/dashboard/src/api.ts
+  s_cdd6146614a410::t_5d35919dc880ff 1-76
+apps/dashboard/src/app.css
+  s_cdd6146614a410::t_82e79c47297bdd 1-109
+apps/dashboard/src/catalog.ts
+  s_cdd6146614a410::t_df851a361338d7 1-202
+apps/dashboard/src/components/blocks.tsx
+  s_cdd6146614a410::t_c72e533a5f7bf8 1-362
+apps/dashboard/src/components/charts.ts
+  s_cdd6146614a410::t_cac8d5bf0ff892 1-407
+apps/dashboard/src/components/charts.tsx
+  s_cdd6146614a410::t_793c8f13dc77b4 1-570
+apps/dashboard/src/components/date-range.ts
+  s_cdd6146614a410::t_3270a3cd0025e5 1-189
+apps/dashboard/src/components/filter-editor.ts
+  s_cdd6146614a410::t_8ed74cdd55796e 1-315
+apps/dashboard/src/components/icons.ts
+  s_cdd6146614a410::t_ddeb70573301c4 1-175
+apps/dashboard/src/components/insight-builder.ts
+  s_cdd6146614a410::t_ec26a0c8f56c6a 1-417
+apps/dashboard/src/components/insight-charts.tsx
+  s_cdd6146614a410::t_a4cec0ea516a7a 1-484
+apps/dashboard/src/components/menu.ts
+  s_cdd6146614a410::t_b35aa8a305a8f7 1-258
+apps/dashboard/src/components/picker.ts
+  s_cdd6146614a410::t_9ab36b421e813e 1-618
+apps/dashboard/src/components/prompts.ts
+  s_cdd6146614a410::t_afc5f8010c5157 1-146
+apps/dashboard/src/components/report-panels.ts
+  s_cdd6146614a410::t_cad9e9cf610e48 1-442
+apps/dashboard/src/components/select-menu.tsx
+  s_cdd6146614a410::t_7132cdee04a529 1-45
+apps/dashboard/src/components/ui.ts
+  s_cdd6146614a410::t_1b4f70d8ec7460 1-326
+apps/dashboard/src/components/ui/badge.tsx
+  s_cdd6146614a410::t_89955d83bd2cfd 1-48
+apps/dashboard/src/components/ui/button.tsx
+  s_cdd6146614a410::t_6f77fad89cd6f9 1-57
+apps/dashboard/src/components/ui/dialog.tsx
+  s_cdd6146614a410::t_6e31215021a235 1-136
+apps/dashboard/src/components/ui/dropdown-menu.tsx
+  s_cdd6146614a410::t_600419e069324b 1-255
+apps/dashboard/src/components/ui/input.tsx
+  s_cdd6146614a410::t_1d991e5335fd51 1-19
+apps/dashboard/src/components/ui/kbd.tsx
+  s_cdd6146614a410::t_1401482c44be58 1-26
+apps/dashboard/src/components/ui/skeleton.tsx
+  s_cdd6146614a410::t_edfd5ac3caeaea 1-13
+apps/dashboard/src/components/ui/switch.tsx
+  s_cdd6146614a410::t_bc71a14e007c31 1-29
+apps/dashboard/src/components/ui/table.tsx
+  s_cdd6146614a410::t_cc3ecf594f775b 1-86
+apps/dashboard/src/components/ui/textarea.tsx
+  s_cdd6146614a410::t_37f64f9b56b1f8 1-17
+apps/dashboard/src/components/value-input.ts
+  s_cdd6146614a410::t_078fff5fea9e2a 1-333
+apps/dashboard/src/css.d.ts
+  s_cdd6146614a410::t_3905d2ed8e8767 1-7
+apps/dashboard/src/demo.ts
+  s_cdd6146614a410::t_8ea74ed8851f0e 1-17
+apps/dashboard/src/dom.ts
+  s_cdd6146614a410::t_7d8ed0bdc2b5c8 1-69
+apps/dashboard/src/filters.ts
+  s_cdd6146614a410::t_2a1f6b80b778db 1-66
+apps/dashboard/src/format.ts
+  s_cdd6146614a410::t_5ca8872b837c85 1-102
+apps/dashboard/src/lib/use-api.ts
+  s_cdd6146614a410::t_1e350cc5b2a581 1-50
+apps/dashboard/src/lib/utils.ts
+  s_cdd6146614a410::t_1823aa846b9c4b 1-6
+apps/dashboard/src/main.tsx
+  s_cdd6146614a410::t_27ad8e5f2895ea 1-11
+apps/dashboard/src/pages/events.tsx
+  s_cdd6146614a410::t_1c9f1c04dc54f4 1-413
+apps/dashboard/src/pages/experiments.tsx
+  s_cdd6146614a410::t_b6f0b8b22b37d8 1-545
+apps/dashboard/src/pages/flags.tsx
+  s_cdd6146614a410::t_27a3717ade6450 1-320
+apps/dashboard/src/pages/insights.tsx
+  s_cdd6146614a410::t_d50c709fc9d7e3 1-994
+apps/dashboard/src/pages/people.tsx
+  s_cdd6146614a410::t_d757c7195be7cf 1-657
+apps/dashboard/src/pages/replay-player.tsx
+  s_cdd6146614a410::t_5c43cb2151aa24 1-1251
+apps/dashboard/src/pages/replays.tsx
+  s_cdd6146614a410::t_6b70ee83185c0b 1-649
+apps/dashboard/src/pages/reports.tsx
+  s_cdd6146614a410::t_e68a2dd2ceb69c 1-962
+apps/dashboard/src/pages/settings.tsx
+  s_cdd6146614a410::t_d32739d13ff9db 1-209
+apps/dashboard/src/pages/sites.tsx
+  s_cdd6146614a410::t_a8d47e8cbfa96e 1-245
+apps/dashboard/src/pages/sql.tsx
+  s_cdd6146614a410::t_d421145a585674 1-304
+apps/dashboard/src/pages/usage.tsx
+  s_cdd6146614a410::t_d9c25364515cf5 1-290
+apps/dashboard/src/shell/app.tsx
+  s_cdd6146614a410::t_66720b81add8fe 1-247
+apps/dashboard/src/shell/key-screen.tsx
+  s_cdd6146614a410::t_1a6c654775c635 1-69
+apps/dashboard/src/shell/pages.ts
+  s_cdd6146614a410::t_2ac9be60e40a56 1-62
+apps/dashboard/src/shell/palette.tsx
+  s_cdd6146614a410::t_e846b9c6b4acee 1-209
+apps/dashboard/src/shell/sidebar.tsx
+  s_cdd6146614a410::t_89a535772658f9 1-226
+apps/dashboard/src/state.ts
+  s_cdd6146614a410::t_44bfe0557c16ba 1-147
+apps/dashboard/src/styles.css
+  s_cdd6146614a410::t_c25d2e805317dd 1-2833
+apps/dashboard/tsconfig.json
+  s_cdd6146614a410::t_bb7881016facae 1-11
+apps/landing/astro.config.mjs
+  s_cdd6146614a410::t_f7e9ac3b9cc228 1-22
+apps/landing/components.json
+  s_cdd6146614a410::t_800dce009def53 1-21
+apps/landing/package.json
+  s_cdd6146614a410::t_5abe16121508f6 1-40
+apps/landing/public/demo/app.css
+  s_cdd6146614a410::t_f2fe022eed4220 1-2
+apps/landing/public/demo/app.js
+  s_cdd6146614a410::t_3e3c7dbd6d4f66 1-154
+apps/landing/public/demo/data/0162f9954666f51b.json
+  s_cdd6146614a410::t_aba07790ea2ce3 1-65
+apps/landing/public/demo/data/022b1203c3d7e581.json
+  s_cdd6146614a410::t_5d8c8f742c77ec 1-5774
+apps/landing/public/demo/data/0277a3fca33c24a7.json
+  s_cdd6146614a410::t_5564522e316474 1-38
+apps/landing/public/demo/data/0362facecfb5acd3.json
+  s_cdd6146614a410::t_ef03a436dc09c5 1-314
+apps/landing/public/demo/data/038157ecbfe8e845.json
+  s_cdd6146614a410::t_35eeacc4d05a0f 1-266
+apps/landing/public/demo/data/06bb130ceb718af1.json
+  s_cdd6146614a410::t_fa7d715e8989af 1-2654
+apps/landing/public/demo/data/08e69ee101eef939.json
+  s_cdd6146614a410::t_2ba86a8593acd2 1-38
+apps/landing/public/demo/data/099a5f3a62578930.json
+  s_cdd6146614a410::t_88a74bcc4a1c38 1-88
+apps/landing/public/demo/data/0ac675a9f1f48f4a.json
+  s_cdd6146614a410::t_c3e1805a7371a4 1-580
+apps/landing/public/demo/data/0bdd4f5abef16178.json
+  s_cdd6146614a410::t_e8a59b924f52fa 1-108
+apps/landing/public/demo/data/0bec649ee301a5a5.json
+  s_cdd6146614a410::t_f306888fca9550 1-88
+apps/landing/public/demo/data/0d80250d04228450.json
+  s_cdd6146614a410::t_6479064fd09769 1-88
+apps/landing/public/demo/data/0ee4d49ad4919a05.json
+  s_cdd6146614a410::t_2701b5423613e0 1-88
+apps/landing/public/demo/data/141ed25785f41f5f.json
+  s_cdd6146614a410::t_ff4a4cd339e8a3 1-96
+apps/landing/public/demo/data/15662052cb919421.json
+  s_cdd6146614a410::t_bc6537f5a235aa 1-88
+apps/landing/public/demo/data/1581b4aed7fc813d.json
+  s_cdd6146614a410::t_880d8701270074 1-88
+apps/landing/public/demo/data/163686e5f90c01f9.json
+  s_cdd6146614a410::t_17e5723dce52ea 1-88
+apps/landing/public/demo/data/177ed4335d874579.json
+  s_cdd6146614a410::t_0e15b8d9936be0 1-54
+apps/landing/public/demo/data/17eb572c1618b421.json
+  s_cdd6146614a410::t_e25eba6de34555 1-88
+apps/landing/public/demo/data/182a1102cf593389.json
+  s_cdd6146614a410::t_451d1fbc1c3a9b 1-128
+apps/landing/public/demo/data/1898c14d8b521d71.json
+  s_cdd6146614a410::t_5b53914128561d 1-24
+apps/landing/public/demo/data/1a46cc531e6fe556.json
+  s_cdd6146614a410::t_e032250fcabbe8 1-88
+apps/landing/public/demo/data/1d3af4c3b88924bc.json
+  s_cdd6146614a410::t_d914049fe020e9 1-63
+apps/landing/public/demo/data/1eaadf3084aa12b4.json
+  s_cdd6146614a410::t_d420f5a3ab258b 1-139
+apps/landing/public/demo/data/2155aa9d59922514.json
+  s_cdd6146614a410::t_d09b044a7e9cdc 1-42
+apps/landing/public/demo/data/2203fe87f3e48a8c.json
+  s_cdd6146614a410::t_4eee7814a2a7fd 1-760
+apps/landing/public/demo/data/23105d68255488e4.json
+  s_cdd6146614a410::t_63e37b907ee8fb 1-194
+apps/landing/public/demo/data/25a404bbd0705b4a.json
+  s_cdd6146614a410::t_5a9b44cdd25ef3 1-88
+apps/landing/public/demo/data/25e8640c4eb380cd.json
+  s_cdd6146614a410::t_36f273dceeee4d 1-54
+apps/landing/public/demo/data/2713b64cf2f40297.json
+  s_cdd6146614a410::t_f11232c98e4ecf 1-88
+apps/landing/public/demo/data/2b89d32df8e309c2.json
+  s_cdd6146614a410::t_b2e03dea121fd5 1-88
+apps/landing/public/demo/data/334eb405f0d74147.json
+  s_cdd6146614a410::t_43b006fae42861 1-19
+apps/landing/public/demo/data/35efcf730a3e1e6c.json
+  s_cdd6146614a410::t_4a1a5c58fd5aa3 1-277
+apps/landing/public/demo/data/3767623193890655.json
+  s_cdd6146614a410::t_f4a3fc214ec6bc 1-103
+apps/landing/public/demo/data/3a72847e1a08a3b5.json
+  s_cdd6146614a410::t_88280d5d45a438 1-60
+apps/landing/public/demo/data/3c4a099aaea372ad.json
+  s_cdd6146614a410::t_61d757af5d751c 1-210
+apps/landing/public/demo/data/3c75f56eb07b1fa4.json
+  s_cdd6146614a410::t_1e68b827635408 1-88
+apps/landing/public/demo/data/3e8fba4d5be8753a.json
+  s_cdd6146614a410::t_06ab3d71c7e814 1-1153
+apps/landing/public/demo/data/3ef87fd95a2f9a55.json
+  s_cdd6146614a410::t_40eb6a1c497a45 1-94
+apps/landing/public/demo/data/3f5443e324b329ee.json
+  s_cdd6146614a410::t_c496369d5eb717 1-117
+apps/landing/public/demo/data/4234d2c766d6f7bb.json
+  s_cdd6146614a410::t_ba0fef7b75377b 1-98
+apps/landing/public/demo/data/42e6a59a88535ab9.json
+  s_cdd6146614a410::t_7207e2146a8997 1-26
+apps/landing/public/demo/data/44c9a4f54668aa3a.json
+  s_cdd6146614a410::t_65a77dacc2e01f 1-60
+apps/landing/public/demo/data/46c1c51a03068c43.json
+  s_cdd6146614a410::t_3c56230e9b3757 1-232
+apps/landing/public/demo/data/499404388da22b2d.json
+  s_cdd6146614a410::t_163076421ef036 1-70
+apps/landing/public/demo/data/4a9440b98f32faaa.json
+  s_cdd6146614a410::t_8315a760db8405 1-130
+apps/landing/public/demo/data/4b8f386fc966a386.json
+  s_cdd6146614a410::t_fb20df31482d8a 1-52
+apps/landing/public/demo/data/504b1c1b78e0b877.json
+  s_cdd6146614a410::t_b81146665c9181 1-200
+apps/landing/public/demo/data/507100bffc386344.json
+  s_cdd6146614a410::t_b5d9b8839fb804 1-230
+apps/landing/public/demo/data/527667bbc987bf87.json
+  s_cdd6146614a410::t_30e47f2ce4e110 1-20
+apps/landing/public/demo/data/5435a8cdd090ef66.json
+  s_cdd6146614a410::t_4209942203fa04 1-88
+apps/landing/public/demo/data/54d7afbb3e272195.json
+  s_cdd6146614a410::t_7157cbfd56ca7d 1-40
+apps/landing/public/demo/data/5692cbd31268a9d7.json
+  s_cdd6146614a410::t_abfa3358f826e6 1-88
+apps/landing/public/demo/data/56a02106e194cca2.json
+  s_cdd6146614a410::t_96cc179be634bf 1-63
+apps/landing/public/demo/data/583ba78ca2e2c5a5.json
+  s_cdd6146614a410::t_ab595b0743342d 1-88
+apps/landing/public/demo/data/5a87474e265b2567.json
+  s_cdd6146614a410::t_454f62d018fb6d 1-88
+apps/landing/public/demo/data/5a9ca23a82027d7d.json
+  s_cdd6146614a410::t_9353dbe5472ebe 1-40420
+apps/landing/public/demo/data/5cbfe7dfe72efaee.json
+  s_cdd6146614a410::t_3015906fba2d42 1-44
+apps/landing/public/demo/data/5cfc7fa16d408309.json
+  s_cdd6146614a410::t_af93344302b0b5 1-88
+apps/landing/public/demo/data/5e111f4dac8fdeb3.json
+  s_cdd6146614a410::t_b7e16fb9335902 1-167
+apps/landing/public/demo/data/5fa448d75f8c119b.json
+  s_cdd6146614a410::t_b8d2409f7f080b 1-314
+apps/landing/public/demo/data/616a1f9feda87a44.json
+  s_cdd6146614a410::t_fee94980b73b86 1-483
+apps/landing/public/demo/data/61ee9ab39fd786a4.json
+  s_cdd6146614a410::t_9c7f8ffc5eac0f 1-243
+apps/landing/public/demo/data/6300f2bf97a94cc8.json
+  s_cdd6146614a410::t_2c7146bb187f7f 1-184
+apps/landing/public/demo/data/64e3cb072bd86a65.json
+  s_cdd6146614a410::t_18bf5629db4838 1-208
+apps/landing/public/demo/data/667e45cc68a48479.json
+  s_cdd6146614a410::t_0130e03928a4aa 1-106
+apps/landing/public/demo/data/678dcf1620932261.json
+  s_cdd6146614a410::t_c62a43c3831210 1-190
+apps/landing/public/demo/data/68a6912025b7c68d.json
+  s_cdd6146614a410::t_32448fe62acac4 1-44
+apps/landing/public/demo/data/6f4a88ac343a4fc5.json
+  s_cdd6146614a410::t_bb3fdb61198d65 1-85
+apps/landing/public/demo/data/703e870dcdc5e71c.json
+  s_cdd6146614a410::t_ebf5e19a12ed9b 1-21
+apps/landing/public/demo/data/7205900b1f8bfc41.json
+  s_cdd6146614a410::t_83bb6f5f876276 1-94
+apps/landing/public/demo/data/73cbc44577249381.json
+  s_cdd6146614a410::t_0c5f64d8c319bc 1-88
+apps/landing/public/demo/data/74a9a7f8bb4053b9.json
+  s_cdd6146614a410::t_200423b118bacf 1-158
+apps/landing/public/demo/data/79995e3d6e2d8ffd.json
+  s_cdd6146614a410::t_6829f5325ddd7a 1-88
+apps/landing/public/demo/data/79a5811eaf1cfe6b.json
+  s_cdd6146614a410::t_05727ef10c60b0 1-88
+apps/landing/public/demo/data/7a9a15ef575527d4.json
+  s_cdd6146614a410::t_7b1c1f88ed9466 1-147
+apps/landing/public/demo/data/7b9f843225af060d.json
+  s_cdd6146614a410::t_a237a7273a66e2 1-88
+apps/landing/public/demo/data/7be4a461661a655c.json
+  s_cdd6146614a410::t_c6372dade2c006 1-164
+apps/landing/public/demo/data/7c0f29e9c888749b.json
+  s_cdd6146614a410::t_9b58a2f459f2e1 1-252
+apps/landing/public/demo/data/7ea4d3b61f91fb44.json
+  s_cdd6146614a410::t_e5a628e463b950 1-208
+apps/landing/public/demo/data/7f449728df353188.json
+  s_cdd6146614a410::t_8585c577fc1115 1-159
+apps/landing/public/demo/data/8190296b454b9ca6.json
+  s_cdd6146614a410::t_0d0dbd11380927 1-511
+apps/landing/public/demo/data/8341ab5d5e7a573b.json
+  s_cdd6146614a410::t_0bd331c8bd3dc0 1-88
+apps/landing/public/demo/data/86a121d19cc583a1.json
+  s_cdd6146614a410::t_4747da256d44b3 1-158
+apps/landing/public/demo/data/8863dd0382e896bb.json
+  s_cdd6146614a410::t_45333058468c81 1-134
+apps/landing/public/demo/data/89290ac23d65f7f8.json
+  s_cdd6146614a410::t_f67f5c0f11dfae 1-88
+apps/landing/public/demo/data/8b043283894180c7.json
+  s_cdd6146614a410::t_38acbebacce9c0 1-88
+apps/landing/public/demo/data/8bb5c3d168798349.json
+  s_cdd6146614a410::t_83f63f352b373f 1-288
+apps/landing/public/demo/data/8c77682304691f1c.json
+  s_cdd6146614a410::t_edf1d32dffe6e1 1-76
+apps/landing/public/demo/data/8e52c52ca2774b6e.json
+  s_cdd6146614a410::t_c123ebb5e7d3b7 1-1112
+apps/landing/public/demo/data/9108e02cd917da17.json
+  s_cdd6146614a410::t_c76e1e4f8031ca 1-73
+apps/landing/public/demo/data/911a54f9cf1b9f59.json
+  s_cdd6146614a410::t_f54e9a5948d0db 1-88
+apps/landing/public/demo/data/9409d90c5ebf62fc.json
+  s_cdd6146614a410::t_d43f0ee9a84c12 1-13
+apps/landing/public/demo/data/946328ea66c5fdfa.json
+  s_cdd6146614a410::t_ad1428dd8e6990 1-117
+apps/landing/public/demo/data/971e3de94fa6b282.json
+  s_cdd6146614a410::t_c8ac82554d23a5 1-164
+apps/landing/public/demo/data/9928678a3ed36fd3.json
+  s_cdd6146614a410::t_3d644c81249691 1-9
+apps/landing/public/demo/data/9b1966625886c246.json
+  s_cdd6146614a410::t_d8873a87ea37ee 1-32
+apps/landing/public/demo/data/9bd77b6dad63b2b8.json
+  s_cdd6146614a410::t_316ee19a45d01c 1-9
+apps/landing/public/demo/data/9bed008ea3853765.json
+  s_cdd6146614a410::t_37aa3baf65b627 1-24
+apps/landing/public/demo/data/9c70c6cc3633d056.json
+  s_cdd6146614a410::t_54e11e2be29110 1-19
+apps/landing/public/demo/data/9d92db565e353c39.json
+  s_cdd6146614a410::t_56792c4e6e9060 1-120
+apps/landing/public/demo/data/a06b881d1dafe3aa.json
+  s_cdd6146614a410::t_703580ef1cd7d4 1-134
+apps/landing/public/demo/data/a18dc90ac860accf.json
+  s_cdd6146614a410::t_b974a7be1d91f5 1-120
+apps/landing/public/demo/data/a5450f5dae5c9000.json
+  s_cdd6146614a410::t_ae2e955ea1c557 1-141
+apps/landing/public/demo/data/a8fdb204bd6a9531.json
+  s_cdd6146614a410::t_849bce315d30c0 1-158
+apps/landing/public/demo/data/a9ad889cfd34e97e.json
+  s_cdd6146614a410::t_7958537d9b25c6 1-48
+apps/landing/public/demo/data/aaf5f0764274b5b3.json
+  s_cdd6146614a410::t_9d8c1d88aa21cd 1-22
+apps/landing/public/demo/data/abd1bcfc301eee11.json
+  s_cdd6146614a410::t_6077a78de50636 1-156
+apps/landing/public/demo/data/acf963f451ba8bcc.json
+  s_cdd6146614a410::t_04e139dbe1d362 1
+apps/landing/public/demo/data/b1a1d942d1b6fa4f.json
+  s_cdd6146614a410::t_0724166c5cc918 1-158
+apps/landing/public/demo/data/b1bbf419c1711d83.json
+  s_cdd6146614a410::t_dfd34c99828545 1-208
+apps/landing/public/demo/data/b1d7306020bffe6a.json
+  s_cdd6146614a410::t_9eefeea84e7b16 1-164
+apps/landing/public/demo/data/b4c677d624350405.json
+  s_cdd6146614a410::t_2c5fdd61cdb17f 1-120
+apps/landing/public/demo/data/b89d3d8c49fd954f.json
+  s_cdd6146614a410::t_13542c6772168d 1-94
+apps/landing/public/demo/data/b946c59cdea1ff76.json
+  s_cdd6146614a410::t_ffabb2fbaa2117 1-279
+apps/landing/public/demo/data/be5cd7a07a576cea.json
+  s_cdd6146614a410::t_b1ba4a98407872 1-48
+apps/landing/public/demo/data/c00731df6cb96a95.json
+  s_cdd6146614a410::t_9033158a1dd2c8 1-324
+apps/landing/public/demo/data/c02603b820c9d823.json
+  s_cdd6146614a410::t_0ec2d31373d3e3 1-42
+apps/landing/public/demo/data/c0cb591b701c885c.json
+  s_cdd6146614a410::t_9e976afee56d30 1-321
+apps/landing/public/demo/data/c22176d302b4b6c9.json
+  s_cdd6146614a410::t_5f1af4082f2722 1-45
+apps/landing/public/demo/data/c3e05e216dc73761.json
+  s_cdd6146614a410::t_a09054241eef87 1-31
+apps/landing/public/demo/data/c4135756dd7837bd.json
+  s_cdd6146614a410::t_b81af2d2306383 1-562
+apps/landing/public/demo/data/c451345ed018bde1.json
+  s_cdd6146614a410::t_cf7fa765c2c54c 1-80
+apps/landing/public/demo/data/c4b8f7e09fd9a844.json
+  s_cdd6146614a410::t_3bd2756d29c482 1-73
+apps/landing/public/demo/data/c5dfcb0172dd926b.json
+  s_cdd6146614a410::t_97ce73f6414411 1-88
+apps/landing/public/demo/data/c7946e23737ae4d8.json
+  s_cdd6146614a410::t_aa4281dbcbf699 1-81
+apps/landing/public/demo/data/c7e2743c1dc98498.json
+  s_cdd6146614a410::t_ee8e6f72d3a55b 1-158
+apps/landing/public/demo/data/cf1d811efa6cd7b2.json
+  s_cdd6146614a410::t_a7b5d483b513e2 1-232
+apps/landing/public/demo/data/d2d125b1718e09b8.json
+  s_cdd6146614a410::t_a0c8f1b0d7fc7e 1-88
+apps/landing/public/demo/data/d44c5392e8b0b35e.json
+  s_cdd6146614a410::t_891a0a10d78d3b 1-170
+apps/landing/public/demo/data/d5f55e386ee7c6cd.json
+  s_cdd6146614a410::t_cd1233465136a9 1-322
+apps/landing/public/demo/data/d74f7258c7bc02cd.json
+  s_cdd6146614a410::t_1a3351e7e3973b 1-128
+apps/landing/public/demo/data/d81cff729f9c696a.json
+  s_cdd6146614a410::t_521c461e09db51 1-19
+apps/landing/public/demo/data/dc6284576afc6e27.json
+  s_cdd6146614a410::t_77a8726ed2d1c2 1-70
+apps/landing/public/demo/data/dc894c2fe2e9cea3.json
+  s_cdd6146614a410::t_af69633d80966f 1-70
+apps/landing/public/demo/data/dce9ba39683414ee.json
+  s_cdd6146614a410::t_80d5ca319f5aa6 1-63
+apps/landing/public/demo/data/e00913c3df0d598d.json
+  s_cdd6146614a410::t_53b935e9b85a83 1-26
+apps/landing/public/demo/data/e14979767895ee16.json
+  s_cdd6146614a410::t_42acd6d0c482aa 1-1953
+apps/landing/public/demo/data/e19f595de34f6f4b.json
+  s_cdd6146614a410::t_0ac1775cdd3e33 1-22
+apps/landing/public/demo/data/e852314fc0bb9461.json
+  s_cdd6146614a410::t_05d70f4cc69341 1-49
+apps/landing/public/demo/data/ea3d4c39cb436cbc.json
+  s_cdd6146614a410::t_cdc15f4b995d8d 1-139
+apps/landing/public/demo/data/eb8bc895c3fd773d.json
+  s_cdd6146614a410::t_4bd8e3444e7f9e 1-66
+apps/landing/public/demo/data/f56dd9f568ef10a9.json
+  s_cdd6146614a410::t_c401bdd80fd525 1-158
+apps/landing/public/demo/data/f608f18ca7fad8a7.json
+  s_cdd6146614a410::t_f55d7f7c63340e 1-418
+apps/landing/public/demo/data/f6193a4f0252ae51.json
+  s_cdd6146614a410::t_1e2fe4e2588a7e 1-79
+apps/landing/public/demo/data/f9d181035b38132d.json
+  s_cdd6146614a410::t_62c5ade0d4efb7 1-11
+apps/landing/public/demo/data/fac3234c4afd907b.json
+  s_cdd6146614a410::t_9a8f79b5becc95 1-88
+apps/landing/public/demo/data/fc3cdf1e7ce41d9d.json
+  s_cdd6146614a410::t_c71f0432671582 1-2056
+apps/landing/public/demo/data/fd195f59b4fa0db7.json
+  s_cdd6146614a410::t_a4ff0bfebaf8e6 1-13
+apps/landing/public/demo/data/fd237d2d50110234.json
+  s_cdd6146614a410::t_4d9e011ffeaaa3 1-27
+apps/landing/public/demo/data/fe8d3361d2cc9514.json
+  s_cdd6146614a410::t_cffb5d4e8e6911 1-60
+apps/landing/public/demo/data/fed540167b976bbe.json
+  s_cdd6146614a410::t_cdcb72a260e2d2 1-129
+apps/landing/public/demo/index.html
+  s_cdd6146614a410::t_fd28fd0505ee78 1-29
+apps/landing/public/img/web-layout.json
+  s_cdd6146614a410::t_36f78545aa8808 1-14
+apps/landing/src/client/calculator.ts
+  s_cdd6146614a410::t_62a56c8a8d8adc 1-379
+apps/landing/src/components/islands/MobileNav.tsx
+  s_cdd6146614a410::t_1da9c1b2b1e7bf 1-49
+apps/landing/src/components/islands/ProductTour.tsx
+  s_cdd6146614a410::t_afc53ad18ba802 1-78
+apps/landing/src/components/islands/ThemeToggle.tsx
+  s_cdd6146614a410::t_95b27ba11dd5ef 1-32
+apps/landing/src/components/sections/CardGrid.astro
+  s_cdd6146614a410::t_a13cb4c1a319de 1-22
+apps/landing/src/components/sections/CtaBox.astro
+  s_cdd6146614a410::t_18f3456438d3e0 1-13
+apps/landing/src/components/sections/Faq.astro
+  s_cdd6146614a410::t_b563dd46237646 1-29
+apps/landing/src/components/sections/Hero.astro
+  s_cdd6146614a410::t_8929979816b7d6 1-95
+apps/landing/src/components/sections/HowItWorks.astro
+  s_cdd6146614a410::t_93be6a3e061d26 1-92
+apps/landing/src/components/sections/PageHead.astro
+  s_cdd6146614a410::t_e18ce2f4b67763 1-18
+apps/landing/src/components/site/Command.astro
+  s_cdd6146614a410::t_0a6cf1035cfe01 1-28
+apps/landing/src/components/site/Container.astro
+  s_cdd6146614a410::t_fc7fb73805d19c 1-15
+apps/landing/src/components/site/Footer.astro
+  s_cdd6146614a410::t_c30e989a33dbbd 1-38
+apps/landing/src/components/site/GithubIcon.astro
+  s_cdd6146614a410::t_16ed5ffbe28edc 1-13
+apps/landing/src/components/site/Header.astro
+  s_cdd6146614a410::t_8548ed69a300a0 1-41
+apps/landing/src/components/site/Logo.astro
+  s_cdd6146614a410::t_8dfdbbe34efdcc 1-12
+apps/landing/src/components/site/Screenshot.astro
+  s_cdd6146614a410::t_05122af6412b50 1-54
+apps/landing/src/components/site/Section.astro
+  s_cdd6146614a410::t_b9ba710df1dfe8 1-32
+apps/landing/src/components/site/SectionHeading.astro
+  s_cdd6146614a410::t_dd4007796394e5 1-35
+apps/landing/src/components/ui/button.tsx
+  s_cdd6146614a410::t_fa94850cfe6849 1-58
+apps/landing/src/components/ui/sheet.tsx
+  s_cdd6146614a410::t_4dd41ee5830a0b 1-123
+apps/landing/src/components/ui/tabs.tsx
+  s_cdd6146614a410::t_c77026c7ecda34 1-72
+apps/landing/src/layouts/Base.astro
+  s_cdd6146614a410::t_ef5ec976f6fd8a 1-109
+apps/landing/src/layouts/DocLayout.astro
+  s_cdd6146614a410::t_46bb4cef7d9dfb 1-93
+apps/landing/src/lib/content.ts
+  s_cdd6146614a410::t_2ca2c45d201924 1-155
+apps/landing/src/lib/docs.ts
+  s_cdd6146614a410::t_8d79aec35fcbca 1-137
+apps/landing/src/lib/facts.ts
+  s_cdd6146614a410::t_eafdf8fc82fd19 1-77
+apps/landing/src/lib/guides.ts
+  s_cdd6146614a410::t_898528c4d8c7e9 1-349
+apps/landing/src/lib/llms-intro.md
+  s_cdd6146614a410::t_3f36ffd988886c 1-36
+apps/landing/src/lib/nav.ts
+  s_cdd6146614a410::t_0387a106f57625 1-20
+apps/landing/src/lib/site.ts
+  s_cdd6146614a410::t_64dc0899e621d5 1-59
+apps/landing/src/lib/utils.ts
+  s_cdd6146614a410::t_810ba410e7ffaf 1-6
+apps/landing/src/pages/404.astro
+  s_cdd6146614a410::t_4f63b892cfe949 1-15
+apps/landing/src/pages/changelog.astro
+  s_cdd6146614a410::t_e3f1f1cd44b8a2 1-23
+apps/landing/src/pages/docs/[slug].astro
+  s_cdd6146614a410::t_0c94a08c6ff5a0 1-58
+apps/landing/src/pages/docs/[slug].md.ts
+  s_cdd6146614a410::t_6cc0f5a71f1db4 1-13
+apps/landing/src/pages/docs/index.astro
+  s_cdd6146614a410::t_fbcf7cd1b2a58f 1-26
+apps/landing/src/pages/guides/[slug].astro
+  s_cdd6146614a410::t_253afdc5d789b0 1-50
+apps/landing/src/pages/guides/[slug].md.ts
+  s_cdd6146614a410::t_f6e562fa5c6840 1-15
+apps/landing/src/pages/guides/index.astro
+  s_cdd6146614a410::t_9e3fe6c14c47b7 1-28
+apps/landing/src/pages/index.astro
+  s_cdd6146614a410::t_bf9235a3dea77d 1-261
+apps/landing/src/pages/pricing.astro
+  s_cdd6146614a410::t_195ce49851ffc2 1-62
+apps/landing/src/styles/global.css
+  s_cdd6146614a410::t_3eca36cd7c26b3 1-355
+apps/landing/tsconfig.json
+  s_cdd6146614a410::t_30d66d1f3a595d 1-11
+apps/landing/wrangler.jsonc
+  s_cdd6146614a410::t_52b68a3d20d028 1-17
+apps/worker/migrations/0001_init.sql
+  s_cdd6146614a410::t_7b144dd83d0337 1-134
+apps/worker/migrations/0002_cohorts.sql
+  s_cdd6146614a410::t_9545385e606c95 1-11
+apps/worker/migrations/0003_insights.sql
+  s_cdd6146614a410::t_30a1fe74416d4c 1-14
+apps/worker/migrations/0004_replay_index.sql
+  s_cdd6146614a410::t_a8d37bebea014b 1-29
+apps/worker/migrations/0005_event_roles.sql
+  s_cdd6146614a410::t_8f11692c082b5e 1-3
+apps/worker/migrations/0006_lake_deletions.sql
+  s_cdd6146614a410::t_8e1be960c89712 1-12
+apps/worker/migrations/0007_replay_chunks_and_erasures.sql
+  s_cdd6146614a410::t_cf64661378c8c5 1-23
+apps/worker/package.json
+  s_cdd6146614a410::t_3ba2e7e4ecee89 1-21
+apps/worker/src/api.ts
+  s_cdd6146614a410::t_cd8f120f564d7e 1-266
+apps/worker/src/app.ts
+  s_cdd6146614a410::t_9df773332ea696 1-193
+apps/worker/src/auth.ts
+  s_cdd6146614a410::t_7e612f8f3153bd 1-45
+apps/worker/src/brand.ts
+  s_cdd6146614a410::t_0b3f2078d424dd 1-3
+apps/worker/src/cron.ts
+  s_cdd6146614a410::t_8a4815bed73270 1-92
+apps/worker/src/env.ts
+  s_cdd6146614a410::t_b61fad248331b1 1-105
+apps/worker/src/erasure.ts
+  s_cdd6146614a410::t_666d9f99b8ef16 1-99
+apps/worker/src/experiments.ts
+  s_cdd6146614a410::t_51cc1c4ad9f282 1-207
+apps/worker/src/flags.ts
+  s_cdd6146614a410::t_844b522cb7f208 1-150
+apps/worker/src/http.ts
+  s_cdd6146614a410::t_b1f606b2da172b 1-152
+apps/worker/src/index.ts
+  s_cdd6146614a410::t_9eb9237caccb2f 1-14
+apps/worker/src/ingest.ts
+  s_cdd6146614a410::t_40608ca1847a0b 1-335
+apps/worker/src/insight-defaults.ts
+  s_cdd6146614a410::t_630542c6ad5c97 1-79
+apps/worker/src/latest.ts
+  s_cdd6146614a410::t_d94088b76ca24e 1-55
+apps/worker/src/llms.ts
+  s_cdd6146614a410::t_36c7b081a99495 1-65
+apps/worker/src/mcp/server.ts
+  s_cdd6146614a410::t_afb640737411fb 1-180
+apps/worker/src/mcp/tools.ts
+  s_cdd6146614a410::t_5fe789d028b5fa 1-374
+apps/worker/src/projects.ts
+  s_cdd6146614a410::t_54ac95d2c4f974 1-99
+apps/worker/src/replays.ts
+  s_cdd6146614a410::t_0408c930859336 1-596
+apps/worker/src/service.ts
+  s_cdd6146614a410::t_d215b92512a2e8 1-2244
+apps/worker/src/stores/d1.ts
+  s_cdd6146614a410::t_8b0a319e05563a 1-63
+apps/worker/src/stores/lake.ts
+  s_cdd6146614a410::t_43398c315b6c65 1-160
+apps/worker/src/stores/types.ts
+  s_cdd6146614a410::t_34d4848142dca3 1-48
+apps/worker/test/app.test.ts
+  s_cdd6146614a410::t_ad6d1f95d2b1f0 1-1620
+apps/worker/test/datafusion_server.py
+  s_cdd6146614a410::t_50edce63366e4b 1-138
+apps/worker/test/harness.ts
+  s_cdd6146614a410::t_06322e069855d3 1-312
+apps/worker/test/lake-conformance.test.ts
+  s_cdd6146614a410::t_3c6b4789e80c84 1-403
+apps/worker/test/server.ts
+  s_cdd6146614a410::t_b08995adc80ee4 1-141
+apps/worker/wrangler.jsonc
+  s_cdd6146614a410::t_909240154a3fd7 1-26
+biome.json
+  s_cdd6146614a410::t_d9fc8f6718ac41 1-61
+docs/RECIPES.md
+  s_cdd6146614a410::t_9bc69a384e1ca3 1-72
+docs/agents.md
+  s_cdd6146614a410::t_381f9d521fb949 1-93
+docs/architecture.md
+  s_cdd6146614a410::t_b6b7ac5c467b31 1-68
+docs/experiments.md
+  s_cdd6146614a410::t_9da3b5f04f139a 1-59
+docs/extending.md
+  s_cdd6146614a410::t_b7b98e5ae7a4dd 1-79
+docs/getting-started.md
+  s_cdd6146614a410::t_95f60d8d9c674e 1-139
+docs/lake.md
+  s_cdd6146614a410::t_709da94998872b 1-64
+docs/privacy.md
+  s_cdd6146614a410::t_0bb96a15afedca 1-45
+docs/sdk.md
+  s_cdd6146614a410::t_ba34dbfd3cdc39 1-123
+e2e/e2e.test.ts
+  s_cdd6146614a410::t_446807301e4e64 1-344
+examples/demo-site/app.html
+  s_cdd6146614a410::t_900bb63d6a8e08 1-28
+examples/demo-site/changelog.html
+  s_cdd6146614a410::t_c5eebffd295958 1-26
+examples/demo-site/index.html
+  s_cdd6146614a410::t_42fec33046352f 1-27
+examples/demo-site/pricing.html
+  s_cdd6146614a410::t_61a59ab6589b9f 1-19
+examples/demo-site/signup.html
+  s_cdd6146614a410::t_ea9e1704863973 1-30
+justfile
+  s_cdd6146614a410::t_5a4fe514aadff6 1-173
+knip.json
+  s_cdd6146614a410::t_9f17d06a33ae23 1-32
+mise.toml
+  s_cdd6146614a410::t_9b2a8056eb3f1d 1-5
+package.json
+  s_cdd6146614a410::t_15cacaa54d2384 1-45
+packages/cli/CHANGELOG.md
+  s_cdd6146614a410::t_be27496075d054 1-3
+packages/cli/README.md
+  s_cdd6146614a410::t_dd63bb8afa163f 1-25
+packages/cli/lake/maintain.py
+  s_cdd6146614a410::t_27a0c08de0a26d 1-110
+packages/cli/package.json
+  s_cdd6146614a410::t_682a61f9a87086 1-41
+packages/cli/src/agent-files.ts
+  s_cdd6146614a410::t_3171d0997a16db 1-168
+packages/cli/src/ci.ts
+  s_cdd6146614a410::t_359091f4e956e2 1-159
+packages/cli/src/client.ts
+  s_cdd6146614a410::t_53fd32e678e7ca 1-37
+packages/cli/src/cloudflare/provision.ts
+  s_cdd6146614a410::t_037af68e2829b6 1-427
+packages/cli/src/cloudflare/wrangler.ts
+  s_cdd6146614a410::t_90985ed7c9ee2b 1-114
+packages/cli/src/commands/data.ts
+  s_cdd6146614a410::t_a3c2d6d3672377 1-404
+packages/cli/src/commands/flags.ts
+  s_cdd6146614a410::t_1de27945f1a97e 1-147
+packages/cli/src/commands/init.ts
+  s_cdd6146614a410::t_a9389790ec012d 1-481
+packages/cli/src/commands/lake.ts
+  s_cdd6146614a410::t_11ecbe66b90d60 1-192
+packages/cli/src/commands/mcp.ts
+  s_cdd6146614a410::t_17b3c52893e9cf 1-78
+packages/cli/src/commands/upgrade.ts
+  s_cdd6146614a410::t_e71434096134ce 1-409
+packages/cli/src/config.ts
+  s_cdd6146614a410::t_14a4cf0565ecba 1-147
+packages/cli/src/index.ts
+  s_cdd6146614a410::t_a7443c08c32132 1-281
+packages/cli/src/prompt.ts
+  s_cdd6146614a410::t_98e99bf196cb53 1-58
+packages/cli/src/upgrade-check.ts
+  s_cdd6146614a410::t_8b720be0227c3c 1-42
+packages/cli/test/cli.test.ts
+  s_cdd6146614a410::t_9c7d2f8209c5c2 1-969
+packages/cli/test/lake_fixture.py
+  s_cdd6146614a410::t_ad2b6e9c081f4c 1-111
+packages/core/package.json
+  s_cdd6146614a410::t_203a16f61c684f 1-16
+packages/core/src/events.ts
+  s_cdd6146614a410::t_e857add3320ae6 1-172
+packages/core/src/flags.ts
+  s_cdd6146614a410::t_9f11868d847849 1-126
+packages/core/src/index.ts
+  s_cdd6146614a410::t_46017e800dda00 1-29
+packages/core/src/insights/index.ts
+  s_cdd6146614a410::t_ddeb0b4e93688a 1-73
+packages/core/src/instrument.ts
+  s_cdd6146614a410::t_a72141ef56cd83 1-146
+packages/core/src/lake.ts
+  s_cdd6146614a410::t_11de0264f712eb 1-131
+packages/core/src/replay-dom.ts
+  s_cdd6146614a410::t_5859217abf913a 1-458
+packages/core/src/replay-summary.ts
+  s_cdd6146614a410::t_1b7d3707a7163e 1-622
+packages/core/src/sql/dialect.ts
+  s_cdd6146614a410::t_9952e8ae036729 1-138
+packages/core/src/sql/filters.ts
+  s_cdd6146614a410::t_c15e44cb9d75d3 1-161
+packages/core/src/sql/guard.ts
+  s_cdd6146614a410::t_c0f6a39c57429c 1-142
+packages/core/src/usage.ts
+  s_cdd6146614a410::t_2e3e19589d6616 1-373
+packages/core/src/version.ts
+  s_cdd6146614a410::t_f199fa2e6ca72b 1-32
+packages/core/test/filters.test.ts
+  s_cdd6146614a410::t_a1d165b4909806 1-155
+packages/core/test/helpers.ts
+  s_cdd6146614a410::t_3f616456173460 1-97
+packages/core/test/lake.test.ts
+  s_cdd6146614a410::t_f2df4990c3e3c1 1-60
+packages/core/test/replay-summary.test.ts
+  s_cdd6146614a410::t_c5b135aeb91278 1-475
+packages/sdk/CHANGELOG.md
+  s_cdd6146614a410::t_711717fb5def05 1-3
+packages/sdk/README.md
+  s_cdd6146614a410::t_3907685374011e 1-32
+packages/sdk/package.json
+  s_cdd6146614a410::t_99d86bd4b524c1 1-40
+packages/sdk/src/autocapture.ts
+  s_cdd6146614a410::t_6fe1fdc4c2c0c2 1-128
+packages/sdk/src/client.ts
+  s_cdd6146614a410::t_f59735edc94b50 1-368
+packages/sdk/src/index.ts
+  s_cdd6146614a410::t_5fc21b3b0208e4 1-30
+packages/sdk/src/replay.ts
+  s_cdd6146614a410::t_af16a75e6673da 1-425
+packages/sdk/src/script.ts
+  s_cdd6146614a410::t_69a66f533fdf27 1-67
+packages/sdk/src/storage.ts
+  s_cdd6146614a410::t_9c833e81be6a91 1-123
+packages/sdk/src/transport.ts
+  s_cdd6146614a410::t_524352eeb57387 1-91
+packages/sdk/src/types.ts
+  s_cdd6146614a410::t_67b6c825e8badf 1-125
+packages/sdk/src/vitals.ts
+  s_cdd6146614a410::t_a971fd3a242c72 1-84
+packages/sdk/test/storage.test.ts
+  s_cdd6146614a410::t_4beab24a9a5926 1-15
+packages/sdk/test/types.test.ts
+  s_cdd6146614a410::t_9fb7129e2fc7b9 1-13
+packages/sdk/tsconfig.build.json
+  s_cdd6146614a410::t_9f6ccfa883335a 1-20
+pnpm-lock.yaml
+  s_cdd6146614a410::t_0e4196f6e2cdfa 1-7997
+pnpm-workspace.yaml
+  s_cdd6146614a410::t_b14d1130bbdfd9 1-17
+quality-baseline.json
+  s_cdd6146614a410::t_317941bc141850 1-73
+scripts/build.ts
+  s_cdd6146614a410::t_a6d9ec9a5c8c92 1-174
+scripts/demo-data.ts
+  s_cdd6146614a410::t_00efae788d862a 1-719
+scripts/mutation.ts
+  s_cdd6146614a410::t_7e39a7e2932274 1-164
+scripts/quality/complexity.ts
+  s_cdd6146614a410::t_c68b4e3038aed4 1-337
+scripts/quality/measure.ts
+  s_cdd6146614a410::t_43a68f24064508 1-248
+scripts/quality/ratchet.ts
+  s_cdd6146614a410::t_788c3b4d17fe25 1-294
+scripts/quality/report.ts
+  s_cdd6146614a410::t_9982370254a42c 1-201
+scripts/site-assets.ts
+  s_cdd6146614a410::t_2082ababa95101 1-475
+scripts/size.ts
+  s_cdd6146614a410::t_aa2ab2ca760765 1-61
+scripts/sync-version.ts
+  s_cdd6146614a410::t_a2f054b02ab48d 1-26
+tsconfig.json
+  s_cdd6146614a410::t_af387ad00651c2 1-35
+apps/dashboard/src/shell/legacy.tsx
+  s_cdd6146614a410::t_79d563ba44a48e 1-18
+apps/dashboard/src/shell/topbar.tsx
+  s_cdd6146614a410::t_7664a370c8f6dd 1-113
+apps/dashboard/src/shell/use-route.ts
+  s_cdd6146614a410::t_22f5c978277d50 1-17
+apps/landing/src/client/site.ts
+  s_cdd6146614a410::t_c02ceb357162d0 1-85
+apps/landing/src/lib/llms.ts
+  s_cdd6146614a410::t_c7cb2d17a09a07 1-40
+apps/landing/src/pages/index.md.ts
+  s_cdd6146614a410::t_cc89ec84002e4e 1-42
+apps/landing/src/pages/llms-full.txt.ts
+  s_cdd6146614a410::t_7ca259ea8581bd 1-5
+apps/landing/src/pages/llms.txt.ts
+  s_cdd6146614a410::t_b8ecebbb2b2b35 1-5
+apps/landing/src/pages/robots.txt.ts
+  s_cdd6146614a410::t_9236cae3b35a0c 1-28
+.anately/config.json
+  s_cdd6146614a410::t_e169dff5454e77 1-19
+.editorconfig
+  s_cdd6146614a410::t_51c0399ea35450 1-12
+.github/dependabot.yml
+  s_cdd6146614a410::t_0fda3eb6dea0c4 1-29
+CLAUDE.md
+  s_cdd6146614a410::t_a2d07310c5386e 1
+docs/queries.md
+  s_cdd6146614a410::t_e4796333317ec8 1-97
+packages/cli/src/output.ts
+  s_cdd6146614a410::t_ff258252f31808 1-65
+packages/core/src/filters.ts
+  s_cdd6146614a410::t_efc46cf330598d 1-162
+packages/core/src/hash.ts
+  s_cdd6146614a410::t_94ebdf9d71767c 1-35
+packages/core/src/ids.ts
+  s_cdd6146614a410::t_0ebd1a7a8e26c8 1-37
+packages/core/src/insights/experiment.ts
+  s_cdd6146614a410::t_25b0e7cb1110d8 1-211
+packages/core/src/insights/funnel.ts
+  s_cdd6146614a410::t_6090047a779ff3 1-197
+packages/core/src/insights/report.ts
+  s_cdd6146614a410::t_11e00cbad6dfba 1-465
+packages/core/src/insights/retention.ts
+  s_cdd6146614a410::t_7f44459449db94 1-149
+packages/core/src/insights/schemas.ts
+  s_cdd6146614a410::t_0175c3efc89e86 1-210
+packages/core/src/insights/sites.ts
+  s_cdd6146614a410::t_8ed8ffeb349156 1-190
+packages/core/src/insights/trends.ts
+  s_cdd6146614a410::t_fe4c804babf150 1-157
+packages/core/src/insights/types.ts
+  s_cdd6146614a410::t_add4b897c32747 1-32
+packages/core/src/insights/web.ts
+  s_cdd6146614a410::t_3b467940f8a434 1-302
+packages/core/src/replay-analysis.ts
+  s_cdd6146614a410::t_8d8ea3e1d90e18 1-159
+packages/core/src/sql/source.ts
+  s_cdd6146614a410::t_88644b1cd2fc68 1-136
+packages/core/src/stats/random.ts
+  s_cdd6146614a410::t_39f8e4ab4f1cbe 1-54
+packages/core/src/stats/tests.ts
+  s_cdd6146614a410::t_6933e6513d4d5f 1-208
+packages/core/src/time.ts
+  s_cdd6146614a410::t_0382bd6db82c17 1-154
+packages/core/src/ua.ts
+  s_cdd6146614a410::t_1760cb43d21e76 1-48
+packages/core/src/url.ts
+  s_cdd6146614a410::t_16bbac6d2bc553 1-75
+packages/core/test/insights.test.ts
+  s_cdd6146614a410::t_f035247ed401c6 1-433
+packages/core/test/report.test.ts
+  s_cdd6146614a410::t_4d0cb8e7794a5d 1-136
+packages/core/test/sites.test.ts
+  s_cdd6146614a410::t_1bd106277370b1 1-82
+packages/core/test/stats-flags-time.test.ts
+  s_cdd6146614a410::t_035a8ed2b1b495 1-193
+packages/core/test/version.test.ts
+  s_cdd6146614a410::t_e4b4937b891fcc 1-24
+scripts/quality.ts
+  s_cdd6146614a410::t_2f084eb9275c75 1-211
+scripts/quality/quality.test.ts
+  s_cdd6146614a410::t_5bb1db1e191ef0 1-157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b44bf1910cb87eea8a47f622576dc32d4d941f6d",
+  "prompts": {},
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
