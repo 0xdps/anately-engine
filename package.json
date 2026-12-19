@@ -17,7 +17,7 @@
 		"quality:hotspots": "node scripts/quality.ts hotspots",
 		"mutation": "node scripts/mutation.ts",
 		"dev": "node scripts/build.ts && node apps/worker/test/server.ts",
-		"landing:build": "node scripts/build.ts && pnpm --filter @anately/landing build",
+		"landing:build": "pnpm --filter @anately/landing build",
 		"landing:assets": "node scripts/site-assets.ts",
 		"landing:dev": "node scripts/build.ts && pnpm --filter @anately/landing dev",
 		"dev:wrangler": "node scripts/build.ts && pnpm --filter @anately/worker exec wrangler dev",

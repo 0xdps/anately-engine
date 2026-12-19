@@ -6,10 +6,10 @@
 	"description": "The Anately website (www.anately.app): Astro, built from the docs and the product.",
 	"scripts": {
 		"dev": "astro dev",
-		"build": "astro build",
+		"build": "node ../../scripts/build.ts && astro build",
 		"preview": "astro preview",
 		"typecheck": "astro sync && tsc --noEmit",
-		"deploy": "astro build && wrangler deploy"
+		"deploy": "pnpm build && wrangler deploy"
 	},
 	"dependencies": {
 		"@astrojs/react": "^7.1.9",
