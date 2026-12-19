@@ -1,0 +1,39 @@
+apps/worker/e2e/e2e.test.ts
+  s_cdd6146614a410::t_0bbb0cb95a45af 229-230,266,276
+apps/dashboard/src/shell/pages.ts
+  s_cdd6146614a410::t_7d35683fcaedc5 5,21
+apps/dashboard/src/pages/overview.tsx
+  s_cdd6146614a410::t_80cb3a7f3ad4b0 377-380
+  s_cdd6146614a410::t_0bbb0cb95a45af 192,364
+  s_cdd6146614a410::t_fa993a31e1bcea 1-18,20-23,25-30,32-134,136-191,193-203,209-363,365-376,381-403
+  s_cdd6146614a410::t_7d35683fcaedc5 19,24,31,135,204-208
+apps/dashboard/src/pages/experiments.tsx
+  s_cdd6146614a410::t_7d35683fcaedc5 6
+apps/dashboard/src/components/report.tsx
+  s_cdd6146614a410::t_885d947ab8c55e 90-91,93-94,97-99,103,111-124,128-136
+apps/dashboard/src/pages/reports.tsx
+  s_cdd6146614a410::t_885d947ab8c55e 44,46-47,56,60,221,330,442,696
+  s_cdd6146614a410::t_0bbb0cb95a45af 38-39
+  s_cdd6146614a410::t_7d35683fcaedc5 308-310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "da7fcda1d9a76820282be1a903953a5a49e2b376",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
