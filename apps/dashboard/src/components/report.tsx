@@ -17,7 +17,7 @@ export function Section({
 	children,
 }: {
 	title: string;
-	subtitle?: string;
+	subtitle?: ReactNode;
 	sql?: string[];
 	actions?: ReactNode;
 	className?: string;

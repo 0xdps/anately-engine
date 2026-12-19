@@ -12,18 +12,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useApi } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
-import {
-	CopyButton,
-	Empty,
-	ErrorState,
-	Field,
-	Loading,
-	Meter,
-	PageHeader,
-	Panel,
-	Segmented,
-} from "../components/blocks.tsx";
+import { CopyButton, Empty, ErrorState, Field, Loading, Meter, PageHeader, Segmented } from "../components/blocks.tsx";
 import { rangeDays, rangeLabel } from "../components/date-range.ts";
+import { Section } from "../components/report.tsx";
 import { toast } from "../components/ui.ts";
 import { ago, count, percent } from "../format.ts";
 import { go, href, type Route, scope } from "../state.ts";
@@ -176,7 +167,7 @@ function EventTable({
 					fires and what its properties mean.
 				</p>
 			) : null}
-			<Panel title={`${data.events.length} events`} Icon={Activity}>
+			<Section title={`${data.events.length} events`}>
 				{shown.length ? (
 					<Table>
 						<TableHeader>
@@ -197,7 +188,7 @@ function EventTable({
 				) : (
 					<Empty Icon={Search} message={q ? `No events match “${query}”.` : "No events of this kind."} />
 				)}
-			</Panel>
+			</Section>
 		</>
 	);
 }
@@ -218,7 +209,6 @@ function EventList({ route }: { route: Route }) {
 	else if (!data.events.length)
 		body = (
 			<Empty
-				Icon={Activity}
 				title="No events yet"
 				message="Install the snippet or call anately.capture() and events appear here."
 			/>
@@ -298,8 +288,8 @@ function Definition({ e }: { e: EventDetail }) {
 	return (
 		// One form: the property meanings in the table below save with the description.
 		<form onSubmit={save}>
-			<div className="grid items-start gap-x-4 lg:grid-cols-2">
-				<Panel title="Definition">
+			<div className="mb-11 grid items-start gap-x-12 gap-y-11 lg:grid-cols-2">
+				<Section title="Definition" className="mt-0">
 					<div className="grid gap-4">
 						<Field label="Description">
 							<Input
@@ -319,8 +309,8 @@ function Definition({ e }: { e: EventDetail }) {
 							<Button type="submit">Save description</Button>
 						</div>
 					</div>
-				</Panel>
-				<Panel title="Explore">
+				</Section>
+				<Section title="Explore" className="mt-0">
 					<ul className="m-0 grid list-none gap-2 p-0">
 						{explore.map((x) => (
 							<li key={x.label}>
@@ -328,9 +318,9 @@ function Definition({ e }: { e: EventDetail }) {
 							</li>
 						))}
 					</ul>
-				</Panel>
+				</Section>
 			</div>
-			<Panel title="Properties" sql={e.sql}>
+			<Section title="Properties" sql={e.sql}>
 				{e.properties.length ? (
 					<Table>
 						<TableHeader>
@@ -368,7 +358,7 @@ function Definition({ e }: { e: EventDetail }) {
 				) : (
 					<Empty message="No properties sent with this event." />
 				)}
-			</Panel>
+			</Section>
 		</form>
 	);
 }

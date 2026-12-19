@@ -10,8 +10,9 @@ import { Kbd } from "@/components/ui/kbd";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { api } from "../api.ts";
 import { COLUMN_OPTIONS } from "../catalog.ts";
-import { CopyButton, Empty, ErrorState, Loading, PageHeader, Panel, Segmented } from "../components/blocks.tsx";
+import { CopyButton, Empty, ErrorState, Loading, PageHeader, Segmented } from "../components/blocks.tsx";
 import { BarList } from "../components/charts.tsx";
+import { Section } from "../components/report.tsx";
 import { count } from "../format.ts";
 import { type Route, scope } from "../state.ts";
 
@@ -92,7 +93,7 @@ function ResultPanel({ r }: { r: Result }) {
 		(c, i) => i > 0 && r.rows.length > 0 && r.rows.every((row) => typeof row[c] === "number" || row[c] === null),
 	);
 	let body: ReactNode;
-	if (!r.rows.length) body = <Empty Icon={TableIcon} message="The query returned no rows." />;
+	if (!r.rows.length) body = <Empty message="The query returned no rows." />;
 	else if (view === "chart" && numericCol)
 		body = (
 			<BarList
@@ -127,10 +128,9 @@ function ResultPanel({ r }: { r: Result }) {
 			</Table>
 		);
 	return (
-		<Panel
+		<Section
 			title={`${count(r.rows.length)} ${r.rows.length === 1 ? "row" : "rows"}`}
 			subtitle={`${r.summary} · ${r.ms} ms`}
-			Icon={TableIcon}
 			actions={
 				<>
 					{numericCol ? (
@@ -148,7 +148,7 @@ function ResultPanel({ r }: { r: Result }) {
 			}
 		>
 			{body}
-		</Panel>
+		</Section>
 	);
 }
 
@@ -233,7 +233,7 @@ export function SqlPage({ route }: { route: Route }) {
 					</ul>
 				</aside>
 				<div className="min-w-0">
-					<Panel title="Query" Icon={Code}>
+					<Section title="Query">
 						<div className="relative overflow-hidden rounded-lg border border-input bg-muted/40">
 							<pre
 								ref={mirror}
@@ -270,7 +270,7 @@ export function SqlPage({ route }: { route: Route }) {
 								<Kbd>⌘</Kbd> + <Kbd>Enter</Kbd>
 							</span>
 						</div>
-					</Panel>
+					</Section>
 					{state.running ? <Loading label="Running" /> : null}
 					{state.error ? <ErrorState error={state.error} /> : null}
 					{state.result ? <ResultPanel r={state.result} /> : null}
