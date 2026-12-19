@@ -3,3 +3,5 @@
 node = "24"
 # pnpm then switches itself to the exact version in package.json's "packageManager".
 pnpm = "11"
+# uv runs the Python half of the lake tests; without it they skip.
+uv = "latest"

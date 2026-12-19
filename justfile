@@ -22,10 +22,14 @@ default:
 
 # ── Workspace ────────────────────────────────────────────────────────────────
 
-# Install workspace dependencies
+# Install everything: Node, pnpm and uv (mise), packages, and Chromium for the e2e tests
 [group('workspace')]
-setup:
+install:
+    mise install
     pnpm install
+    pnpm exec playwright install chromium
+
+alias setup := install
 
 # Build every package and app
 [group('workspace')]

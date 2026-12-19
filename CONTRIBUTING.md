@@ -4,11 +4,11 @@ Thanks for helping. This guide gets you from clone to pull request, and shows wh
 
 ## Set up
 
-You need Node 22.18+ and pnpm 10 (`mise install` sets up both from `mise.toml`). You do **not** need a Cloudflare account to work on Anately.
+You need Node 22.18+ and pnpm 11; [uv](https://docs.astral.sh/uv/) is optional and runs the Python half of the lake tests. `just install` sets up all three with mise, installs the packages and downloads Chromium for the e2e tests. You do **not** need a Cloudflare account to work on Anately.
 
 ```sh
-git clone https://github.com/0xdps/anately-engine && cd anately
-pnpm install
+git clone https://github.com/0xdps/anately-engine && cd anately-engine
+just install        # or: mise install && pnpm install
 pnpm build          # SDK, dashboard, Worker and CLI, about two seconds
 pnpm test           # unit and integration tests
 pnpm dev            # Anately on http://localhost:8787, a demo site on http://localhost:8788
