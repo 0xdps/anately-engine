@@ -48,7 +48,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useApi, usePost } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
-import { CopyButton, Empty, ErrorState, Field, Loading, PageHeader, Panel, Segmented } from "../components/blocks.tsx";
+import { CopyButton, Empty, ErrorState, Field, Loading, PageHeader, Segmented } from "../components/blocks.tsx";
 import { type ChartType, LineChart, SERIES, Sparkline } from "../components/charts.tsx";
 import { previousRange } from "../components/date-range.ts";
 import {
@@ -70,6 +70,7 @@ import {
 	StatRow,
 } from "../components/insight-charts.tsx";
 import { INSIGHT_PROMPT } from "../components/prompts.ts";
+import { Section } from "../components/report.tsx";
 import { toast } from "../components/ui.ts";
 import { h, mount } from "../dom.ts";
 import { ago, count, percent } from "../format.ts";
@@ -559,13 +560,17 @@ function Output({ kind, run, view }: { kind: Kind; run: ReturnType<typeof useRun
 	if (run.error && !run.running) return <ErrorState error={run.error} />;
 	if (!run.run) return <Loading label="Running query" />;
 	return (
-		<Panel sql={run.run.result.sql} className={cn("transition-opacity", run.running && "opacity-60")}>
-			<p className="m-0 mb-5 flex items-start gap-2 text-[13.5px] text-muted-foreground">
+		<Section
+			title={KIND_LABEL[kind]}
+			sql={[run.run.result.sql].flat()}
+			className={cn("mt-0 transition-opacity", run.running && "opacity-60")}
+		>
+			<p className="m-0 mt-4 mb-5 flex items-start gap-2 text-[13.5px] text-muted-foreground">
 				<Bot className="mt-0.5 size-[15px] flex-none text-primary" />
 				<span>{run.run.result.summary}</span>
 			</p>
 			<ResultView kind={kind} run={run.run} view={view} />
-		</Panel>
+		</Section>
 	);
 }
 
@@ -774,7 +779,7 @@ function InsightCard({ insight }: { insight: SavedInsight }) {
 	return (
 		<a
 			href={href(`insights/${insight.key}`)}
-			className="grid grid-rows-[auto_auto_1fr_auto] gap-1.5 rounded-xl border border-border bg-card px-[18px] py-4 text-foreground no-underline shadow-xs transition-colors hover:border-primary/40 hover:no-underline"
+			className="grid grid-rows-[auto_auto_1fr_auto] gap-1.5 rounded-lg border border-border px-[18px] py-4 text-foreground no-underline transition-colors hover:border-foreground/30 hover:no-underline"
 		>
 			<div className="flex items-center justify-between gap-2">
 				<KindChip kind={insight.kind} />
