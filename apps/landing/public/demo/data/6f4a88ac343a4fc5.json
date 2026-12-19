@@ -2,7 +2,7 @@
   "project": "demo",
   "event": "$exception",
   "sampled": 55,
-  "lastSeen": "2026-12-19T05:11:32.256Z",
+  "lastSeen": "2026-12-19T05:48:03.872Z",
   "description": "",
   "owner": "",
   "properties": [
@@ -80,6 +80,6 @@
   ],
   "summary": "\"$exception\": 6 properties across the latest 55 events.",
   "sql": [
-    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$exception' AND ts_ms >= 1795065209229\nORDER BY ts_ms DESC LIMIT 500"
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$exception' AND ts_ms >= 1795067447852\nORDER BY ts_ms DESC LIMIT 500"
   ]
 }

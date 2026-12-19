@@ -5,24 +5,24 @@
   "properties": {
     "plan": "team"
   },
-  "firstSeen": "2026-12-19T05:11:29.160Z",
-  "lastSeen": "2026-12-19T05:11:39.290Z",
+  "firstSeen": "2026-12-19T05:48:00.774Z",
+  "lastSeen": "2026-12-19T05:48:10.906Z",
   "devices": [
-    "01a28cb6-2788-70fe-8858-f5a1c085b23c"
+    "01a28cd7-9862-7463-ae7b-ff1b0c3aea37"
   ],
   "recentEvents": [
     {
       "event": "upgrade_clicked",
-      "time": "2026-12-19T05:11:35.021Z",
+      "time": "2026-12-19T05:48:06.637Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {}
     },
     {
       "event": "$click",
-      "time": "2026-12-19T05:11:35.021Z",
+      "time": "2026-12-19T05:48:06.637Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {
         "tag": "button",
         "text": "Upgrade now",
@@ -31,16 +31,16 @@
     },
     {
       "event": "upgrade_clicked",
-      "time": "2026-12-19T05:11:34.840Z",
+      "time": "2026-12-19T05:48:06.454Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {}
     },
     {
       "event": "$click",
-      "time": "2026-12-19T05:11:34.840Z",
+      "time": "2026-12-19T05:48:06.454Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {
         "tag": "button",
         "text": "Upgrade now",
@@ -49,16 +49,16 @@
     },
     {
       "event": "upgrade_clicked",
-      "time": "2026-12-19T05:11:34.655Z",
+      "time": "2026-12-19T05:48:06.271Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {}
     },
     {
       "event": "$click",
-      "time": "2026-12-19T05:11:34.655Z",
+      "time": "2026-12-19T05:48:06.271Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {
         "tag": "button",
         "text": "Upgrade now",
@@ -67,16 +67,16 @@
     },
     {
       "event": "upgrade_clicked",
-      "time": "2026-12-19T05:11:34.472Z",
+      "time": "2026-12-19T05:48:06.087Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {}
     },
     {
       "event": "$click",
-      "time": "2026-12-19T05:11:34.472Z",
+      "time": "2026-12-19T05:48:06.087Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {
         "tag": "button",
         "text": "Upgrade now",
@@ -85,16 +85,16 @@
     },
     {
       "event": "upgrade_clicked",
-      "time": "2026-12-19T05:11:34.289Z",
+      "time": "2026-12-19T05:48:05.905Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {}
     },
     {
       "event": "$click",
-      "time": "2026-12-19T05:11:34.289Z",
+      "time": "2026-12-19T05:48:05.905Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {
         "tag": "button",
         "text": "Upgrade now",
@@ -103,9 +103,9 @@
     },
     {
       "event": "$exception",
-      "time": "2026-12-19T05:11:32.256Z",
+      "time": "2026-12-19T05:48:03.872Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {
         "type": "TypeError",
         "message": "Cannot read properties of undefined (reading 'number')",
@@ -117,16 +117,16 @@
     },
     {
       "event": "upgrade_clicked",
-      "time": "2026-12-19T05:11:32.255Z",
+      "time": "2026-12-19T05:48:03.870Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {}
     },
     {
       "event": "$click",
-      "time": "2026-12-19T05:11:32.255Z",
+      "time": "2026-12-19T05:48:03.870Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {
         "tag": "button",
         "text": "Upgrade now",
@@ -135,25 +135,25 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-19T05:11:29.188Z",
+      "time": "2026-12-19T05:48:00.805Z",
       "path": "/app",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {}
     },
     {
       "event": "signup_completed",
-      "time": "2026-12-19T05:11:29.161Z",
+      "time": "2026-12-19T05:48:00.775Z",
       "path": "/signup",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {
         "plan": "team"
       }
     },
     {
       "event": "$identify",
-      "time": "2026-12-19T05:11:29.160Z",
+      "time": "2026-12-19T05:48:00.774Z",
       "path": "/signup",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {
         "$set": {
           "plan": "team"
@@ -162,9 +162,9 @@
     },
     {
       "event": "$click",
-      "time": "2026-12-19T05:11:29.160Z",
+      "time": "2026-12-19T05:48:00.773Z",
       "path": "/signup",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {
         "tag": "button",
         "text": "Create account"
@@ -172,23 +172,23 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-19T05:11:24.830Z",
+      "time": "2026-12-19T05:47:56.426Z",
       "path": "/signup",
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
       "properties": {}
     }
   ],
   "replays": [
     {
-      "session": "01a28cb6-278b-77e1-b9cb-99586731a6c0",
-      "started": "2026-12-19T05:11:17.661Z",
+      "session": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
+      "started": "2026-12-19T05:47:49.238Z",
       "errors": 1,
       "url": "http://inkwell.example/"
     }
   ],
   "summary": "Identified person \"user-maya\": 18 events in 90 days, 1 recorded sessions.",
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789881172639\n    AND e.ts_ms < 1797657232639\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user-maya' OR distinct_id = 'user-maya'\nORDER BY ts_ms DESC LIMIT 100"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789883411021\n    AND e.ts_ms < 1797659471021\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user-maya' OR distinct_id = 'user-maya'\nORDER BY ts_ms DESC LIMIT 100"
   ],
-  "dashboard": "http://127.0.0.1:61155/app#/users/user-maya?project=demo"
+  "dashboard": "http://127.0.0.1:63235/app#/users/user-maya?project=demo"
 }

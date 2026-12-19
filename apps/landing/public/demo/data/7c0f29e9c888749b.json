@@ -8,15 +8,15 @@
     "email": "user_1433@example.com",
     "company_size": "2-10"
   },
-  "firstSeen": "2026-12-01T00:31:22.090Z",
-  "lastSeen": "2026-12-19T04:30:35.006Z",
+  "firstSeen": "2026-12-01T01:07:53.071Z",
+  "lastSeen": "2026-12-19T05:07:05.987Z",
   "devices": [
     "913416f4-9b04-4fd8-aa54-44c4db45c42c"
   ],
   "recentEvents": [
     {
       "event": "document_shared",
-      "time": "2026-12-19T04:30:30.006Z",
+      "time": "2026-12-19T05:07:00.987Z",
       "path": "/app",
       "session": "9bf9de69-8adb-41bd-a743-294703272d8f",
       "properties": {
@@ -25,7 +25,7 @@
     },
     {
       "event": "document_created",
-      "time": "2026-12-19T04:20:30.006Z",
+      "time": "2026-12-19T04:57:00.987Z",
       "path": "/app",
       "session": "9bf9de69-8adb-41bd-a743-294703272d8f",
       "properties": {
@@ -35,7 +35,7 @@
     },
     {
       "event": "document_created",
-      "time": "2026-12-19T04:15:30.006Z",
+      "time": "2026-12-19T04:52:00.987Z",
       "path": "/app",
       "session": "9bf9de69-8adb-41bd-a743-294703272d8f",
       "properties": {
@@ -45,7 +45,7 @@
     },
     {
       "event": "document_created",
-      "time": "2026-12-19T04:10:30.006Z",
+      "time": "2026-12-19T04:47:00.987Z",
       "path": "/app",
       "session": "9bf9de69-8adb-41bd-a743-294703272d8f",
       "properties": {
@@ -55,14 +55,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-19T04:05:30.006Z",
+      "time": "2026-12-19T04:42:00.987Z",
       "path": "/app",
       "session": "9bf9de69-8adb-41bd-a743-294703272d8f",
       "properties": {}
     },
     {
       "event": "document_created",
-      "time": "2026-12-15T16:15:07.332Z",
+      "time": "2026-12-15T16:51:38.313Z",
       "path": "/app",
       "session": "89608e9f-9727-4646-acf3-6781d0519ff1",
       "properties": {
@@ -72,14 +72,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-15T16:10:07.332Z",
+      "time": "2026-12-15T16:46:38.313Z",
       "path": "/app",
       "session": "89608e9f-9727-4646-acf3-6781d0519ff1",
       "properties": {}
     },
     {
       "event": "document_created",
-      "time": "2026-12-12T04:30:35.006Z",
+      "time": "2026-12-12T05:07:05.987Z",
       "path": "/app",
       "session": "a8938bf3-9dd2-433c-a8a2-a5b24db26a4a",
       "properties": {
@@ -89,7 +89,7 @@
     },
     {
       "event": "document_created",
-      "time": "2026-12-12T04:30:35.006Z",
+      "time": "2026-12-12T05:07:05.987Z",
       "path": "/app",
       "session": "a8938bf3-9dd2-433c-a8a2-a5b24db26a4a",
       "properties": {
@@ -99,14 +99,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-12T04:30:35.006Z",
+      "time": "2026-12-12T05:07:05.987Z",
       "path": "/app",
       "session": "a8938bf3-9dd2-433c-a8a2-a5b24db26a4a",
       "properties": {}
     },
     {
       "event": "document_created",
-      "time": "2026-12-12T04:30:35.006Z",
+      "time": "2026-12-12T05:07:05.987Z",
       "path": "/app",
       "session": "d0b206a8-29b8-4f1a-ac38-f797e3c532b9",
       "properties": {
@@ -116,7 +116,7 @@
     },
     {
       "event": "document_created",
-      "time": "2026-12-12T04:30:35.006Z",
+      "time": "2026-12-12T05:07:05.987Z",
       "path": "/app",
       "session": "d0b206a8-29b8-4f1a-ac38-f797e3c532b9",
       "properties": {
@@ -126,14 +126,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-12T04:30:35.006Z",
+      "time": "2026-12-12T05:07:05.987Z",
       "path": "/app",
       "session": "d0b206a8-29b8-4f1a-ac38-f797e3c532b9",
       "properties": {}
     },
     {
       "event": "subscription_started",
-      "time": "2026-12-01T00:32:52.090Z",
+      "time": "2026-12-01T01:09:23.071Z",
       "path": "/app/billing",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {
@@ -144,7 +144,7 @@
     },
     {
       "event": "signup_completed",
-      "time": "2026-12-01T00:31:22.290Z",
+      "time": "2026-12-01T01:07:53.271Z",
       "path": "/welcome",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {
@@ -154,7 +154,7 @@
     },
     {
       "event": "$identify",
-      "time": "2026-12-01T00:31:22.090Z",
+      "time": "2026-12-01T01:07:53.071Z",
       "path": "",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {
@@ -170,7 +170,7 @@
     },
     {
       "event": "signup_started",
-      "time": "2026-12-01T00:30:30.010Z",
+      "time": "2026-12-01T01:07:00.991Z",
       "path": "/signup",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {
@@ -179,7 +179,7 @@
     },
     {
       "event": "$exposure",
-      "time": "2026-12-01T00:30:26.010Z",
+      "time": "2026-12-01T01:06:56.991Z",
       "path": "/pricing",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {
@@ -189,14 +189,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-01T00:30:17.144Z",
+      "time": "2026-12-01T01:06:48.125Z",
       "path": "/about",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {}
     },
     {
       "event": "$web_vitals",
-      "time": "2026-12-01T00:28:54.899Z",
+      "time": "2026-12-01T01:05:25.880Z",
       "path": "/",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {
@@ -206,21 +206,21 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-01T00:28:52.399Z",
+      "time": "2026-12-01T01:05:23.380Z",
       "path": "/",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {}
     },
     {
       "event": "$pageview",
-      "time": "2026-12-01T00:28:17.340Z",
+      "time": "2026-12-01T01:04:48.321Z",
       "path": "/features/focus-mode",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {}
     },
     {
       "event": "$web_vitals",
-      "time": "2026-12-01T00:26:42.627Z",
+      "time": "2026-12-01T01:03:13.608Z",
       "path": "/templates",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {
@@ -230,14 +230,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-01T00:26:40.127Z",
+      "time": "2026-12-01T01:03:11.108Z",
       "path": "/templates",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {}
     },
     {
       "event": "$pageview",
-      "time": "2026-12-01T00:24:34.458Z",
+      "time": "2026-12-01T01:01:05.439Z",
       "path": "/pricing",
       "session": "33bb38d4-059a-462d-a94e-958469672538",
       "properties": {}
@@ -246,7 +246,7 @@
   "replays": [],
   "summary": "Identified person \"user_1433\": 25 events in 90 days.",
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789881177869\n    AND e.ts_ms < 1797657237869\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1433' OR distinct_id = 'user_1433'\nORDER BY ts_ms DESC LIMIT 100"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789883416314\n    AND e.ts_ms < 1797659476314\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1433' OR distinct_id = 'user_1433'\nORDER BY ts_ms DESC LIMIT 100"
   ],
-  "dashboard": "http://127.0.0.1:61155/app#/users/user_1433?project=demo"
+  "dashboard": "http://127.0.0.1:63235/app#/users/user_1433?project=demo"
 }

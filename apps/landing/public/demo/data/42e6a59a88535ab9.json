@@ -2,7 +2,7 @@
   "project": "demo",
   "event": "signup_started",
   "sampled": 500,
-  "lastSeen": "2026-12-19T01:56:50.623Z",
+  "lastSeen": "2026-12-19T02:33:21.604Z",
   "description": "Fired when someone opens the signup form, from the header button or the pricing page.",
   "owner": "Growth",
   "properties": [
@@ -21,6 +21,6 @@
   ],
   "summary": "\"signup_started\": 1 properties across the latest 500 events.",
   "sql": [
-    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = 'signup_started' AND ts_ms >= 1795065205599\nORDER BY ts_ms DESC LIMIT 500"
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = 'signup_started' AND ts_ms >= 1795067444203\nORDER BY ts_ms DESC LIMIT 500"
   ]
 }

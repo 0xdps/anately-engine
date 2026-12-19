@@ -21,8 +21,8 @@
         "interval": "day",
         "from": "-30d"
       },
-      "updatedAt": "2026-12-19T05:11:17.345Z",
-      "dashboard": "http://127.0.0.1:61155/app#/insights/documents-written?project=demo"
+      "updatedAt": "2026-12-19T05:47:48.797Z",
+      "dashboard": "http://127.0.0.1:63235/app#/insights/documents-written?project=demo"
     },
     {
       "key": "revenue-by-plan",
@@ -42,8 +42,8 @@
         "breakdown": "plan",
         "from": "-56d"
       },
-      "updatedAt": "2026-12-19T05:11:17.343Z",
-      "dashboard": "http://127.0.0.1:61155/app#/insights/revenue-by-plan?project=demo"
+      "updatedAt": "2026-12-19T05:47:48.795Z",
+      "dashboard": "http://127.0.0.1:63235/app#/insights/revenue-by-plan?project=demo"
     },
     {
       "key": "signup-by-source",
@@ -63,8 +63,8 @@
         "breakdown": "utm_source",
         "from": "-30d"
       },
-      "updatedAt": "2026-12-19T05:11:17.346Z",
-      "dashboard": "http://127.0.0.1:61155/app#/insights/signup-by-source?project=demo"
+      "updatedAt": "2026-12-19T05:47:48.798Z",
+      "dashboard": "http://127.0.0.1:63235/app#/insights/signup-by-source?project=demo"
     },
     {
       "key": "signups-by-plan",
@@ -83,8 +83,8 @@
         "breakdown": "plan",
         "from": "-30d"
       },
-      "updatedAt": "2026-12-19T05:11:17.338Z",
-      "dashboard": "http://127.0.0.1:61155/app#/insights/signups-by-plan?project=demo"
+      "updatedAt": "2026-12-19T05:47:48.790Z",
+      "dashboard": "http://127.0.0.1:63235/app#/insights/signups-by-plan?project=demo"
     },
     {
       "key": "visit-to-paid",
@@ -113,8 +113,8 @@
         "window": "7d",
         "from": "-30d"
       },
-      "updatedAt": "2026-12-19T05:11:17.340Z",
-      "dashboard": "http://127.0.0.1:61155/app#/insights/visit-to-paid?project=demo"
+      "updatedAt": "2026-12-19T05:47:48.792Z",
+      "dashboard": "http://127.0.0.1:63235/app#/insights/visit-to-paid?project=demo"
     },
     {
       "key": "writer-retention",
@@ -132,10 +132,10 @@
         "periods": 7,
         "from": "-56d"
       },
-      "updatedAt": "2026-12-19T05:11:17.342Z",
-      "dashboard": "http://127.0.0.1:61155/app#/insights/writer-retention?project=demo"
+      "updatedAt": "2026-12-19T05:47:48.794Z",
+      "dashboard": "http://127.0.0.1:63235/app#/insights/writer-retention?project=demo"
     }
   ],
   "summary": "6 saved analysises.",
-  "dashboard": "http://127.0.0.1:61155/app#/insights?project=demo"
+  "dashboard": "http://127.0.0.1:63235/app#/insights?project=demo"
 }

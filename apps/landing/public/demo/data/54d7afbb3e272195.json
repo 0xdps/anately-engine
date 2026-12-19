@@ -2,7 +2,7 @@
   "project": "demo",
   "event": "signup_completed",
   "sampled": 404,
-  "lastSeen": "2026-12-19T05:11:29.161Z",
+  "lastSeen": "2026-12-19T05:48:00.775Z",
   "description": "Fired once the account exists and the person is signed in, right after identify().",
   "owner": "Growth",
   "properties": [
@@ -35,6 +35,6 @@
   ],
   "summary": "\"signup_completed\": 2 properties across the latest 404 events.",
   "sql": [
-    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = 'signup_completed' AND ts_ms >= 1795065207051\nORDER BY ts_ms DESC LIMIT 500"
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = 'signup_completed' AND ts_ms >= 1795067445668\nORDER BY ts_ms DESC LIMIT 500"
   ]
 }

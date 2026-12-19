@@ -6,37 +6,37 @@
   "monthly": {
     "events": 17773,
     "pageviews": 8679,
-    "sessions": 4530,
+    "sessions": 4526,
     "replaySessions": 13,
-    "requests": 26126,
-    "rowsWritten": 89173,
+    "requests": 26121,
+    "rowsWritten": 89156,
     "replayGb": 0
   },
   "lines": [
     {
       "resource": "Worker requests",
       "unit": "requests",
-      "monthly": 26125.71,
+      "monthly": 26121.43,
       "included": 10000000,
-      "share": 0.002612571428571428,
+      "share": 0.0026121428571428567,
       "overageUsd": 0,
       "basis": "Script, flags and event batches per pageview, plus replay uploads"
     },
     {
       "resource": "Worker CPU",
       "unit": "CPU ms",
-      "monthly": 39188.57,
+      "monthly": 39182.14,
       "included": 30000000,
-      "share": 0.001306285714285714,
+      "share": 0.0013060714285714284,
       "overageUsd": 0,
       "basis": "About 1.5 ms per request"
     },
     {
       "resource": "D1 rows written",
       "unit": "rows",
-      "monthly": 89172.86,
+      "monthly": 89155.71,
       "included": 50000000,
-      "share": 0.0017834571428571428,
+      "share": 0.0017831142857142855,
       "overageUsd": 0,
       "basis": "5 per event (row + 4 indexes), 4 per replay chunk"
     },
@@ -54,16 +54,16 @@
       "unit": "GB",
       "monthly": 0,
       "included": 10,
-      "share": 0.000016444894884313855,
+      "share": 0.000015847384929656982,
       "overageUsd": 0,
       "basis": "Gzipped recordings, kept 30 days"
     },
     {
       "resource": "R2 writes (Class A)",
       "unit": "operations",
-      "monthly": 81,
+      "monthly": 76.5,
       "included": 1000000,
-      "share": 0.000081,
+      "share": 0.00007650000000000002,
       "overageUsd": 0,
       "basis": "One per replay chunk, plus cached summaries"
     }
@@ -78,10 +78,10 @@
       "project": "demo",
       "events": 4147,
       "pageviews": 2025,
-      "sessions": 1057,
+      "sessions": 1056,
       "replaySessions": 3,
-      "replayChunks": 18,
-      "replayBytes": 41201,
+      "replayChunks": 17,
+      "replayBytes": 39704,
       "monthlyEvents": 17773,
       "share": 1
     }
@@ -125,5 +125,5 @@
     }
   },
   "summary": "Projected from the last 7 days: 18k events, 26k Worker requests and 0 GB of replays a month. Within the Workers Paid allowances: $0 beyond the $5/month plan. The largest share is Worker requests at 0% of its allowance.",
-  "dashboard": "http://127.0.0.1:61155/app#/usage"
+  "dashboard": "http://127.0.0.1:63235/app#/usage"
 }

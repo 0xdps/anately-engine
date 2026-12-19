@@ -16,6 +16,6 @@
     "breakdown": "plan",
     "from": "-30d"
   },
-  "updatedAt": "2026-12-19T05:11:17.338Z",
-  "dashboard": "http://127.0.0.1:61155/app#/insights/signups-by-plan?project=demo"
+  "updatedAt": "2026-12-19T05:47:48.790Z",
+  "dashboard": "http://127.0.0.1:63235/app#/insights/signups-by-plan?project=demo"
 }

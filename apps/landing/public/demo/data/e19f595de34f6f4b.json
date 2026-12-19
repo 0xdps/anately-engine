@@ -17,6 +17,6 @@
     "breakdown": "utm_source",
     "from": "-30d"
   },
-  "updatedAt": "2026-12-19T05:11:17.346Z",
-  "dashboard": "http://127.0.0.1:61155/app#/insights/signup-by-source?project=demo"
+  "updatedAt": "2026-12-19T05:47:48.798Z",
+  "dashboard": "http://127.0.0.1:63235/app#/insights/signup-by-source?project=demo"
 }

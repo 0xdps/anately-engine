@@ -26,6 +26,6 @@
     "window": "7d",
     "from": "-30d"
   },
-  "updatedAt": "2026-12-19T05:11:17.340Z",
-  "dashboard": "http://127.0.0.1:61155/app#/insights/visit-to-paid?project=demo"
+  "updatedAt": "2026-12-19T05:47:48.792Z",
+  "dashboard": "http://127.0.0.1:63235/app#/insights/visit-to-paid?project=demo"
 }

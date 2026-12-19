@@ -1,0 +1,45 @@
+{
+  "project": "demo",
+  "session": "01a28cd7-9867-73c1-be44-8cd1704381d4",
+  "person": "01a28cd7-9862-7c07-a104-109a9bb37d0e",
+  "device": "mobile, Safari, GB",
+  "started": "2026-12-19T05:47:49.238Z",
+  "transcript": "Session 01a28cd7-9867-73c1-be44-8cd1704381d4\nPerson: 01a28cd7-9862-7c07-a104-109a9bb37d0e\nDevice: mobile, Safari, GB\nDuration 00:12 (00:08 active), 2 pages, 0 clicks, 0 inputs, 0 errors\n\n00:02 Viewed /changelog — \"Changelog, Inkwell\"\n00:11 Viewed /pricing — \"Pricing, Inkwell\"",
+  "stats": {
+    "durationSeconds": 12,
+    "activeSeconds": 8,
+    "pages": 2,
+    "clicks": 0,
+    "rageClicks": 0,
+    "deadClicks": 0,
+    "errorClicks": 0,
+    "inputs": 0,
+    "errors": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "customEvents": 0
+  },
+  "highlights": [],
+  "notes": [],
+  "startedAt": 1797659269238,
+  "endedAt": 1797659281059,
+  "timeline": [
+    {
+      "ts": 1797659271832,
+      "kind": "page",
+      "text": "Viewed /changelog — \"Changelog, Inkwell\"",
+      "url": "http://inkwell.example/changelog",
+      "t": 2594
+    },
+    {
+      "ts": 1797659281055,
+      "kind": "page",
+      "text": "Viewed /pricing — \"Pricing, Inkwell\"",
+      "url": "http://inkwell.example/pricing",
+      "t": 11817
+    }
+  ],
+  "summary": "Session 01a28cd7-9867-73c1-be44-8cd1704381d4 Person: 01a28cd7-9862-7c07-a104-109a9bb37d0e Device: mobile, Safari, GB Duration 00:12 (00:08 active), 2 pages, 0 clicks, 0 inputs, 0 errors",
+  "hint": "Use replay_snapshot with a time from the transcript to read what was on screen; annotate_replay to leave a finding on the timeline.",
+  "dashboard": "http://127.0.0.1:63235/app#/replays/01a28cd7-9867-73c1-be44-8cd1704381d4?project=demo"
+}

@@ -2,12 +2,12 @@
   "project": "demo",
   "event": "$pageview",
   "sampled": 500,
-  "lastSeen": "2026-12-19T05:11:29.442Z",
+  "lastSeen": "2026-12-19T05:48:01.055Z",
   "description": "",
   "owner": "",
   "properties": [],
   "summary": "\"$pageview\": 0 properties across the latest 500 events.",
   "sql": [
-    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$pageview' AND ts_ms >= 1795065202700\nORDER BY ts_ms DESC LIMIT 500"
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$pageview' AND ts_ms >= 1795067441271\nORDER BY ts_ms DESC LIMIT 500"
   ]
 }

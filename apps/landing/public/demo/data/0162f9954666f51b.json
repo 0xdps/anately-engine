@@ -8,11 +8,11 @@
       "didEvent": "document_created",
       "from": "-14d",
       "count": 345,
-      "updatedAt": "2026-12-19T05:11:17.320Z",
+      "updatedAt": "2026-12-19T05:47:48.768Z",
       "sql": [
-        "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1796447552603\n    AND e.ts_ms < 1797657152603\n    AND e.event IN ('document_created')\n)\nSELECT COUNT(DISTINCT pid) AS n FROM ev"
+        "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1796449791593\n    AND e.ts_ms < 1797659391593\n    AND e.event IN ('document_created')\n)\nSELECT COUNT(DISTINCT pid) AS n FROM ev"
       ],
-      "retention": "http://127.0.0.1:61155/app#/insights/retention?project=demo&spec=%7B%22cohortEvent%22%3A%7B%22event%22%3A%22document_created%22%2C%22filters%22%3A%5B%5D%7D%2C%22returnEvent%22%3A%7B%22event%22%3A%22%24pageview%22%7D%2C%22period%22%3A%22week%22%2C%22periods%22%3A8%2C%22filters%22%3A%5B%5D%7D"
+      "retention": "http://127.0.0.1:63235/app#/insights/retention?project=demo&spec=%7B%22cohortEvent%22%3A%7B%22event%22%3A%22document_created%22%2C%22filters%22%3A%5B%5D%7D%2C%22returnEvent%22%3A%7B%22event%22%3A%22%24pageview%22%7D%2C%22period%22%3A%22week%22%2C%22periods%22%3A8%2C%22filters%22%3A%5B%5D%7D"
     },
     {
       "key": "paying-customers",
@@ -30,11 +30,11 @@
       "didEvent": null,
       "from": "-90d",
       "count": 175,
-      "updatedAt": "2026-12-19T05:11:17.306Z",
+      "updatedAt": "2026-12-19T05:47:48.743Z",
       "sql": [
-        "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789881152607\n    AND e.ts_ms < 1797657152607\n    AND ((CASE json_type(e.person_props, '$.\"plan\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(e.person_props, '$.\"plan\"') AS TEXT) END) IN ('pro', 'team'))\n)\nSELECT COUNT(DISTINCT pid) AS n FROM ev"
+        "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789883391600\n    AND e.ts_ms < 1797659391600\n    AND ((CASE json_type(e.person_props, '$.\"plan\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(e.person_props, '$.\"plan\"') AS TEXT) END) IN ('pro', 'team'))\n)\nSELECT COUNT(DISTINCT pid) AS n FROM ev"
       ],
-      "retention": "http://127.0.0.1:61155/app#/insights/retention?project=demo&spec=%7B%22cohortEvent%22%3A%7B%22event%22%3A%22%24pageview%22%2C%22filters%22%3A%5B%7B%22property%22%3A%22person.plan%22%2C%22op%22%3A%22in%22%2C%22value%22%3A%5B%22pro%22%2C%22team%22%5D%7D%5D%7D%2C%22returnEvent%22%3A%7B%22event%22%3A%22%24pageview%22%7D%2C%22period%22%3A%22week%22%2C%22periods%22%3A8%2C%22filters%22%3A%5B%7B%22property%22%3A%22person.plan%22%2C%22op%22%3A%22in%22%2C%22value%22%3A%5B%22pro%22%2C%22team%22%5D%7D%5D%7D"
+      "retention": "http://127.0.0.1:63235/app#/insights/retention?project=demo&spec=%7B%22cohortEvent%22%3A%7B%22event%22%3A%22%24pageview%22%2C%22filters%22%3A%5B%7B%22property%22%3A%22person.plan%22%2C%22op%22%3A%22in%22%2C%22value%22%3A%5B%22pro%22%2C%22team%22%5D%7D%5D%7D%2C%22returnEvent%22%3A%7B%22event%22%3A%22%24pageview%22%7D%2C%22period%22%3A%22week%22%2C%22periods%22%3A8%2C%22filters%22%3A%5B%7B%22property%22%3A%22person.plan%22%2C%22op%22%3A%22in%22%2C%22value%22%3A%5B%22pro%22%2C%22team%22%5D%7D%5D%7D"
     },
     {
       "key": "teams-of-11",
@@ -53,13 +53,13 @@
       "didEvent": null,
       "from": "-90d",
       "count": 129,
-      "updatedAt": "2026-12-19T05:11:17.324Z",
+      "updatedAt": "2026-12-19T05:47:48.772Z",
       "sql": [
-        "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789881152628\n    AND e.ts_ms < 1797657152628\n    AND ((CASE json_type(e.person_props, '$.\"company_size\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(e.person_props, '$.\"company_size\"') AS TEXT) END) IN ('11-50', '51-200', '200+'))\n)\nSELECT COUNT(DISTINCT pid) AS n FROM ev"
+        "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789883391621\n    AND e.ts_ms < 1797659391621\n    AND ((CASE json_type(e.person_props, '$.\"company_size\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(e.person_props, '$.\"company_size\"') AS TEXT) END) IN ('11-50', '51-200', '200+'))\n)\nSELECT COUNT(DISTINCT pid) AS n FROM ev"
       ],
-      "retention": "http://127.0.0.1:61155/app#/insights/retention?project=demo&spec=%7B%22cohortEvent%22%3A%7B%22event%22%3A%22%24pageview%22%2C%22filters%22%3A%5B%7B%22property%22%3A%22person.company_size%22%2C%22op%22%3A%22in%22%2C%22value%22%3A%5B%2211-50%22%2C%2251-200%22%2C%22200%2B%22%5D%7D%5D%7D%2C%22returnEvent%22%3A%7B%22event%22%3A%22%24pageview%22%7D%2C%22period%22%3A%22week%22%2C%22periods%22%3A8%2C%22filters%22%3A%5B%7B%22property%22%3A%22person.company_size%22%2C%22op%22%3A%22in%22%2C%22value%22%3A%5B%2211-50%22%2C%2251-200%22%2C%22200%2B%22%5D%7D%5D%7D"
+      "retention": "http://127.0.0.1:63235/app#/insights/retention?project=demo&spec=%7B%22cohortEvent%22%3A%7B%22event%22%3A%22%24pageview%22%2C%22filters%22%3A%5B%7B%22property%22%3A%22person.company_size%22%2C%22op%22%3A%22in%22%2C%22value%22%3A%5B%2211-50%22%2C%2251-200%22%2C%22200%2B%22%5D%7D%5D%7D%2C%22returnEvent%22%3A%7B%22event%22%3A%22%24pageview%22%7D%2C%22period%22%3A%22week%22%2C%22periods%22%3A8%2C%22filters%22%3A%5B%7B%22property%22%3A%22person.company_size%22%2C%22op%22%3A%22in%22%2C%22value%22%3A%5B%2211-50%22%2C%2251-200%22%2C%22200%2B%22%5D%7D%5D%7D"
     }
   ],
   "summary": "3 cohorts: Active writers (345), Paying customers (175), Teams of 11+ (129).",
-  "dashboard": "http://127.0.0.1:61155/app#/users?project=demo"
+  "dashboard": "http://127.0.0.1:63235/app#/users?project=demo"
 }

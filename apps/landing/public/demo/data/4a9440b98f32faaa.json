@@ -8,15 +8,15 @@
     "email": "user_1627@example.com",
     "company_size": "1"
   },
-  "firstSeen": "2026-12-14T20:10:55.274Z",
-  "lastSeen": "2026-12-19T04:59:51.049Z",
+  "firstSeen": "2026-12-14T20:47:26.255Z",
+  "lastSeen": "2026-12-19T05:36:22.030Z",
   "devices": [
     "d648b747-6b4a-432b-a10f-5c1334731e53"
   ],
   "recentEvents": [
     {
       "event": "document_created",
-      "time": "2026-12-19T04:59:46.049Z",
+      "time": "2026-12-19T05:36:17.030Z",
       "path": "/app",
       "session": "55dca4b8-685f-45c6-a210-485a4a2f1388",
       "properties": {
@@ -26,7 +26,7 @@
     },
     {
       "event": "document_created",
-      "time": "2026-12-19T04:54:46.049Z",
+      "time": "2026-12-19T05:31:17.030Z",
       "path": "/app",
       "session": "55dca4b8-685f-45c6-a210-485a4a2f1388",
       "properties": {
@@ -36,16 +36,16 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-19T04:49:46.049Z",
+      "time": "2026-12-19T05:26:17.030Z",
       "path": "/app",
       "session": "55dca4b8-685f-45c6-a210-485a4a2f1388",
       "properties": {}
     },
     {
       "event": "document_created",
-      "time": "2026-12-14T20:15:17.234Z",
+      "time": "2026-12-14T20:51:48.215Z",
       "path": "/app",
-      "session": "cs_cbfb7fb98af6ca9974e0_998488",
+      "session": "cs_cbfb7fb98af6ca9974e0_998489",
       "properties": {
         "template": "daily-journal",
         "words": 899
@@ -53,9 +53,9 @@
     },
     {
       "event": "$exposure",
-      "time": "2026-12-14T20:10:56.274Z",
+      "time": "2026-12-14T20:47:27.255Z",
       "path": "/app",
-      "session": "cs_cbfb7fb98af6ca9974e0_998488",
+      "session": "cs_cbfb7fb98af6ca9974e0_998489",
       "properties": {
         "flag": "onboarding-checklist",
         "variant": "control"
@@ -63,7 +63,7 @@
     },
     {
       "event": "signup_completed",
-      "time": "2026-12-14T20:10:55.474Z",
+      "time": "2026-12-14T20:47:26.455Z",
       "path": "/welcome",
       "session": "94a62855-c921-4432-ab3f-dbb675551fba",
       "properties": {
@@ -73,7 +73,7 @@
     },
     {
       "event": "$identify",
-      "time": "2026-12-14T20:10:55.274Z",
+      "time": "2026-12-14T20:47:26.255Z",
       "path": "",
       "session": "94a62855-c921-4432-ab3f-dbb675551fba",
       "properties": {
@@ -89,7 +89,7 @@
     },
     {
       "event": "signup_started",
-      "time": "2026-12-14T20:10:01.982Z",
+      "time": "2026-12-14T20:46:32.963Z",
       "path": "/signup",
       "session": "94a62855-c921-4432-ab3f-dbb675551fba",
       "properties": {
@@ -98,7 +98,7 @@
     },
     {
       "event": "$web_vitals",
-      "time": "2026-12-14T20:09:40.701Z",
+      "time": "2026-12-14T20:46:11.682Z",
       "path": "/templates",
       "session": "94a62855-c921-4432-ab3f-dbb675551fba",
       "properties": {
@@ -108,14 +108,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-14T20:09:38.201Z",
+      "time": "2026-12-14T20:46:09.182Z",
       "path": "/templates",
       "session": "94a62855-c921-4432-ab3f-dbb675551fba",
       "properties": {}
     },
     {
       "event": "$pageview",
-      "time": "2026-12-14T20:08:21.774Z",
+      "time": "2026-12-14T20:44:52.755Z",
       "path": "/",
       "session": "94a62855-c921-4432-ab3f-dbb675551fba",
       "properties": {}
@@ -124,7 +124,7 @@
   "replays": [],
   "summary": "Identified person \"user_1627\": 11 events in 90 days.",
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789881174869\n    AND e.ts_ms < 1797657234869\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1627' OR distinct_id = 'user_1627'\nORDER BY ts_ms DESC LIMIT 100"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789883413266\n    AND e.ts_ms < 1797659473266\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1627' OR distinct_id = 'user_1627'\nORDER BY ts_ms DESC LIMIT 100"
   ],
-  "dashboard": "http://127.0.0.1:61155/app#/users/user_1627?project=demo"
+  "dashboard": "http://127.0.0.1:63235/app#/users/user_1627?project=demo"
 }

@@ -1,13 +1,13 @@
 {
   "meta": {
     "project": "demo",
-    "session_id": "01a28cb6-278d-7f02-9875-c538ccea4edc",
-    "distinct_id": "01a28cb6-278b-77b1-b627-e76113332dbd",
+    "session_id": "01a28cd7-9867-73c1-be44-8cd1704381d4",
+    "distinct_id": "01a28cd7-9862-7c07-a104-109a9bb37d0e",
     "user_id": null,
-    "started_at": 1797657077664,
-    "ended_at": 1797657089447,
-    "chunks": 5,
-    "bytes": 30474,
+    "started_at": 1797659269238,
+    "ended_at": 1797659281059,
+    "chunks": 4,
+    "bytes": 28973,
     "clicks": 0,
     "errors": 0,
     "start_url": "http://inkwell.example/",
@@ -31,7 +31,7 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": 1797657077664
+      "timestamp": 1797659269238
     },
     {
       "type": 2,
@@ -125,7 +125,7 @@
                       "tagName": "script",
                       "attributes": {
                         "defer": "",
-                        "src": "http://127.0.0.1:61155/s.js",
+                        "src": "http://127.0.0.1:63235/s.js",
                         "data-project": "demo",
                         "data-replay-sample-rate": "1"
                       },
@@ -155,7 +155,7 @@
                       "type": 2,
                       "tagName": "script",
                       "attributes": {
-                        "src": "http://127.0.0.1:61155/replay.js",
+                        "src": "http://127.0.0.1:63235/replay.js",
                         "async": ""
                       },
                       "childNodes": [],
@@ -372,141 +372,7 @@
           "top": 0
         }
       },
-      "timestamp": 1797657077670
-    },
-    {
-      "type": 3,
-      "data": {
-        "source": 0,
-        "adds": [
-          {
-            "parentId": 46,
-            "nextId": null,
-            "node": {
-              "type": 0,
-              "childNodes": [
-                {
-                  "type": 2,
-                  "tagName": "html",
-                  "attributes": {},
-                  "childNodes": [
-                    {
-                      "type": 2,
-                      "tagName": "head",
-                      "attributes": {},
-                      "childNodes": [
-                        {
-                          "type": 2,
-                          "tagName": "style",
-                          "attributes": {
-                            "_cssText": ":root { color-scheme: light; }body { font: 16px / 1.6 ui-sans-serif, system-ui, -apple-system, sans-serif; color: rgb(29, 42, 38); max-width: none; margin: 0px; padding: 0px; background: rgb(251, 250, 247); }nav { display: flex; gap: 22px; align-items: center; padding: 16px 40px; border-bottom: 1px solid rgb(231, 227, 218); background: rgb(255, 255, 255); }nav::before { content: \"Inkwell\"; font-weight: 700; margin-right: auto; letter-spacing: -0.01em; }nav a { color: rgb(74, 90, 84); text-decoration: none; margin: 0px; }h1 { font-size: 40px; letter-spacing: -0.02em; margin: 56px 40px 12px; }p, form, ol { margin-left: 40px; margin-right: 40px; max-width: 640px; }button, .cta a { background: rgb(29, 42, 38); color: rgb(255, 255, 255); border: 0px; border-radius: 10px; padding: 10px 18px; font: inherit; cursor: pointer; }input { border: 1px solid rgb(214, 209, 198); border-radius: 10px; padding: 10px 14px; font: inherit; min-width: 260px; }li { padding: 6px 0px; border-bottom: 1px solid rgb(239, 235, 227); }"
-                          },
-                          "childNodes": [
-                            {
-                              "type": 3,
-                              "textContent": "",
-                              "rootId": 48,
-                              "id": 52
-                            }
-                          ],
-                          "rootId": 48,
-                          "id": 51
-                        }
-                      ],
-                      "rootId": 48,
-                      "id": 50
-                    },
-                    {
-                      "type": 2,
-                      "tagName": "body",
-                      "attributes": {},
-                      "childNodes": [],
-                      "rootId": 48,
-                      "id": 53
-                    }
-                  ],
-                  "rootId": 48,
-                  "id": 49
-                }
-              ],
-              "compatMode": "BackCompat",
-              "id": 48
-            }
-          }
-        ],
-        "removes": [],
-        "texts": [],
-        "attributes": [],
-        "isAttachIframe": true
-      },
-      "timestamp": 1797657077675
-    },
-    {
-      "type": 3,
-      "data": {
-        "source": 0,
-        "adds": [
-          {
-            "parentId": 47,
-            "nextId": null,
-            "node": {
-              "type": 0,
-              "childNodes": [
-                {
-                  "type": 2,
-                  "tagName": "html",
-                  "attributes": {},
-                  "childNodes": [
-                    {
-                      "type": 2,
-                      "tagName": "head",
-                      "attributes": {},
-                      "childNodes": [
-                        {
-                          "type": 2,
-                          "tagName": "style",
-                          "attributes": {
-                            "_cssText": ":root { color-scheme: light; }body { font: 16px / 1.6 ui-sans-serif, system-ui, -apple-system, sans-serif; color: rgb(29, 42, 38); max-width: none; margin: 0px; padding: 0px; background: rgb(251, 250, 247); }nav { display: flex; gap: 22px; align-items: center; padding: 16px 40px; border-bottom: 1px solid rgb(231, 227, 218); background: rgb(255, 255, 255); }nav::before { content: \"Inkwell\"; font-weight: 700; margin-right: auto; letter-spacing: -0.01em; }nav a { color: rgb(74, 90, 84); text-decoration: none; margin: 0px; }h1 { font-size: 40px; letter-spacing: -0.02em; margin: 56px 40px 12px; }p, form, ol { margin-left: 40px; margin-right: 40px; max-width: 640px; }button, .cta a { background: rgb(29, 42, 38); color: rgb(255, 255, 255); border: 0px; border-radius: 10px; padding: 10px 18px; font: inherit; cursor: pointer; }input { border: 1px solid rgb(214, 209, 198); border-radius: 10px; padding: 10px 14px; font: inherit; min-width: 260px; }li { padding: 6px 0px; border-bottom: 1px solid rgb(239, 235, 227); }"
-                          },
-                          "childNodes": [
-                            {
-                              "type": 3,
-                              "textContent": "",
-                              "rootId": 54,
-                              "id": 58
-                            }
-                          ],
-                          "rootId": 54,
-                          "id": 57
-                        }
-                      ],
-                      "rootId": 54,
-                      "id": 56
-                    },
-                    {
-                      "type": 2,
-                      "tagName": "body",
-                      "attributes": {},
-                      "childNodes": [],
-                      "rootId": 54,
-                      "id": 59
-                    }
-                  ],
-                  "rootId": 54,
-                  "id": 55
-                }
-              ],
-              "compatMode": "BackCompat",
-              "id": 54
-            }
-          }
-        ],
-        "removes": [],
-        "texts": [],
-        "attributes": [],
-        "isAttachIframe": true
-      },
-      "timestamp": 1797657077676
+      "timestamp": 1797659269251
     },
     {
       "type": 4,
@@ -515,7 +381,7 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": 1797657080270
+      "timestamp": 1797659271860
     },
     {
       "type": 2,
@@ -599,7 +465,7 @@
                       "tagName": "script",
                       "attributes": {
                         "defer": "",
-                        "src": "http://127.0.0.1:61155/s.js",
+                        "src": "http://127.0.0.1:63235/s.js",
                         "data-project": "demo",
                         "data-replay-sample-rate": "1"
                       },
@@ -629,7 +495,7 @@
                       "type": 2,
                       "tagName": "script",
                       "attributes": {
-                        "src": "http://127.0.0.1:61155/replay.js",
+                        "src": "http://127.0.0.1:63235/replay.js",
                         "async": ""
                       },
                       "childNodes": [],
@@ -39824,141 +39690,7 @@
           "top": 0
         }
       },
-      "timestamp": 1797657080287
-    },
-    {
-      "type": 3,
-      "data": {
-        "source": 0,
-        "adds": [
-          {
-            "parentId": 6041,
-            "nextId": null,
-            "node": {
-              "type": 0,
-              "childNodes": [
-                {
-                  "type": 2,
-                  "tagName": "html",
-                  "attributes": {},
-                  "childNodes": [
-                    {
-                      "type": 2,
-                      "tagName": "head",
-                      "attributes": {},
-                      "childNodes": [
-                        {
-                          "type": 2,
-                          "tagName": "style",
-                          "attributes": {
-                            "_cssText": ":root { color-scheme: light; }body { font: 16px / 1.6 ui-sans-serif, system-ui, -apple-system, sans-serif; color: rgb(29, 42, 38); max-width: none; margin: 0px; padding: 0px; background: rgb(251, 250, 247); }nav { display: flex; gap: 22px; align-items: center; padding: 16px 40px; border-bottom: 1px solid rgb(231, 227, 218); background: rgb(255, 255, 255); }nav::before { content: \"Inkwell\"; font-weight: 700; margin-right: auto; letter-spacing: -0.01em; }nav a { color: rgb(74, 90, 84); text-decoration: none; margin: 0px; }h1 { font-size: 40px; letter-spacing: -0.02em; margin: 56px 40px 12px; }p, form, ol { margin-left: 40px; margin-right: 40px; max-width: 640px; }button, .cta a { background: rgb(29, 42, 38); color: rgb(255, 255, 255); border: 0px; border-radius: 10px; padding: 10px 18px; font: inherit; cursor: pointer; }input { border: 1px solid rgb(214, 209, 198); border-radius: 10px; padding: 10px 14px; font: inherit; min-width: 260px; }li { padding: 6px 0px; border-bottom: 1px solid rgb(239, 235, 227); }"
-                          },
-                          "childNodes": [
-                            {
-                              "type": 3,
-                              "textContent": "",
-                              "rootId": 6043,
-                              "id": 6047
-                            }
-                          ],
-                          "rootId": 6043,
-                          "id": 6046
-                        }
-                      ],
-                      "rootId": 6043,
-                      "id": 6045
-                    },
-                    {
-                      "type": 2,
-                      "tagName": "body",
-                      "attributes": {},
-                      "childNodes": [],
-                      "rootId": 6043,
-                      "id": 6048
-                    }
-                  ],
-                  "rootId": 6043,
-                  "id": 6044
-                }
-              ],
-              "compatMode": "BackCompat",
-              "id": 6043
-            }
-          }
-        ],
-        "removes": [],
-        "texts": [],
-        "attributes": [],
-        "isAttachIframe": true
-      },
-      "timestamp": 1797657080292
-    },
-    {
-      "type": 3,
-      "data": {
-        "source": 0,
-        "adds": [
-          {
-            "parentId": 6042,
-            "nextId": null,
-            "node": {
-              "type": 0,
-              "childNodes": [
-                {
-                  "type": 2,
-                  "tagName": "html",
-                  "attributes": {},
-                  "childNodes": [
-                    {
-                      "type": 2,
-                      "tagName": "head",
-                      "attributes": {},
-                      "childNodes": [
-                        {
-                          "type": 2,
-                          "tagName": "style",
-                          "attributes": {
-                            "_cssText": ":root { color-scheme: light; }body { font: 16px / 1.6 ui-sans-serif, system-ui, -apple-system, sans-serif; color: rgb(29, 42, 38); max-width: none; margin: 0px; padding: 0px; background: rgb(251, 250, 247); }nav { display: flex; gap: 22px; align-items: center; padding: 16px 40px; border-bottom: 1px solid rgb(231, 227, 218); background: rgb(255, 255, 255); }nav::before { content: \"Inkwell\"; font-weight: 700; margin-right: auto; letter-spacing: -0.01em; }nav a { color: rgb(74, 90, 84); text-decoration: none; margin: 0px; }h1 { font-size: 40px; letter-spacing: -0.02em; margin: 56px 40px 12px; }p, form, ol { margin-left: 40px; margin-right: 40px; max-width: 640px; }button, .cta a { background: rgb(29, 42, 38); color: rgb(255, 255, 255); border: 0px; border-radius: 10px; padding: 10px 18px; font: inherit; cursor: pointer; }input { border: 1px solid rgb(214, 209, 198); border-radius: 10px; padding: 10px 14px; font: inherit; min-width: 260px; }li { padding: 6px 0px; border-bottom: 1px solid rgb(239, 235, 227); }"
-                          },
-                          "childNodes": [
-                            {
-                              "type": 3,
-                              "textContent": "",
-                              "rootId": 6049,
-                              "id": 6053
-                            }
-                          ],
-                          "rootId": 6049,
-                          "id": 6052
-                        }
-                      ],
-                      "rootId": 6049,
-                      "id": 6051
-                    },
-                    {
-                      "type": 2,
-                      "tagName": "body",
-                      "attributes": {},
-                      "childNodes": [],
-                      "rootId": 6049,
-                      "id": 6054
-                    }
-                  ],
-                  "rootId": 6049,
-                  "id": 6050
-                }
-              ],
-              "compatMode": "BackCompat",
-              "id": 6049
-            }
-          }
-        ],
-        "removes": [],
-        "texts": [],
-        "attributes": [],
-        "isAttachIframe": true
-      },
-      "timestamp": 1797657080292
+      "timestamp": 1797659271875
     },
     {
       "type": 3,
@@ -39968,7 +39700,7 @@
         "x": 0,
         "y": 500
       },
-      "timestamp": 1797657080320
+      "timestamp": 1797659271898
     },
     {
       "type": 3,
@@ -39978,7 +39710,7 @@
         "x": 0,
         "y": 1000
       },
-      "timestamp": 1797657081218
+      "timestamp": 1797659272797
     },
     {
       "type": 3,
@@ -39988,7 +39720,7 @@
         "x": 0,
         "y": 1500
       },
-      "timestamp": 1797657082118
+      "timestamp": 1797659273696
     },
     {
       "type": 3,
@@ -39998,7 +39730,7 @@
         "x": 0,
         "y": 2000
       },
-      "timestamp": 1797657083017
+      "timestamp": 1797659274614
     },
     {
       "type": 3,
@@ -40008,7 +39740,7 @@
         "x": 0,
         "y": 2500
       },
-      "timestamp": 1797657083935
+      "timestamp": 1797659275513
     },
     {
       "type": 3,
@@ -40018,7 +39750,7 @@
         "x": 0,
         "y": 3000
       },
-      "timestamp": 1797657084834
+      "timestamp": 1797659276413
     },
     {
       "type": 3,
@@ -40028,7 +39760,7 @@
         "x": 0,
         "y": 3500
       },
-      "timestamp": 1797657085735
+      "timestamp": 1797659277330
     },
     {
       "type": 3,
@@ -40038,7 +39770,7 @@
         "x": 0,
         "y": 4000
       },
-      "timestamp": 1797657086650
+      "timestamp": 1797659278230
     },
     {
       "type": 3,
@@ -40048,7 +39780,7 @@
         "x": 0,
         "y": 4500
       },
-      "timestamp": 1797657087550
+      "timestamp": 1797659279129
     },
     {
       "type": 3,
@@ -40058,7 +39790,7 @@
         "x": 0,
         "y": 5000
       },
-      "timestamp": 1797657088451
+      "timestamp": 1797659280047
     },
     {
       "type": 4,
@@ -40067,7 +39799,7 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": 1797657089443
+      "timestamp": 1797659281056
     },
     {
       "type": 2,
@@ -40151,7 +39883,7 @@
                       "tagName": "script",
                       "attributes": {
                         "defer": "",
-                        "src": "http://127.0.0.1:61155/s.js",
+                        "src": "http://127.0.0.1:63235/s.js",
                         "data-project": "demo",
                         "data-replay-sample-rate": "1"
                       },
@@ -40181,7 +39913,7 @@
                       "type": 2,
                       "tagName": "script",
                       "attributes": {
-                        "src": "http://127.0.0.1:61155/replay.js",
+                        "src": "http://127.0.0.1:63235/replay.js",
                         "async": ""
                       },
                       "childNodes": [],
@@ -40414,7 +40146,7 @@
           "top": 0
         }
       },
-      "timestamp": 1797657089447
+      "timestamp": 1797659281059
     }
   ]
 }

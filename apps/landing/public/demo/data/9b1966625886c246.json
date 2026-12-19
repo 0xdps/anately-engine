@@ -2,7 +2,7 @@
   "project": "demo",
   "event": "$identify",
   "sampled": 404,
-  "lastSeen": "2026-12-19T05:11:29.160Z",
+  "lastSeen": "2026-12-19T05:48:00.774Z",
   "description": "",
   "owner": "",
   "properties": [
@@ -27,6 +27,6 @@
   ],
   "summary": "\"$identify\": 2 properties across the latest 404 events.",
   "sql": [
-    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$identify' AND ts_ms >= 1795065206331\nORDER BY ts_ms DESC LIMIT 500"
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$identify' AND ts_ms >= 1795067444937\nORDER BY ts_ms DESC LIMIT 500"
   ]
 }

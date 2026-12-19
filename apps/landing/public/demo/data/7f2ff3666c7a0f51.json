@@ -1,23 +1,23 @@
 {
   "meta": {
     "project": "demo",
-    "session_id": "01a28cb6-278b-7135-83c1-170f1abceea9",
-    "distinct_id": "01a28cb6-2789-72ea-a61d-af1bbdfc8337",
-    "user_id": "user-sam",
-    "started_at": 1797657077660,
-    "ended_at": 1797657087598,
-    "chunks": 5,
-    "bytes": 4356,
-    "clicks": 2,
-    "errors": 0,
-    "start_url": "http://inkwell.example/pricing",
+    "session_id": "01a28cd7-9867-7e6e-b71b-62124bc6ad5f",
+    "distinct_id": "01a28cd7-9862-7463-ae7b-ff1b0c3aea37",
+    "user_id": "user-maya",
+    "started_at": 1797659269238,
+    "ended_at": 1797659286903,
+    "chunks": 8,
+    "bytes": 6376,
+    "clicks": 9,
+    "errors": 1,
+    "start_url": "http://inkwell.example/",
     "device": "desktop",
     "browser": "Chrome",
     "country": "GB",
-    "pages": 3,
-    "rage_clicks": 0,
-    "console_errors": 0,
-    "failed_requests": 0,
+    "pages": 4,
+    "rage_clicks": 1,
+    "console_errors": 6,
+    "failed_requests": 6,
     "dead_clicks": 0,
     "active_ms": null,
     "digest": "",
@@ -27,11 +27,397 @@
     {
       "type": 4,
       "data": {
+        "href": "http://inkwell.example/",
+        "width": 1280,
+        "height": 800
+      },
+      "timestamp": 1797659269238
+    },
+    {
+      "type": 2,
+      "data": {
+        "node": {
+          "type": 0,
+          "childNodes": [
+            {
+              "type": 1,
+              "name": "html",
+              "publicId": "",
+              "systemId": "",
+              "id": 2
+            },
+            {
+              "type": 2,
+              "tagName": "html",
+              "attributes": {
+                "lang": "en"
+              },
+              "childNodes": [
+                {
+                  "type": 2,
+                  "tagName": "head",
+                  "attributes": {},
+                  "childNodes": [
+                    {
+                      "type": 3,
+                      "textContent": "\n  ",
+                      "id": 5
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "meta",
+                      "attributes": {
+                        "charset": "utf-8"
+                      },
+                      "childNodes": [],
+                      "id": 6
+                    },
+                    {
+                      "type": 3,
+                      "textContent": "\n  ",
+                      "id": 7
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "meta",
+                      "attributes": {
+                        "name": "viewport",
+                        "content": "width=device-width, initial-scale=1"
+                      },
+                      "childNodes": [],
+                      "id": 8
+                    },
+                    {
+                      "type": 3,
+                      "textContent": "\n  ",
+                      "id": 9
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "title",
+                      "attributes": {},
+                      "childNodes": [
+                        {
+                          "type": 3,
+                          "textContent": "Inkwell, notes for teams",
+                          "id": 11
+                        }
+                      ],
+                      "id": 10
+                    },
+                    {
+                      "type": 3,
+                      "textContent": "\n  ",
+                      "id": 12
+                    },
+                    {
+                      "type": 5,
+                      "textContent": " The only line Anately needs. data-replay-sample-rate=\"1\" records every session (for the demo). ",
+                      "id": 13
+                    },
+                    {
+                      "type": 3,
+                      "textContent": "\n  ",
+                      "id": 14
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "script",
+                      "attributes": {
+                        "defer": "",
+                        "src": "http://127.0.0.1:63235/s.js",
+                        "data-project": "demo",
+                        "data-replay-sample-rate": "1"
+                      },
+                      "childNodes": [],
+                      "id": 15
+                    },
+                    {
+                      "type": 3,
+                      "textContent": "\n  ",
+                      "id": 16
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "link",
+                      "attributes": {
+                        "_cssText": "body { font: 16px / 1.5 system-ui; max-width: 640px; margin: 40px auto; padding: 0px 20px; }a, button { font: inherit; }button { padding: 8px 14px; border-radius: 8px; border: 1px solid rgb(153, 153, 153); background: white; cursor: pointer; }nav a { margin-right: 12px; }"
+                      },
+                      "childNodes": [],
+                      "id": 17
+                    },
+                    {
+                      "type": 3,
+                      "textContent": "\n",
+                      "id": 18
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "script",
+                      "attributes": {
+                        "src": "http://127.0.0.1:63235/replay.js",
+                        "async": ""
+                      },
+                      "childNodes": [],
+                      "id": 19
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "style",
+                      "attributes": {
+                        "_cssText": ":root { color-scheme: light; }body { font: 16px / 1.6 ui-sans-serif, system-ui, -apple-system, sans-serif; color: rgb(29, 42, 38); max-width: none; margin: 0px; padding: 0px; background: rgb(251, 250, 247); }nav { display: flex; gap: 22px; align-items: center; padding: 16px 40px; border-bottom: 1px solid rgb(231, 227, 218); background: rgb(255, 255, 255); }nav::before { content: \"Inkwell\"; font-weight: 700; margin-right: auto; letter-spacing: -0.01em; }nav a { color: rgb(74, 90, 84); text-decoration: none; margin: 0px; }h1 { font-size: 40px; letter-spacing: -0.02em; margin: 56px 40px 12px; }p, form, ol { margin-left: 40px; margin-right: 40px; max-width: 640px; }button, .cta a { background: rgb(29, 42, 38); color: rgb(255, 255, 255); border: 0px; border-radius: 10px; padding: 10px 18px; font: inherit; cursor: pointer; }input { border: 1px solid rgb(214, 209, 198); border-radius: 10px; padding: 10px 14px; font: inherit; min-width: 260px; }li { padding: 6px 0px; border-bottom: 1px solid rgb(239, 235, 227); }"
+                      },
+                      "childNodes": [
+                        {
+                          "type": 3,
+                          "textContent": "",
+                          "id": 21
+                        }
+                      ],
+                      "id": 20
+                    }
+                  ],
+                  "id": 4
+                },
+                {
+                  "type": 3,
+                  "textContent": "\n",
+                  "id": 22
+                },
+                {
+                  "type": 2,
+                  "tagName": "body",
+                  "attributes": {},
+                  "childNodes": [
+                    {
+                      "type": 3,
+                      "textContent": "\n  ",
+                      "id": 24
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "nav",
+                      "attributes": {},
+                      "childNodes": [
+                        {
+                          "type": 2,
+                          "tagName": "a",
+                          "attributes": {
+                            "href": "http://inkwell.example/"
+                          },
+                          "childNodes": [
+                            {
+                              "type": 3,
+                              "textContent": "Home",
+                              "id": 27
+                            }
+                          ],
+                          "id": 26
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "a",
+                          "attributes": {
+                            "href": "http://inkwell.example/pricing"
+                          },
+                          "childNodes": [
+                            {
+                              "type": 3,
+                              "textContent": "Pricing",
+                              "id": 29
+                            }
+                          ],
+                          "id": 28
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "a",
+                          "attributes": {
+                            "href": "http://inkwell.example/signup"
+                          },
+                          "childNodes": [
+                            {
+                              "type": 3,
+                              "textContent": "Sign up",
+                              "id": 31
+                            }
+                          ],
+                          "id": 30
+                        }
+                      ],
+                      "id": 25
+                    },
+                    {
+                      "type": 3,
+                      "textContent": "\n  ",
+                      "id": 32
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "h1",
+                      "attributes": {},
+                      "childNodes": [
+                        {
+                          "type": 3,
+                          "textContent": "Inkwell",
+                          "id": 34
+                        }
+                      ],
+                      "id": 33
+                    },
+                    {
+                      "type": 3,
+                      "textContent": "\n  ",
+                      "id": 35
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "p",
+                      "attributes": {},
+                      "childNodes": [
+                        {
+                          "type": 3,
+                          "textContent": "A demo product instrumented with Anately. Click around, then open the Anately dashboard.",
+                          "id": 37
+                        }
+                      ],
+                      "id": 36
+                    },
+                    {
+                      "type": 3,
+                      "textContent": "\n  ",
+                      "id": 38
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "p",
+                      "attributes": {
+                        "id": "cta"
+                      },
+                      "childNodes": [
+                        {
+                          "type": 2,
+                          "tagName": "a",
+                          "attributes": {
+                            "href": "http://inkwell.example/pricing"
+                          },
+                          "childNodes": [
+                            {
+                              "type": 3,
+                              "textContent": "See pricing",
+                              "id": 41
+                            }
+                          ],
+                          "id": 40
+                        }
+                      ],
+                      "id": 39
+                    },
+                    {
+                      "type": 3,
+                      "textContent": "\n  ",
+                      "id": 42
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "script",
+                      "attributes": {},
+                      "childNodes": [
+                        {
+                          "type": 3,
+                          "textContent": "SCRIPT_PLACEHOLDER",
+                          "id": 44
+                        }
+                      ],
+                      "id": 43
+                    },
+                    {
+                      "type": 3,
+                      "textContent": "\n\n\n",
+                      "id": 45
+                    }
+                  ],
+                  "id": 23
+                }
+              ],
+              "id": 3
+            }
+          ],
+          "id": 1
+        },
+        "initialOffset": {
+          "left": 0,
+          "top": 0
+        }
+      },
+      "timestamp": 1797659269250
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [
+          {
+            "x": 80,
+            "y": 273,
+            "id": 40,
+            "timeOffset": 0
+          }
+        ]
+      },
+      "timestamp": 1797659272324
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 1,
+        "id": 40,
+        "x": 80.66999816894531,
+        "y": 273.7799987792969
+      },
+      "timestamp": 1797659272326
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 5,
+        "id": 40
+      },
+      "timestamp": 1797659272327
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 0,
+        "id": 40,
+        "x": 80.66999816894531,
+        "y": 273.7799987792969
+      },
+      "timestamp": 1797659272327
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 2,
+        "id": 40,
+        "x": 80,
+        "y": 273,
+        "pointerType": 0
+      },
+      "timestamp": 1797659272328
+    },
+    {
+      "type": 4,
+      "data": {
         "href": "http://inkwell.example/pricing",
         "width": 1280,
         "height": 800
       },
-      "timestamp": 1797657077660
+      "timestamp": 1797659272360
     },
     {
       "type": 2,
@@ -115,7 +501,7 @@
                       "tagName": "script",
                       "attributes": {
                         "defer": "",
-                        "src": "http://127.0.0.1:61155/s.js",
+                        "src": "http://127.0.0.1:63235/s.js",
                         "data-project": "demo",
                         "data-replay-sample-rate": "1"
                       },
@@ -145,7 +531,7 @@
                       "type": 2,
                       "tagName": "script",
                       "attributes": {
-                        "src": "http://127.0.0.1:61155/replay.js",
+                        "src": "http://127.0.0.1:63235/replay.js",
                         "async": ""
                       },
                       "childNodes": [],
@@ -356,7 +742,7 @@
           "top": 0
         }
       },
-      "timestamp": 1797657077669
+      "timestamp": 1797659272364
     },
     {
       "type": 3,
@@ -371,74 +757,59 @@
           }
         ]
       },
-      "timestamp": 1797657081744
-    },
-    {
-      "type": 3,
-      "data": {
-        "source": 1,
-        "positions": [
-          {
-            "x": 258,
-            "y": 217,
-            "id": 38,
-            "timeOffset": 0
-          }
-        ]
-      },
-      "timestamp": 1797657083264
+      "timestamp": 1797659276400
     },
     {
       "type": 3,
       "data": {
         "source": 2,
         "type": 1,
-        "id": 38,
-        "x": 258.6700134277344,
-        "y": 217.38999938964844
+        "id": 43,
+        "x": 344.94000244140625,
+        "y": 278.9800109863281
       },
-      "timestamp": 1797657083264
+      "timestamp": 1797659276400
     },
     {
       "type": 3,
       "data": {
         "source": 2,
         "type": 5,
-        "id": 38
+        "id": 43
       },
-      "timestamp": 1797657083264
+      "timestamp": 1797659276400
     },
     {
       "type": 3,
       "data": {
         "source": 2,
         "type": 0,
-        "id": 38,
-        "x": 258.6700134277344,
-        "y": 217.38999938964844
+        "id": 43,
+        "x": 344.94000244140625,
+        "y": 278.9800109863281
       },
-      "timestamp": 1797657083265
+      "timestamp": 1797659276400
     },
     {
       "type": 3,
       "data": {
         "source": 2,
         "type": 2,
-        "id": 38,
-        "x": 258,
-        "y": 217,
+        "id": 43,
+        "x": 344,
+        "y": 278,
         "pointerType": 0
       },
-      "timestamp": 1797657083265
+      "timestamp": 1797659276400
     },
     {
       "type": 4,
       "data": {
-        "href": "http://inkwell.example/signup?plan=free",
+        "href": "http://inkwell.example/signup?plan=team",
         "width": 1280,
         "height": 800
       },
-      "timestamp": 1797657083298
+      "timestamp": 1797659276431
     },
     {
       "type": 2,
@@ -522,7 +893,7 @@
                       "tagName": "script",
                       "attributes": {
                         "defer": "",
-                        "src": "http://127.0.0.1:61155/s.js",
+                        "src": "http://127.0.0.1:63235/s.js",
                         "data-project": "demo",
                         "data-replay-sample-rate": "1"
                       },
@@ -552,7 +923,7 @@
                       "type": 2,
                       "tagName": "script",
                       "attributes": {
-                        "src": "http://127.0.0.1:61155/replay.js",
+                        "src": "http://127.0.0.1:63235/replay.js",
                         "async": ""
                       },
                       "childNodes": [],
@@ -756,7 +1127,7 @@
           "top": 0
         }
       },
-      "timestamp": 1797657083303
+      "timestamp": 1797659276436
     },
     {
       "type": 3,
@@ -765,7 +1136,7 @@
         "type": 5,
         "id": 36
       },
-      "timestamp": 1797657085817
+      "timestamp": 1797659278448
     },
     {
       "type": 3,
@@ -780,7 +1151,7 @@
           }
         ]
       },
-      "timestamp": 1797657087554
+      "timestamp": 1797659280767
     },
     {
       "type": 3,
@@ -791,17 +1162,17 @@
         "x": 415.6400146484375,
         "y": 214.38999938964844
       },
-      "timestamp": 1797657087554
+      "timestamp": 1797659280767
     },
     {
       "type": 3,
       "data": {
         "source": 5,
-        "text": "***************",
+        "text": "****************",
         "isChecked": false,
         "id": 36
       },
-      "timestamp": 1797657087555
+      "timestamp": 1797659280768
     },
     {
       "type": 3,
@@ -810,7 +1181,7 @@
         "type": 6,
         "id": 36
       },
-      "timestamp": 1797657087555
+      "timestamp": 1797659280768
     },
     {
       "type": 3,
@@ -819,7 +1190,7 @@
         "type": 5,
         "id": 38
       },
-      "timestamp": 1797657087555
+      "timestamp": 1797659280768
     },
     {
       "type": 3,
@@ -830,7 +1201,7 @@
         "x": 415.6400146484375,
         "y": 214.38999938964844
       },
-      "timestamp": 1797657087555
+      "timestamp": 1797659280768
     },
     {
       "type": 3,
@@ -842,7 +1213,7 @@
         "y": 214,
         "pointerType": 0
       },
-      "timestamp": 1797657087555
+      "timestamp": 1797659280768
     },
     {
       "type": 4,
@@ -851,7 +1222,7 @@
         "width": 1280,
         "height": 800
       },
-      "timestamp": 1797657087593
+      "timestamp": 1797659280812
     },
     {
       "type": 2,
@@ -935,7 +1306,7 @@
                       "tagName": "script",
                       "attributes": {
                         "defer": "",
-                        "src": "http://127.0.0.1:61155/s.js",
+                        "src": "http://127.0.0.1:63235/s.js",
                         "data-project": "demo",
                         "data-replay-sample-rate": "1"
                       },
@@ -965,7 +1336,7 @@
                       "type": 2,
                       "tagName": "script",
                       "attributes": {
-                        "src": "http://127.0.0.1:61155/replay.js",
+                        "src": "http://127.0.0.1:63235/replay.js",
                         "async": ""
                       },
                       "childNodes": [],
@@ -1147,7 +1518,436 @@
           "top": 0
         }
       },
-      "timestamp": 1797657087598
+      "timestamp": 1797659280817
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [
+          {
+            "x": 66,
+            "y": 258,
+            "id": 37,
+            "timeOffset": 0
+          }
+        ]
+      },
+      "timestamp": 1797659283866
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 1,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659283866
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 5,
+        "id": 37
+      },
+      "timestamp": 1797659283866
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 0,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659283866
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 2,
+        "id": 37,
+        "x": 66,
+        "y": 258,
+        "pointerType": 0
+      },
+      "timestamp": 1797659283866
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:network",
+        "payload": {
+          "method": "POST",
+          "url": "http://inkwell.example/api/billing",
+          "status": 404,
+          "duration": 13
+        }
+      },
+      "timestamp": 1797659283880
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:console",
+        "payload": {
+          "level": "error",
+          "message": "Billing request failed: 404"
+        }
+      },
+      "timestamp": 1797659283881
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [
+          {
+            "x": 66,
+            "y": 258,
+            "id": 37,
+            "timeOffset": 0
+          }
+        ]
+      },
+      "timestamp": 1797659285900
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 1,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659285900
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 0,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659285900
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 2,
+        "id": 37,
+        "x": 66,
+        "y": 258,
+        "pointerType": 0
+      },
+      "timestamp": 1797659285901
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:network",
+        "payload": {
+          "method": "POST",
+          "url": "http://inkwell.example/api/billing",
+          "status": 404,
+          "duration": 12
+        }
+      },
+      "timestamp": 1797659285913
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:console",
+        "payload": {
+          "level": "error",
+          "message": "Billing request failed: 404"
+        }
+      },
+      "timestamp": 1797659285913
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 1,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659286082
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 0,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659286083
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 2,
+        "id": 37,
+        "x": 66,
+        "y": 258,
+        "pointerType": 0
+      },
+      "timestamp": 1797659286083
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:network",
+        "payload": {
+          "method": "POST",
+          "url": "http://inkwell.example/api/billing",
+          "status": 404,
+          "duration": 14
+        }
+      },
+      "timestamp": 1797659286097
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:console",
+        "payload": {
+          "level": "error",
+          "message": "Billing request failed: 404"
+        }
+      },
+      "timestamp": 1797659286097
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 1,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659286266
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 0,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659286267
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 2,
+        "id": 37,
+        "x": 66,
+        "y": 258,
+        "pointerType": 0
+      },
+      "timestamp": 1797659286267
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:network",
+        "payload": {
+          "method": "POST",
+          "url": "http://inkwell.example/api/billing",
+          "status": 404,
+          "duration": 13
+        }
+      },
+      "timestamp": 1797659286280
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:console",
+        "payload": {
+          "level": "error",
+          "message": "Billing request failed: 404"
+        }
+      },
+      "timestamp": 1797659286280
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [
+          {
+            "x": 66,
+            "y": 258,
+            "id": 37,
+            "timeOffset": -320
+          },
+          {
+            "x": 66,
+            "y": 258,
+            "id": 37,
+            "timeOffset": -136
+          }
+        ]
+      },
+      "timestamp": 1797659286402
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 1,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659286450
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 0,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659286450
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 2,
+        "id": 37,
+        "x": 66,
+        "y": 258,
+        "pointerType": 0
+      },
+      "timestamp": 1797659286450
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:network",
+        "payload": {
+          "method": "POST",
+          "url": "http://inkwell.example/api/billing",
+          "status": 404,
+          "duration": 13
+        }
+      },
+      "timestamp": 1797659286463
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:console",
+        "payload": {
+          "level": "error",
+          "message": "Billing request failed: 404"
+        }
+      },
+      "timestamp": 1797659286463
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 1,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659286633
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 0,
+        "id": 37,
+        "x": 66.56999969482422,
+        "y": 258.9800109863281
+      },
+      "timestamp": 1797659286633
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 2,
+        "id": 37,
+        "x": 66,
+        "y": 258,
+        "pointerType": 0
+      },
+      "timestamp": 1797659286633
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:network",
+        "payload": {
+          "method": "POST",
+          "url": "http://inkwell.example/api/billing",
+          "status": 404,
+          "duration": 13
+        }
+      },
+      "timestamp": 1797659286646
+    },
+    {
+      "type": 5,
+      "data": {
+        "tag": "anately:console",
+        "payload": {
+          "level": "error",
+          "message": "Billing request failed: 404"
+        }
+      },
+      "timestamp": 1797659286646
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [
+          {
+            "x": 66,
+            "y": 258,
+            "id": 37,
+            "timeOffset": -453
+          },
+          {
+            "x": 66,
+            "y": 258,
+            "id": 37,
+            "timeOffset": -270
+          }
+        ]
+      },
+      "timestamp": 1797659286903
     }
   ]
 }

@@ -8,15 +8,15 @@
     "email": "user_1108@example.com",
     "company_size": "2-10"
   },
-  "firstSeen": "2026-10-28T19:51:27.964Z",
-  "lastSeen": "2026-12-19T00:48:53.656Z",
+  "firstSeen": "2026-10-28T20:27:58.945Z",
+  "lastSeen": "2026-12-19T01:25:24.637Z",
   "devices": [
     "8cbe24d0-b4ed-4f3e-ac10-b265387d0fc1"
   ],
   "recentEvents": [
     {
       "event": "document_created",
-      "time": "2026-12-19T00:48:48.656Z",
+      "time": "2026-12-19T01:25:19.637Z",
       "path": "/app",
       "session": "6b50f561-031a-4d27-a514-f398462e92c5",
       "properties": {
@@ -26,14 +26,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-19T00:43:48.656Z",
+      "time": "2026-12-19T01:20:19.637Z",
       "path": "/app",
       "session": "6b50f561-031a-4d27-a514-f398462e92c5",
       "properties": {}
     },
     {
       "event": "document_shared",
-      "time": "2026-12-13T02:22:06.084Z",
+      "time": "2026-12-13T02:58:37.065Z",
       "path": "/app",
       "session": "259d0fe0-5269-4f61-a1aa-79dae5baff6e",
       "properties": {
@@ -42,7 +42,7 @@
     },
     {
       "event": "document_created",
-      "time": "2026-12-13T02:07:06.084Z",
+      "time": "2026-12-13T02:43:37.065Z",
       "path": "/app",
       "session": "259d0fe0-5269-4f61-a1aa-79dae5baff6e",
       "properties": {
@@ -52,7 +52,7 @@
     },
     {
       "event": "document_created",
-      "time": "2026-12-13T02:02:06.084Z",
+      "time": "2026-12-13T02:38:37.065Z",
       "path": "/app",
       "session": "259d0fe0-5269-4f61-a1aa-79dae5baff6e",
       "properties": {
@@ -62,14 +62,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-13T01:57:06.084Z",
+      "time": "2026-12-13T02:33:37.065Z",
       "path": "/app",
       "session": "259d0fe0-5269-4f61-a1aa-79dae5baff6e",
       "properties": {}
     },
     {
       "event": "document_created",
-      "time": "2026-12-12T00:48:53.656Z",
+      "time": "2026-12-12T01:25:24.637Z",
       "path": "/app",
       "session": "02b8d998-3270-486b-adf1-30ae27a98c2f",
       "properties": {
@@ -79,14 +79,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-12T00:48:53.656Z",
+      "time": "2026-12-12T01:25:24.637Z",
       "path": "/app",
       "session": "02b8d998-3270-486b-adf1-30ae27a98c2f",
       "properties": {}
     },
     {
       "event": "document_created",
-      "time": "2026-12-12T00:48:53.656Z",
+      "time": "2026-12-12T01:25:24.637Z",
       "path": "/app",
       "session": "4c2a43e2-01f4-404b-ab6c-2487da3aae71",
       "properties": {
@@ -96,14 +96,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-12T00:48:53.656Z",
+      "time": "2026-12-12T01:25:24.637Z",
       "path": "/app",
       "session": "4c2a43e2-01f4-404b-ab6c-2487da3aae71",
       "properties": {}
     },
     {
       "event": "document_created",
-      "time": "2026-12-12T00:48:53.656Z",
+      "time": "2026-12-12T01:25:24.637Z",
       "path": "/app",
       "session": "54787036-3b6c-4329-a462-76aea826ae51",
       "properties": {
@@ -113,7 +113,7 @@
     },
     {
       "event": "document_created",
-      "time": "2026-12-12T00:48:53.656Z",
+      "time": "2026-12-12T01:25:24.637Z",
       "path": "/app",
       "session": "54787036-3b6c-4329-a462-76aea826ae51",
       "properties": {
@@ -123,14 +123,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-12T00:48:53.656Z",
+      "time": "2026-12-12T01:25:24.637Z",
       "path": "/app",
       "session": "54787036-3b6c-4329-a462-76aea826ae51",
       "properties": {}
     },
     {
       "event": "document_shared",
-      "time": "2026-12-12T00:48:53.656Z",
+      "time": "2026-12-12T01:25:24.637Z",
       "path": "/app",
       "session": "1e6406c0-9190-4f76-ac6e-f0a84674c2b6",
       "properties": {
@@ -139,7 +139,7 @@
     },
     {
       "event": "document_created",
-      "time": "2026-12-12T00:48:53.656Z",
+      "time": "2026-12-12T01:25:24.637Z",
       "path": "/app",
       "session": "1e6406c0-9190-4f76-ac6e-f0a84674c2b6",
       "properties": {
@@ -149,7 +149,7 @@
     },
     {
       "event": "document_created",
-      "time": "2026-12-12T00:48:53.656Z",
+      "time": "2026-12-12T01:25:24.637Z",
       "path": "/app",
       "session": "1e6406c0-9190-4f76-ac6e-f0a84674c2b6",
       "properties": {
@@ -159,14 +159,14 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-12T00:48:53.656Z",
+      "time": "2026-12-12T01:25:24.637Z",
       "path": "/app",
       "session": "1e6406c0-9190-4f76-ac6e-f0a84674c2b6",
       "properties": {}
     },
     {
       "event": "signup_completed",
-      "time": "2026-10-28T19:51:28.164Z",
+      "time": "2026-10-28T20:27:59.145Z",
       "path": "/welcome",
       "session": "4dc781dd-897f-4787-aff7-8fbe6a6399be",
       "properties": {
@@ -176,7 +176,7 @@
     },
     {
       "event": "$identify",
-      "time": "2026-10-28T19:51:27.964Z",
+      "time": "2026-10-28T20:27:58.945Z",
       "path": "",
       "session": "4dc781dd-897f-4787-aff7-8fbe6a6399be",
       "properties": {
@@ -192,7 +192,7 @@
     },
     {
       "event": "signup_started",
-      "time": "2026-10-28T19:50:17.878Z",
+      "time": "2026-10-28T20:26:48.859Z",
       "path": "/signup",
       "session": "4dc781dd-897f-4787-aff7-8fbe6a6399be",
       "properties": {
@@ -201,21 +201,21 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-10-28T19:48:17.385Z",
+      "time": "2026-10-28T20:24:48.366Z",
       "path": "/pricing",
       "session": "4dc781dd-897f-4787-aff7-8fbe6a6399be",
       "properties": {}
     },
     {
       "event": "$pageview",
-      "time": "2026-10-28T19:47:37.437Z",
+      "time": "2026-10-28T20:24:08.418Z",
       "path": "/about",
       "session": "4dc781dd-897f-4787-aff7-8fbe6a6399be",
       "properties": {}
     },
     {
       "event": "$pageview",
-      "time": "2026-10-28T19:45:44.489Z",
+      "time": "2026-10-28T20:22:15.470Z",
       "path": "/",
       "session": "4dc781dd-897f-4787-aff7-8fbe6a6399be",
       "properties": {}
@@ -224,7 +224,7 @@
   "replays": [],
   "summary": "Identified person \"user_1108\": 23 events in 90 days.",
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789881184584\n    AND e.ts_ms < 1797657244584\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1108' OR distinct_id = 'user_1108'\nORDER BY ts_ms DESC LIMIT 100"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789883423084\n    AND e.ts_ms < 1797659483084\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1108' OR distinct_id = 'user_1108'\nORDER BY ts_ms DESC LIMIT 100"
   ],
-  "dashboard": "http://127.0.0.1:61155/app#/users/user_1108?project=demo"
+  "dashboard": "http://127.0.0.1:63235/app#/users/user_1108?project=demo"
 }

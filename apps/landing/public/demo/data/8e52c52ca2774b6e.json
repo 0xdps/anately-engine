@@ -6,16 +6,16 @@
       "properties": {
         "plan": "team"
       },
-      "firstSeen": "2026-12-19T05:11:29.160Z",
-      "lastSeen": "2026-12-19T05:11:39.290Z"
+      "firstSeen": "2026-12-19T05:48:00.774Z",
+      "lastSeen": "2026-12-19T05:48:10.906Z"
     },
     {
       "id": "user-sam",
       "properties": {
         "plan": "free"
       },
-      "firstSeen": "2026-12-19T05:11:27.562Z",
-      "lastSeen": "2026-12-19T05:11:32.589Z"
+      "firstSeen": "2026-12-19T05:47:59.141Z",
+      "lastSeen": "2026-12-19T05:48:04.171Z"
     },
     {
       "id": "user_1513",
@@ -25,8 +25,8 @@
         "email": "user_1513@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-12-06T19:40:50.440Z",
-      "lastSeen": "2026-12-19T05:01:16.007Z"
+      "firstSeen": "2026-12-06T20:17:21.421Z",
+      "lastSeen": "2026-12-19T05:37:46.988Z"
     },
     {
       "id": "user_1627",
@@ -36,8 +36,8 @@
         "email": "user_1627@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-14T20:10:55.274Z",
-      "lastSeen": "2026-12-19T04:59:51.049Z"
+      "firstSeen": "2026-12-14T20:47:26.255Z",
+      "lastSeen": "2026-12-19T05:36:22.030Z"
     },
     {
       "id": "user_1671",
@@ -47,8 +47,8 @@
         "email": "user_1671@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-17T17:00:03.709Z",
-      "lastSeen": "2026-12-19T04:55:12.542Z"
+      "firstSeen": "2026-12-17T17:36:34.690Z",
+      "lastSeen": "2026-12-19T05:31:43.523Z"
     },
     {
       "id": "user_1360",
@@ -58,8 +58,8 @@
         "email": "user_1360@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-11-25T23:37:56.570Z",
-      "lastSeen": "2026-12-19T04:46:06.433Z"
+      "firstSeen": "2026-11-26T00:14:27.551Z",
+      "lastSeen": "2026-12-19T05:22:37.414Z"
     },
     {
       "id": "user_1631",
@@ -69,8 +69,8 @@
         "email": "user_1631@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-14T17:33:51.713Z",
-      "lastSeen": "2026-12-19T04:39:53.163Z"
+      "firstSeen": "2026-12-14T18:10:22.694Z",
+      "lastSeen": "2026-12-19T05:16:24.144Z"
     },
     {
       "id": "user_1433",
@@ -80,8 +80,8 @@
         "email": "user_1433@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-01T00:31:22.090Z",
-      "lastSeen": "2026-12-19T04:30:35.006Z"
+      "firstSeen": "2026-12-01T01:07:53.071Z",
+      "lastSeen": "2026-12-19T05:07:05.987Z"
     },
     {
       "id": "user_1646",
@@ -91,8 +91,8 @@
         "email": "user_1646@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-15T18:12:51.069Z",
-      "lastSeen": "2026-12-19T03:50:25.286Z"
+      "firstSeen": "2026-12-15T18:49:22.050Z",
+      "lastSeen": "2026-12-19T04:26:56.267Z"
     },
     {
       "id": "user_1683",
@@ -102,8 +102,8 @@
         "email": "user_1683@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-12-19T01:57:49.071Z",
-      "lastSeen": "2026-12-19T02:06:09.548Z"
+      "firstSeen": "2026-12-19T02:34:20.052Z",
+      "lastSeen": "2026-12-19T02:42:40.529Z"
     },
     {
       "id": "user_1685",
@@ -113,8 +113,8 @@
         "email": "user_1685@example.com",
         "company_size": "51-200"
       },
-      "firstSeen": "2026-12-19T01:38:07.784Z",
-      "lastSeen": "2026-12-19T01:47:53.640Z"
+      "firstSeen": "2026-12-19T02:14:38.765Z",
+      "lastSeen": "2026-12-19T02:24:24.621Z"
     },
     {
       "id": "user_1652",
@@ -124,8 +124,8 @@
         "email": "user_1652@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-16T02:46:07.368Z",
-      "lastSeen": "2026-12-19T01:46:27.715Z"
+      "firstSeen": "2026-12-16T03:22:38.349Z",
+      "lastSeen": "2026-12-19T02:22:58.696Z"
     },
     {
       "id": "user_1692",
@@ -135,8 +135,8 @@
         "email": "user_1692@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-19T01:31:43.036Z",
-      "lastSeen": "2026-12-19T01:40:35.537Z"
+      "firstSeen": "2026-12-19T02:08:14.017Z",
+      "lastSeen": "2026-12-19T02:17:06.518Z"
     },
     {
       "id": "user_1688",
@@ -146,8 +146,8 @@
         "email": "user_1688@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-19T01:27:11.476Z",
-      "lastSeen": "2026-12-19T01:36:13.410Z"
+      "firstSeen": "2026-12-19T02:03:42.457Z",
+      "lastSeen": "2026-12-19T02:12:44.391Z"
     },
     {
       "id": "user_1691",
@@ -157,8 +157,8 @@
         "email": "user_1691@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-19T01:23:56.231Z",
-      "lastSeen": "2026-12-19T01:31:42.242Z"
+      "firstSeen": "2026-12-19T02:00:27.212Z",
+      "lastSeen": "2026-12-19T02:08:13.223Z"
     },
     {
       "id": "user_1610",
@@ -168,8 +168,8 @@
         "email": "user_1610@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-12T21:08:48.541Z",
-      "lastSeen": "2026-12-19T01:30:30.303Z"
+      "firstSeen": "2026-12-12T21:45:19.522Z",
+      "lastSeen": "2026-12-19T02:07:01.284Z"
     },
     {
       "id": "user_1108",
@@ -179,8 +179,8 @@
         "email": "user_1108@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-10-28T19:51:27.964Z",
-      "lastSeen": "2026-12-19T00:48:53.656Z"
+      "firstSeen": "2026-10-28T20:27:58.945Z",
+      "lastSeen": "2026-12-19T01:25:24.637Z"
     },
     {
       "id": "user_1376",
@@ -190,8 +190,8 @@
         "email": "user_1376@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-27T11:56:34.461Z",
-      "lastSeen": "2026-12-19T00:39:26.636Z"
+      "firstSeen": "2026-11-27T12:33:05.442Z",
+      "lastSeen": "2026-12-19T01:15:57.617Z"
     },
     {
       "id": "user_1687",
@@ -201,8 +201,8 @@
         "email": "user_1687@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-18T23:02:03.574Z",
-      "lastSeen": "2026-12-18T23:02:09.574Z"
+      "firstSeen": "2026-12-18T23:38:34.555Z",
+      "lastSeen": "2026-12-18T23:38:40.555Z"
     },
     {
       "id": "user_1460",
@@ -212,8 +212,8 @@
         "email": "user_1460@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-02T12:18:30.689Z",
-      "lastSeen": "2026-12-18T22:50:34.685Z"
+      "firstSeen": "2026-12-02T12:55:01.670Z",
+      "lastSeen": "2026-12-18T23:27:05.666Z"
     },
     {
       "id": "user_1693",
@@ -223,8 +223,8 @@
         "email": "user_1693@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-18T21:44:00.931Z",
-      "lastSeen": "2026-12-18T21:48:03.238Z"
+      "firstSeen": "2026-12-18T22:20:31.912Z",
+      "lastSeen": "2026-12-18T22:24:34.219Z"
     },
     {
       "id": "user_1202",
@@ -234,8 +234,8 @@
         "email": "user_1202@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-09T12:49:55.167Z",
-      "lastSeen": "2026-12-18T21:24:23.604Z"
+      "firstSeen": "2026-11-09T13:26:26.148Z",
+      "lastSeen": "2026-12-18T22:00:54.585Z"
     },
     {
       "id": "user_1434",
@@ -245,8 +245,8 @@
         "email": "user_1434@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-11-30T15:59:23.723Z",
-      "lastSeen": "2026-12-18T21:20:57.581Z"
+      "firstSeen": "2026-11-30T16:35:54.704Z",
+      "lastSeen": "2026-12-18T21:57:28.562Z"
     },
     {
       "id": "user_1689",
@@ -256,8 +256,8 @@
         "email": "user_1689@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-18T21:06:01.981Z",
-      "lastSeen": "2026-12-18T21:06:07.981Z"
+      "firstSeen": "2026-12-18T21:42:32.962Z",
+      "lastSeen": "2026-12-18T21:42:38.962Z"
     },
     {
       "id": "user_1414",
@@ -267,8 +267,8 @@
         "email": "user_1414@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-29T02:48:14.257Z",
-      "lastSeen": "2026-12-18T19:59:51.396Z"
+      "firstSeen": "2026-11-29T03:24:45.238Z",
+      "lastSeen": "2026-12-18T20:36:22.377Z"
     },
     {
       "id": "user_1615",
@@ -278,8 +278,8 @@
         "email": "user_1615@example.com",
         "company_size": "51-200"
       },
-      "firstSeen": "2026-12-12T22:36:55.260Z",
-      "lastSeen": "2026-12-18T18:51:34.322Z"
+      "firstSeen": "2026-12-12T23:13:26.241Z",
+      "lastSeen": "2026-12-18T19:28:05.303Z"
     },
     {
       "id": "user_1528",
@@ -289,8 +289,8 @@
         "email": "user_1528@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-07T19:28:29.932Z",
-      "lastSeen": "2026-12-18T18:32:04.829Z"
+      "firstSeen": "2026-12-07T20:05:00.913Z",
+      "lastSeen": "2026-12-18T19:08:35.810Z"
     },
     {
       "id": "user_1686",
@@ -300,8 +300,8 @@
         "email": "user_1686@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-18T17:36:08.488Z",
-      "lastSeen": "2026-12-18T17:42:57.257Z"
+      "firstSeen": "2026-12-18T18:12:39.469Z",
+      "lastSeen": "2026-12-18T18:19:28.238Z"
     },
     {
       "id": "user_1092",
@@ -311,8 +311,8 @@
         "email": "user_1092@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-10-28T02:04:39.883Z",
-      "lastSeen": "2026-12-18T17:39:48.207Z"
+      "firstSeen": "2026-10-28T02:41:10.864Z",
+      "lastSeen": "2026-12-18T18:16:19.188Z"
     },
     {
       "id": "user_1679",
@@ -322,8 +322,8 @@
         "email": "user_1679@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-12-18T00:30:19.042Z",
-      "lastSeen": "2026-12-18T17:25:20.282Z"
+      "firstSeen": "2026-12-18T01:06:50.023Z",
+      "lastSeen": "2026-12-18T18:01:51.263Z"
     },
     {
       "id": "user_1676",
@@ -333,8 +333,8 @@
         "email": "user_1676@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-17T19:07:22.244Z",
-      "lastSeen": "2026-12-18T17:09:38.500Z"
+      "firstSeen": "2026-12-17T19:43:53.225Z",
+      "lastSeen": "2026-12-18T17:46:09.481Z"
     },
     {
       "id": "user_1454",
@@ -344,8 +344,8 @@
         "email": "user_1454@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-03T01:12:39.643Z",
-      "lastSeen": "2026-12-18T17:05:13.257Z"
+      "firstSeen": "2026-12-03T01:49:10.624Z",
+      "lastSeen": "2026-12-18T17:41:44.238Z"
     },
     {
       "id": "user_1633",
@@ -355,8 +355,8 @@
         "email": "user_1633@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-14T17:15:54.919Z",
-      "lastSeen": "2026-12-18T17:04:48.650Z"
+      "firstSeen": "2026-12-14T17:52:25.900Z",
+      "lastSeen": "2026-12-18T17:41:19.631Z"
     },
     {
       "id": "user_1502",
@@ -366,8 +366,8 @@
         "email": "user_1502@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-05T16:41:52.553Z",
-      "lastSeen": "2026-12-18T16:43:51.470Z"
+      "firstSeen": "2026-12-05T17:18:23.534Z",
+      "lastSeen": "2026-12-18T17:20:22.451Z"
     },
     {
       "id": "user_1668",
@@ -377,8 +377,8 @@
         "email": "user_1668@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-17T15:02:04.390Z",
-      "lastSeen": "2026-12-18T16:37:16.689Z"
+      "firstSeen": "2026-12-17T15:38:35.371Z",
+      "lastSeen": "2026-12-18T17:13:47.670Z"
     },
     {
       "id": "user_1505",
@@ -388,8 +388,8 @@
         "email": "user_1505@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-06T01:46:36.131Z",
-      "lastSeen": "2026-12-18T16:07:21.895Z"
+      "firstSeen": "2026-12-06T02:23:07.112Z",
+      "lastSeen": "2026-12-18T16:43:52.876Z"
     },
     {
       "id": "user_1680",
@@ -399,8 +399,8 @@
         "email": "user_1680@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-18T14:59:52.545Z",
-      "lastSeen": "2026-12-18T15:11:05.380Z"
+      "firstSeen": "2026-12-18T15:36:23.526Z",
+      "lastSeen": "2026-12-18T15:47:36.361Z"
     },
     {
       "id": "user_1682",
@@ -410,8 +410,8 @@
         "email": "user_1682@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-12-18T14:44:00.004Z",
-      "lastSeen": "2026-12-18T14:54:56.550Z"
+      "firstSeen": "2026-12-18T15:20:30.985Z",
+      "lastSeen": "2026-12-18T15:31:27.531Z"
     },
     {
       "id": "user_1172",
@@ -421,8 +421,8 @@
         "email": "user_1172@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-05T17:53:18.726Z",
-      "lastSeen": "2026-12-18T14:02:00.400Z"
+      "firstSeen": "2026-11-05T18:29:49.707Z",
+      "lastSeen": "2026-12-18T14:38:31.381Z"
     },
     {
       "id": "user_1684",
@@ -432,8 +432,8 @@
         "email": "user_1684@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-18T13:48:27.367Z",
-      "lastSeen": "2026-12-18T13:56:59.688Z"
+      "firstSeen": "2026-12-18T14:24:58.348Z",
+      "lastSeen": "2026-12-18T14:33:30.669Z"
     },
     {
       "id": "user_1690",
@@ -443,8 +443,8 @@
         "email": "user_1690@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-18T13:14:36.196Z",
-      "lastSeen": "2026-12-18T13:17:45.012Z"
+      "firstSeen": "2026-12-18T13:51:07.177Z",
+      "lastSeen": "2026-12-18T13:54:15.993Z"
     },
     {
       "id": "user_1681",
@@ -454,8 +454,8 @@
         "email": "user_1681@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-18T11:48:55.770Z",
-      "lastSeen": "2026-12-18T12:00:23.040Z"
+      "firstSeen": "2026-12-18T12:25:26.751Z",
+      "lastSeen": "2026-12-18T12:36:54.021Z"
     },
     {
       "id": "user_1372",
@@ -465,8 +465,8 @@
         "email": "user_1372@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-26T13:07:16.566Z",
-      "lastSeen": "2026-12-18T07:51:53.512Z"
+      "firstSeen": "2026-11-26T13:43:47.547Z",
+      "lastSeen": "2026-12-18T08:28:24.493Z"
     },
     {
       "id": "user_1343",
@@ -476,8 +476,8 @@
         "email": "user_1343@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-24T13:15:18.389Z",
-      "lastSeen": "2026-12-18T07:37:44.816Z"
+      "firstSeen": "2026-11-24T13:51:49.370Z",
+      "lastSeen": "2026-12-18T08:14:15.797Z"
     },
     {
       "id": "user_1662",
@@ -487,8 +487,8 @@
         "email": "user_1662@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-16T22:47:29.472Z",
-      "lastSeen": "2026-12-18T06:51:29.106Z"
+      "firstSeen": "2026-12-16T23:24:00.453Z",
+      "lastSeen": "2026-12-18T07:28:00.087Z"
     },
     {
       "id": "user_1622",
@@ -498,8 +498,8 @@
         "email": "user_1622@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-12-13T19:54:47.364Z",
-      "lastSeen": "2026-12-18T05:28:09.969Z"
+      "firstSeen": "2026-12-13T20:31:18.345Z",
+      "lastSeen": "2026-12-18T06:04:40.950Z"
     },
     {
       "id": "user_1409",
@@ -509,8 +509,8 @@
         "email": "user_1409@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-11-28T17:51:01.829Z",
-      "lastSeen": "2026-12-18T04:01:20.464Z"
+      "firstSeen": "2026-11-28T18:27:32.810Z",
+      "lastSeen": "2026-12-18T04:37:51.445Z"
     },
     {
       "id": "user_1382",
@@ -520,8 +520,8 @@
         "email": "user_1382@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-11-28T00:06:02.075Z",
-      "lastSeen": "2026-12-18T04:00:41.402Z"
+      "firstSeen": "2026-11-28T00:42:33.056Z",
+      "lastSeen": "2026-12-18T04:37:12.383Z"
     },
     {
       "id": "user_1542",
@@ -531,8 +531,8 @@
         "email": "user_1542@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-08T15:42:38.017Z",
-      "lastSeen": "2026-12-18T03:12:24.251Z"
+      "firstSeen": "2026-12-08T16:19:08.998Z",
+      "lastSeen": "2026-12-18T03:48:55.232Z"
     },
     {
       "id": "user_1629",
@@ -542,8 +542,8 @@
         "email": "user_1629@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-15T02:24:16.312Z",
-      "lastSeen": "2026-12-18T03:07:13.874Z"
+      "firstSeen": "2026-12-15T03:00:47.293Z",
+      "lastSeen": "2026-12-18T03:43:44.855Z"
     },
     {
       "id": "user_1672",
@@ -553,8 +553,8 @@
         "email": "user_1672@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-12-18T02:51:18.428Z",
-      "lastSeen": "2026-12-18T02:53:50.484Z"
+      "firstSeen": "2026-12-18T03:27:49.409Z",
+      "lastSeen": "2026-12-18T03:30:21.465Z"
     },
     {
       "id": "user_1538",
@@ -564,8 +564,8 @@
         "email": "user_1538@example.com",
         "company_size": "51-200"
       },
-      "firstSeen": "2026-12-08T02:04:15.141Z",
-      "lastSeen": "2026-12-18T02:33:49.504Z"
+      "firstSeen": "2026-12-08T02:40:46.122Z",
+      "lastSeen": "2026-12-18T03:10:20.485Z"
     },
     {
       "id": "user_1325",
@@ -575,8 +575,8 @@
         "email": "user_1325@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-23T14:28:15.644Z",
-      "lastSeen": "2026-12-18T01:42:12.007Z"
+      "firstSeen": "2026-11-23T15:04:46.625Z",
+      "lastSeen": "2026-12-18T02:18:42.988Z"
     },
     {
       "id": "user_1200",
@@ -586,8 +586,8 @@
         "email": "user_1200@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-09T14:49:53.608Z",
-      "lastSeen": "2026-12-18T01:21:50.982Z"
+      "firstSeen": "2026-11-09T15:26:24.589Z",
+      "lastSeen": "2026-12-18T01:58:21.963Z"
     },
     {
       "id": "user_1623",
@@ -597,8 +597,8 @@
         "email": "user_1623@example.com",
         "company_size": "200+"
       },
-      "firstSeen": "2026-12-14T19:13:49.999Z",
-      "lastSeen": "2026-12-18T01:08:16.526Z"
+      "firstSeen": "2026-12-14T19:50:20.980Z",
+      "lastSeen": "2026-12-18T01:44:47.507Z"
     },
     {
       "id": "user_1670",
@@ -608,8 +608,8 @@
         "email": "user_1670@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-17T23:37:52.274Z",
-      "lastSeen": "2026-12-17T23:46:05.880Z"
+      "firstSeen": "2026-12-18T00:14:23.255Z",
+      "lastSeen": "2026-12-18T00:22:36.861Z"
     },
     {
       "id": "user_1451",
@@ -619,8 +619,8 @@
         "email": "user_1451@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-02T21:55:34.655Z",
-      "lastSeen": "2026-12-17T23:45:28.844Z"
+      "firstSeen": "2026-12-02T22:32:05.636Z",
+      "lastSeen": "2026-12-18T00:21:59.825Z"
     },
     {
       "id": "user_1324",
@@ -630,8 +630,8 @@
         "email": "user_1324@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-23T14:52:06.908Z",
-      "lastSeen": "2026-12-17T23:10:09.058Z"
+      "firstSeen": "2026-11-23T15:28:37.889Z",
+      "lastSeen": "2026-12-17T23:46:40.039Z"
     },
     {
       "id": "user_1424",
@@ -641,8 +641,8 @@
         "email": "user_1424@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-29T15:16:42.676Z",
-      "lastSeen": "2026-12-17T22:56:59.009Z"
+      "firstSeen": "2026-11-29T15:53:13.657Z",
+      "lastSeen": "2026-12-17T23:33:29.990Z"
     },
     {
       "id": "user_1178",
@@ -652,8 +652,8 @@
         "email": "user_1178@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-06T20:21:26.882Z",
-      "lastSeen": "2026-12-17T22:35:47.114Z"
+      "firstSeen": "2026-11-06T20:57:57.863Z",
+      "lastSeen": "2026-12-17T23:12:18.095Z"
     },
     {
       "id": "user_1612",
@@ -663,8 +663,8 @@
         "email": "user_1612@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-12-13T01:06:19.988Z",
-      "lastSeen": "2026-12-17T22:32:00.113Z"
+      "firstSeen": "2026-12-13T01:42:50.969Z",
+      "lastSeen": "2026-12-17T23:08:31.094Z"
     },
     {
       "id": "user_1489",
@@ -674,8 +674,8 @@
         "email": "user_1489@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-12-04T15:58:50.898Z",
-      "lastSeen": "2026-12-17T21:52:38.083Z"
+      "firstSeen": "2026-12-04T16:35:21.879Z",
+      "lastSeen": "2026-12-17T22:29:09.064Z"
     },
     {
       "id": "user_1546",
@@ -685,8 +685,8 @@
         "email": "user_1546@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-08T15:28:04.791Z",
-      "lastSeen": "2026-12-17T21:46:37.323Z"
+      "firstSeen": "2026-12-08T16:04:35.772Z",
+      "lastSeen": "2026-12-17T22:23:08.304Z"
     },
     {
       "id": "user_1377",
@@ -696,8 +696,8 @@
         "email": "user_1377@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-27T16:51:48.066Z",
-      "lastSeen": "2026-12-17T21:46:02.282Z"
+      "firstSeen": "2026-11-27T17:28:19.047Z",
+      "lastSeen": "2026-12-17T22:22:33.263Z"
     },
     {
       "id": "user_1497",
@@ -707,8 +707,8 @@
         "email": "user_1497@example.com",
         "company_size": "200+"
       },
-      "firstSeen": "2026-12-04T11:47:40.182Z",
-      "lastSeen": "2026-12-17T21:37:14.596Z"
+      "firstSeen": "2026-12-04T12:24:11.163Z",
+      "lastSeen": "2026-12-17T22:13:45.577Z"
     },
     {
       "id": "user_1635",
@@ -718,8 +718,8 @@
         "email": "user_1635@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-14T15:58:08.453Z",
-      "lastSeen": "2026-12-17T21:07:02.364Z"
+      "firstSeen": "2026-12-14T16:34:39.434Z",
+      "lastSeen": "2026-12-17T21:43:33.345Z"
     },
     {
       "id": "user_1657",
@@ -729,8 +729,8 @@
         "email": "user_1657@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-16T21:43:47.427Z",
-      "lastSeen": "2026-12-17T19:47:51.059Z"
+      "firstSeen": "2026-12-16T22:20:18.408Z",
+      "lastSeen": "2026-12-17T20:24:22.040Z"
     },
     {
       "id": "user_1319",
@@ -740,8 +740,8 @@
         "email": "user_1319@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-22T14:14:08.722Z",
-      "lastSeen": "2026-12-17T19:16:12.400Z"
+      "firstSeen": "2026-11-22T14:50:39.703Z",
+      "lastSeen": "2026-12-17T19:52:43.381Z"
     },
     {
       "id": "user_1196",
@@ -751,8 +751,8 @@
         "email": "user_1196@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-08T12:49:41.216Z",
-      "lastSeen": "2026-12-17T18:44:51.159Z"
+      "firstSeen": "2026-11-08T13:26:12.197Z",
+      "lastSeen": "2026-12-17T19:21:22.140Z"
     },
     {
       "id": "user_1412",
@@ -762,8 +762,8 @@
         "email": "user_1412@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-11-28T12:36:34.699Z",
-      "lastSeen": "2026-12-17T17:45:15.259Z"
+      "firstSeen": "2026-11-28T13:13:05.680Z",
+      "lastSeen": "2026-12-17T18:21:46.240Z"
     },
     {
       "id": "user_1363",
@@ -773,8 +773,8 @@
         "email": "user_1363@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-25T17:31:32.399Z",
-      "lastSeen": "2026-12-17T17:39:45.799Z"
+      "firstSeen": "2026-11-25T18:08:03.380Z",
+      "lastSeen": "2026-12-17T18:16:16.780Z"
     },
     {
       "id": "user_1678",
@@ -784,8 +784,8 @@
         "email": "user_1678@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-17T17:34:42.357Z",
-      "lastSeen": "2026-12-17T17:38:17.544Z"
+      "firstSeen": "2026-12-17T18:11:13.338Z",
+      "lastSeen": "2026-12-17T18:14:48.525Z"
     },
     {
       "id": "user_1674",
@@ -795,8 +795,8 @@
         "email": "user_1674@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-17T15:46:52.849Z",
-      "lastSeen": "2026-12-17T15:50:39.483Z"
+      "firstSeen": "2026-12-17T16:23:23.830Z",
+      "lastSeen": "2026-12-17T16:27:10.464Z"
     },
     {
       "id": "user_1288",
@@ -806,8 +806,8 @@
         "email": "user_1288@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-18T12:19:37.730Z",
-      "lastSeen": "2026-12-17T14:55:50.365Z"
+      "firstSeen": "2026-11-18T12:56:08.711Z",
+      "lastSeen": "2026-12-17T15:32:21.346Z"
     },
     {
       "id": "user_1673",
@@ -817,8 +817,8 @@
         "email": "user_1673@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-17T14:35:21.216Z",
-      "lastSeen": "2026-12-17T14:35:27.215Z"
+      "firstSeen": "2026-12-17T15:11:52.197Z",
+      "lastSeen": "2026-12-17T15:11:58.196Z"
     },
     {
       "id": "user_1531",
@@ -828,8 +828,8 @@
         "email": "user_1531@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-07T20:02:44.097Z",
-      "lastSeen": "2026-12-17T14:06:49.344Z"
+      "firstSeen": "2026-12-07T20:39:15.078Z",
+      "lastSeen": "2026-12-17T14:43:20.325Z"
     },
     {
       "id": "user_1432",
@@ -839,8 +839,8 @@
         "email": "user_1432@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-30T11:59:07.361Z",
-      "lastSeen": "2026-12-17T13:43:08.137Z"
+      "firstSeen": "2026-11-30T12:35:38.342Z",
+      "lastSeen": "2026-12-17T14:19:39.118Z"
     },
     {
       "id": "user_1106",
@@ -850,8 +850,8 @@
         "email": "user_1106@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-10-28T19:40:37.073Z",
-      "lastSeen": "2026-12-17T13:02:22.298Z"
+      "firstSeen": "2026-10-28T20:17:08.054Z",
+      "lastSeen": "2026-12-17T13:38:53.279Z"
     },
     {
       "id": "user_1361",
@@ -861,8 +861,8 @@
         "email": "user_1361@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-25T15:39:17.865Z",
-      "lastSeen": "2026-12-17T12:45:11.141Z"
+      "firstSeen": "2026-11-25T16:15:48.846Z",
+      "lastSeen": "2026-12-17T13:21:42.122Z"
     },
     {
       "id": "user_1675",
@@ -872,8 +872,8 @@
         "email": "user_1675@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-17T12:22:37.355Z",
-      "lastSeen": "2026-12-17T12:26:30.227Z"
+      "firstSeen": "2026-12-17T12:59:08.336Z",
+      "lastSeen": "2026-12-17T13:03:01.208Z"
     },
     {
       "id": "user_1669",
@@ -883,8 +883,8 @@
         "email": "user_1669@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-17T12:04:43.780Z",
-      "lastSeen": "2026-12-17T12:09:31.233Z"
+      "firstSeen": "2026-12-17T12:41:14.761Z",
+      "lastSeen": "2026-12-17T12:46:02.214Z"
     },
     {
       "id": "user_1677",
@@ -894,8 +894,8 @@
         "email": "user_1677@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-17T11:48:41.480Z",
-      "lastSeen": "2026-12-17T11:48:47.479Z"
+      "firstSeen": "2026-12-17T12:25:12.461Z",
+      "lastSeen": "2026-12-17T12:25:18.460Z"
     },
     {
       "id": "user_1386",
@@ -905,8 +905,8 @@
         "email": "user_1386@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-11-28T02:18:35.943Z",
-      "lastSeen": "2026-12-17T10:35:23.271Z"
+      "firstSeen": "2026-11-28T02:55:06.924Z",
+      "lastSeen": "2026-12-17T11:11:54.252Z"
     },
     {
       "id": "user_1175",
@@ -916,8 +916,8 @@
         "email": "user_1175@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-06T15:55:30.973Z",
-      "lastSeen": "2026-12-17T07:41:39.683Z"
+      "firstSeen": "2026-11-06T16:32:01.954Z",
+      "lastSeen": "2026-12-17T08:18:10.664Z"
     },
     {
       "id": "user_1045",
@@ -927,8 +927,8 @@
         "email": "user_1045@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-10-19T00:01:03.440Z",
-      "lastSeen": "2026-12-17T07:38:53.595Z"
+      "firstSeen": "2026-10-19T00:37:34.421Z",
+      "lastSeen": "2026-12-17T08:15:24.576Z"
     },
     {
       "id": "user_1575",
@@ -938,8 +938,8 @@
         "email": "user_1575@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-09T19:00:19.599Z",
-      "lastSeen": "2026-12-17T07:23:18.902Z"
+      "firstSeen": "2026-12-09T19:36:50.580Z",
+      "lastSeen": "2026-12-17T07:59:49.883Z"
     },
     {
       "id": "user_1303",
@@ -949,8 +949,8 @@
         "email": "user_1303@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-20T21:41:42.038Z",
-      "lastSeen": "2026-12-17T06:38:14.887Z"
+      "firstSeen": "2026-11-20T22:18:13.019Z",
+      "lastSeen": "2026-12-17T07:14:45.868Z"
     },
     {
       "id": "user_1506",
@@ -960,8 +960,8 @@
         "email": "user_1506@example.com",
         "company_size": "51-200"
       },
-      "firstSeen": "2026-12-06T00:08:07.188Z",
-      "lastSeen": "2026-12-17T06:31:30.735Z"
+      "firstSeen": "2026-12-06T00:44:38.169Z",
+      "lastSeen": "2026-12-17T07:08:01.716Z"
     },
     {
       "id": "user_1552",
@@ -971,8 +971,8 @@
         "email": "user_1552@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-08T21:21:59.504Z",
-      "lastSeen": "2026-12-17T05:58:38.279Z"
+      "firstSeen": "2026-12-08T21:58:30.485Z",
+      "lastSeen": "2026-12-17T06:35:09.260Z"
     },
     {
       "id": "user_1650",
@@ -982,8 +982,8 @@
         "email": "user_1650@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-15T17:40:19.311Z",
-      "lastSeen": "2026-12-17T03:38:15.742Z"
+      "firstSeen": "2026-12-15T18:16:50.292Z",
+      "lastSeen": "2026-12-17T04:14:46.723Z"
     },
     {
       "id": "user_1656",
@@ -993,8 +993,8 @@
         "email": "user_1656@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-17T03:10:31.649Z",
-      "lastSeen": "2026-12-17T03:21:48.362Z"
+      "firstSeen": "2026-12-17T03:47:02.630Z",
+      "lastSeen": "2026-12-17T03:58:19.343Z"
     },
     {
       "id": "user_1387",
@@ -1004,8 +1004,8 @@
         "email": "user_1387@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-11-28T03:03:39.085Z",
-      "lastSeen": "2026-12-17T01:54:59.586Z"
+      "firstSeen": "2026-11-28T03:40:10.066Z",
+      "lastSeen": "2026-12-17T02:31:30.567Z"
     },
     {
       "id": "user_1588",
@@ -1015,8 +1015,8 @@
         "email": "user_1588@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-12-10T16:17:39.010Z",
-      "lastSeen": "2026-12-17T01:46:17.464Z"
+      "firstSeen": "2026-12-10T16:54:09.991Z",
+      "lastSeen": "2026-12-17T02:22:48.445Z"
     },
     {
       "id": "user_1664",
@@ -1026,8 +1026,8 @@
         "email": "user_1664@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-17T01:05:44.853Z",
-      "lastSeen": "2026-12-17T01:13:17.706Z"
+      "firstSeen": "2026-12-17T01:42:15.834Z",
+      "lastSeen": "2026-12-17T01:49:48.687Z"
     },
     {
       "id": "user_1592",
@@ -1037,8 +1037,8 @@
         "email": "user_1592@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-12-11T15:57:06.059Z",
-      "lastSeen": "2026-12-17T00:12:29.294Z"
+      "firstSeen": "2026-12-11T16:33:37.040Z",
+      "lastSeen": "2026-12-17T00:49:00.275Z"
     },
     {
       "id": "user_1659",
@@ -1048,8 +1048,8 @@
         "email": "user_1659@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-16T23:41:38.623Z",
-      "lastSeen": "2026-12-16T23:48:52.741Z"
+      "firstSeen": "2026-12-17T00:18:09.604Z",
+      "lastSeen": "2026-12-17T00:25:23.722Z"
     },
     {
       "id": "user_1539",
@@ -1059,8 +1059,8 @@
         "email": "user_1539@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-07T23:10:42.942Z",
-      "lastSeen": "2026-12-16T23:36:19.856Z"
+      "firstSeen": "2026-12-07T23:47:13.923Z",
+      "lastSeen": "2026-12-17T00:12:50.837Z"
     },
     {
       "id": "user_1317",
@@ -1070,8 +1070,8 @@
         "email": "user_1317@example.com",
         "company_size": "2-10"
       },
-      "firstSeen": "2026-11-23T02:45:21.600Z",
-      "lastSeen": "2026-12-16T23:14:48.747Z"
+      "firstSeen": "2026-11-23T03:21:52.581Z",
+      "lastSeen": "2026-12-16T23:51:19.728Z"
     },
     {
       "id": "user_1378",
@@ -1081,8 +1081,8 @@
         "email": "user_1378@example.com",
         "company_size": "11-50"
       },
-      "firstSeen": "2026-11-27T12:30:01.391Z",
-      "lastSeen": "2026-12-16T23:09:28.174Z"
+      "firstSeen": "2026-11-27T13:06:32.372Z",
+      "lastSeen": "2026-12-16T23:45:59.155Z"
     },
     {
       "id": "user_1666",
@@ -1092,8 +1092,8 @@
         "email": "user_1666@example.com",
         "company_size": "1"
       },
-      "firstSeen": "2026-12-16T22:32:22.962Z",
-      "lastSeen": "2026-12-16T22:36:21.834Z"
+      "firstSeen": "2026-12-16T23:08:53.943Z",
+      "lastSeen": "2026-12-16T23:12:52.815Z"
     }
   ],
   "stats": {
@@ -1101,12 +1101,12 @@
     "anonymousDevices": 2454,
     "days": 30,
     "sql": [
-      "SELECT COUNT(DISTINCT e.distinct_id) AS n\nFROM events e\nWHERE e.project = 'demo' AND e.ts_ms >= 1795065151854\n  AND e.distinct_id NOT IN (SELECT distinct_id FROM identities WHERE project = 'demo')\n  AND e.distinct_id NOT IN (SELECT person_id FROM persons WHERE project = 'demo')"
+      "SELECT COUNT(DISTINCT e.distinct_id) AS n\nFROM events e\nWHERE e.project = 'demo' AND e.ts_ms >= 1795067390838\n  AND e.distinct_id NOT IN (SELECT distinct_id FROM identities WHERE project = 'demo')\n  AND e.distinct_id NOT IN (SELECT person_id FROM persons WHERE project = 'demo')"
     ]
   },
   "summary": "695 identified people, 2454 anonymous devices active in the last 30 days; showing the 100 most recently active.",
   "sql": [
-    "SELECT COUNT(DISTINCT e.distinct_id) AS n\nFROM events e\nWHERE e.project = 'demo' AND e.ts_ms >= 1795065151854\n  AND e.distinct_id NOT IN (SELECT distinct_id FROM identities WHERE project = 'demo')\n  AND e.distinct_id NOT IN (SELECT person_id FROM persons WHERE project = 'demo')"
+    "SELECT COUNT(DISTINCT e.distinct_id) AS n\nFROM events e\nWHERE e.project = 'demo' AND e.ts_ms >= 1795067390838\n  AND e.distinct_id NOT IN (SELECT distinct_id FROM identities WHERE project = 'demo')\n  AND e.distinct_id NOT IN (SELECT person_id FROM persons WHERE project = 'demo')"
   ],
-  "dashboard": "http://127.0.0.1:61155/app#/users?project=demo"
+  "dashboard": "http://127.0.0.1:63235/app#/users?project=demo"
 }

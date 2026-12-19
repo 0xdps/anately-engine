@@ -2,7 +2,7 @@
   "project": "demo",
   "event": "$web_vitals",
   "sampled": 500,
-  "lastSeen": "2026-12-19T03:10:47.853Z",
+  "lastSeen": "2026-12-19T03:47:18.834Z",
   "description": "",
   "owner": "",
   "properties": [
@@ -39,6 +39,6 @@
   ],
   "summary": "\"$web_vitals\": 2 properties across the latest 500 events.",
   "sql": [
-    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$web_vitals' AND ts_ms >= 1795065203423\nORDER BY ts_ms DESC LIMIT 500"
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$web_vitals' AND ts_ms >= 1795067442005\nORDER BY ts_ms DESC LIMIT 500"
   ]
 }

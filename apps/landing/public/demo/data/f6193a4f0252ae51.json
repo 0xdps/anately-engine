@@ -5,33 +5,33 @@
   "properties": {
     "plan": "free"
   },
-  "firstSeen": "2026-12-19T05:11:27.562Z",
-  "lastSeen": "2026-12-19T05:11:32.589Z",
+  "firstSeen": "2026-12-19T05:47:59.141Z",
+  "lastSeen": "2026-12-19T05:48:04.171Z",
   "devices": [
-    "01a28cb6-2789-72ea-a61d-af1bbdfc8337"
+    "01a28cd7-9862-7d2d-b53f-9c8aafdb8236"
   ],
   "recentEvents": [
     {
       "event": "$pageview",
-      "time": "2026-12-19T05:11:27.588Z",
+      "time": "2026-12-19T05:47:59.170Z",
       "path": "/app",
-      "session": "01a28cb6-278b-7135-83c1-170f1abceea9",
+      "session": "01a28cd7-9867-7943-b70c-5c4a6ee4121f",
       "properties": {}
     },
     {
       "event": "signup_completed",
-      "time": "2026-12-19T05:11:27.562Z",
+      "time": "2026-12-19T05:47:59.142Z",
       "path": "/signup",
-      "session": "01a28cb6-278b-7135-83c1-170f1abceea9",
+      "session": "01a28cd7-9867-7943-b70c-5c4a6ee4121f",
       "properties": {
         "plan": "free"
       }
     },
     {
       "event": "$identify",
-      "time": "2026-12-19T05:11:27.562Z",
+      "time": "2026-12-19T05:47:59.141Z",
       "path": "/signup",
-      "session": "01a28cb6-278b-7135-83c1-170f1abceea9",
+      "session": "01a28cd7-9867-7943-b70c-5c4a6ee4121f",
       "properties": {
         "$set": {
           "plan": "free"
@@ -40,9 +40,9 @@
     },
     {
       "event": "$click",
-      "time": "2026-12-19T05:11:27.559Z",
+      "time": "2026-12-19T05:47:59.139Z",
       "path": "/signup",
-      "session": "01a28cb6-278b-7135-83c1-170f1abceea9",
+      "session": "01a28cd7-9867-7943-b70c-5c4a6ee4121f",
       "properties": {
         "tag": "button",
         "text": "Create account"
@@ -50,30 +50,30 @@
     },
     {
       "event": "$pageview",
-      "time": "2026-12-19T05:11:23.291Z",
+      "time": "2026-12-19T05:47:54.880Z",
       "path": "/signup",
-      "session": "01a28cb6-278b-7135-83c1-170f1abceea9",
+      "session": "01a28cd7-9867-7943-b70c-5c4a6ee4121f",
       "properties": {}
     },
     {
       "event": "$pageview",
-      "time": "2026-12-19T05:11:17.646Z",
+      "time": "2026-12-19T05:47:49.228Z",
       "path": "/pricing",
-      "session": "01a28cb6-278b-7135-83c1-170f1abceea9",
+      "session": "01a28cd7-9867-7943-b70c-5c4a6ee4121f",
       "properties": {}
     }
   ],
   "replays": [
     {
-      "session": "01a28cb6-278b-7135-83c1-170f1abceea9",
-      "started": "2026-12-19T05:11:17.660Z",
+      "session": "01a28cd7-9867-7943-b70c-5c4a6ee4121f",
+      "started": "2026-12-19T05:47:49.240Z",
       "errors": 0,
       "url": "http://inkwell.example/pricing"
     }
   ],
   "summary": "Identified person \"user-sam\": 6 events in 90 days, 1 recorded sessions.",
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789881173381\n    AND e.ts_ms < 1797657233381\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user-sam' OR distinct_id = 'user-sam'\nORDER BY ts_ms DESC LIMIT 100"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1789883411756\n    AND e.ts_ms < 1797659471756\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user-sam' OR distinct_id = 'user-sam'\nORDER BY ts_ms DESC LIMIT 100"
   ],
-  "dashboard": "http://127.0.0.1:61155/app#/users/user-sam?project=demo"
+  "dashboard": "http://127.0.0.1:63235/app#/users/user-sam?project=demo"
 }
