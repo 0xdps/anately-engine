@@ -40,15 +40,7 @@ export interface ReplayNote {
 }
 
 export type TimelineKind =
-  | 'page'
-  | 'click'
-  | 'input'
-  | 'event'
-  | 'error'
-  | 'console'
-  | 'network'
-  | 'idle'
-  | 'note';
+  'page' | 'click' | 'input' | 'event' | 'error' | 'console' | 'network' | 'idle' | 'note';
 
 export interface TimelineItem {
   /** Epoch ms. */

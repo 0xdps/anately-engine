@@ -48,15 +48,7 @@ import { dateTime, duration } from '../format.ts';
 import { href, type Route, scope } from '../state.ts';
 
 type Kind =
-  | 'page'
-  | 'click'
-  | 'input'
-  | 'event'
-  | 'error'
-  | 'console'
-  | 'network'
-  | 'idle'
-  | 'note';
+  'page' | 'click' | 'input' | 'event' | 'error' | 'console' | 'network' | 'idle' | 'note';
 
 interface TimelineItem {
   ts: number;

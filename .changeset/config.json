@@ -5,7 +5,7 @@
   "fixed": [["anately-cli", "anately-web"]],
   "linked": [],
   "access": "public",
-  "baseBranch": "main",
+  "baseBranch": "trunk",
   "updateInternalDependencies": "patch",
   "ignore": ["@anately/core", "@anately/worker", "@anately/dashboard", "@anately/landing"]
 }

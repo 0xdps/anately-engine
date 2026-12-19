@@ -22,14 +22,7 @@ export interface FrameworkSnippet {
 }
 
 export type Framework =
-  | 'html'
-  | 'nextjs'
-  | 'astro'
-  | 'sveltekit'
-  | 'nuxt'
-  | 'remix'
-  | 'vite'
-  | 'worker';
+  'html' | 'nextjs' | 'astro' | 'sveltekit' | 'nuxt' | 'remix' | 'vite' | 'worker';
 
 const scriptTag = (o: SnippetOptions) =>
   `<script defer src="${o.host}/s.js" data-project="${o.project}"></script>`;
