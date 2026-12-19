@@ -1,0 +1,28 @@
+mise.toml
+  s_cdd6146614a410::t_373301e0094416 6-7
+justfile
+  s_cdd6146614a410::t_373301e0094416 25,27-28,30-32
+CONTRIBUTING.md
+  s_cdd6146614a410::t_020e624a25298b 7,10-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a1d326f64914f76e79e23dad4fbdf36e22aa507d",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
