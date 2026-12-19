@@ -13,10 +13,8 @@ import {
 	ArrowRight,
 	ArrowUp,
 	Bot,
-	ChartColumn,
 	CircleAlert,
 	CirclePlay,
-	Code,
 	ExternalLink,
 	FileText,
 	Filter,
@@ -37,23 +35,16 @@ import { api } from "../api.ts";
 import { CopyButton, Empty, ErrorState, Loading, PageHeader, Panel, Segmented } from "../components/blocks.tsx";
 import { BarList, LineChart, Sparkline } from "../components/charts.tsx";
 import { previousRange } from "../components/date-range.ts";
-import {
-	type AgentPrompt,
-	HEALTH_PROMPTS,
-	HOME_PROMPTS,
-	MARKETING_PROMPTS,
-	promptStrip,
-} from "../components/prompts.ts";
-import { fetchConversions, healthPanels, keyEventTiles, marketingPanels } from "../components/report-panels.ts";
-import { apiFilters, filterChips } from "../filters.ts";
+import { fetchConversions, keyEventTiles } from "../components/report-panels.ts";
+import { apiFilters } from "../filters.ts";
 import { capitalize, change, count, countryFlag, countryName, decimal, duration, percent } from "../format.ts";
 import { Legacy } from "../shell/legacy.tsx";
 import { currentRoute, go, href, prefs, type Route, scope } from "../state.ts";
 
-type Result = WebResult & { project: string };
+export type Result = WebResult & { project: string };
 type ReportTab = "web" | "marketing" | "health";
-type Metric = "visitors" | "pageviews";
-type Filters = { property: string; value: string }[];
+export type Metric = "visitors" | "pageviews";
+export type Filters = { property: string; value: string }[];
 type BreakdownOption = { key: WebBreakdown; label: string };
 type Headers = [string, string, string?];
 
@@ -62,11 +53,11 @@ export function segmentHref(property: string, value: string): string {
 	return href("reports/segment", { p: property, v: value });
 }
 
-function metric(route: Route): Metric {
+export function metric(route: Route): Metric {
 	return route.params.get("metric") === "pageviews" ? "pageviews" : "visitors";
 }
 
-function setMetric(m: Metric): void {
+export function setMetric(m: Metric): void {
 	const route = currentRoute();
 	go([route.page, ...route.rest].join("/"), {
 		...Object.fromEntries(route.params),
@@ -227,7 +218,7 @@ function KeyEvents({ filters }: { filters: Filters }) {
 // ── Main chart ──────────────────────────────────────────
 
 /** The previous period's series for the dashed comparison line, when compare is on. */
-function usePrevious(r: Result, selected: Metric, filters: Filters): number[] | undefined {
+export function usePrevious(r: Result, selected: Metric, filters: Filters): number[] | undefined {
 	const [previous, setPrevious] = useState<Result>();
 	const sc = scope();
 	// Keyed on the relative range ("-30d"), not the resolved dates: those move with
@@ -314,7 +305,9 @@ const DEVICE_ICON: Record<string, LucideIcon> = {
 const decorIcon = (Icon: LucideIcon) => <Icon className="size-3.5 text-muted-foreground" />;
 
 /** Labels and decorations per breakdown. */
-const DECOR: Partial<Record<WebBreakdown, { display?: (v: string) => string; decorate?: (v: string) => ReactNode }>> = {
+export const DECOR: Partial<
+	Record<WebBreakdown, { display?: (v: string) => string; decorate?: (v: string) => ReactNode }>
+> = {
 	countries: {
 		display: countryName,
 		decorate: (v) => <span className="w-4 text-center">{countryFlag(v) || decorIcon(Globe)}</span>,
@@ -334,7 +327,7 @@ const DECOR: Partial<Record<WebBreakdown, { display?: (v: string) => string; dec
 };
 
 /** Rows open a full report for that page, source, country or device; errors open their recordings. */
-function rowHref(breakdown: WebBreakdown, value: string): string | undefined {
+export function rowHref(breakdown: WebBreakdown, value: string): string | undefined {
 	if (breakdown === "errors") return href("replays", { has: "errors", q: value });
 	const filter = FILTER_FOR[breakdown];
 	if (!filter || value === "(none)" || value === "Direct / None") return undefined;
@@ -446,7 +439,7 @@ function Breakdowns({
 
 // ── Web vitals ──────────────────────────────────────────
 
-const VITALS: Record<string, { good: number; poor: number; show: (n: number) => string; name: string }> = {
+export const VITALS: Record<string, { good: number; poor: number; show: (n: number) => string; name: string }> = {
 	LCP: {
 		good: 2500,
 		poor: 4000,
@@ -533,49 +526,6 @@ function VitalsPanel({ r }: { r: Result }) {
 	);
 }
 
-// ── Tabs ────────────────────────────────────────────────
-
-function WebReport({ r, selected, filters }: { r: Result; selected: Metric; filters: Filters }) {
-	return (
-		<>
-			<TrafficKpis r={r} selected={selected} />
-			<KeyEvents filters={filters} />
-			<MainChart r={r} selected={selected} filters={filters} />
-			<Breakdowns r={r} panels={[PAGES, LOCATIONS, DEVICES]} className="xl:grid-cols-3" />
-		</>
-	);
-}
-
-function MarketingReport({ r, selected, filters }: { r: Result; selected: Metric; filters: Filters }) {
-	const [panels, setPanels] = useState<HTMLElement[] | null>(null);
-	const key = JSON.stringify(filters);
-	// biome-ignore lint/correctness/useExhaustiveDependencies: `key` stands for the filters
-	useEffect(() => {
-		let live = true;
-		fetchConversions(filters).then(
-			(c) =>
-				live &&
-				setPanels([
-					keyEventTiles(c),
-					marketingPanels(
-						filters,
-						c.goals.some((g) => g.role === "conversion"),
-					),
-				]),
-			() => undefined,
-		);
-		return () => {
-			live = false;
-		};
-	}, [key]);
-	return (
-		<>
-			<TrafficKpis r={r} selected={selected} />
-			{panels ? <Legacy key={key} render={() => panels} /> : <Loading label="Loading sources" />}
-		</>
-	);
-}
-
 function ErrorsAndVitals({ r }: { r: Result }) {
 	const [title, Icon, options, headers] = ERRORS;
 	return (
@@ -583,88 +533,6 @@ function ErrorsAndVitals({ r }: { r: Result }) {
 			<BreakdownPanel r={r} title={title} Icon={Icon} options={options} headers={headers} />
 			<VitalsPanel r={r} />
 		</div>
-	);
-}
-
-function HealthReport({ r, filters }: { r: Result; filters: Filters }) {
-	return (
-		<>
-			<Legacy key={JSON.stringify(filters)} render={() => healthPanels(filters)} />
-			<ErrorsAndVitals r={r} />
-		</>
-	);
-}
-
-const TAB_COPY: Record<ReportTab, string> = {
-	web: "Traffic, key events, pages, locations and devices. Click any row for its full report.",
-	marketing: "Where visitors come from and which channels, sources and campaigns convert.",
-	health: "Whether the site is broken or slow: errors, broken pages, frustration and Core Web Vitals.",
-};
-
-const TAB_PROMPTS: Record<ReportTab, [string, AgentPrompt[]]> = {
-	web: ["home", HOME_PROMPTS],
-	marketing: ["marketing", MARKETING_PROMPTS],
-	health: ["health", HEALTH_PROMPTS],
-};
-
-const TAB_REPORT = { web: WebReport, marketing: MarketingReport, health: HealthReport };
-
-function parseTab(rest: string[]): ReportTab {
-	const raw = rest[0] ?? "web";
-	return raw === "marketing" || raw === "health" ? raw : "web";
-}
-
-function NoPageviews() {
-	return (
-		<Empty
-			Icon={ChartColumn}
-			title="No pageviews yet"
-			message="Add the script tag to your site, then visit a page. Numbers appear within seconds."
-			action={
-				<Button render={<a href="#/settings" />} nativeButton={false}>
-					<Code />
-					Show the install snippet
-				</Button>
-			}
-		/>
-	);
-}
-
-function TabReport({ tab, route }: { tab: ReportTab; route: Route }) {
-	const filters = apiFilters();
-	const { data: r, error } = usePost<Result>("/api/query", { kind: "web", ...scope(), filters });
-	if (error) return <ErrorState error={error} />;
-	if (!r) return <Loading label="Loading reports" />;
-	if (r.totals.pageviews === 0 && !r.previous?.pageviews) return <NoPageviews />;
-	const Report = TAB_REPORT[tab];
-	return <Report r={r} selected={metric(route)} filters={filters} />;
-}
-
-export function ReportsPage({ route }: { route: Route }) {
-	if (route.rest[0] === "segment") return <SegmentPage route={route} />;
-	const tab = parseTab(route.rest);
-	const [promptId, prompts] = TAB_PROMPTS[tab];
-	return (
-		<>
-			<PageHeader
-				title="Reports"
-				description={TAB_COPY[tab]}
-				actions={
-					<Segmented
-						options={[
-							{ value: "web", label: "Web", Icon: Globe },
-							{ value: "marketing", label: "Marketing", Icon: Megaphone },
-							{ value: "health", label: "Health", Icon: Gauge },
-						]}
-						value={tab}
-						onChange={(next) => go(next === "web" ? "reports" : `reports/${next}`)}
-					/>
-				}
-			/>
-			<Legacy key={route.params.getAll("f").join("|")} render={() => filterChips()} />
-			<Legacy key={promptId} render={() => promptStrip(promptId, "Ask your coding agent", prompts)} />
-			<TabReport tab={tab} route={route} />
-		</>
 	);
 }
 
@@ -825,7 +693,7 @@ function SegmentReport({
 }
 
 /** Everything about one segment of traffic: a source, campaign, page, country or device. */
-function SegmentPage({ route }: { route: Route }) {
+export function SegmentPage({ route }: { route: Route }) {
 	const property = route.params.get("p") ?? "";
 	const value = route.params.get("v") ?? "";
 	const label = PROPERTY_LABEL[property] ?? property;

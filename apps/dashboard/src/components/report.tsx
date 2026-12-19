@@ -87,15 +87,20 @@ export interface BarRow {
 	value: number;
 	/** What to print for the value; defaults to the number. */
 	text?: string;
+	/** A quieter figure after the value, e.g. views next to visitors. */
+	secondary?: string;
 	delta?: ReactNode;
+	/** Makes the label a link. */
+	href?: string;
 }
 
-/** Rows with a bar behind each label, scaled to the biggest value. */
-export function BarList({ rows }: { rows: BarRow[] }) {
+/** Rows with a bar behind each label, scaled to the biggest value; long lists fold after `limit`. */
+export function BarList({ rows, limit = 8 }: { rows: BarRow[]; limit?: number }) {
+	const [all, setAll] = useState(false);
 	const max = Math.max(1, ...rows.map((r) => r.value));
 	return (
 		<div>
-			{rows.map((r, i) => (
+			{(all ? rows : rows.slice(0, limit)).map((r, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: rows have no stable key and don't reorder
 				<div key={i} className="relative flex items-center gap-3 border-b border-border py-2 text-sm">
 					<span
@@ -103,11 +108,32 @@ export function BarList({ rows }: { rows: BarRow[] }) {
 						className="absolute inset-y-[3px] left-0 rounded bg-foreground/[0.06]"
 						style={{ width: `${(r.value / max) * 100}%` }}
 					/>
-					<span className="relative min-w-0 flex-1 truncate pl-1.5">{r.label}</span>
-					<span className="relative font-medium">{r.text ?? r.value.toLocaleString()}</span>
+					{r.href ? (
+						<a
+							href={r.href}
+							className="relative min-w-0 flex-1 truncate pl-1.5 text-foreground no-underline hover:underline"
+						>
+							{r.label}
+						</a>
+					) : (
+						<span className="relative min-w-0 flex-1 truncate pl-1.5">{r.label}</span>
+					)}
+					{r.secondary ? <span className="relative text-muted-foreground">{r.secondary}</span> : null}
+					<span className="relative min-w-12 text-right font-medium">
+						{r.text ?? r.value.toLocaleString()}
+					</span>
 					{r.delta ? <span className="relative w-14 text-right">{r.delta}</span> : null}
 				</div>
 			))}
+			{rows.length > limit ? (
+				<button
+					type="button"
+					onClick={() => setAll(!all)}
+					className="mt-2 cursor-pointer border-0 bg-transparent p-0 pl-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"
+				>
+					{all ? "Show fewer" : `Show all ${rows.length}`}
+				</button>
+			) : null}
 		</div>
 	);
 }

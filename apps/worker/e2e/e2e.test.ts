@@ -226,8 +226,8 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 		await page.goto(`${server.anatelyUrl}/app`);
 		await page.fill("input[type=password]", "dev-admin-key");
 		await page.click("text=Open dashboard");
-		await page.waitForSelector("dl[aria-label=Traffic]");
-		const visitors = await page.textContent("dl[aria-label=Traffic] > :first-child dd");
+		await page.waitForSelector("h2:text-is('Traffic')");
+		const visitors = await page.textContent(".text-6xl");
 		assert.match(visitors ?? "", /^1/);
 		await page.screenshot({ path: `${SHOTS}dashboard-web.png`, fullPage: true });
 
@@ -263,7 +263,7 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 		const fresh = await browser.newContext({ userAgent: UA });
 		const page = await fresh.newPage();
 		await page.goto(`${server.anatelyUrl}/app#key=dev-admin-key`);
-		await page.waitForSelector("dl[aria-label=Traffic]");
+		await page.waitForSelector("h2:text-is('Traffic')");
 		assert.doesNotMatch(page.url(), /dev-admin-key/);
 		assert.equal(await page.evaluate(() => localStorage.getItem("anately:key")), "dev-admin-key");
 		await fresh.close();
@@ -273,7 +273,7 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 		const fresh = await browser.newContext({ userAgent: UA });
 		const page = await fresh.newPage();
 		await page.goto(`${server.anatelyUrl}/app#key=dev-admin-key`);
-		await page.waitForSelector("dl[aria-label=Traffic]");
+		await page.waitForSelector("h2:text-is('Traffic')");
 		await page.goto(`${server.anatelyUrl}/app#/add-site?project=demo`);
 		await page.fill('input[placeholder="https://inkwell.example"]', "https://www.shop.example");
 		await page.click("text=Continue");

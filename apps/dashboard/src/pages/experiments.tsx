@@ -3,7 +3,7 @@
  */
 
 import type { ExperimentResult } from "@anately/core/insights/experiment";
-import { Bot, CircleAlert, FlaskConical, Plus } from "lucide-react";
+import { Bot, FlaskConical, Plus } from "lucide-react";
 import { type FormEvent, type ReactNode, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

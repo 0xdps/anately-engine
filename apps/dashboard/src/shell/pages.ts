@@ -2,9 +2,9 @@ import { ChartColumn, CirclePlay, Compass, Database, Flag, type LucideIcon, Plus
 import type { ComponentType } from "react";
 import { AddSitePage } from "../pages/add-site.tsx";
 import { InsightsPage } from "../pages/insights.tsx";
+import { OverviewPage } from "../pages/overview.tsx";
 import { PeoplePage } from "../pages/people.tsx";
 import { ReplaysPage } from "../pages/replays.tsx";
-import { ReportsPage } from "../pages/reports.tsx";
 import { SettingsPage } from "../pages/settings.tsx";
 import { DataPage, ReleasesPage } from "../pages/tabbed.tsx";
 import type { Route } from "../state.ts";
@@ -18,7 +18,7 @@ export interface PageDef {
 }
 
 export const PAGES: Record<string, PageDef> = {
-	overview: { label: "Overview", Icon: ChartColumn, Component: ReportsPage },
+	overview: { label: "Overview", Icon: ChartColumn, Component: OverviewPage },
 	explore: { label: "Explore", Icon: Compass, Component: InsightsPage },
 	people: { label: "People", Icon: Users, Component: PeoplePage },
 	replays: { label: "Replays", Icon: CirclePlay, Component: ReplaysPage },
