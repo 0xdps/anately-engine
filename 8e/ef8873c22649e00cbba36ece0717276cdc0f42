@@ -1,0 +1,42 @@
+wrangler.jsonc
+  s_cdd6146614a410::t_9f68ba8c835976 1-25
+.dev.vars.example
+  s_cdd6146614a410::t_9f68ba8c835976 1-5
+apps/landing/docs/getting-started.md
+  s_cdd6146614a410::t_8658d579e319ee 3,113-134
+  s_cdd6146614a410::t_ac89a67e98e18e 135
+.gitignore
+  s_cdd6146614a410::t_9f68ba8c835976 26
+package.json
+  s_cdd6146614a410::t_dfa9b1db235b76 10-22,48
+  s_cdd6146614a410::t_9f68ba8c835976 25
+apps/landing/src/components/sections/Hero.astro
+  s_cdd6146614a410::t_8658d579e319ee 7,65-70
+apps/landing/src/lib/site.ts
+  s_cdd6146614a410::t_8658d579e319ee 11-12
+README.md
+  s_cdd6146614a410::t_8658d579e319ee 15-16
+pnpm-lock.yaml
+  s_cdd6146614a410::t_ce983616dbc73b 45-47,6102,6116,6136,7875-7876
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8eef8873c22649e00cbba36ece0717276cdc0f42",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
