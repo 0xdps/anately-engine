@@ -29,9 +29,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useApi } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
-import { CopyButton, Empty, ErrorState, Field, Loading, PageHeader, Panel } from "../components/blocks.tsx";
+import { CopyButton, Empty, ErrorState, Field, Loading, PageHeader } from "../components/blocks.tsx";
 import { cleanFilters, type FilterRow, filterEditor } from "../components/filter-editor.ts";
 import { eventPicker } from "../components/picker.ts";
+import { Section } from "../components/report.tsx";
 import { SelectMenu } from "../components/select-menu.tsx";
 import { ago, dateTime, duration } from "../format.ts";
 import { Legacy } from "../shell/legacy.tsx";
@@ -201,7 +202,7 @@ function MoreFilters({ s }: { s: ListState }) {
 	const [url, setUrl] = useState(s.url);
 	const project = scope().project;
 	return (
-		<div className="mb-4 grid gap-4 rounded-xl border border-border bg-card p-4 shadow-xs">
+		<div className="mb-4 grid gap-4 rounded-lg border border-border p-4">
 			<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 				<Field label="Visited a URL containing">
 					<Input
@@ -405,7 +406,7 @@ function ReplayTable({ first, s }: { first: ReplayPage; s: ListState }) {
 		}
 	};
 	return (
-		<Panel
+		<Section
 			title={`${first.total.toLocaleString("en-US")} recording${first.total === 1 ? "" : "s"}`}
 			subtitle={SORTS.find((o) => o.value === s.sort)?.label}
 		>
@@ -434,7 +435,7 @@ function ReplayTable({ first, s }: { first: ReplayPage; s: ListState }) {
 					</Button>
 				</div>
 			) : null}
-		</Panel>
+		</Section>
 	);
 }
 
@@ -581,11 +582,11 @@ function PatternResults() {
 					: ""}
 				.
 			</p>
-			<div className="grid items-start gap-x-4 lg:grid-cols-2">
+			<div className="grid items-start gap-x-12 gap-y-11 lg:grid-cols-2">
 				{PATTERNS.map(([key, title, Icon, hint]) => (
-					<Panel key={key} title={title} Icon={Icon} className="min-w-0">
+					<Section key={key} title={title} className="mt-0 min-w-0">
 						<FindingList findings={a[key] as Finding[]} hint={hint} />
-					</Panel>
+					</Section>
 				))}
 			</div>
 		</>

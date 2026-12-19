@@ -609,7 +609,7 @@ function PlayerPanel({
 		<section
 			ref={panel}
 			aria-label="Player"
-			className="mb-4 min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-xs [&:fullscreen]:flex [&:fullscreen]:flex-col [&:fullscreen]:justify-center [&:fullscreen]:rounded-none"
+			className="mb-4 min-w-0 overflow-hidden rounded-lg border border-border bg-card [&:fullscreen]:flex [&:fullscreen]:flex-col [&:fullscreen]:justify-center [&:fullscreen]:rounded-none"
 		>
 			<div className="flex min-w-0 items-center gap-2 border-b border-border bg-[var(--surface-2)] px-3.5 py-2 text-[12.5px] text-muted-foreground">
 				<Globe className="size-[13px]" />
@@ -929,7 +929,7 @@ function ActivityPanel({
 	return (
 		<section
 			aria-label="Session activity"
-			className="flex max-h-[calc(100vh-120px)] min-h-[420px] min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs lg:sticky lg:top-4"
+			className="flex max-h-[calc(100vh-120px)] min-h-[420px] min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card lg:sticky lg:top-4"
 		>
 			<div className="flex items-center gap-2 border-b border-border p-2.5">
 				<Segmented
