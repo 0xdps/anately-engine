@@ -81,7 +81,7 @@ export const prefs = {
 };
 
 export interface Route {
-	/** e.g. "reports", "insights", "replays" */
+	/** e.g. "overview", "explore", "replays" */
 	page: string;
 	/** Path segments after the page, e.g. ["funnel"] or ["session-id"] */
 	rest: string[];
@@ -102,11 +102,26 @@ export function takeKeyFromLink(): boolean {
 	return true;
 }
 
+/** Pages that moved. Old bookmarks and agent links keep working: each lands on its new page and tab. */
+const MOVED: Record<string, string[]> = {
+	reports: ["overview"],
+	web: ["overview"],
+	sites: ["overview"],
+	insights: ["explore"],
+	users: ["people"],
+	flags: ["releases", "flags"],
+	experiments: ["releases", "experiments"],
+	events: ["data", "events"],
+	sql: ["data", "sql"],
+	usage: ["settings"],
+};
+
 export function currentRoute(fragment = location.hash): Route {
 	const hash = fragment.replace(/^#\/?/, "");
 	const [path = "", query = ""] = hash.split("?");
-	const [page = "reports", ...rest] = path.split("/").filter(Boolean).map(decodeURIComponent);
-	return { page, rest, params: new URLSearchParams(query) };
+	const [first = "overview", ...tail] = path.split("/").filter(Boolean).map(decodeURIComponent);
+	const [page = first, ...tab] = MOVED[first] ?? [first];
+	return { page, rest: [...tab, ...tail], params: new URLSearchParams(query) };
 }
 
 /** Navigate, keeping the shared project and date range parameters unless overridden. */

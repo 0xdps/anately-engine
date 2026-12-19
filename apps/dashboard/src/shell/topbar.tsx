@@ -8,12 +8,13 @@ import { pageFor } from "./pages.ts";
 
 function Crumbs({ route }: { route: Route }) {
 	const page = pageFor(route);
-	const sub = route.rest[0];
+	// Releases and Data show their tabs in the page itself.
+	const sub = route.page === "releases" || route.page === "data" ? undefined : route.rest[0];
 	const subLabel = !sub
 		? null
-		: route.page === "insights" && sub === "new"
+		: route.page === "explore" && sub === "new"
 			? "New analysis"
-			: route.page === "reports"
+			: route.page === "overview"
 				? sub[0]!.toUpperCase() + sub.slice(1)
 				: sub;
 	return (
@@ -23,7 +24,7 @@ function Crumbs({ route }: { route: Route }) {
 			</span>
 			{sub ? (
 				<a
-					href={href(route.page === "web" ? "reports" : route.page)}
+					href={href(route.page)}
 					className="text-muted-foreground no-underline hover:text-foreground hover:no-underline"
 				>
 					{page.label}

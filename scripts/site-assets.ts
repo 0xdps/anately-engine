@@ -372,7 +372,6 @@ async function demo(): Promise<void> {
 		"#/events",
 		"#/sql",
 		"#/settings",
-		"#/usage",
 	];
 	const queue: string[] = [];
 	for (const from of ["-7d", "-30d", "-90d"])

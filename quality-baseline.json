@@ -3,7 +3,7 @@
 	"coverage": {
 		"tolerance": 0.1,
 		"lines": {
-			"total": 64.39,
+			"total": 64.43,
 			"cli": 67.83,
 			"core": 97.22,
 			"dashboard": 0,

@@ -2,17 +2,15 @@
  * Settings: install snippets, agent setup, projects and this deployment.
  */
 
-import { Bot, Code, Layers, LogOut, Plus, Zap } from "lucide-react";
-import { type FormEvent, type ReactNode, useState } from "react";
+import { Bot, Code, LogOut, Plus, Zap } from "lucide-react";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useApi } from "@/lib/use-api";
-import { api } from "../api.ts";
-import { CodeBlock, ErrorState, Loading, PageHeader, Panel } from "../components/blocks.tsx";
-import { toast } from "../components/ui.ts";
-import { dateTime } from "../format.ts";
-import { config, prefs, scope } from "../state.ts";
+import { CodeBlock, CopyButton, ErrorState, Loading, PageHeader, Panel } from "../components/blocks.tsx";
+import { Section } from "../components/report.tsx";
+import { config, href, prefs, scope } from "../state.ts";
+import type { Site } from "./add-site.tsx";
 
 interface Health {
 	version: string;
@@ -24,67 +22,38 @@ interface Health {
 	freshnessSeconds: number;
 }
 
-interface Project {
-	id: string;
-	name: string;
-	createdAt: number;
-	allowedOrigins: string[];
-}
-
-function AddProject() {
-	const [id, setId] = useState("");
-	const [error, setError] = useState<unknown>(null);
-	const submit = async (e: FormEvent) => {
-		e.preventDefault();
-		try {
-			await api.post("/api/projects", { id });
-			toast(`Project ${id} added`);
-			// The shell loads the project list once; reload so the switcher has the new one.
-			location.reload();
-		} catch (err) {
-			setError(err);
-		}
-	};
+function Projects({ projects }: { projects: Site[] }) {
 	return (
-		<form className="mt-3 grid gap-2" onSubmit={submit}>
-			<div className="flex gap-2">
-				<Input
-					required
-					placeholder="acme-docs"
-					pattern="[a-z0-9][a-z0-9_-]*"
-					aria-label="Project id"
-					className="max-w-56"
-					value={id}
-					onChange={(e) => setId(e.target.value)}
-				/>
-				<Button type="submit" variant="outline">
+		<Section
+			title="Sites"
+			actions={
+				<Button render={<a href={href("add-site")} />} nativeButton={false} variant="outline" size="sm">
 					<Plus />
-					Add project
+					Add a site
 				</Button>
-			</div>
-			{error ? <ErrorState error={error} /> : null}
-		</form>
-	);
-}
-
-function Projects({ projects }: { projects: Project[] }) {
-	return (
-		<Panel title="Projects" Icon={Layers}>
+			}
+		>
 			<Table>
 				<TableHeader>
 					<TableRow>
-						<TableHead>Project</TableHead>
-						<TableHead>Created</TableHead>
+						<TableHead>Site</TableHead>
+						<TableHead>Site ID</TableHead>
 						<TableHead>Allowed origins</TableHead>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
 					{projects.map((p) => (
 						<TableRow key={p.id}>
-							<TableCell>
-								<code>{p.id}</code>
+							<TableCell className="whitespace-normal">
+								<div className="font-medium">{p.name}</div>
+								<code className="text-xs text-muted-foreground">{p.id}</code>
 							</TableCell>
-							<TableCell>{dateTime(p.createdAt)}</TableCell>
+							<TableCell>
+								<div className="flex items-center gap-1">
+									<code className="text-xs">{p.uuid}</code>
+									<CopyButton text={p.uuid} label="" />
+								</div>
+							</TableCell>
 							<TableCell className="whitespace-normal">
 								{p.allowedOrigins.join(", ") || <span className="text-muted-foreground">Any</span>}
 							</TableCell>
@@ -92,8 +61,7 @@ function Projects({ projects }: { projects: Project[] }) {
 					))}
 				</TableBody>
 			</Table>
-			<AddProject />
-		</Panel>
+		</Section>
 	);
 }
 
@@ -145,7 +113,7 @@ function Deployment({ health }: { health: Health }) {
 
 function Lower() {
 	const health = useApi<Health>("/health");
-	const projects = useApi<{ projects: Project[] }>("/api/projects");
+	const projects = useApi<{ projects: Site[] }>("/api/projects");
 	const error = health.error ?? projects.error;
 	if (error) return <ErrorState error={error} />;
 	if (!health.data || !projects.data) return <Loading />;
@@ -160,7 +128,7 @@ function Lower() {
 const text = "m-0 mb-3 text-muted-foreground";
 
 export function SettingsPage() {
-	const project = scope().project ?? "your-project";
+	const site = scope().project ?? "your-site";
 	const host = `${location.origin}${config.base}`;
 	return (
 		<>
@@ -171,7 +139,7 @@ export function SettingsPage() {
 						Add this to the &lt;head&gt; of every page. Pageviews, clicks, errors and web vitals are
 						captured automatically.
 					</p>
-					<CodeBlock code={`<script defer src="${host}/s.js" data-site="${project}"></script>`} />
+					<CodeBlock code={`<script defer src="${host}/s.js" data-site="${site}"></script>`} />
 					<p className={`${text} mt-4`}>Then track what matters:</p>
 					<CodeBlock
 						code={`anately.capture('signup_completed', { plan: 'pro' });\nanately.identify(user.id, { plan: user.plan });`}

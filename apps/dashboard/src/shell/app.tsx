@@ -1,14 +1,14 @@
 /**
  * Dashboard shell: sidebar, project switcher, date range, the "Show SQL" switch, the ⌘K
- * palette and hash routing. Pages not yet ported to React render through <Legacy>.
+ * palette and hash routing.
  */
 
 import { useCallback, useEffect, useReducer, useState } from "react";
 import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
+import { AddSite, type Site } from "../pages/add-site.tsx";
 import { currentRoute, go, prefs, takeKeyFromLink } from "../state.ts";
 import { KeyScreen } from "./key-screen.tsx";
-import { Legacy } from "./legacy.tsx";
 import { pageFor } from "./pages.ts";
 import { Palette } from "./palette.tsx";
 import { Sidebar, type Theme } from "./sidebar.tsx";
@@ -16,7 +16,7 @@ import { Banner, Topbar, type Upgrade } from "./topbar.tsx";
 import { useHash } from "./use-route.ts";
 
 interface Boot {
-	projects: string[];
+	sites: Site[];
 	version: string;
 	upgrade: Upgrade | null;
 }
@@ -42,7 +42,7 @@ function dismissed(u: Upgrade): boolean {
 async function load(): Promise<Boot> {
 	try {
 		const [r, health] = await Promise.all([
-			api.get<{ projects: { id: string }[] }>("/api/projects"),
+			api.get<{ projects: Site[] }>("/api/projects"),
 			api.get<{
 				version: string;
 				latest?: string | null;
@@ -59,33 +59,22 @@ async function load(): Promise<Boot> {
 					}
 				: null;
 		return {
-			projects: r.projects.map((p) => p.id),
+			sites: r.projects,
 			version: health.version,
 			upgrade: upgrade && !dismissed(upgrade) ? upgrade : null,
 		};
 	} catch {
-		return { projects: [], version: "", upgrade: null };
+		return { sites: [], version: "", upgrade: null };
 	}
 }
 
-/** Send a bare or project-less URL to the right page. Returns true when it navigated. */
-function redirect(projects: string[]): boolean {
+/** Send a URL without a site to one: the last one used, or the first. Returns true when it navigated. */
+function redirect(sites: Site[]): boolean {
 	const route = currentRoute();
-	// With several sites, an empty URL lands on All sites; one site goes straight to its reports.
-	if (projects.length > 1 && /^#?\/?$/.test(location.hash)) {
-		go("sites", {}, false);
-		return true;
-	}
-	if (route.page === "sites" && projects.length <= 1) {
-		go("reports", {}, false);
-		return true;
-	}
-	if (route.page !== "sites" && !route.params.get("project") && projects[0]) {
-		const preferred = prefs.project && projects.includes(prefs.project) ? prefs.project : projects[0];
-		go(route.page, { project: preferred });
-		return true;
-	}
-	return false;
+	if (route.params.get("project") || route.page === "add-site" || !sites[0]) return false;
+	const preferred = sites.find((s) => s.id === prefs.project) ?? sites[0];
+	go(route.page, { project: preferred.id });
+	return true;
 }
 
 function isTyping(target: EventTarget | null): boolean {
@@ -101,7 +90,7 @@ function useBoot(signedIn: boolean) {
 		let live = true;
 		void load().then((b) => {
 			if (!live) return;
-			redirect(b.projects);
+			redirect(b.sites);
 			setBoot(b);
 		});
 		return () => {
@@ -181,6 +170,8 @@ export function App() {
 
 	if (!signedIn) return <KeyScreen onDone={() => setSignedIn(true)} />;
 	if (!boot) return null;
+	// A new install has no site yet: the first thing to do is add one.
+	if (boot.sites.length === 0) return <AddSite first />;
 
 	return (
 		<div
@@ -192,7 +183,7 @@ export function App() {
 			<div className="bg-rail">
 				<Sidebar
 					route={route}
-					projects={boot.projects}
+					sites={boot.sites}
 					version={boot.version}
 					collapsed={collapsed}
 					onCollapse={() => {
@@ -214,17 +205,9 @@ export function App() {
 				/>
 				<Topbar route={route} hash={hash} showSql={showSql} onShowSql={setShowSql} onCompareChange={rerender} />
 				<main id="content" className="max-w-[1600px] px-4 pt-5 pb-12 md:px-8 md:pt-7 md:pb-18">
-					{page.Component ? (
-						<div key={`${route.page}|${tick}`} className="animate-in duration-200 fade-in-0">
-							<page.Component route={route} />
-						</div>
-					) : (
-						<Legacy
-							key={`${hash}|${tick}`}
-							className="animate-in duration-200 fade-in-0"
-							render={() => page.render(route)}
-						/>
-					)}
+					<div key={`${route.page}|${tick}`} className="animate-in duration-200 fade-in-0">
+						<page.Component route={route} />
+					</div>
 				</main>
 			</div>
 			<Palette

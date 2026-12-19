@@ -1,8 +1,9 @@
-import { ChevronsUpDown, Layers, Monitor, Moon, PanelLeft, Search, Sun } from "lucide-react";
+import { ChevronsUpDown, Monitor, Moon, PanelLeft, Plus, Search, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
+	DropdownMenuItem,
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuSeparator,
@@ -11,8 +12,9 @@ import {
 import { Kbd } from "@/components/ui/kbd";
 import { cn } from "@/lib/utils";
 import logo from "../logo.webp";
+import type { Site } from "../pages/add-site.tsx";
 import { go, href, prefs, type Route } from "../state.ts";
-import { GROUPS, PAGES } from "./pages.ts";
+import { NAV, PAGES } from "./pages.ts";
 
 export type Theme = "system" | "light" | "dark";
 
@@ -24,88 +26,77 @@ export const THEMES: { value: Theme; label: string; Icon: typeof Sun }[] = [
 
 export const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 
-/** Switcher value for the All sites page; not a valid project id, so it can't clash. */
-const ALL_SITES = "*all";
-
 const rowClass =
 	"flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-[13.5px] font-medium text-rail-muted no-underline transition-colors hover:bg-rail-hover hover:text-rail-foreground hover:no-underline group-data-[collapsed=true]/rail:justify-center group-data-[collapsed=true]/rail:px-0";
 const labelClass = "truncate group-data-[collapsed=true]/rail:hidden";
 
-function ProjectMark({ id, all }: { id: string; all?: boolean }) {
+function SiteMark({ site }: { site: Site | undefined }) {
 	return (
 		<span
 			aria-hidden="true"
-			className="grid size-6 shrink-0 place-items-center rounded-md bg-rail-active text-xs font-bold text-rail-foreground"
+			className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-foreground text-xs font-semibold text-background"
 		>
-			{all ? <Layers className="size-3.5" /> : (id[0] ?? "?").toUpperCase()}
+			{site?.icon ? (
+				<img src={site.icon} alt="" className="size-full bg-card object-contain" />
+			) : (
+				(site?.name[0] ?? "?").toUpperCase()
+			)}
 		</span>
 	);
 }
 
-function ProjectSwitcher({ route, projects }: { route: Route; projects: string[] }) {
-	const project = route.params.get("project") ?? prefs.project ?? projects[0] ?? "";
-	const all = route.page === "sites";
-	const body = (
-		<>
-			<ProjectMark id={project} all={all} />
-			<span className={cn("min-w-0 flex-1 text-left", labelClass)}>
-				<span className="block text-[10.5px] font-semibold tracking-wider text-rail-muted uppercase">
-					Project
-				</span>
-				<span className="block truncate text-[13.5px] font-semibold text-rail-foreground">
-					{all ? "All sites" : project}
-				</span>
-			</span>
-		</>
-	);
-	const boxClass =
-		"flex w-full items-center gap-2.5 rounded-lg border border-rail-line bg-rail-2 px-2 py-1.5 group-data-[collapsed=true]/rail:justify-center group-data-[collapsed=true]/rail:border-transparent group-data-[collapsed=true]/rail:bg-transparent group-data-[collapsed=true]/rail:px-0";
-	if (projects.length <= 1)
-		return (
-			<div className={boxClass} title={project}>
-				{body}
-			</div>
-		);
+const hostOf = (site: Site) => (site.website ? new URL(site.website).host : site.id);
+
+function SiteSwitcher({ route, sites }: { route: Route; sites: Site[] }) {
+	const current = route.params.get("project") ?? prefs.project ?? sites[0]?.id;
+	const site = sites.find((s) => s.id === current || s.uuid === current) ?? sites[0];
 	return (
 		<DropdownMenu>
-			<DropdownMenuTrigger className={cn(boxClass, "cursor-pointer hover:bg-rail-hover")} aria-label="Project">
-				{body}
+			<DropdownMenuTrigger
+				className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-rail-line bg-rail-2 px-2 py-1.5 hover:bg-rail-hover group-data-[collapsed=true]/rail:justify-center group-data-[collapsed=true]/rail:border-transparent group-data-[collapsed=true]/rail:bg-transparent group-data-[collapsed=true]/rail:px-0"
+				aria-label="Site"
+			>
+				<SiteMark site={site} />
+				<span className={cn("min-w-0 flex-1 text-left", labelClass)}>
+					<span className="block truncate text-[13.5px] leading-tight font-semibold text-rail-foreground">
+						{site?.name}
+					</span>
+					<span className="block truncate text-xs text-rail-muted">{site ? hostOf(site) : ""}</span>
+				</span>
 				<ChevronsUpDown className={cn("size-4 text-rail-muted", labelClass)} />
 			</DropdownMenuTrigger>
-			<DropdownMenuContent align="start" className="min-w-56">
+			<DropdownMenuContent align="start" className="min-w-60">
 				<DropdownMenuRadioGroup
-					value={all ? ALL_SITES : project}
+					value={site?.id}
 					onValueChange={(value: string) => {
-						if (value === ALL_SITES) {
-							go("sites", { project: null });
-							return;
-						}
 						prefs.project = value;
-						// Leaving All sites opens the chosen site's reports.
-						go(all ? "reports" : route.page, { project: value });
+						go(route.page, { project: value });
 					}}
 				>
-					<DropdownMenuRadioItem value={ALL_SITES}>All sites</DropdownMenuRadioItem>
-					<DropdownMenuSeparator />
-					{projects.map((p) => (
-						<DropdownMenuRadioItem key={p} value={p}>
-							{p}
+					{sites.map((s) => (
+						<DropdownMenuRadioItem key={s.id} value={s.id}>
+							{s.name}
+							<span className="ml-1.5 text-xs text-muted-foreground">{hostOf(s)}</span>
 						</DropdownMenuRadioItem>
 					))}
 				</DropdownMenuRadioGroup>
+				<DropdownMenuSeparator />
+				<DropdownMenuItem onClick={() => go("add-site", { project: null }, false)}>
+					<Plus />
+					Add a site
+				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>
 	);
 }
 
-function NavLink({ id, route, projects }: { id: string; route: Route; projects: string[] }) {
+function NavLink({ id, route, sites }: { id: string; route: Route; sites: Site[] }) {
 	const page = PAGES[id]!;
-	const active = id === route.page || (id === "reports" && route.page === "web");
+	const active = id === route.page;
 	return (
 		<li>
 			<a
-				// All sites has no project in its URL; the other pages need one.
-				href={href(id, { project: route.params.get("project") ?? prefs.project ?? projects[0] })}
+				href={href(id, { project: route.params.get("project") ?? prefs.project ?? sites[0]?.id })}
 				aria-current={active ? "page" : undefined}
 				title={page.label}
 				className={cn(rowClass, active && "bg-rail-active text-rail-foreground")}
@@ -119,7 +110,7 @@ function NavLink({ id, route, projects }: { id: string; route: Route; projects: 
 
 export function Sidebar({
 	route,
-	projects,
+	sites,
 	version,
 	collapsed,
 	onCollapse,
@@ -128,7 +119,7 @@ export function Sidebar({
 	onSearch,
 }: {
 	route: Route;
-	projects: string[];
+	sites: Site[];
 	version: string;
 	collapsed: boolean;
 	onCollapse: () => void;
@@ -146,7 +137,7 @@ export function Sidebar({
 		>
 			<div className="flex items-center justify-between gap-2 pb-2 pl-1.5 group-data-[collapsed=true]/rail:flex-col max-md:pb-0">
 				<a
-					href={href("reports")}
+					href={href("overview")}
 					className="flex items-center gap-2.5 text-[16.5px] font-bold tracking-tight text-rail-foreground no-underline hover:no-underline"
 				>
 					<img src={logo} alt="" className="h-6 w-auto flex-none" />
@@ -164,7 +155,7 @@ export function Sidebar({
 				</Button>
 			</div>
 			<div className="max-md:hidden">
-				<ProjectSwitcher route={route} projects={projects} />
+				<SiteSwitcher route={route} sites={sites} />
 			</div>
 			<button
 				type="button"
@@ -178,22 +169,15 @@ export function Sidebar({
 				<Kbd className={cn("bg-rail-hover text-rail-muted", labelClass)}>{isMac ? "⌘K" : "Ctrl K"}</Kbd>
 			</button>
 			<div className="flex flex-1 flex-col gap-4 py-2 max-md:order-3 max-md:basis-full max-md:flex-row max-md:gap-0.5 max-md:overflow-x-auto max-md:py-0">
-				{GROUPS.map((g) => (
-					<div key={g.label}>
-						<div className="px-2.5 pb-1 text-[10.5px] font-semibold tracking-wider text-rail-muted/80 uppercase group-data-[collapsed=true]/rail:hidden max-md:hidden">
-							{g.label}
-						</div>
-						<ul className="m-0 flex list-none flex-col gap-0.5 p-0 max-md:flex-row">
-							{g.pages.map((p) => (
-								<NavLink key={p} id={p} route={route} projects={projects} />
-							))}
-						</ul>
-					</div>
-				))}
+				<ul className="m-0 flex list-none flex-col gap-0.5 p-0 max-md:flex-row">
+					{NAV.map((id) => (
+						<NavLink key={id} id={id} route={route} sites={sites} />
+					))}
+				</ul>
 			</div>
 			<div className="flex flex-col gap-0.5 border-t border-rail-line pt-2 max-md:ml-auto max-md:flex-row max-md:border-0 max-md:pt-0">
 				<ul className="m-0 list-none p-0">
-					<NavLink id="settings" route={route} projects={projects} />
+					<NavLink id="settings" route={route} sites={sites} />
 				</ul>
 				<button
 					type="button"

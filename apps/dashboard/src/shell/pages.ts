@@ -1,62 +1,36 @@
-import {
-	Activity,
-	ChartColumn,
-	CirclePlay,
-	Database,
-	DollarSign,
-	Flag,
-	FlaskConical,
-	Layers,
-	type LucideIcon,
-	Settings,
-	Sparkles,
-	Users,
-} from "lucide-react";
+import { ChartColumn, CirclePlay, Compass, Database, Flag, type LucideIcon, Plus, Settings, Users } from "lucide-react";
 import type { ComponentType } from "react";
-import { EventsPage } from "../pages/events.tsx";
-import { ExperimentsPage } from "../pages/experiments.tsx";
-import { FlagsPage } from "../pages/flags.tsx";
+import { AddSitePage } from "../pages/add-site.tsx";
 import { InsightsPage } from "../pages/insights.tsx";
 import { PeoplePage } from "../pages/people.tsx";
 import { ReplaysPage } from "../pages/replays.tsx";
 import { ReportsPage } from "../pages/reports.tsx";
 import { SettingsPage } from "../pages/settings.tsx";
-import { SitesPage } from "../pages/sites.tsx";
-import { SqlPage } from "../pages/sql.tsx";
-import { UsagePage } from "../pages/usage.tsx";
+import { DataPage, ReleasesPage } from "../pages/tabbed.tsx";
 import type { Route } from "../state.ts";
 
-export type PageDef = {
+export interface PageDef {
 	label: string;
 	Icon: LucideIcon;
-} & (
-	| { Component: ComponentType<{ route: Route }>; render?: never }
-	/** A page not yet ported to React: a function from the route to DOM. */
-	| { render: (route: Route) => Node[]; Component?: never }
-);
+	Component: ComponentType<{ route: Route }>;
+	/** Not a destination of its own: left out of the sidebar and the ⌘K list. */
+	hidden?: true;
+}
 
 export const PAGES: Record<string, PageDef> = {
-	reports: { label: "Reports", Icon: ChartColumn, Component: ReportsPage },
-	sites: { label: "All sites", Icon: Layers, Component: SitesPage },
-	// Old #/web bookmarks land on Reports.
-	web: { label: "Reports", Icon: ChartColumn, Component: ReportsPage },
-	insights: { label: "Insights", Icon: Sparkles, Component: InsightsPage },
-	users: { label: "People", Icon: Users, Component: PeoplePage },
+	overview: { label: "Overview", Icon: ChartColumn, Component: ReportsPage },
+	explore: { label: "Explore", Icon: Compass, Component: InsightsPage },
+	people: { label: "People", Icon: Users, Component: PeoplePage },
 	replays: { label: "Replays", Icon: CirclePlay, Component: ReplaysPage },
-	flags: { label: "Flags", Icon: Flag, Component: FlagsPage },
-	experiments: { label: "Experiments", Icon: FlaskConical, Component: ExperimentsPage },
-	events: { label: "Events", Icon: Activity, Component: EventsPage },
-	sql: { label: "SQL", Icon: Database, Component: SqlPage },
-	usage: { label: "Usage & cost", Icon: DollarSign, Component: UsagePage },
+	releases: { label: "Releases", Icon: Flag, Component: ReleasesPage },
+	data: { label: "Data", Icon: Database, Component: DataPage },
 	settings: { label: "Settings", Icon: Settings, Component: SettingsPage },
+	"add-site": { label: "Add a site", Icon: Plus, Component: AddSitePage, hidden: true },
 };
 
-export const GROUPS: { label: string; pages: string[] }[] = [
-	{ label: "Analytics", pages: ["reports", "insights", "users", "replays"] },
-	{ label: "Release", pages: ["flags", "experiments"] },
-	{ label: "Data", pages: ["events", "sql", "usage"] },
-];
+/** The sidebar, in order. Settings sits at the bottom. */
+export const NAV = ["overview", "explore", "people", "replays", "releases", "data"];
 
 export function pageFor(route: Route): PageDef {
-	return PAGES[route.page] ?? PAGES.reports!;
+	return PAGES[route.page] ?? PAGES.overview!;
 }

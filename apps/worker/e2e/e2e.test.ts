@@ -269,6 +269,32 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 		await fresh.close();
 	});
 
+	it("adds a site in three steps, and old links land on the new pages", async () => {
+		const fresh = await browser.newContext({ userAgent: UA });
+		const page = await fresh.newPage();
+		await page.goto(`${server.anatelyUrl}/app#key=dev-admin-key`);
+		await page.waitForSelector("dl[aria-label=Traffic]");
+		await page.goto(`${server.anatelyUrl}/app#/add-site?project=demo`);
+		await page.fill('input[placeholder="https://inkwell.example"]', "https://www.shop.example");
+		await page.click("text=Continue");
+		assert.equal(await page.inputValue("input.font-mono"), "shop-example");
+		await page.click("text=Letter"); // the favicon would be fetched from a host that doesn't exist
+		await page.click("text=Create site");
+		await page.waitForSelector("text=Install the tracker");
+		assert.match((await page.textContent("main")) ?? "", /data-site="[0-9a-f-]{36}"/);
+
+		const titleOf = async (hash: string) => {
+			await page.goto(`${server.anatelyUrl}/app#/${hash}?project=demo`);
+			await page.waitForFunction(() => document.title.endsWith("· Anately"));
+			return page.title();
+		};
+		assert.equal(await titleOf("flags"), "Releases · Anately");
+		assert.equal(await titleOf("sql"), "Data · Anately");
+		assert.equal(await titleOf("usage"), "Settings · Anately");
+		assert.equal(await titleOf("insights"), "Explore · Anately");
+		await fresh.close();
+	});
+
 	it("records a short visit to a page bigger than a beacon", async () => {
 		// Most real pages' DOM snapshots are bigger than the 64 KB a page can send as it closes.
 		const visitor = await browser.newContext({ userAgent: UA });

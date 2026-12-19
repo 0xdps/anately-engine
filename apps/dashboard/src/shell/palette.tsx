@@ -40,7 +40,7 @@ function baseCommands(o: {
 	onTheme: (t: Theme) => void;
 }): Command[] {
 	const pages = Object.entries(PAGES)
-		.filter(([key]) => key !== "web")
+		.filter(([, p]) => !p.hidden)
 		.map(([key, p]) => ({ label: p.label, group: "Go to", Icon: p.Icon, run: () => go(key) }));
 	const create = (label: string, Icon: LucideIcon, run: () => void) => ({
 		label,
