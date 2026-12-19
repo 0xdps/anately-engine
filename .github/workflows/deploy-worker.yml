@@ -74,7 +74,7 @@ jobs:
               run: pnpm exec wrangler deploy --config .anately/wrangler.jsonc
             - name: Check health
               run: |
-                  for i in 1 2 3 4 5; do
+                  for _ in 1 2 3 4 5; do
                       curl -fsS "$ANATELY_URL/health" && exit 0
                       sleep 5
                   done
