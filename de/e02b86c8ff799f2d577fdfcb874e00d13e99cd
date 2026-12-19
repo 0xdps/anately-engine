@@ -1,0 +1,38 @@
+apps/dashboard/src/pages/overview-panels.tsx
+  s_cdd6146614a410::t_b1586e4cfb5a2c 374-376
+  s_cdd6146614a410::t_836f33974a5efb 267
+  s_cdd6146614a410::t_95a2965fcf971e 1-266,268-373,377-383
+apps/dashboard/src/pages/overview.tsx
+  s_cdd6146614a410::t_836f33974a5efb 17
+  s_cdd6146614a410::t_b1586e4cfb5a2c 12,21,23-24,282-283
+apps/worker/e2e/e2e.test.ts
+  s_cdd6146614a410::t_34e9bee5f7348b 235
+  s_cdd6146614a410::t_ead42ee04a3be4 234
+apps/dashboard/src/components/blocks.tsx
+  s_cdd6146614a410::t_34e9bee5f7348b 89-91
+apps/dashboard/src/pages/reports.tsx
+  s_cdd6146614a410::t_b1586e4cfb5a2c 41,199,201-202
+quality-baseline.json
+  s_cdd6146614a410::t_889bc38dbd6220 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dee02b86c8ff799f2d577fdfcb874e00d13e99cd",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
