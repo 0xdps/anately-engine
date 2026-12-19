@@ -1,0 +1,55 @@
+apps/dashboard/src/pages/tabbed.tsx
+  s_cdd6146614a410::t_e8822b2558a3d5 1-59
+apps/dashboard/src/shell/topbar.tsx
+  s_cdd6146614a410::t_badc8e18aa2370 11-12
+  s_cdd6146614a410::t_62b5fba1bc046f 15,17,27
+apps/dashboard/src/shell/pages.ts
+  s_cdd6146614a410::t_a67db2b13fcee9 1
+  s_cdd6146614a410::t_e8822b2558a3d5 3,9,12,15-18,21-23,25-26,28,31-32,35
+apps/dashboard/src/state.ts
+  s_cdd6146614a410::t_8f8a98f6d69609 84,105-118,122-124
+apps/dashboard/src/shell/sidebar.tsx
+  s_cdd6146614a410::t_62b5fba1bc046f 1,6,15,17,33,37,39-43,48-52,55-65,68,70,73,76-79,83-87,93,95,99,113,122,140,158,172-176,180
+apps/dashboard/src/shell/app.tsx
+  s_cdd6146614a410::t_a67db2b13fcee9 3,208-210
+  s_cdd6146614a410::t_f4f3c0bfac2eff 9,19,45,62,67,71-72,74-77,93,173-174,186
+apps/dashboard/src/shell/palette.tsx
+  s_cdd6146614a410::t_f4f3c0bfac2eff 43
+apps/dashboard/src/pages/settings.tsx
+  s_cdd6146614a410::t_a67db2b13fcee9 10,12-13,25,28-30,32,34-35,39-40,47-50,52-55,116,142
+  s_cdd6146614a410::t_caba40760dde9e 11,64
+  s_cdd6146614a410::t_7a25a7f6ef0b7a 5,27
+  s_cdd6146614a410::t_0127d81b6b5daf 131
+  s_cdd6146614a410::t_c7c441851eac4b 6
+apps/worker/e2e/e2e.test.ts
+  s_cdd6146614a410::t_d2a5d108e15521 272-297
+apps/dashboard/src/pages/add-site.tsx
+  s_cdd6146614a410::t_0108e155bfff56 1-76,86-115,118-120,122-134,136-176,187-190,195-260,262-317
+  s_cdd6146614a410::t_a67db2b13fcee9 77-85,116,184-186
+  s_cdd6146614a410::t_b0078d03e5b03c 135,177-183
+  s_cdd6146614a410::t_690aa9c7d8e9db 191-194
+  s_cdd6146614a410::t_badc8e18aa2370 117,121,261
+quality-baseline.json
+  s_cdd6146614a410::t_04b61076c7b084 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e7c91cd438b5ba0b02064a2bd7fe1d8e59e6779a",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
