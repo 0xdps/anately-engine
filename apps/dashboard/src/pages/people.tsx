@@ -21,11 +21,11 @@ import {
 	Loading,
 	Meter,
 	PageHeader,
-	Panel,
 	Segmented,
 } from "../components/blocks.tsx";
 import { cleanFilters, type FilterRow, filterEditor } from "../components/filter-editor.ts";
 import { eventPicker } from "../components/picker.ts";
+import { Section } from "../components/report.tsx";
 import { toast } from "../components/ui.ts";
 import { ago, count, dateTime, initials } from "../format.ts";
 import { Legacy } from "../shell/legacy.tsx";
@@ -296,10 +296,10 @@ function Cohorts() {
 			</Table>
 		);
 	return (
-		<Panel title="Cohorts" subtitle="Counts update live. Each cohort links to its retention." Icon={Layers}>
+		<Section title="Cohorts" subtitle="Counts update live. Each cohort links to its retention.">
 			{list}
 			<CohortForm onSaved={reload} />
-		</Panel>
+		</Section>
 	);
 }
 
@@ -470,7 +470,7 @@ function PeopleList({ q }: { q: string }) {
 					},
 				]}
 			/>
-			<Panel title="Identified people" subtitle={data.summary} sql={data.sql} actions={<PeopleSearch q={q} />}>
+			<Section title="Identified people" subtitle={data.summary} sql={data.sql} actions={<PeopleSearch q={q} />}>
 				{data.persons.length ? (
 					<PeopleTable persons={data.persons} />
 				) : (
@@ -484,7 +484,7 @@ function PeopleList({ q }: { q: string }) {
 						}
 					/>
 				)}
-			</Panel>
+			</Section>
 		</>
 	);
 }
@@ -493,7 +493,7 @@ function PeopleList({ q }: { q: string }) {
 
 function PersonActivity({ p }: { p: Person }) {
 	return (
-		<Panel title="Devices and sessions">
+		<Section title="Devices and sessions" className="mt-0">
 			<p className="m-0 mb-2 text-muted-foreground">
 				First seen {p.firstSeen ? dateTime(p.firstSeen) : "never"}, last seen{" "}
 				{p.lastSeen ? ago(p.lastSeen) : "never"}.
@@ -515,7 +515,7 @@ function PersonActivity({ p }: { p: Person }) {
 			) : (
 				<p className="m-0 text-muted-foreground">No recorded sessions.</p>
 			)}
-		</Panel>
+		</Section>
 	);
 }
 
@@ -539,8 +539,8 @@ function PersonDetail({ id }: { id: string }) {
 					/>
 				</div>
 			</div>
-			<div className="grid items-start gap-x-4 lg:grid-cols-2">
-				<Panel title="Properties">
+			<div className="mt-11 grid items-start gap-x-12 gap-y-11 lg:grid-cols-2">
+				<Section title="Properties" className="mt-0">
 					{props.length ? (
 						<dl className="m-0 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2">
 							{props.map(([k, v]) => (
@@ -559,10 +559,10 @@ function PersonDetail({ id }: { id: string }) {
 							}
 						/>
 					)}
-				</Panel>
+				</Section>
 				<PersonActivity p={p} />
 			</div>
-			<Panel title="Recent events" sql={p.sql}>
+			<Section title="Recent events" className="mt-11" sql={p.sql}>
 				{p.recentEvents.length ? (
 					<Table>
 						<TableHeader>
@@ -593,7 +593,7 @@ function PersonDetail({ id }: { id: string }) {
 				) : (
 					<Empty message="No events in the last 90 days." />
 				)}
-			</Panel>
+			</Section>
 		</>
 	);
 }

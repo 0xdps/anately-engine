@@ -10,12 +10,14 @@ import { SqlPane } from "./blocks.tsx";
 /** A titled block with a hairline under its header and an optional SQL button. */
 export function Section({
 	title,
+	subtitle,
 	sql,
 	actions,
 	className,
 	children,
 }: {
 	title: string;
+	subtitle?: string;
 	sql?: string[];
 	actions?: ReactNode;
 	className?: string;
@@ -41,6 +43,7 @@ export function Section({
 					</button>
 				) : null}
 			</header>
+			{subtitle ? <p className="m-0 mt-2.5 text-[13px] text-muted-foreground">{subtitle}</p> : null}
 			{children}
 			{open && sql?.length ? <SqlPane queries={sql} open /> : null}
 		</section>

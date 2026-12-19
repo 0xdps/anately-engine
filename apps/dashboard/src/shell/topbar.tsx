@@ -14,7 +14,9 @@ function Crumbs({ route }: { route: Route }) {
 		? null
 		: route.page === "explore" && sub === "new"
 			? "New analysis"
-			: sub[0]!.toUpperCase() + sub.slice(1);
+			: route.page === "overview" || route.page === "explore"
+				? sub[0]!.toUpperCase() + sub.slice(1)
+				: sub;
 	return (
 		<div className="flex min-w-0 items-center gap-2 text-[13.5px] font-medium text-muted-foreground">
 			<span className="grid size-7 shrink-0 place-items-center rounded-md border border-border bg-card text-primary shadow-xs">
