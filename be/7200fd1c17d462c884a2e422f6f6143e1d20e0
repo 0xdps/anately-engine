@@ -1,0 +1,26 @@
+apps/dashboard/src/pages/replays.tsx
+  s_cdd6146614a410::t_f06e49727e3379 32,35,205,409,438,585,587,589
+apps/dashboard/src/pages/replay-player.tsx
+  s_cdd6146614a410::t_f06e49727e3379 612,932
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "be7200fd1c17d462c884a2e422f6f6143e1d20e0",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
