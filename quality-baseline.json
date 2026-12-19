@@ -3,7 +3,7 @@
 	"coverage": {
 		"tolerance": 0.1,
 		"lines": {
-			"total": 65.86,
+			"total": 69.34,
 			"cli": 67.83,
 			"core": 97.22,
 			"dashboard": 0,
@@ -14,8 +14,6 @@
 	"complexity": {
 		"threshold": 15,
 		"functions": {
-			"apps/dashboard/src/components/charts.ts:lineChart.draw": 42,
-			"apps/dashboard/src/components/date-range.ts:dateRangeControl": 20,
 			"apps/dashboard/src/components/filter-editor.ts:cleanFilters": 29,
 			"apps/dashboard/src/components/filter-editor.ts:filterEditor.row": 23,
 			"apps/dashboard/src/components/menu.ts:selectMenu": 17,

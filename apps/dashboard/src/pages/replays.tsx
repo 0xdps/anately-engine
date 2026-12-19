@@ -583,7 +583,7 @@ function PatternResults() {
 				.
 			</p>
 			<div className="grid items-start gap-x-12 gap-y-11 lg:grid-cols-2">
-				{PATTERNS.map(([key, title, Icon, hint]) => (
+				{PATTERNS.map(([key, title, _Icon, hint]) => (
 					<Section key={key} title={title} className="mt-0 min-w-0">
 						<FindingList findings={a[key] as Finding[]} hint={hint} />
 					</Section>

@@ -3,13 +3,12 @@
  * loading, empty and error states. The React counterparts of components/ui.ts.
  */
 
-import { ArrowDown, ArrowUp, Check, CircleAlert, Code, Copy, Inbox, type LucideIcon } from "lucide-react";
+import { Check, CircleAlert, Code, Copy, Inbox, type LucideIcon } from "lucide-react";
 import { type CSSProperties, type ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { ApiError } from "../api.ts";
-import { change, count } from "../format.ts";
 
 export function PageHeader({
 	title,
@@ -33,7 +32,7 @@ export function PageHeader({
 	);
 }
 
-export function IconBox({ Icon, className }: { Icon: LucideIcon; className?: string }) {
+function IconBox({ Icon, className }: { Icon: LucideIcon; className?: string }) {
 	return (
 		<span
 			className={cn("grid size-7 shrink-0 place-items-center rounded-md bg-primary/10 text-primary", className)}
@@ -301,26 +300,6 @@ export function Segmented<T extends string>({
 				</button>
 			))}
 		</div>
-	);
-}
-
-/** Change vs the previous period: ↑ 12% in green, ↓ 8% in red. */
-export function Delta({ now, before }: { now: number; before: number }) {
-	const c = change(now, before);
-	if (!c) return now > 0 ? <span className="text-muted-foreground">new</span> : null;
-	const Arrow = c.direction === "up" ? ArrowUp : c.direction === "down" ? ArrowDown : null;
-	return (
-		<span
-			title={`${count(before)} in the previous period`}
-			className={cn(
-				"inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums",
-				c.direction === "up" && "text-good",
-				c.direction === "down" && "text-bad",
-			)}
-		>
-			{Arrow ? <Arrow className="size-3" /> : null}
-			{c.text.replace(/^[+−]/, "")}
-		</span>
 	);
 }
 

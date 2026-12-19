@@ -1,75 +1,9 @@
-/**
- * Copyable prompts for a coding agent. Anately is built to be driven by an agent
- * with the Anately MCP server; these cards turn "what should I ask it?" into one
- * click. Each set can be hidden, and stays hidden in this browser.
- */
-
-import { h } from "../dom.ts";
-import { type IconName, icon } from "./icons.ts";
-import { copyButton } from "./ui.ts";
+import type { IconName } from "./icons.ts";
 
 export interface AgentPrompt {
 	title: string;
 	prompt: string;
 	icon: IconName;
-}
-
-const HIDDEN_KEY = "anately:hidden-prompts";
-
-function hidden(): Set<string> {
-	try {
-		return new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY) ?? "[]"));
-	} catch {
-		return new Set();
-	}
-}
-
-function hide(id: string): void {
-	try {
-		localStorage.setItem(HIDDEN_KEY, JSON.stringify([...hidden(), id]));
-	} catch {
-		// Storage blocked: hidden for this page view only.
-	}
-}
-
-/** A row of prompt cards with a copy button each. `id` remembers whether the row was hidden. */
-export function promptStrip(id: string, title: string, prompts: AgentPrompt[]): HTMLElement | null {
-	if (hidden().has(id)) return null;
-	const el = h(
-		"section",
-		{ class: "prompt-strip", "aria-label": title },
-		h(
-			"header",
-			{},
-			h("span", { class: "prompt-strip-title" }, icon("bot", 15), title),
-			h(
-				"button",
-				{
-					type: "button",
-					class: "ghost small",
-					onclick: () => {
-						hide(id);
-						el.remove();
-					},
-				},
-				"Hide",
-			),
-		),
-		h(
-			"div",
-			{ class: "prompt-cards" },
-			prompts.map((p) =>
-				h(
-					"div",
-					{ class: "prompt-card" },
-					h("span", { class: "prompt-icon" }, icon(p.icon, 16)),
-					h("div", { class: "prompt-body" }, h("strong", {}, p.title), h("p", { class: "muted" }, p.prompt)),
-					copyButton(p.prompt, "Copy prompt"),
-				),
-			),
-		),
-	);
-	return el;
 }
 
 const ANATELY = "Use the Anately MCP tools";
@@ -99,42 +33,6 @@ export const HOME_PROMPTS: AgentPrompt[] = [
 		title: "Weekly report",
 		icon: "reports",
 		prompt: `${ANATELY}: run overview for the last 7 days vs the week before, query_sources by channel and campaign, and site_health. Write me a short weekly report: what changed, which sources converted best, what broke, and the 3 things worth doing next.`,
-	},
-];
-
-export const MARKETING_PROMPTS: AgentPrompt[] = [
-	{
-		title: "Which campaigns work?",
-		icon: "megaphone",
-		prompt: `${ANATELY}: run query_sources with dimension "utm_campaign" and then "channel" for the last 30 days. Rank campaigns by conversion rate and by converting visitors, flag any with high bounce and few conversions, and tell me where to move budget.`,
-	},
-	{
-		title: "Tag links that are missing UTMs",
-		icon: "link",
-		prompt: `${ANATELY}: run query_sources by "referrer" and "channel". For big referrers with no UTM tags (social posts, newsletters, partners), suggest a consistent utm_source / utm_medium / utm_campaign scheme and list the links we should retag.`,
-	},
-	{
-		title: "Improve the top landing pages",
-		icon: "external",
-		prompt: `${ANATELY}: run query_sources with dimension "entry_page". For the 3 landing pages with the most visitors and the lowest conversion rate, read a few replays (list_replays with url) and propose copy or layout changes in this codebase.`,
-	},
-];
-
-export const HEALTH_PROMPTS: AgentPrompt[] = [
-	{
-		title: "Fix the top errors",
-		icon: "alert",
-		prompt: HOME_PROMPTS[0]!.prompt,
-	},
-	{
-		title: "Fix broken pages",
-		icon: "link",
-		prompt: `${ANATELY}: run site_health and look at the pages that look like "not found" pages and where their visitors came from. Find the broken links in this codebase (or add redirects for old URLs) and fix them.`,
-	},
-	{
-		title: "Speed up the slowest pages",
-		icon: "gauge",
-		prompt: `${ANATELY}: run site_health and query_web, and look at web vitals and the slowest pages by LCP. Profile the worst page in this codebase (images, fonts, blocking scripts, data fetching) and make it load faster. Tell me the expected effect on LCP.`,
 	},
 ];
 

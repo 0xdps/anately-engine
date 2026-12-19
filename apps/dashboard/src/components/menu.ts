@@ -8,11 +8,11 @@ import { type IconName, icon } from "./icons.ts";
 
 let openPop: { el: HTMLElement; close: () => void } | null = null;
 
-export function closePopover(): void {
+function closePopover(): void {
 	openPop?.close();
 }
 
-export interface PopoverOptions {
+interface PopoverOptions {
 	align?: "start" | "end";
 	/** Fixed width in px; default: at least the trigger's width. */
 	width?: number;
@@ -34,11 +34,7 @@ function place(trigger: HTMLElement, pop: HTMLElement, options: PopoverOptions):
 }
 
 /** Attach a popover to `trigger`; `render(close)` builds its contents each time it opens. */
-export function popover(
-	trigger: HTMLElement,
-	render: (close: () => void) => Child,
-	options: PopoverOptions = {},
-): void {
+function popover(trigger: HTMLElement, render: (close: () => void) => Child, options: PopoverOptions = {}): void {
 	trigger.setAttribute("aria-haspopup", "true");
 	trigger.setAttribute("aria-expanded", "false");
 	const open = () => {
@@ -88,7 +84,7 @@ export function popover(
 }
 
 /** Arrow-key navigation over the focusable items of a list. */
-export function listKeys(list: HTMLElement, selector = ".menu-item"): void {
+function listKeys(list: HTMLElement, selector = ".menu-item"): void {
 	list.addEventListener("keydown", (e) => {
 		if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
 		const items = [...list.querySelectorAll<HTMLElement>(selector)];
@@ -99,7 +95,7 @@ export function listKeys(list: HTMLElement, selector = ".menu-item"): void {
 	});
 }
 
-export interface MenuOption<T extends string> {
+interface MenuOption<T extends string> {
 	value: T;
 	label: string;
 	hint?: string;
@@ -177,7 +173,7 @@ export function selectMenu<T extends string>(o: SelectMenuOptions<T>): HTMLButto
 	return trigger;
 }
 
-export interface ToggleOptions {
+interface ToggleOptions {
 	checked: boolean;
 	label: Child;
 	onChange: (checked: boolean) => void;
@@ -185,68 +181,10 @@ export interface ToggleOptions {
 	class?: string;
 }
 
-/** An on/off switch. The real checkbox stays in the DOM for forms, tests and screen readers. */
-export function toggle(o: ToggleOptions): HTMLLabelElement {
-	const input = h("input", { type: "checkbox", role: "switch", checked: o.checked });
-	input.addEventListener("change", () => o.onChange(input.checked));
-	return h(
-		"label",
-		{ class: `toggle ${o.class ?? ""}`, title: o.title ?? null },
-		input,
-		h("span", { class: "toggle-track", "aria-hidden": "true" }, h("span", { class: "toggle-thumb" })),
-		h("span", { class: "toggle-label" }, o.label),
-	);
-}
-
-export interface ModalOptions {
+interface ModalOptions {
 	title: string;
 	body: Child;
 	actions?: Child;
 	onClose?: () => void;
 	width?: number;
-}
-
-/** A centred dialog over a dimmed page. Returns a function that closes it. */
-export function modal(o: ModalOptions): () => void {
-	closePopover();
-	const dialog = h(
-		"div",
-		{
-			class: "modal",
-			role: "dialog",
-			"aria-modal": "true",
-			"aria-label": o.title,
-			style: o.width ? `max-width:${o.width}px` : null,
-		},
-		h(
-			"header",
-			{ class: "modal-head" },
-			h("h2", {}, o.title),
-			h(
-				"button",
-				{ type: "button", class: "icon-button", "aria-label": "Close", onclick: () => close() },
-				icon("x"),
-			),
-		),
-		h("div", { class: "modal-body" }, o.body),
-		o.actions ? h("footer", { class: "modal-foot" }, o.actions) : null,
-	);
-	const overlay = h("div", { class: "modal-overlay" }, dialog);
-	const onKey = (e: KeyboardEvent) => {
-		if (e.key === "Escape") close();
-	};
-	function close() {
-		overlay.remove();
-		document.removeEventListener("keydown", onKey);
-		window.removeEventListener("hashchange", close);
-		o.onClose?.();
-	}
-	overlay.addEventListener("mousedown", (e) => {
-		if (e.target === overlay) close();
-	});
-	document.addEventListener("keydown", onKey);
-	window.addEventListener("hashchange", close, { once: true });
-	document.body.appendChild(overlay);
-	requestAnimationFrame(() => dialog.querySelector<HTMLElement>("input, textarea, button.primary")?.focus());
-	return close;
 }

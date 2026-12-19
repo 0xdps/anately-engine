@@ -50,7 +50,7 @@ import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
 import { CopyButton, Empty, ErrorState, Field, Loading, PageHeader, Segmented } from "../components/blocks.tsx";
 import { type ChartType, LineChart, SERIES, Sparkline } from "../components/charts.tsx";
-import { previousRange } from "../components/date-range.ts";
+import { previousRange } from "../components/date-range.tsx";
 import {
 	builder,
 	type Kind,

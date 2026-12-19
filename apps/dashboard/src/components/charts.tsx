@@ -28,7 +28,7 @@ function niceStep(raw: number): number {
 	return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * exp;
 }
 
-export function ticks(dataMax: number, fixedMax?: number): number[] {
+function ticks(dataMax: number, fixedMax?: number): number[] {
 	if (fixedMax) return [0, 0.25, 0.5, 0.75, 1].map((t) => t * fixedMax);
 	const step = dataMax <= 4 ? 1 : niceStep(dataMax / 4);
 	const out = [0];

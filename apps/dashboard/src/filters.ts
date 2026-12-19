@@ -7,12 +7,12 @@
 import { h } from "./dom.ts";
 import { currentRoute, go } from "./state.ts";
 
-export interface UrlFilter {
+interface UrlFilter {
 	property: string;
 	value: string;
 }
 
-export function urlFilters(): UrlFilter[] {
+function urlFilters(): UrlFilter[] {
 	return currentRoute()
 		.params.getAll("f")
 		.map((f) => {
@@ -20,13 +20,6 @@ export function urlFilters(): UrlFilter[] {
 			return i > 0 ? { property: f.slice(0, i), value: f.slice(i + 1) } : null;
 		})
 		.filter((f): f is UrlFilter => f !== null);
-}
-
-export function filterHref(property: string, value: string): string {
-	const route = currentRoute();
-	const params = new URLSearchParams(route.params);
-	params.append("f", `${property}:${value}`);
-	return `#/${[route.page, ...route.rest].join("/")}?${params}`;
 }
 
 /** Filters as API filter objects. */

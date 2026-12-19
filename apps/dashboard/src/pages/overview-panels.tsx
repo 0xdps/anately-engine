@@ -15,7 +15,7 @@ import { href, scope } from "../state.ts";
 
 type Filters = { property: string; value: string }[];
 
-export interface Goal {
+interface Goal {
 	event: string;
 	role: "conversion" | "important";
 	description: string;
@@ -71,7 +71,7 @@ interface Health {
 
 const body = (filters: Filters, extra: Record<string, unknown> = {}) => ({ ...scope(), filters, ...extra });
 
-export const fetchConversions = (filters: Filters) => api.post<Conversions>("/api/reports/conversions", body(filters));
+const fetchConversions = (filters: Filters) => api.post<Conversions>("/api/reports/conversions", body(filters));
 
 export function useConversions(filters: Filters): Conversions | null {
 	const [c, setC] = useState<Conversions | null>(null);

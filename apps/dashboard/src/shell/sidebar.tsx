@@ -24,7 +24,7 @@ export const THEMES: { value: Theme; label: string; Icon: typeof Sun }[] = [
 	{ value: "dark", label: "Dark theme", Icon: Moon },
 ];
 
-export const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 
 const rowClass =
 	"flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-[13.5px] font-medium text-rail-muted no-underline transition-colors hover:bg-rail-hover hover:text-rail-foreground hover:no-underline group-data-[collapsed=true]/rail:justify-center group-data-[collapsed=true]/rail:px-0";

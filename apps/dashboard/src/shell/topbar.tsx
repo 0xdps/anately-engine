@@ -1,9 +1,8 @@
 import { ChevronRight, Eye, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { dateRangeControl } from "../components/date-range.ts";
+import { DateRange } from "../components/date-range.tsx";
 import { config, href, type Route } from "../state.ts";
-import { Legacy } from "./legacy.tsx";
 import { pageFor } from "./pages.ts";
 
 function Crumbs({ route }: { route: Route }) {
@@ -61,7 +60,7 @@ export function Topbar({
 		<div className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-border bg-background/85 px-4 py-2.5 backdrop-blur-md backdrop-saturate-150 md:px-8">
 			<Crumbs route={route} />
 			<div className="flex items-center gap-2.5">
-				<Legacy key={hash} render={() => dateRangeControl(route, onCompareChange)} />
+				<DateRange key={hash} route={route} onCompareChange={onCompareChange} />
 				{/* biome-ignore lint/a11y/noLabelWithoutControl: the Switch renders the control inside */}
 				<label
 					className="sql-switch flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-muted-foreground"

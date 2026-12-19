@@ -16,7 +16,6 @@ import {
 	CircleAlert,
 	CirclePlay,
 	ExternalLink,
-	FileText,
 	Filter,
 	Gauge,
 	Globe,
@@ -34,7 +33,7 @@ import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
 import { CopyButton, Empty, ErrorState, Loading, PageHeader, Panel, Segmented } from "../components/blocks.tsx";
 import { BarList, LineChart, Sparkline } from "../components/charts.tsx";
-import { previousRange } from "../components/date-range.ts";
+import { previousRange } from "../components/date-range.tsx";
 import { apiFilters } from "../filters.ts";
 import { capitalize, change, count, countryFlag, countryName, decimal, duration, percent } from "../format.ts";
 import { currentRoute, go, href, prefs, type Route, scope } from "../state.ts";
@@ -48,7 +47,7 @@ type BreakdownOption = { key: WebBreakdown; label: string };
 type Headers = [string, string, string?];
 
 /** The drill-down report for one value of a property, e.g. utm_source = google. */
-export function segmentHref(property: string, value: string): string {
+function segmentHref(property: string, value: string): string {
 	return href("reports/segment", { p: property, v: value });
 }
 
@@ -373,16 +372,6 @@ function BreakdownPanel({
 	);
 }
 
-const PAGES: [string, LucideIcon, BreakdownOption[], Headers] = [
-	"Pages",
-	FileText,
-	[
-		{ key: "pages", label: "Top" },
-		{ key: "entry_pages", label: "Entry" },
-		{ key: "exit_pages", label: "Exit" },
-	],
-	["Page", "Visitors", "Views"],
-];
 const LOCATIONS: [string, LucideIcon, BreakdownOption[], Headers] = [
 	"Locations",
 	Globe,

@@ -13,7 +13,7 @@ import { useApi } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
 import { CopyButton, Empty, ErrorState, Field, Loading, Meter, PageHeader, Segmented } from "../components/blocks.tsx";
-import { rangeDays, rangeLabel } from "../components/date-range.ts";
+import { rangeDays, rangeLabel } from "../components/date-range.tsx";
 import { Section } from "../components/report.tsx";
 import { toast } from "../components/ui.ts";
 import { ago, count, percent } from "../format.ts";

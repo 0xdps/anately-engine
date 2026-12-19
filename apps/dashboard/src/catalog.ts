@@ -93,20 +93,13 @@ export const COLUMN_OPTIONS: {
 	{ name: "session_id", description: "Browser session id.", group: "Identity" },
 ];
 
-let listCache = new Map<string, Promise<CatalogEvent[]>>();
-let detailCache = new Map<string, Promise<CatalogEventDetail>>();
-let personCache = new Map<string, Promise<CatalogProperty[]>>();
-let valuesCache = new Map<string, Promise<PropertyValue[]>>();
+const listCache = new Map<string, Promise<CatalogEvent[]>>();
+const detailCache = new Map<string, Promise<CatalogEventDetail>>();
+const personCache = new Map<string, Promise<CatalogProperty[]>>();
+const valuesCache = new Map<string, Promise<PropertyValue[]>>();
 
 function projectKey(project?: string): string {
 	return project ?? "";
-}
-
-export function invalidateCatalog(): void {
-	listCache = new Map();
-	detailCache = new Map();
-	personCache = new Map();
-	valuesCache = new Map();
 }
 
 /** Forget cached values of one property (e.g. "cohort" after saving a cohort). */
@@ -194,8 +187,4 @@ export function loadPropertyValues(
 		valuesCache.set(key, pending);
 	}
 	return pending;
-}
-
-export function systemEventDoc(event: string): string {
-	return SYSTEM_DOCS[event] ?? "";
 }

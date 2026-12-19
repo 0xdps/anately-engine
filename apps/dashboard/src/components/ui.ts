@@ -1,15 +1,7 @@
-/**
- * Shared building blocks: panels (with their SQL pane), buttons, states.
- *
- * Every panel that shows a number can show the SQL that produced it. With
- * "Show SQL" on (top bar, or press "s"), the queries appear under each panel.
- */
-
-import { ApiError } from "../api.ts";
-import { type Child, h, mount } from "../dom.ts";
+import { type Child, h } from "../dom.ts";
 import { type IconName, icon } from "./icons.ts";
 
-export interface PanelOptions {
+interface PanelOptions {
 	/** Queries behind this panel, shown in the SQL pane. */
 	sql?: string[];
 	/** Extra controls in the panel header. */
@@ -18,47 +10,6 @@ export interface PanelOptions {
 	/** Small muted line under the title. */
 	subtitle?: Child;
 	icon?: IconName;
-}
-
-export function panel(title: string, body: Child, options: PanelOptions = {}): HTMLElement {
-	return h(
-		"section",
-		{ class: `panel ${options.class ?? ""}` },
-		title || options.actions
-			? h(
-					"header",
-					{ class: "panel-head" },
-					h(
-						"div",
-						{ class: "panel-title" },
-						options.icon ? h("span", { class: "panel-icon" }, icon(options.icon)) : null,
-						h(
-							"div",
-							{},
-							title ? h("h2", {}, title) : null,
-							options.subtitle ? h("p", { class: "panel-subtitle" }, options.subtitle) : null,
-						),
-					),
-					options.actions ? h("div", { class: "panel-actions" }, options.actions) : null,
-				)
-			: null,
-		h("div", { class: "panel-body" }, body),
-		options.sql?.length ? sqlPane(options.sql) : null,
-	);
-}
-
-export function sqlPane(queries: string[]): HTMLElement {
-	return h(
-		"div",
-		{ class: "sql-pane" },
-		h(
-			"div",
-			{ class: "sql-pane-head" },
-			h("span", {}, icon("code", 14), queries.length === 1 ? "Query" : `${queries.length} queries`),
-			copyButton(queries.join(";\n\n"), "Copy SQL"),
-		),
-		...queries.map((q) => h("pre", { class: "sql" }, h("code", {}, q.trim()))),
-	);
 }
 
 export function copyButton(
@@ -84,176 +35,11 @@ export function copyButton(
 	return button;
 }
 
-export type SkeletonShape = "block" | "kpis" | "chart" | "table" | "cards" | "report";
+type SkeletonShape = "block" | "kpis" | "chart" | "table" | "cards" | "report";
 
-function bar(width: string, height = 12): HTMLElement {
-	return h("span", { class: "sk", style: `width:${width};height:${height}px` });
-}
-
-/** Grey shimmering placeholders shaped like the content that is loading. */
-export function skeleton(shape: SkeletonShape = "block"): HTMLElement {
-	const kpis = () =>
-		h(
-			"div",
-			{ class: "sk-kpis" },
-			Array.from({ length: 4 }, () => h("div", { class: "sk-kpi" }, bar("45%", 10), bar("70%", 22))),
-		);
-	const chart = () =>
-		h(
-			"div",
-			{ class: "sk-panel" },
-			bar("22%", 12),
-			h(
-				"div",
-				{ class: "sk-chart" },
-				Array.from({ length: 18 }, (_, i) =>
-					h("span", {
-						class: "sk",
-						style: `height:${30 + Math.round(45 * Math.abs(Math.sin(i * 0.7)))}%`,
-					}),
-				),
-			),
-		);
-	const tableRows = () =>
-		h(
-			"div",
-			{ class: "sk-panel" },
-			bar("18%", 12),
-			Array.from({ length: 6 }, (_, i) => h("div", { class: "sk-row" }, bar(`${55 - i * 5}%`), bar("10%"))),
-		);
-	let body: Child;
-	switch (shape) {
-		case "kpis":
-			body = kpis();
-			break;
-		case "chart":
-			body = chart();
-			break;
-		case "table":
-			body = tableRows();
-			break;
-		case "cards":
-			body = h(
-				"div",
-				{ class: "sk-cards" },
-				Array.from({ length: 6 }, () =>
-					h(
-						"div",
-						{ class: "sk-panel" },
-						bar("60%", 14),
-						bar("90%"),
-						bar("40%"),
-						h("div", { class: "sk-spark" }),
-					),
-				),
-			);
-			break;
-		case "report":
-			body = [kpis(), chart(), h("div", { class: "sk-grid" }, tableRows(), tableRows())];
-			break;
-		default:
-			body = h("div", { class: "sk-panel" }, bar("30%", 14), bar("90%"), bar("75%"), bar("60%"));
-	}
-	return h("div", { class: "skeleton", "aria-busy": "true" }, body);
-}
-
-export function loading(label = "Loading", shape: SkeletonShape = "block"): HTMLElement {
-	return h(
-		"div",
-		{ class: "state loading", role: "status" },
-		h("span", { class: "visually-hidden" }, label),
-		skeleton(shape),
-	);
-}
-
-export interface EmptyOptions {
+interface EmptyOptions {
 	icon?: IconName;
 	title?: string;
-}
-
-export function empty(message: string, action?: Child, options: EmptyOptions = {}): HTMLElement {
-	return h(
-		"div",
-		{ class: "state empty" },
-		h("span", { class: "empty-icon" }, icon(options.icon ?? "inbox", 22)),
-		options.title ? h("h3", {}, options.title) : null,
-		h("p", {}, message),
-		action ? h("div", { class: "empty-actions" }, action) : null,
-	);
-}
-
-export function errorState(err: unknown): HTMLElement {
-	const message = err instanceof Error ? err.message : String(err);
-	const hint = err instanceof ApiError ? err.hint : undefined;
-	return h(
-		"div",
-		{ class: "state error", role: "alert" },
-		h("span", { class: "error-icon" }, icon("alert", 18)),
-		h("div", {}, h("p", {}, message), hint ? h("p", { class: "hint" }, hint) : null),
-	);
-}
-
-/** Render a page section asynchronously: shows a skeleton, then the result or an error. */
-export function later(render: () => Promise<Child>, label?: string, shape: SkeletonShape = "block"): HTMLElement {
-	const holder = h("div", { class: "later" }, loading(label, shape));
-	render().then(
-		(content) => {
-			mount(holder, content);
-			holder.classList.add("ready");
-		},
-		(err: unknown) => mount(holder, errorState(err)),
-	);
-	return holder;
-}
-
-export function pageHeader(title: string, description?: string, actions?: Child): HTMLElement {
-	return h(
-		"div",
-		{ class: "page-head" },
-		h(
-			"div",
-			{ class: "page-title" },
-			h("h1", {}, title),
-			description ? h("p", { class: "muted" }, description) : null,
-		),
-		actions ? h("div", { class: "page-actions" }, actions) : null,
-	);
-}
-
-export function table(
-	headers: string[],
-	rows: Child[][],
-	options: { numeric?: number[]; class?: string } = {},
-): HTMLElement {
-	const numeric = new Set(options.numeric ?? []);
-	return h(
-		"div",
-		{ class: "table-wrap" },
-		h(
-			"table",
-			{ class: options.class ?? "" },
-			h(
-				"thead",
-				{},
-				h(
-					"tr",
-					{},
-					headers.map((x, i) => h("th", { class: numeric.has(i) ? "num" : "" }, x)),
-				),
-			),
-			h(
-				"tbody",
-				{},
-				rows.map((r) =>
-					h(
-						"tr",
-						{},
-						r.map((cell, i) => h("td", { class: numeric.has(i) ? "num" : "" }, cell)),
-					),
-				),
-			),
-		),
-	);
 }
 
 /** A segmented control for switching between a few views of the same data. */
