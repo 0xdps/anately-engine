@@ -231,10 +231,9 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 		assert.match(visitors ?? "", /^1/);
 		await page.screenshot({ path: `${SHOTS}dashboard-web.png`, fullPage: true });
 
-		await page.keyboard.press("s"); // Show SQL
-		await page.waitForSelector(".sql-pane", { state: "visible" });
+		await page.click("section:has(h2:text-is('Traffic')) button:text-is('SQL')"); // a section's own SQL button
+		await page.waitForSelector("section:has(h2:text-is('Traffic')) pre:visible");
 		await page.screenshot({ path: `${SHOTS}dashboard-web-sql.png` });
-		await page.keyboard.press("s");
 
 		await page.goto(
 			`${server.anatelyUrl}/app#/insights/funnel?project=demo&from=-1h&spec=${encodeURIComponent(JSON.stringify({ steps: [{ event: "$pageview" }, { event: "plan_selected" }, { event: "signup_completed" }], window: "1d" }))}`,

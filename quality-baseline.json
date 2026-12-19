@@ -3,7 +3,7 @@
 	"coverage": {
 		"tolerance": 0.1,
 		"lines": {
-			"total": 64.43,
+			"total": 65.86,
 			"cli": 67.83,
 			"core": 97.22,
 			"dashboard": 0,
@@ -19,7 +19,6 @@
 			"apps/dashboard/src/components/filter-editor.ts:cleanFilters": 29,
 			"apps/dashboard/src/components/filter-editor.ts:filterEditor.row": 23,
 			"apps/dashboard/src/components/menu.ts:selectMenu": 17,
-			"apps/dashboard/src/components/report-panels.ts:healthPanels": 38,
 			"apps/dashboard/src/components/value-input.ts:valueInput.open.paint": 28,
 			"apps/dashboard/src/components/value-input.ts:valueInput.open.rows": 17,
 			"apps/worker/src/app.ts:createApp.fetch": 19,

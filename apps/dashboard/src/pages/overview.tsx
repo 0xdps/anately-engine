@@ -9,19 +9,19 @@
 
 import type { BreakdownRow, WebBreakdown } from "@anately/core/insights/web";
 import { Bot, ChartColumn, Code } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { usePost } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
 import { CopyButton, Empty, ErrorState, Loading, Segmented } from "../components/blocks.tsx";
-import { LineChart, Sparkline } from "../components/charts.tsx";
+import { LineChart } from "../components/charts.tsx";
 import { HOME_PROMPTS } from "../components/prompts.ts";
 import { BarList, type BarRow, Metric, Section, StatRow } from "../components/report.tsx";
-import { type Conversions, fetchConversions, healthPanels, marketingPanels } from "../components/report-panels.ts";
 import { apiFilters, filterChips } from "../filters.ts";
-import { capitalize, change, count, countryFlag, countryName, decimal, duration, percent } from "../format.ts";
+import { capitalize, count, countryFlag, countryName, decimal, duration, percent } from "../format.ts";
 import { Legacy } from "../shell/legacy.tsx";
-import { href, type Route, scope } from "../state.ts";
+import { type Route, scope } from "../state.ts";
+import { Campaigns, Change, KeyEvents, SiteHealth, useConversions } from "./overview-panels.tsx";
 import {
 	DECOR,
 	type Filters,
@@ -33,20 +33,6 @@ import {
 	usePrevious,
 	VITALS,
 } from "./reports.tsx";
-
-// ── Changes ─────────────────────────────────────────────
-
-/** Change against the previous period, green when it moved the good way. */
-function Change({ now, before, lowerIsBetter }: { now: number; before?: number | null; lowerIsBetter?: boolean }) {
-	const c = change(now, before ?? undefined);
-	if (!c || c.direction === "flat") return null;
-	const good = (c.direction === "up") !== Boolean(lowerIsBetter);
-	return (
-		<span title="vs previous period" className={cn("text-[13px] font-medium", good ? "text-good" : "text-bad")}>
-			{c.text}
-		</span>
-	);
-}
 
 // ── Traffic ─────────────────────────────────────────────
 
@@ -116,37 +102,6 @@ function Traffic({ r, filters, selected }: { r: Result; filters: Filters; select
 					/>
 				</div>
 			</div>
-		</Section>
-	);
-}
-
-// ── Key events ──────────────────────────────────────────
-
-function KeyEvents({ c }: { c: Conversions }) {
-	if (c.goals.length === 0) return null;
-	return (
-		<Section title="Key events" sql={c.sql}>
-			{c.goals.map((g) => (
-				<div
-					key={g.event}
-					className="grid grid-cols-[minmax(0,1.4fr)_110px_130px_minmax(0,1fr)] items-center gap-4 border-b border-border py-2.5 text-sm"
-				>
-					<a
-						href={href(`data/events/${encodeURIComponent(g.event)}`)}
-						className="truncate font-mono text-[13px] text-foreground no-underline hover:underline"
-					>
-						{g.event}
-					</a>
-					<span>
-						<b>{count(g.visitors)}</b> <span className="text-muted-foreground">visitors</span>
-					</span>
-					<span className="flex items-center gap-2">
-						{percent(g.rate, 1)}
-						<Change now={g.rate} before={g.previous?.rate} />
-					</span>
-					{g.series.length > 1 ? <Sparkline values={g.series} height={26} /> : <span />}
-				</div>
-			))}
 		</Section>
 	);
 }
@@ -294,50 +249,6 @@ function Errors({ r }: { r: Result }) {
 
 // ── Page ────────────────────────────────────────────────
 
-/** Campaigns and site health keep their older panels until they are redone. */
-function MarketingAndHealth({ c, filters }: { c: Conversions | null; filters: Filters }) {
-	const key = JSON.stringify(filters);
-	return (
-		<>
-			<Section title="Campaigns">
-				{c ? (
-					<Legacy
-						key={`m${key}`}
-						render={() =>
-							marketingPanels(
-								filters,
-								c.goals.some((g) => g.role === "conversion"),
-							)
-						}
-					/>
-				) : (
-					<Loading label="Loading campaigns" />
-				)}
-			</Section>
-			<Section title="Site health">
-				<Legacy key={`h${key}`} render={() => healthPanels(filters)} />
-			</Section>
-		</>
-	);
-}
-
-function useConversions(filters: Filters): Conversions | null {
-	const [c, setC] = useState<Conversions | null>(null);
-	const key = JSON.stringify(filters);
-	// biome-ignore lint/correctness/useExhaustiveDependencies: `key` stands for the filters
-	useEffect(() => {
-		let live = true;
-		fetchConversions(filters).then(
-			(next) => live && setC(next),
-			() => undefined,
-		);
-		return () => {
-			live = false;
-		};
-	}, [key]);
-	return c;
-}
-
 function NoPageviews() {
 	return (
 		<Empty
@@ -368,7 +279,8 @@ function Report({ r, route }: { r: Result; route: Route }) {
 			</div>
 			<Vitals r={r} />
 			<Errors r={r} />
-			<MarketingAndHealth c={conversions} filters={filters} />
+			<Campaigns filters={filters} conversions={conversions} />
+			<SiteHealth filters={filters} />
 		</>
 	);
 }

@@ -86,8 +86,9 @@ export function SqlPane({ queries, open }: { queries: string[]; open?: boolean }
 		// Shown while <html> has .show-sql (the SQL switch, or press s), or when `open`.
 		<div
 			className={cn(
-				"sql-pane border-t border-border bg-muted/50 px-[18px] py-3",
-				!open && "hidden [.show-sql_&]:block",
+				// Legacy styles.css hides .sql-pane unless .show-sql is set, so an open pane drops the class.
+				"border-t border-border bg-muted/50 px-[18px] py-3",
+				!open && "sql-pane hidden [.show-sql_&]:block",
 			)}
 		>
 			<div className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">

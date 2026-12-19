@@ -35,11 +35,10 @@ import { api } from "../api.ts";
 import { CopyButton, Empty, ErrorState, Loading, PageHeader, Panel, Segmented } from "../components/blocks.tsx";
 import { BarList, LineChart, Sparkline } from "../components/charts.tsx";
 import { previousRange } from "../components/date-range.ts";
-import { fetchConversions, keyEventTiles } from "../components/report-panels.ts";
 import { apiFilters } from "../filters.ts";
 import { capitalize, change, count, countryFlag, countryName, decimal, duration, percent } from "../format.ts";
-import { Legacy } from "../shell/legacy.tsx";
 import { currentRoute, go, href, prefs, type Route, scope } from "../state.ts";
+import { KeyEvents as KeyEventRows, useConversions } from "./overview-panels.tsx";
 
 export type Result = WebResult & { project: string };
 type ReportTab = "web" | "marketing" | "health";
@@ -197,22 +196,10 @@ function TrafficKpis({ r, selected }: { r: Result; selected: Metric }) {
 	);
 }
 
-/** Key event tiles, fetched separately so the main report never waits for them. */
+/** Key events, fetched separately so the main report never waits for them. */
 function KeyEvents({ filters }: { filters: Filters }) {
-	const [tiles, setTiles] = useState<HTMLElement | null>(null);
-	const key = JSON.stringify(filters);
-	// biome-ignore lint/correctness/useExhaustiveDependencies: `key` stands for the filters
-	useEffect(() => {
-		let live = true;
-		fetchConversions(filters).then(
-			(c) => live && setTiles(keyEventTiles(c)),
-			() => undefined,
-		);
-		return () => {
-			live = false;
-		};
-	}, [key]);
-	return tiles ? <Legacy key={key} render={() => tiles} /> : null;
+	const c = useConversions(filters);
+	return c ? <KeyEventRows c={c} /> : null;
 }
 
 // ── Main chart ──────────────────────────────────────────
