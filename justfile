@@ -28,6 +28,7 @@ install:
     mise install
     pnpm install
     pnpm exec playwright install chromium
+    git config blame.ignoreRevsFile .git-blame-ignore-revs
 
 alias setup := install
 

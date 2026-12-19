@@ -1,0 +1,6 @@
+# Formatting-only commits, skipped by `git blame`.
+# GitHub reads this file by default; locally run:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format with tabs, 4-wide indent, 120 columns and double quotes
+34043eac1be3b54184c2bc3c44f704f8d86787f4
