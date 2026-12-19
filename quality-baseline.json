@@ -3,17 +3,37 @@
 	"coverage": {
 		"tolerance": 0.1,
 		"lines": {
-			"total": 47.89,
-			"cli": 66.68,
-			"core": 97.09,
+			"total": 64.39,
+			"cli": 67.83,
+			"core": 97.22,
 			"dashboard": 0,
-			"sdk": 0,
-			"worker": 95.03
+			"sdk": 6.41,
+			"worker": 95.51
 		}
 	},
 	"complexity": {
 		"threshold": 15,
 		"functions": {
+			"apps/dashboard/src/components/charts.ts:lineChart.draw": 42,
+			"apps/dashboard/src/components/date-range.ts:dateRangeControl": 20,
+			"apps/dashboard/src/components/filter-editor.ts:cleanFilters": 29,
+			"apps/dashboard/src/components/filter-editor.ts:filterEditor.row": 23,
+			"apps/dashboard/src/components/menu.ts:selectMenu": 17,
+			"apps/dashboard/src/components/report-panels.ts:healthPanels": 38,
+			"apps/dashboard/src/components/value-input.ts:valueInput.open.paint": 28,
+			"apps/dashboard/src/components/value-input.ts:valueInput.open.rows": 17,
+			"apps/worker/src/app.ts:createApp.fetch": 19,
+			"apps/worker/src/cron.ts:runMaintenance": 24,
+			"apps/worker/src/ingest.ts:applyIdentity": 21,
+			"apps/worker/src/mcp/server.ts:callTool": 21,
+			"apps/worker/src/replays.ts:deleteReplays": 17,
+			"apps/worker/src/replays.ts:handleReplayChunk": 17,
+			"apps/worker/src/replays.ts:listReplays": 20,
+			"apps/worker/src/service.ts:AnatelyService.describeEvent": 26,
+			"apps/worker/src/service.ts:AnatelyService.listPersonProperties": 18,
+			"apps/worker/src/service.ts:AnatelyService.propertyValues": 20,
+			"apps/worker/src/service.ts:AnatelyService.usage": 16,
+			"apps/worker/src/stores/lake.ts:normaliseRows": 19,
 			"packages/cli/src/cloudflare/provision.ts:ensureLake": 23,
 			"packages/cli/src/commands/data.ts:events": 16,
 			"packages/cli/src/commands/data.ts:replays": 27,
@@ -45,29 +65,9 @@
 			"packages/core/src/sql/filters.ts:filterSql": 23,
 			"packages/core/src/sql/guard.ts:stripLiteralsAndComments": 63,
 			"packages/core/src/usage.ts:recommend": 23,
-			"apps/dashboard/src/components/charts.ts:lineChart.draw": 42,
-			"apps/dashboard/src/components/date-range.ts:dateRangeControl": 20,
-			"apps/dashboard/src/components/filter-editor.ts:cleanFilters": 29,
-			"apps/dashboard/src/components/filter-editor.ts:filterEditor.row": 23,
-			"apps/dashboard/src/components/menu.ts:selectMenu": 17,
-			"apps/dashboard/src/components/report-panels.ts:healthPanels": 38,
-			"apps/dashboard/src/components/value-input.ts:valueInput.open.paint": 28,
-			"apps/dashboard/src/components/value-input.ts:valueInput.open.rows": 17,
 			"packages/sdk/src/client.ts:Anately.init": 17,
 			"packages/sdk/src/replay.ts:startReplay.count": 16,
-			"packages/sdk/src/vitals.ts:observeVitals": 25,
-			"apps/worker/src/app.ts:createApp.fetch": 19,
-			"apps/worker/src/cron.ts:runMaintenance": 24,
-			"apps/worker/src/ingest.ts:applyIdentity": 21,
-			"apps/worker/src/mcp/server.ts:callTool": 21,
-			"apps/worker/src/replays.ts:deleteReplays": 17,
-			"apps/worker/src/replays.ts:handleReplayChunk": 19,
-			"apps/worker/src/replays.ts:listReplays": 20,
-			"apps/worker/src/service.ts:AnatelyService.describeEvent": 26,
-			"apps/worker/src/service.ts:AnatelyService.listPersonProperties": 18,
-			"apps/worker/src/service.ts:AnatelyService.propertyValues": 20,
-			"apps/worker/src/service.ts:AnatelyService.usage": 16,
-			"apps/worker/src/stores/lake.ts:normaliseRows": 19
+			"packages/sdk/src/vitals.ts:observeVitals": 25
 		}
 	}
 }

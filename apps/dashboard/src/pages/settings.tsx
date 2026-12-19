@@ -171,7 +171,7 @@ export function SettingsPage() {
 						Add this to the &lt;head&gt; of every page. Pageviews, clicks, errors and web vitals are
 						captured automatically.
 					</p>
-					<CodeBlock code={`<script defer src="${host}/s.js" data-project="${project}"></script>`} />
+					<CodeBlock code={`<script defer src="${host}/s.js" data-site="${project}"></script>`} />
 					<p className={`${text} mt-4`}>Then track what matters:</p>
 					<CodeBlock
 						code={`anately.capture('signup_completed', { plan: 'pro' });\nanately.identify(user.id, { plan: user.plan });`}

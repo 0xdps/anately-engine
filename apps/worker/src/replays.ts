@@ -62,15 +62,21 @@ async function gunzip(bytes: ArrayBuffer): Promise<string> {
 	return new Response(stream).text();
 }
 
+/** The slug for a site given as slug or UUID. */
+async function siteSlug(db: D1Database, requested: string | null): Promise<string> {
+	const site = await getProject(db, requested ?? "");
+	if (!site) throw new HttpError(404, `Unknown project "${requested ?? ""}"`);
+	return site.id;
+}
+
 /** `POST /r` — store one chunk and update the session index. */
 export async function handleReplayChunk(request: Request, env: Env, url: URL): Promise<void> {
 	const bucket = requireBucket(env);
 	const q = url.searchParams;
-	const project = q.get("project") ?? "";
+	const project = await siteSlug(env.DB, q.get("project"));
 	let session = q.get("session") ?? "";
 	let distinct = q.get("d") ?? "";
 	const seq = Number(q.get("seq"));
-	if (!(await getProject(env.DB, project))) throw new HttpError(404, `Unknown project "${project}"`);
 	const info = requestInfo(request);
 	if (q.get("cl") === "1") {
 		// Cookieless: the browser has no ids, so derive the ones its events get. The

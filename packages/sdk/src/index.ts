@@ -11,7 +11,7 @@
  * ```
  *
  * No build step? Use the script tag the Worker serves instead:
- * `<script defer src="https://anately.acme.workers.dev/s.js" data-project="acme"></script>`
+ * `<script defer src="https://anately.acme.workers.dev/s.js" data-site="acme"></script>`
  */
 
 import { Anately } from "./client.ts";

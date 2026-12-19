@@ -23,7 +23,7 @@ export interface FrameworkSnippet {
 
 export type Framework = "html" | "nextjs" | "astro" | "sveltekit" | "nuxt" | "remix" | "vite" | "worker";
 
-const scriptTag = (o: SnippetOptions) => `<script defer src="${o.host}/s.js" data-project="${o.project}"></script>`;
+const scriptTag = (o: SnippetOptions) => `<script defer src="${o.host}/s.js" data-site="${o.project}"></script>`;
 
 const browserCapture = (event: string, props?: Record<string, unknown>) =>
 	`window.anately?.capture(${JSON.stringify(event)}${props && Object.keys(props).length ? `, ${JSON.stringify(props)}` : ""});`;
@@ -44,7 +44,7 @@ export const FRAMEWORKS: Record<Framework, { name: string; snippet(o: SnippetOpt
 		name: "Next.js",
 		snippet: (o) => ({
 			file: "app/layout.tsx (App Router) or pages/_app.tsx",
-			code: `import Script from 'next/script';\n\n// inside <body>:\n<Script src="${o.host}/s.js" data-project="${o.project}" strategy="afterInteractive" />`,
+			code: `import Script from 'next/script';\n\n// inside <body>:\n<Script src="${o.host}/s.js" data-site="${o.project}" strategy="afterInteractive" />`,
 			capture: browserCapture,
 		}),
 	},
@@ -68,7 +68,7 @@ export const FRAMEWORKS: Record<Framework, { name: string; snippet(o: SnippetOpt
 		name: "Nuxt",
 		snippet: (o) => ({
 			file: "nuxt.config.ts",
-			code: `export default defineNuxtConfig({\n  app: { head: { script: [{ src: '${o.host}/s.js', defer: true, 'data-project': '${o.project}' }] } },\n});`,
+			code: `export default defineNuxtConfig({\n  app: { head: { script: [{ src: '${o.host}/s.js', defer: true, 'data-site': '${o.project}' }] } },\n});`,
 			capture: browserCapture,
 		}),
 	},

@@ -360,6 +360,15 @@ export const TOOLS: ToolDefinition[] = [
 		run: (s) => s.listProjects(),
 	},
 	{
+		name: "add_site",
+		title: "Add a site",
+		description:
+			"Onboard a website: pass its URL (optionally a slug, name and icon). Returns the site's UUID and the script tag to install. Events are accepted with either the slug or the UUID.",
+		input: inputs.addSite,
+		scope: "admin",
+		run: (s, a) => s.addSite(a),
+	},
+	{
 		name: "create_project",
 		title: "Create a project",
 		description: "Add a project for another site or app.",

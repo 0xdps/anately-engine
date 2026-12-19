@@ -193,7 +193,7 @@ The same operations are available as a CLI with \`--json\` on every command, and
 		body: `Anately can count visitors without storing anything on their device: no cookies, no local storage.
 
 \`\`\`html
-<script defer src="https://anately.<you>.workers.dev/s.js" data-project="my-app" data-persistence="cookieless"></script>
+<script defer src="https://anately.<you>.workers.dev/s.js" data-site="my-app" data-persistence="cookieless"></script>
 \`\`\`
 
 ## How it works
@@ -235,7 +235,7 @@ That depends on your jurisdiction and on everything else your site loads, so it'
 ## Turn it on
 
 \`\`\`html
-<script defer src="https://anately.<you>.workers.dev/s.js" data-project="my-app"
+<script defer src="https://anately.<you>.workers.dev/s.js" data-site="my-app"
   data-replay-sample-rate="0.1" data-replay-on-error-sample-rate="1"></script>
 \`\`\`
 

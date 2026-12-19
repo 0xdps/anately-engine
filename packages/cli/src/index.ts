@@ -12,7 +12,7 @@ import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { ANATELY_VERSION } from "@anately/core/version";
-import { events, person, projects, query, replays, sql } from "./commands/data.ts";
+import { events, person, projects, query, replays, sites, sql } from "./commands/data.ts";
 import { experiments, flags as flagCommands } from "./commands/flags.ts";
 import { init } from "./commands/init.ts";
 import { lakeMaintain } from "./commands/lake.ts";
@@ -221,6 +221,8 @@ export async function main(argv: string[]): Promise<void> {
 			return person(sub, flags);
 		case "replays":
 			return replays(sub, arg, flags);
+		case "sites":
+			return sites(sub, arg, flags);
 		case "projects":
 			return projects(sub, arg, flags);
 		case "flags":

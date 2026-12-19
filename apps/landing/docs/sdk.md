@@ -2,7 +2,7 @@
 
 Two ways to load it, with the same API:
 
-- **Script tag** (served by your Worker, no build step): `<script defer src="https://<host>/s.js" data-project="my-app"></script>`, then use `window.anately`.
+- **Script tag** (served by your Worker, no build step): `<script defer src="https://<host>/s.js" data-site="my-app"></script>`, then use `window.anately`.
 - **npm**: `npm i anately-web`, then `import { anately } from 'anately-web'` and call `anately.init({ host, project })`.
 
 The SDK is about 4 KB gzipped and has no dependencies. Session replay loads a separate recorder from your Worker only for recorded sessions.
@@ -21,7 +21,7 @@ The SDK is about 4 KB gzipped and has no dependencies. Session replay loads a se
 | `flushIntervalMs` | `5000`           | How often queued events are sent                                                                                                                                                                              |
 | `debug`           | `false`          | Log events to the console                                                                                                                                                                                     |
 
-Script tag equivalents: `data-project`, `data-host`, `data-persistence="cookieless"`, `data-autocapture="false"`, `data-replay-sample-rate="0.1"`, `data-replay-on-error-sample-rate="1"`, `data-replay-console="false"` (or `"all"`), `data-replay-network="false"`, `data-replay-mask-all-text="true"`, `data-replay-cookieless="true"`, `data-debug="true"`.
+Script tag equivalents: `data-site` (the site's UUID or slug; `data-project` still works), `data-host`, `data-persistence="cookieless"`, `data-autocapture="false"`, `data-replay-sample-rate="0.1"`, `data-replay-on-error-sample-rate="1"`, `data-replay-console="false"` (or `"all"`), `data-replay-network="false"`, `data-replay-mask-all-text="true"`, `data-replay-cookieless="true"`, `data-debug="true"`.
 
 ## Events
 

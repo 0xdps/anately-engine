@@ -66,12 +66,12 @@ Each deployment is named after its project (`anately-<project>`: Worker, D1 data
 The script tag works everywhere and needs no build step ([plain HTML guide](https://www.anately.app/guides/html/)):
 
 ```html
-<script defer src="https://anately.<you>.workers.dev/s.js" data-project="my-app"></script>
+<script defer src="https://anately.<you>.workers.dev/s.js" data-site="my-app"></script>
 ```
 
 | Framework                                                     | Where                                                                                                                                           |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Next.js](https://www.anately.app/guides/nextjs/)             | `app/layout.tsx`: `<Script src="…/s.js" data-project="my-app" strategy="afterInteractive" />` from `next/script`                                |
+| [Next.js](https://www.anately.app/guides/nextjs/)             | `app/layout.tsx`: `<Script src="…/s.js" data-site="my-app" strategy="afterInteractive" />` from `next/script`                                   |
 | [Astro](https://www.anately.app/guides/astro/)                | `src/layouts/Layout.astro`, with `is:inline` on the script tag                                                                                  |
 | [SvelteKit](https://www.anately.app/guides/sveltekit/)        | `src/app.html`                                                                                                                                  |
 | [Nuxt](https://www.anately.app/guides/nuxt/)                  | `app.head.script` in `nuxt.config.ts`                                                                                                           |

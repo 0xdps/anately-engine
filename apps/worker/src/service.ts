@@ -60,7 +60,7 @@ import { HttpError } from "./http.ts";
 import { upsertPerson } from "./ingest.ts";
 import { DEFAULT_INSIGHTS } from "./insight-defaults.ts";
 import { fetchLatestVersion } from "./latest.ts";
-import { createProject, listProjects, resolveProject } from "./projects.ts";
+import { createProject, getProject, listProjects, resolveProject, websiteOrigin } from "./projects.ts";
 import {
 	addNote,
 	deleteNote,
@@ -394,6 +394,22 @@ export const inputs = {
 		id: z.string().describe('Lowercase id, e.g. "acme-web".'),
 		name: z.string().optional(),
 		allowed_origins: z.array(z.string()).optional().describe("Restrict browser ingest to these origins."),
+	}),
+	addSite: z.object({
+		website: z.string().describe('The site\'s URL, e.g. "https://acme.com".'),
+		slug: z
+			.string()
+			.optional()
+			.describe('Lowercase id. Defaults to the hostname, e.g. "acme-com". Fixed once created.'),
+		name: z.string().optional().describe("Display name. Defaults to the hostname."),
+		icon: z
+			.string()
+			.optional()
+			.describe("https URL, or a PNG/JPEG/WebP/ICO image as a base64 data URL up to 64 KB. No SVG."),
+		allowed_origins: z
+			.array(z.string())
+			.optional()
+			.describe("Browser origins allowed to send events. Defaults to the website and its www/apex twin."),
 	}),
 	listInsights: z.object({ project }),
 	getInsight: z.object({ project, key: z.string() }),
@@ -1945,7 +1961,38 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
 		await this.seedDefaultInsights(created.id);
 		return {
 			project: created,
-			summary: `Project "${created.id}" is ready. Use data-project="${created.id}" in the snippet.`,
+			summary: `Project "${created.id}" is ready. Use data-site="${created.uuid}" in the snippet.`,
+		};
+	}
+
+	/** Onboard a site: slug and UUID, icon, and the origins allowed to send events. */
+	async addSite(input: unknown) {
+		const spec = inputs.addSite.parse(input);
+		const origin = websiteOrigin(spec.website);
+		const host = new URL(origin).hostname;
+		const slug =
+			spec.slug ??
+			host
+				.replace(/^www\./, "")
+				.replace(/[^a-z0-9]+/g, "-")
+				.replace(/^-|-$/g, "");
+		if (await getProject(this.env.DB, slug)) {
+			throw new HttpError(409, `A site "${slug}" already exists`, "Pass a different slug.");
+		}
+		const twin = new URL(origin);
+		twin.hostname = host.startsWith("www.") ? host.slice(4) : `www.${host}`;
+		const created = await createProject(this.env.DB, {
+			id: slug,
+			name: spec.name ?? host,
+			website: origin,
+			icon: spec.icon,
+			allowedOrigins: spec.allowed_origins ?? [origin, twin.origin],
+		});
+		await this.seedDefaultInsights(created.id);
+		return {
+			site: created,
+			snippet: `<script defer src="${this.baseUrl}/s.js" data-site="${created.uuid}"></script>`,
+			summary: `Site "${created.id}" is ready (id ${created.uuid}). Add the snippet to ${origin}. Events from other origins are rejected${spec.allowed_origins ? "" : "; localhost needs adding to allowed_origins"}.`,
 		};
 	}
 

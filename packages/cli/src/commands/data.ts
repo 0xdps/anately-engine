@@ -349,6 +349,21 @@ export async function replays(sub: string | undefined, arg: string | undefined, 
 	);
 }
 
+/** `anately sites add <website> [--slug] [--name] [--icon <url>]`: onboard a site and print its snippet. */
+export async function sites(sub: string | undefined, arg: string | undefined, flags: Flags): Promise<void> {
+	if (sub !== "add" || !arg)
+		throw new UsageError("Usage: anately sites add <website> [--slug x] [--name x] [--icon <https url>]");
+	const r = await call<{ summary: string; snippet: string }>("POST", "/api/sites", {
+		website: arg,
+		slug: str(flags.slug),
+		name: str(flags.name),
+		icon: str(flags.icon),
+	});
+	if (flags.json) return printJson(r);
+	line(r.summary);
+	line(r.snippet);
+}
+
 export async function projects(sub: string | undefined, arg: string | undefined, flags: Flags): Promise<void> {
 	if (sub === "add") {
 		if (!arg) throw new UsageError("Pass an id: anately projects add <id>");

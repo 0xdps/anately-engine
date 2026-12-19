@@ -97,6 +97,8 @@ export function apiRouter(service: AnatelyService, env: Env, request: Request): 
 				"POST /api/experiments/:key/start|stop|ship": "Change experiment state (admin)",
 				"GET /api/projects": "Projects",
 				"POST /api/projects": "Create a project (admin)",
+				"POST /api/sites":
+					"Onboard a site: website, optional slug, name and icon; returns its UUID and snippet (admin)",
 				"GET /api/instrument?event=&framework=": "Tracking code for an event",
 			},
 			tools: TOOLS.map((t) => t.name),
@@ -121,6 +123,11 @@ export function apiRouter(service: AnatelyService, env: Env, request: Request): 
 	r.post("/api/projects", async () => {
 		admin();
 		return json(await service.createProject(await body()), { status: 201 });
+	});
+
+	r.post("/api/sites", async () => {
+		admin();
+		return json(await service.addSite(await body()), { status: 201 });
 	});
 
 	r.get("/api/overview", async ({ url }) => json(await service.overview(params(url))));

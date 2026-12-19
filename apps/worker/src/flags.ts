@@ -115,14 +115,15 @@ export async function handleFlagEvaluation(request: Request, env: Env): Promise<
 		distinct_id?: string | null;
 		user_id?: string | null;
 	}>(request, 10_000);
-	if (!body.project || !(await getProject(env.DB, body.project))) throw new HttpError(404, "Unknown project");
+	const site = body.project ? await getProject(env.DB, body.project) : null;
+	if (!site) throw new HttpError(404, "Unknown project");
 	// Cookieless visitors have no stable id, so they can't be bucketed consistently.
 	if (!body.distinct_id) return { flags: {} };
-	const flags = await listFlags(env.DB, body.project);
+	const flags = await listFlags(env.DB, site.id);
 	if (flags.length === 0) return { flags: {} };
 	const ctx = await flagContext(
 		env.DB,
-		body.project,
+		site.id,
 		String(body.distinct_id),
 		body.user_id ? String(body.user_id) : null,
 		request,

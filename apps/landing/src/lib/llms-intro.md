@@ -8,7 +8,7 @@
     - Optional flags: `--project <id>`, `--eu` (EU data jurisdiction), `--lake` (Iceberg storage for high volume), `--route example.com` (first-party serving at /_anately), `--dry-run`.
     - Token permissions: Account › Workers Scripts › Edit; Account › D1 › Edit; Account › Workers R2 Storage › Edit; Account › Account Settings › Read.
 2. `anately init` prints the install snippet for the detected framework. Add it to the site's <head>, for example:
-   `<script defer src="https://anately.<subdomain>.workers.dev/s.js" data-project="<project>"></script>`
+   `<script defer src="https://anately.<subdomain>.workers.dev/s.js" data-site="<site uuid or slug>"></script>`
    For npm apps: `npm i anately-web`, then `import { anately } from 'anately-web'` and `anately.init({ host, project })`.
 3. Track key events: `anately.capture('signup_completed', { plan: 'pro' })`; after login `anately.identify(user.id, { plan })`.
    Name events object_action in snake_case past tense. Put details in properties, never personal data.

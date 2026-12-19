@@ -26,7 +26,7 @@ Pageviews (including client-side navigation), clicks, errors and web vitals are 
 No build step? Use the script tag your Worker serves instead:
 
 ```html
-<script defer src="https://anately.acme.workers.dev/s.js" data-project="acme"></script>
+<script defer src="https://anately.acme.workers.dev/s.js" data-site="acme"></script>
 ```
 
 Full reference: [apps/landing/docs/sdk.md](https://github.com/0xdps/anately-engine/blob/trunk/apps/landing/docs/sdk.md). License: MIT.

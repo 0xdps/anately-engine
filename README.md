@@ -33,7 +33,7 @@ No terminal? [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/butt
 3. **Add the snippet** to every page:
 
     ```html
-    <script defer src="https://anately.<you>.workers.dev/s.js" data-project="my-app"></script>
+    <script defer src="https://anately.<you>.workers.dev/s.js" data-site="my-app"></script>
     ```
 
 4. **Track what matters:**

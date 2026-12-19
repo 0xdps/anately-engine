@@ -15,7 +15,7 @@ export function llmsTxt(base: string, store: string): string {
 
 ## Install in a web page
 
-    <script defer src="${base}/s.js" data-project="PROJECT_ID"></script>
+    <script defer src="${base}/s.js" data-site="SITE_ID"></script>
 
 Or with npm: \`npm i anately-web\`, then \`anately.init({ host: '${base}', project: 'PROJECT_ID' })\`.
 Pageviews, clicks, errors and web vitals are captured automatically.

@@ -117,6 +117,11 @@ export class Anately {
 		return this;
 	}
 
+	/** Alias of `capture`. */
+	track(event: string, props: Record<string, unknown> = {}): void {
+		this.capture(event, props);
+	}
+
 	/** Record an event. Names starting with `$` are reserved for Anately. */
 	capture(event: string, props: Record<string, unknown> = {}): void {
 		const store = this.store;

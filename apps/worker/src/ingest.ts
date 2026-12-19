@@ -75,7 +75,7 @@ export async function handleIngest(
 		throw new HttpError(
 			404,
 			`Unknown project "${batch.project}"`,
-			"Create it with `anately projects add <id>` or check data-project.",
+			"Add it with `anately sites add <website>` or check data-site.",
 		);
 	}
 	if (project.allowedOrigins.length > 0 && info.origin && !project.allowedOrigins.includes(info.origin)) {

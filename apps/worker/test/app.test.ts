@@ -106,7 +106,7 @@ describe("ingest", () => {
 	it("rejects unknown projects with a hint", async () => {
 		const res = await t.ingest([wire("$pageview")], { project: "nope" });
 		assert.equal(res.status, 404);
-		assert.match(((await res.json()) as { hint: string }).hint, /anately projects add/);
+		assert.match(((await res.json()) as { hint: string }).hint, /anately sites add/);
 	});
 
 	it("enriches events with URL, UTM, referrer, geo and user agent", async () => {
@@ -181,6 +181,82 @@ describe("ingest", () => {
 		assert.equal(replays[0]!.session_id, event!.session_id);
 		assert.equal(replays[0]!.distinct_id, event!.distinct_id);
 		assert.equal(replays[0]!.chunks, 2);
+	});
+});
+
+describe("sites", () => {
+	beforeEach(() => setup());
+
+	// A 1x1 PNG.
+	const PNG =
+		"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
+	type Site = { id: string; uuid: string; name: string; website: string; allowedOrigins: string[] };
+	const add = async (body: Record<string, unknown>) =>
+		(await t.json("POST", "/api/sites", { body })) as { site: Site; snippet: string };
+
+	it("onboards a website: slug from the host, a UUID, the snippet, default origins", async () => {
+		const r = await add({ website: "https://www.shop.example/pricing", icon: PNG });
+		assert.equal(r.site.id, "shop-example");
+		assert.equal(r.site.name, "www.shop.example");
+		assert.equal(r.site.website, "https://www.shop.example");
+		assert.match(r.site.uuid, /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
+		assert.deepEqual(r.site.allowedOrigins, ["https://www.shop.example", "https://shop.example"]);
+		assert.match(r.snippet, new RegExp(`data-site="${r.site.uuid}"`));
+		assert.equal(
+			(await t.call("POST", "/api/sites", { key: READ, body: { website: "https://x.example" } })).status,
+			403,
+		);
+	});
+
+	it("takes events by slug or UUID and stores them under the slug", async () => {
+		const { site } = await add({ website: "https://shop.example", slug: "shop" });
+		const origin = { Origin: "https://shop.example" };
+		assert.equal((await t.ingest([wire("by_uuid")], { project: site.uuid, headers: origin })).status, 204);
+		assert.equal((await t.ingest([wire("by_slug")], { project: "shop", headers: origin })).status, 204);
+		assert.deepEqual(
+			rows("SELECT DISTINCT project FROM events WHERE project != 'acme'").map((r) => r.project),
+			["shop"],
+		);
+		const blocked = await t.ingest([wire("x")], {
+			project: site.uuid,
+			headers: { Origin: "https://evil.example" },
+		});
+		assert.equal(blocked.status, 403);
+		// Replay uploads and flag evaluation take the UUID as well.
+		await t.call("POST", `/r?project=${site.uuid}&session=s1&seq=0&d=d1&enc=json`, { key: null, body: "[]" });
+		assert.deepEqual(
+			rows("SELECT DISTINCT project FROM replays").map((r) => r.project),
+			["shop"],
+		);
+		const flags = await t.call("POST", "/f", { key: null, body: { project: site.uuid, distinct_id: "d1" } });
+		assert.equal(flags.status, 200);
+		// API calls accept the UUID too.
+		assert.equal((await t.call("GET", `/api/events?project=${site.uuid}`)).status, 200);
+	});
+
+	it("refuses a taken slug, a UUID-shaped slug, bad URLs and unsafe icons", async () => {
+		await add({ website: "https://shop.example", slug: "shop" });
+		const fails = async (body: Record<string, unknown>, status: number) =>
+			assert.equal((await t.call("POST", "/api/sites", { body })).status, status, JSON.stringify(body));
+		await fails({ website: "https://other.example", slug: "shop" }, 409);
+		await fails({ website: "https://other.example", slug: "0f8fad5b-d9cb-469f-a165-70867728950e" }, 400);
+		await fails({ website: "ftp://other.example" }, 400);
+		await fails({ website: "https://other.example", icon: "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=" }, 400);
+		await fails({ website: "https://other.example", icon: `data:image/jpeg;base64,${PNG.split(",")[1]}` }, 400);
+		await fails(
+			{ website: "https://other.example", icon: `data:image/png;base64,${btoa("\x89PNG").padEnd(90_000, "A")}` },
+			400,
+		);
+		await fails({ website: "https://other.example", icon: "http://insecure.example/i.png" }, 400);
+	});
+
+	it("gives existing sites a UUID and keeps it when the site is updated", async () => {
+		const list = async () => ((await t.json("GET", "/api/projects")) as { projects: Site[] }).projects[0]!;
+		const before = await list();
+		assert.match(before.uuid, /^[0-9a-f-]{36}$/);
+		await t.json("POST", "/api/projects", { body: { id: "acme", name: "Acme 2" } });
+		assert.equal((await list()).uuid, before.uuid);
 	});
 });
 
