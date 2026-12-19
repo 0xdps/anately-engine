@@ -6,7 +6,6 @@
 	"compatibility_date": "2026-10-01",
 	// Served at anately.app (www too); the zone is in the same Cloudflare account.
 	"routes": [
-		{ "pattern": "anately.app", "custom_domain": true },
 		{ "pattern": "www.anately.app", "custom_domain": true }
 	],
 	"assets": {
