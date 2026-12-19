@@ -1,0 +1,66 @@
+apps/dashboard/src/components/charts.tsx
+  s_cdd6146614a410::t_c0ddf16a5b4762 31
+apps/dashboard/src/components/ui.ts
+  s_cdd6146614a410::t_c0ddf16a5b4762 4,38,40
+  s_cdd6146614a410::t_6b40cd98355f8c 1
+apps/dashboard/src/pages/replays.tsx
+  s_cdd6146614a410::t_c0ddf16a5b4762 586
+apps/dashboard/src/components/menu.ts
+  s_cdd6146614a410::t_c0ddf16a5b4762 11,15,87,98,176,184
+  s_cdd6146614a410::t_914f96564c338b 37
+apps/dashboard/src/catalog.ts
+  s_cdd6146614a410::t_914f96564c338b 96-99
+apps/dashboard/src/components/charts.ts
+  s_cdd6146614a410::t_c0ddf16a5b4762 3,10,12
+apps/dashboard/src/shell/sidebar.tsx
+  s_cdd6146614a410::t_c0ddf16a5b4762 27
+apps/dashboard/src/components/blocks.tsx
+  s_cdd6146614a410::t_c0ddf16a5b4762 35
+  s_cdd6146614a410::t_914f96564c338b 6
+apps/dashboard/src/styles.css
+  s_cdd6146614a410::t_6b40cd98355f8c 2293
+apps/dashboard/src/shell/topbar.tsx
+  s_cdd6146614a410::t_2f87dd1f1d85a1 4,63
+apps/dashboard/src/filters.ts
+  s_cdd6146614a410::t_c0ddf16a5b4762 10,15
+apps/dashboard/src/pages/reports.tsx
+  s_cdd6146614a410::t_c0ddf16a5b4762 50
+  s_cdd6146614a410::t_2f87dd1f1d85a1 36
+apps/dashboard/src/shell/use-route.ts
+  s_cdd6146614a410::t_914f96564c338b 1
+apps/dashboard/src/components/date-range.tsx
+  s_cdd6146614a410::t_2f87dd1f1d85a1 1-16,18-161,164-165,167-171,175-176,178-182,184-206
+  s_cdd6146614a410::t_c0ddf16a5b4762 17
+  s_cdd6146614a410::t_2b2f2105fe6fd5 162-163,166,172-174,177,183
+apps/dashboard/src/pages/events.tsx
+  s_cdd6146614a410::t_2f87dd1f1d85a1 16
+apps/dashboard/src/pages/insights.tsx
+  s_cdd6146614a410::t_2f87dd1f1d85a1 53
+apps/dashboard/src/components/prompts.ts
+  s_cdd6146614a410::t_6b40cd98355f8c 1
+apps/dashboard/src/pages/overview-panels.tsx
+  s_cdd6146614a410::t_c0ddf16a5b4762 18,74
+quality-baseline.json
+  s_cdd6146614a410::t_822503f146ef42 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "183786b6753a7f6c0f12dbed1d25c05f769244e0",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
