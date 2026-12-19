@@ -1,0 +1,86 @@
+name: Deploy worker
+
+# Deploys the maintainer's own Anately Worker when trunk changes the code it runs, after the
+# full CI (including the browser tests) passes on the same commit. Not used by people who
+# install Anately: `anately init` gives them their own workflow.
+#
+# One-time setup, repository settings:
+#   secret   CLOUDFLARE_API_TOKEN   Workers Scripts, D1 and R2 edit
+#   secret   CLOUDFLARE_ACCOUNT_ID
+#   variable WRANGLER_CONFIG        the contents of .anately/wrangler.jsonc
+#                                   (gh variable set WRANGLER_CONFIG < .anately/wrangler.jsonc)
+#   variable ANATELY_URL            the Worker's public URL, for the health check
+# Secrets and variables stay out of git, so no account details live in this repo.
+
+on:
+    push:
+        branches: [trunk]
+        paths:
+            - apps/worker/**
+            - apps/dashboard/**
+            - packages/core/**
+            - packages/sdk/**
+            - scripts/build.ts
+            - pnpm-lock.yaml
+            - .github/workflows/deploy-worker.yml
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+# Never two deploys at once; a newer push waits for the running one instead of cancelling it.
+concurrency:
+    group: deploy-worker
+    cancel-in-progress: false
+
+jobs:
+    ci:
+        uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository] the stable way to call a local workflow
+
+    deploy:
+        name: Migrate and deploy
+        needs: ci
+        runs-on: ubuntu-latest
+        env:
+            CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+            WRANGLER_CONFIG: ${{ vars.WRANGLER_CONFIG }}
+            ANATELY_URL: ${{ vars.ANATELY_URL }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+            - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version: 22
+                  cache: pnpm
+            - run: pnpm install --no-frozen-lockfile
+            - run: pnpm build
+            - name: Stage the deployment, as `just deploy` does
+              run: |
+                  test -n "$WRANGLER_CONFIG" || { echo "Set the WRANGLER_CONFIG variable (see the top of this file)."; exit 1; }
+                  test -n "$ANATELY_URL" || { echo "Set the ANATELY_URL variable (see the top of this file)."; exit 1; }
+                  mkdir -p .anately/migrations
+                  printf '%s\n' "$WRANGLER_CONFIG" > .anately/wrangler.jsonc
+                  cp apps/worker/dist/worker.js .anately/worker.js
+                  cp apps/worker/migrations/*.sql .anately/migrations/
+            # Migrations are append-only and backwards compatible, so the old Worker keeps
+            # running against the new schema until the deploy below replaces it.
+            - name: Apply D1 migrations
+              run: pnpm exec wrangler d1 migrations apply DB --remote --config .anately/wrangler.jsonc
+            - name: Deploy
+              id: deploy
+              run: pnpm exec wrangler deploy --config .anately/wrangler.jsonc
+            - name: Check health
+              run: |
+                  for i in 1 2 3 4 5; do
+                      curl -fsS "$ANATELY_URL/health" && exit 0
+                      sleep 5
+                  done
+                  exit 1
+            # A deploy that doesn't answer /health goes back to the previous version.
+            - name: Roll back
+              if: failure() && steps.deploy.outcome == 'success'
+              run: |
+                  pnpm exec wrangler rollback --config .anately/wrangler.jsonc --message "Rolled back: health check failed" -y
