@@ -1,0 +1,82 @@
+packages/sdk/README.md
+  s_cdd6146614a410::t_2f3dcf2f9def80 29
+apps/worker/src/llms.ts
+  s_cdd6146614a410::t_519e76dba0126b 18
+README.md
+  s_cdd6146614a410::t_2f3dcf2f9def80 36
+quality-baseline.json
+  s_cdd6146614a410::t_eb351a5ef91352 6-8,10-11,17-36,70
+apps/landing/docs/agents.md
+  s_cdd6146614a410::t_6b1dbc0db76412 50
+packages/cli/src/commands/data.ts
+  s_cdd6146614a410::t_7c2f721e70b909 352-353,356-366
+  s_cdd6146614a410::t_7f3e9d09e627b8 354-355
+apps/worker/test/app.test.ts
+  s_cdd6146614a410::t_657b970c255bd8 194-197,239,255-256,259
+  s_cdd6146614a410::t_455ca6cdc5e1fa 199,213,215-216
+  s_cdd6146614a410::t_7f3e9d09e627b8 109,187-193,198,200-212,214,217-225,234-238,240-254,257-258,260
+  s_cdd6146614a410::t_a382afceea4e1b 226-233
+  s_cdd6146614a410::t_c8e0e195e2998f 261-262
+apps/worker/src/mcp/tools.ts
+  s_cdd6146614a410::t_0442b645ac25d1 363-370
+  s_cdd6146614a410::t_1f97e2d7bf3066 362
+apps/worker/src/service.ts
+  s_cdd6146614a410::t_0442b645ac25d1 63,398-399,404-413,1964-1972,1979-1995
+  s_cdd6146614a410::t_7f3e9d09e627b8 400-403,1973-1978
+apps/dashboard/src/pages/settings.tsx
+  s_cdd6146614a410::t_347e5a47d9c68f 174
+apps/worker/src/projects.ts
+  s_cdd6146614a410::t_8c007ecfe49814 9,11-12,14-16,23,25-26,33,35-36,45-47,49-53,55,65-104,108,110,113,116-117,119,122-124,128,130-131,136,146-148
+apps/worker/src/api.ts
+  s_cdd6146614a410::t_7f3e9d09e627b8 100-101
+  s_cdd6146614a410::t_0442b645ac25d1 128-130
+  s_cdd6146614a410::t_0b8f99cde6defd 131-132
+apps/worker/src/replays.ts
+  s_cdd6146614a410::t_d7d06be467186c 65-71,76
+apps/landing/docs/sdk.md
+  s_cdd6146614a410::t_2f3dcf2f9def80 5,24
+apps/worker/src/ingest.ts
+  s_cdd6146614a410::t_64b880dceaf54c 78
+packages/cli/src/index.ts
+  s_cdd6146614a410::t_7c2f721e70b909 15,224-225
+packages/sdk/src/script.ts
+  s_cdd6146614a410::t_7c2f721e70b909 5,8,32-33,39
+packages/core/src/instrument.ts
+  s_cdd6146614a410::t_519e76dba0126b 26,47,71
+apps/landing/src/lib/guides.ts
+  s_cdd6146614a410::t_2f3dcf2f9def80 196,238
+packages/sdk/src/index.ts
+  s_cdd6146614a410::t_519e76dba0126b 14
+apps/worker/migrations/0008_sites.sql
+  s_cdd6146614a410::t_8c007ecfe49814 1-12
+packages/sdk/src/client.ts
+  s_cdd6146614a410::t_7c2f721e70b909 120-124
+apps/worker/src/flags.ts
+  s_cdd6146614a410::t_64b880dceaf54c 118-119,122,126
+apps/landing/docs/getting-started.md
+  s_cdd6146614a410::t_6b1dbc0db76412 74
+  s_cdd6146614a410::t_2f3dcf2f9def80 69
+apps/landing/src/lib/llms-intro.md
+  s_cdd6146614a410::t_2f3dcf2f9def80 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d14f51d6959f4ae744db31fe1705e5ab7563ee22",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
