@@ -11,7 +11,7 @@
     "build": "node scripts/build.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p apps/dashboard/tsconfig.json && pnpm --filter @anately/landing typecheck",
     "test": "node --test \"apps/*/test/**/*.test.ts\" \"packages/*/test/**/*.test.ts\" \"scripts/**/*.test.ts\"",
-    "test:e2e": "node scripts/build.ts && node --test \"e2e/*.test.ts\"",
+    "test:e2e": "node scripts/build.ts && node --test \"apps/*/e2e/*.test.ts\"",
     "quality": "node scripts/quality.ts check",
     "quality:update": "node scripts/quality.ts update",
     "quality:hotspots": "node scripts/quality.ts hotspots",

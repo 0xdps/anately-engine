@@ -29,4 +29,4 @@ No build step? Use the script tag your Worker serves instead:
 <script defer src="https://anately.acme.workers.dev/s.js" data-project="acme"></script>
 ```
 
-Full reference: [docs/sdk.md](https://github.com/0xdps/anately-engine/blob/main/docs/sdk.md). License: MIT.
+Full reference: [apps/landing/docs/sdk.md](https://github.com/0xdps/anately-engine/blob/trunk/apps/landing/docs/sdk.md). License: MIT.

@@ -36,18 +36,17 @@ Tests use Node's built-in runner and Node's TypeScript type stripping, so there 
 ```
 apps/            What gets deployed.
   worker/        The Cloudflare Worker: ingest, API, MCP server, flags, replay storage,
-                 the dashboard's host. migrations/ holds the D1 schema.
-  dashboard/     The dashboard: dependency-free TypeScript, bundled into the Worker.
-  landing/       The website (static), its docs pages and llms.txt.
+                 the dashboard's host. migrations/ holds the D1 schema, e2e/ the browser
+                 end-to-end tests, test/demo-site/ the example site `pnpm dev` and e2e use.
+  dashboard/     The dashboard: React and shadcn/ui, bundled into the Worker.
+  landing/       The website (static) and llms.txt. docs/ holds the user documentation,
+                 which it renders.
 packages/        Shared code and npm packages.
   core/          Pure logic shared by everything: the event model, SQL dialects and
                  compilers (trends, funnels, retention, web, experiments), stats,
                  flag evaluation, replay summaries, framework snippets. No I/O.
   sdk/           The browser SDK (anately-web) and the replay recorder (replay.js).
   cli/           The `anately` CLI: init, upgrade, status, queries, and the MCP stdio bridge.
-docs/            User documentation.
-e2e/             Browser end-to-end tests.
-examples/        The demo site used by `pnpm dev` and the e2e tests.
 scripts/         The build.
 ```
 
@@ -59,7 +58,7 @@ Dependencies point one way: `core` ← `sdk`, `worker`, `dashboard`, `cli`. `cor
 
 **A new MCP tool.** Add a service method in `apps/worker/src/service.ts` (validated with zod), an entry in `apps/worker/src/mcp/tools.ts`, and usually an HTTP route in `api.ts`. Tool descriptions are what agents read: say what the tool is for and when to use it.
 
-**A new storage engine** (ClickHouse, Tinybird, DuckDB, Postgres…). Implement `Dialect` (`packages/core/src/sql/dialect.ts`, a dozen small functions) and `EventStore` (`apps/worker/src/stores/types.ts`). See [docs/extending.md](docs/extending.md).
+**A new storage engine** (ClickHouse, Tinybird, DuckDB, Postgres…). Implement `Dialect` (`packages/core/src/sql/dialect.ts`, a dozen small functions) and `EventStore` (`apps/worker/src/stores/types.ts`). See [apps/landing/docs/extending.md](apps/landing/docs/extending.md).
 
 **A framework snippet.** Add an entry to `FRAMEWORKS` and a detection rule in `packages/core/src/instrument.ts`.
 

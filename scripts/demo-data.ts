@@ -1,6 +1,6 @@
 /**
  * Synthetic demo data for screenshots and the public demo: ten weeks of a
- * made-up writing app, "Inkwell" (the same app as examples/demo-site).
+ * made-up writing app, "Inkwell" (the same app as apps/worker/test/demo-site).
  *
  * Everything goes through the real ingest endpoints of a dev server, so the
  * data is shaped exactly like production data. The random generator is seeded,

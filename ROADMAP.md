@@ -23,7 +23,7 @@ What Anately does today, and what's next. Items marked _good first issue_ are se
 - **URL goals:** mark a URL (not just an event) as a conversion. _good first issue_
 - **Timezone support** beyond fixed UTC offsets (DST-aware bucketing).
 - **Cloudflare Access** support for the dashboard, as an alternative to API keys.
-- **Materialised property columns** for frequently filtered lake properties (a lake schema change; see docs/lake.md).
+- **Materialised property columns** for frequently filtered lake properties (a lake schema change; see apps/landing/docs/lake.md).
 - **Analytics Engine accelerator** for real-time tiles at high volume.
 - **`anately cost`:** estimate monthly Cloudflare spend from current volume. _good first issue_
 - **Opt-in install telemetry** for the landing page's conversion funnel (off by default).

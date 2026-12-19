@@ -14,7 +14,7 @@
  * deliberate: the SQLite tests exercise the same query logic the lake runs.
  *
  * Adding an engine (ClickHouse, DuckDB, Postgres…) means implementing this
- * interface — see docs/extending.md.
+ * interface — see apps/landing/docs/extending.md.
  */
 
 import { LAKE_SCHEMA_CHANGES, type LakeSchemaChange, lakeTableSql } from '../lake.ts';

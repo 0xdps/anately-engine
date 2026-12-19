@@ -8,8 +8,8 @@
   },
   "workspaces": {
     ".": {
-      "entry": ["scripts/*.ts", "scripts/**/*.test.ts", "e2e/*.test.ts"],
-      "project": ["scripts/**/*.ts", "e2e/**/*.ts"],
+      "entry": ["scripts/*.ts", "scripts/**/*.test.ts"],
+      "project": ["scripts/**/*.ts"],
       "ignoreDependencies": ["@stryker-mutator/core"]
     },
     "packages/sdk": {
@@ -21,7 +21,7 @@
       "ignoreDependencies": ["@tailwindcss/cli", "tailwindcss", "tw-animate-css", "shadcn"]
     },
     "apps/worker": {
-      "entry": ["src/index.ts", "test/**/*.test.ts"],
+      "entry": ["src/index.ts", "test/**/*.test.ts", "e2e/*.test.ts"],
       "ignoreDependencies": ["@anately/dashboard", "anately-web", "rrweb"]
     },
     "packages/cli": {

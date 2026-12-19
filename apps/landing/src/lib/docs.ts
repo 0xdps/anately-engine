@@ -1,4 +1,4 @@
-/** The docs (rendered from the repository's docs/*.md) and the markdown renderer they share with guides. */
+/** The docs (rendered from apps/landing/docs/*.md) and the markdown renderer they share with guides. */
 
 import { Marked, type Tokens } from 'marked';
 import { BLOB } from './site.ts';

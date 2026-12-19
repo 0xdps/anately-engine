@@ -112,7 +112,7 @@ export class LakeStore implements EventStore {
 
   async deletePersonEvents(project: string, ids: string[]): Promise<'queued'> {
     // Basin SQL is read-only, so an Iceberg engine deletes the rows: queue the ids for the lake
-    // maintenance job (`anately lake maintain`, run daily from CI). See docs/lake.md.
+    // maintenance job (`anately lake maintain`, run daily from CI). See apps/landing/docs/lake.md.
     await this.env.DB.prepare(
       'INSERT INTO lake_deletions (project, ids, requested_at) VALUES (?, ?, ?)',
     )

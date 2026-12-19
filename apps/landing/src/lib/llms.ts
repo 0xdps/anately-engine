@@ -36,5 +36,5 @@ export function llmsFullTxt(): string {
       .split('\n')
       .find((l) => l.startsWith('>'))
       ?.slice(2) ?? '';
-  return `# Anately documentation\n\n> ${summary}\n\nInstall: \`${INSTALL}\`\n\n${DOCS.map((d) => `<!-- ${SITE_URL}/docs/${d.slug}/ -->\n\n${read('docs', d.file)}`).join('\n\n---\n\n')}`;
+  return `# Anately documentation\n\n> ${summary}\n\nInstall: \`${INSTALL}\`\n\n${DOCS.map((d) => `<!-- ${SITE_URL}/docs/${d.slug}/ -->\n\n${read('apps', 'landing', 'docs', d.file)}`).join('\n\n---\n\n')}`;
 }

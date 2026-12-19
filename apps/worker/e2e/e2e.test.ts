@@ -10,12 +10,12 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { after, before, describe, it } from 'node:test';
 import { type Browser, type BrowserContext, chromium } from 'playwright';
-import { type DevServer, startDevServer } from '../apps/worker/test/server.ts';
+import { type DevServer, startDevServer } from '../test/server.ts';
 
 // Headless Chromium says "HeadlessChrome", which Anately filters as a bot; look like a real browser.
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-const SHOTS = new URL('../test-results/', import.meta.url).pathname;
+const SHOTS = new URL('../../../test-results/', import.meta.url).pathname;
 
 let server: DevServer;
 let browser: Browser;

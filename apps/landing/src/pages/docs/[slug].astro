@@ -10,7 +10,7 @@ export function getStaticPaths() {
 }
 
 const { doc } = Astro.props as { doc: Doc };
-const md = read('docs', doc.file);
+const md = read('apps', 'landing', 'docs', doc.file);
 const { html, headings } = markdown(md);
 const i = DOCS.indexOf(doc);
 const prev = DOCS[i - 1];
@@ -51,7 +51,7 @@ const next = DOCS[i + 1];
     }
   </nav>
   <p class="text-muted-foreground mt-6 text-sm">
-    <a href={`${REPO}/edit/trunk/docs/${doc.file}`} class="hover:text-foreground underline underline-offset-4"
+    <a href={`${REPO}/edit/trunk/apps/landing/docs/${doc.file}`} class="hover:text-foreground underline underline-offset-4"
       >Edit this page on GitHub</a
     > · <a href={`/docs/${doc.slug}.md`} class="hover:text-foreground underline underline-offset-4">Markdown</a>
   </p>

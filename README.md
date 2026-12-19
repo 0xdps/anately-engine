@@ -43,7 +43,7 @@ Or paste this into your coding agent:
 
 5. **Ask.** Open `https://anately.<you>.workers.dev/app` (sign in with `npx anately-cli key`), or ask your agent: _"Which traffic source converts best to signup?"_
 
-Run `npx anately-cli status` to check everything end to end. See [docs/getting-started.md](docs/getting-started.md) for frameworks, custom domains and EU data residency.
+Run `npx anately-cli status` to check everything end to end. See [apps/landing/docs/getting-started.md](apps/landing/docs/getting-started.md) for frameworks, custom domains and EU data residency.
 
 ## How it works
 
@@ -53,18 +53,18 @@ agents  ──/mcp, /api───────▶  (your account) ──▶  R2 (
 you     ──/app─────────────▶                  ──▶  optional: Pipelines → Iceberg on R2 → Basin SQL
 ```
 
-Every query compiles to SQL that runs on both D1 (SQLite) and Basin SQL, so you can start on the free plan and move high-volume event storage to the lake with `anately init --lake`. More in [docs/architecture.md](docs/architecture.md).
+Every query compiles to SQL that runs on both D1 (SQLite) and Basin SQL, so you can start on the free plan and move high-volume event storage to the lake with `anately init --lake`. More in [apps/landing/docs/architecture.md](apps/landing/docs/architecture.md).
 
 ## Documentation
 
-- [Getting started](docs/getting-started.md): install, frameworks, custom domain, EU, upgrading
-- [Browser SDK](docs/sdk.md): `init`, `capture`, `identify`, flags, replay, consent
-- [Agents](docs/agents.md): MCP tools, CLI, HTTP API
-- [Queries](docs/queries.md): properties, filters, time ranges, every query type, SQL
-- [Experiments](docs/experiments.md): flags, assignment and the statistics
-- [Privacy](docs/privacy.md): what's stored, cookieless mode, deletion
-- [Architecture](docs/architecture.md) and [the lake store](docs/lake.md)
-- [Extending Anately](docs/extending.md): add a query type, MCP tool, storage engine or framework
+- [Getting started](apps/landing/docs/getting-started.md): install, frameworks, custom domain, EU, upgrading
+- [Browser SDK](apps/landing/docs/sdk.md): `init`, `capture`, `identify`, flags, replay, consent
+- [Agents](apps/landing/docs/agents.md): MCP tools, CLI, HTTP API
+- [Queries](apps/landing/docs/queries.md): properties, filters, time ranges, every query type, SQL
+- [Experiments](apps/landing/docs/experiments.md): flags, assignment and the statistics
+- [Privacy](apps/landing/docs/privacy.md): what's stored, cookieless mode, deletion
+- [Architecture](apps/landing/docs/architecture.md) and [the lake store](apps/landing/docs/lake.md)
+- [Extending Anately](apps/landing/docs/extending.md): add a query type, MCP tool, storage engine or framework
 - [Roadmap](ROADMAP.md)
 
 ## Contributing

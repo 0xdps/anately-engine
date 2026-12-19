@@ -11,6 +11,6 @@
 - [ ] `pnpm typecheck && pnpm test` pass
 - [ ] `pnpm test:e2e` passes (if the SDK, ingest, replay or dashboard changed)
 - [ ] New behaviour has tests; SQL changes are tested by executing the SQL
-- [ ] Docs updated (`docs/`, tool descriptions, `--help`) if users or agents will notice
+- [ ] Docs updated (`apps/landing/docs/`, tool descriptions, `--help`) if users or agents will notice
 - [ ] Changeset added (`pnpm changeset`) if `anately` or `anately-web` changed
 - [ ] No new runtime dependencies, or the reason is explained above

@@ -30,7 +30,7 @@
 ## Docs
 
 - README: https://github.com/0xdps/anately-engine#readme
-- Getting started: https://github.com/0xdps/anately-engine/blob/main/docs/getting-started.md
-- Agents (MCP, CLI, HTTP): https://github.com/0xdps/anately-engine/blob/main/docs/agents.md
-- SDK reference: https://github.com/0xdps/anately-engine/blob/main/docs/sdk.md
-- Architecture: https://github.com/0xdps/anately-engine/blob/main/docs/architecture.md
+- Getting started: https://github.com/0xdps/anately-engine/blob/trunk/apps/landing/docs/getting-started.md
+- Agents (MCP, CLI, HTTP): https://github.com/0xdps/anately-engine/blob/trunk/apps/landing/docs/agents.md
+- SDK reference: https://github.com/0xdps/anately-engine/blob/trunk/apps/landing/docs/sdk.md
+- Architecture: https://github.com/0xdps/anately-engine/blob/trunk/apps/landing/docs/architecture.md

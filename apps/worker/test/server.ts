@@ -100,7 +100,7 @@ export async function startDevServer(
   const anatelyUrl = `http://127.0.0.1:${anatelyPort}`;
 
   // The demo site, with the Anately host filled in.
-  const demoDir = join(repo, 'examples', 'demo-site');
+  const demoDir = join(import.meta.dirname, 'demo-site');
   const demo = createServer((req, res) => {
     const path = (req.url ?? '/').split('?')[0]!.replace(/\/$/, '/index.html');
     const file = join(demoDir, path.replace(/\.\./g, ''));

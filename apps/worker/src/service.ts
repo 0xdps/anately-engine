@@ -1289,7 +1289,7 @@ ORDER BY ts_ms DESC LIMIT 100`;
     const who = `person "${spec.person_id}"`;
     const lake =
       events === 'queued'
-        ? ' Their events in the lake are queued for deletion: the daily lake maintenance job removes them (see docs/lake.md).'
+        ? ' Their events in the lake are queued for deletion: the daily lake maintenance job removes them (see https://www.anately.app/docs/lake/).'
         : '';
     let summary: string;
     if (erased.complete) {

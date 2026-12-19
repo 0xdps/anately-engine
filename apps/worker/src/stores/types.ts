@@ -12,7 +12,7 @@
  *
  * Both expose the same `events` / `identities` columns, so every insight
  * compiler works unchanged. To add a backend (ClickHouse, Tinybird, DuckDB…)
- * implement this interface and a `Dialect`; see docs/extending.md.
+ * implement this interface and a `Dialect`; see apps/landing/docs/extending.md.
  */
 
 import type { StoredEvent } from '@anately/core/events';

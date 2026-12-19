@@ -22,4 +22,4 @@ npx anately-cli ci                           # write the GitHub Actions workflow
 npx anately-cli --help
 ```
 
-Every command takes `--json`. Docs: [getting started](https://github.com/0xdps/anately-engine/blob/main/docs/getting-started.md), [agents](https://github.com/0xdps/anately-engine/blob/main/docs/agents.md). License: MIT.
+Every command takes `--json`. Docs: [getting started](https://github.com/0xdps/anately-engine/blob/trunk/apps/landing/docs/getting-started.md), [agents](https://github.com/0xdps/anately-engine/blob/trunk/apps/landing/docs/agents.md). License: MIT.

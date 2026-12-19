@@ -12,7 +12,7 @@
  *   7. write      — hand the rows to the event store
  *
  * Steps 4–6 are separate functions so they can be tested and extended
- * independently (see docs/extending.md, "Enriching events").
+ * independently (see apps/landing/docs/extending.md, "Enriching events").
  */
 
 import {

@@ -26,7 +26,7 @@ __pycache__/
 
 # A maintainer's own Anately deployment (`anately init` writes it here) and its runbook
 .anately/
-docs/RECIPES.md
+apps/landing/docs/RECIPES.md
 
 # Personal agent and editor settings
 .claude/

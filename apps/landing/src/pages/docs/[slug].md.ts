@@ -8,6 +8,6 @@ export function getStaticPaths() {
 }
 
 export const GET: APIRoute = ({ props }) =>
-  new Response(read('docs', (props as { file: string }).file), {
+  new Response(read('apps', 'landing', 'docs', (props as { file: string }).file), {
     headers: { 'content-type': 'text/markdown; charset=utf-8' },
   });

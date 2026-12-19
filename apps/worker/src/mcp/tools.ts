@@ -7,7 +7,7 @@
  * generated from the insight registry, so a new insight type automatically
  * becomes a `query_<kind>` tool.
  *
- * To add a tool: add an entry to TOOLS. See docs/extending.md.
+ * To add a tool: add an entry to TOOLS. See apps/landing/docs/extending.md.
  */
 
 import { INSIGHTS, sqlSpec } from '@anately/core/insights';

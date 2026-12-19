@@ -28,7 +28,7 @@
     "packages/*/src/**/*.ts",
     "packages/*/test/**/*.ts",
     "scripts/**/*.ts",
-    "e2e/**/*.ts"
+    "apps/*/e2e/**/*.ts"
   ],
   // apps/landing (Astro) and apps/dashboard (JSX) have their own tsconfigs; `pnpm typecheck` checks it separately.
   "exclude": ["apps/landing", "apps/dashboard"]
