@@ -3,7 +3,7 @@
  * (conversion or important: Reports show those) and the description agents read.
  */
 
-import { Activity, CircleAlert, Flag, Search, Zap } from "lucide-react";
+import { CircleAlert, Flag, Search, Zap } from "lucide-react";
 import { type FormEvent, type ReactNode, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

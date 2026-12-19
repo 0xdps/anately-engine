@@ -2,12 +2,12 @@
  * Settings: install snippets, agent setup, projects and this deployment.
  */
 
-import { Bot, Code, LogOut, Plus, Zap } from "lucide-react";
+import { LogOut, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useApi } from "@/lib/use-api";
-import { CodeBlock, CopyButton, ErrorState, Loading, PageHeader, Panel } from "../components/blocks.tsx";
+import { CodeBlock, CopyButton, ErrorState, Loading, PageHeader } from "../components/blocks.tsx";
 import { Section } from "../components/report.tsx";
 import { config, href, prefs, scope } from "../state.ts";
 import type { Site } from "./add-site.tsx";
@@ -26,6 +26,7 @@ function Projects({ projects }: { projects: Site[] }) {
 	return (
 		<Section
 			title="Sites"
+			className="mt-0"
 			actions={
 				<Button render={<a href={href("add-site")} />} nativeButton={false} variant="outline" size="sm">
 					<Plus />
@@ -77,7 +78,7 @@ function Prop({ label, children }: { label: string; children: ReactNode }) {
 function Deployment({ health }: { health: Health }) {
 	const behind = health.latest && health.latest !== health.version;
 	return (
-		<Panel title="This deployment" Icon={Zap}>
+		<Section title="This deployment" className="mt-0">
 			{health.upgradeAvailable && health.latest ? (
 				<p className="m-0 mb-3 rounded-lg bg-secondary px-3 py-2 text-secondary-foreground">
 					Anately {health.latest} is available. Run{" "}
@@ -107,7 +108,7 @@ function Deployment({ health }: { health: Health }) {
 					</Button>
 				</Prop>
 			</dl>
-		</Panel>
+		</Section>
 	);
 }
 
@@ -118,7 +119,7 @@ function Lower() {
 	if (error) return <ErrorState error={error} />;
 	if (!health.data || !projects.data) return <Loading />;
 	return (
-		<div className="grid items-start gap-x-4 lg:grid-cols-2">
+		<div className="mt-11 grid items-start gap-x-12 gap-y-11 lg:grid-cols-2">
 			<Projects projects={projects.data.projects} />
 			<Deployment health={health.data} />
 		</div>
@@ -133,8 +134,8 @@ export function SettingsPage() {
 	return (
 		<>
 			<PageHeader title="Settings" description="Install Anately on a site, connect an agent, manage projects." />
-			<div className="grid items-start gap-x-4 lg:grid-cols-2">
-				<Panel title="Install on a site" Icon={Code}>
+			<div className="mt-11 grid items-start gap-x-12 gap-y-11 lg:grid-cols-2">
+				<Section title="Install on a site" className="mt-0">
 					<p className={text}>
 						Add this to the &lt;head&gt; of every page. Pageviews, clicks, errors and web vitals are
 						captured automatically.
@@ -144,8 +145,8 @@ export function SettingsPage() {
 					<CodeBlock
 						code={`anately.capture('signup_completed', { plan: 'pro' });\nanately.identify(user.id, { plan: user.plan });`}
 					/>
-				</Panel>
-				<Panel title="Connect an agent" Icon={Bot}>
+				</Section>
+				<Section title="Connect an agent" className="mt-0">
 					<p className={text}>
 						In a project set up with anately init, agents already have the MCP server. Elsewhere, add it by
 						URL with your key:
@@ -155,7 +156,7 @@ export function SettingsPage() {
 					/>
 					<p className={`${text} mt-4`}>Agent instructions for this deployment:</p>
 					<CodeBlock code={`${host}/llms.txt`} />
-				</Panel>
+				</Section>
 			</div>
 			<Lower />
 		</>

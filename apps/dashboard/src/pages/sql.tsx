@@ -3,7 +3,7 @@
  * editor, the column list, and the result as a table or a bar chart.
  */
 
-import { ChartColumn, Code, Database, Play, Table as TableIcon } from "lucide-react";
+import { ChartColumn, Database, Play, Table as TableIcon } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
