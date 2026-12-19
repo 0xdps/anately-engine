@@ -1,0 +1,33 @@
+apps/dashboard/src/components/blocks.tsx
+  s_cdd6146614a410::t_9d952d345987a9 266-277
+apps/dashboard/src/shell/pages.ts
+  s_cdd6146614a410::t_cffd83d2d386f9 22,50
+apps/dashboard/src/pages/settings.tsx
+  s_cdd6146614a410::t_1eea9440d6df59 1-134,136-182,185,189-209
+  s_cdd6146614a410::t_cffd83d2d386f9 135,183-184,186-188
+apps/dashboard/src/shell/key-screen.tsx
+  s_cdd6146614a410::t_38cebd0df05a2a 1-68
+apps/dashboard/src/shell/app.tsx
+  s_cdd6146614a410::t_cffd83d2d386f9 10,183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b4a6e44b6e8cba266ca515ae5e84f43f6b76f2dd",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}

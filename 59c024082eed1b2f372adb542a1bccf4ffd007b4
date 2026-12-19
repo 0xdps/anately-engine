@@ -1,0 +1,47 @@
+scripts/site-assets.ts
+  s_cdd6146614a410::t_3bd54c00fb5bfc 324,328,444
+apps/dashboard/src/shell/key-screen.tsx
+  s_cdd6146614a410::t_6c24fdd8da9abd 7
+  s_cdd6146614a410::t_3bd54c00fb5bfc 30
+scripts/build.ts
+  s_cdd6146614a410::t_3bd54c00fb5bfc 117-118
+apps/landing/public/demo/index.html
+  s_cdd6146614a410::t_3bd54c00fb5bfc 11
+apps/dashboard/src/shell/sidebar.tsx
+  s_cdd6146614a410::t_3bd54c00fb5bfc 158
+  s_cdd6146614a410::t_6c24fdd8da9abd 13
+apps/worker/src/brand.ts
+  s_cdd6146614a410::t_8c50e4d6b9b754 1,3
+  s_cdd6146614a410::t_91c0185011a543 2
+README.md
+  s_cdd6146614a410::t_3bd54c00fb5bfc 1-2
+apps/dashboard/src/css.d.ts
+  s_cdd6146614a410::t_3bd54c00fb5bfc 1,3-7
+apps/landing/src/layouts/Base.astro
+  s_cdd6146614a410::t_3bd54c00fb5bfc 61-62
+apps/landing/src/components/site/Logo.astro
+  s_cdd6146614a410::t_3bd54c00fb5bfc 2,10
+apps/worker/src/app.ts
+  s_cdd6146614a410::t_6c24fdd8da9abd 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "59c024082eed1b2f372adb542a1bccf4ffd007b4",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}

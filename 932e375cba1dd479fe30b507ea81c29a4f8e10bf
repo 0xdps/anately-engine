@@ -1,0 +1,52 @@
+apps/dashboard/src/styles.css
+  s_cdd6146614a410::t_fcc8e3fa3b81b9 14,16-25,30,35-38,42-45,57-68,73,77-79,89-100,105,109-111,297
+  s_cdd6146614a410::t_d40cdbe0a6c57f 4-6,1187
+apps/landing/src/styles/global.css
+  s_cdd6146614a410::t_6e4be9af0b3a52 21-22,29-30,32-34,38-39,46-48,54,58-60,62,66-67,69-71,79,81-83
+  s_cdd6146614a410::t_aa7b0ef28858fa 28,40,43-44,50,65,77,80,85
+apps/dashboard/src/pages/replay-player.tsx
+  s_cdd6146614a410::t_b5eb2e959108b7 210,391,393
+apps/dashboard/src/pages/people.tsx
+  s_cdd6146614a410::t_0bb72c4400a238 37,347,561
+apps/dashboard/src/shell/key-screen.tsx
+  s_cdd6146614a410::t_0bb72c4400a238 26
+apps/dashboard/src/pages/sql.tsx
+  s_cdd6146614a410::t_d40cdbe0a6c57f 67
+apps/dashboard/src/app.css
+  s_cdd6146614a410::t_92813f5b1943b1 10,77
+scripts/site-assets.ts
+  s_cdd6146614a410::t_4fe2fb0b71e57d 325-326,330
+apps/dashboard/src/components/insight-charts.tsx
+  s_cdd6146614a410::t_b5eb2e959108b7 152,388
+apps/dashboard/src/components/blocks.tsx
+  s_cdd6146614a410::t_961e9f753d1a46 344
+  s_cdd6146614a410::t_965442579e8548 345
+  s_cdd6146614a410::t_0bb72c4400a238 350
+apps/dashboard/src/pages/insights.tsx
+  s_cdd6146614a410::t_b5eb2e959108b7 808
+apps/dashboard/src/components/charts.ts
+  s_cdd6146614a410::t_d40cdbe0a6c57f 3-4
+apps/landing/src/layouts/Base.astro
+  s_cdd6146614a410::t_b06e19dd6de92e 60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "932e375cba1dd479fe30b507ea81c29a4f8e10bf",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
