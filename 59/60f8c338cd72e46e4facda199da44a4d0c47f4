@@ -1,0 +1,28 @@
+.git-blame-ignore-revs
+  s_cdd6146614a410::t_9274c4870e8eee 1-6
+CONTRIBUTING.md
+  s_cdd6146614a410::t_e95f7ba622d7a8 7
+justfile
+  s_cdd6146614a410::t_92476096eaf19d 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5960f8c338cd72e46e4facda199da44a4d0c47f4",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
