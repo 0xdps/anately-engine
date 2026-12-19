@@ -4,12 +4,13 @@
  * Data: `GET /api/usage` (also the `usage_and_cost` MCP tool).
  */
 
-import { Check, Database, Layers, Zap } from "lucide-react";
+import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useApi } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
-import { CopyButton, ErrorState, Kpis, Loading, PageHeader, Panel } from "../components/blocks.tsx";
+import { CopyButton, ErrorState, Loading, PageHeader } from "../components/blocks.tsx";
+import { BarList, Metric, Section, StatRow } from "../components/report.tsx";
 import { count, percent } from "../format.ts";
 
 interface Line {
@@ -161,28 +162,15 @@ function UsageLines({ u }: { u: Usage }) {
 
 function ByProject({ projects }: { projects: Usage["projects"] }) {
 	return (
-		<Panel title="By project" Icon={Layers}>
-			<Table>
-				<TableHeader>
-					<TableRow>
-						<TH>Project</TH>
-						<TH num>Events / month</TH>
-						<TH num>Share</TH>
-						<TH num>Recordings (7 days)</TH>
-					</TableRow>
-				</TableHeader>
-				<TableBody>
-					{projects.map((p) => (
-						<TableRow key={p.project}>
-							<TableCell>{p.project}</TableCell>
-							<TableCell className="text-right tabular-nums">{count(p.monthlyEvents)}</TableCell>
-							<TableCell className="text-right tabular-nums">{percent(p.share, 0)}</TableCell>
-							<TableCell className="text-right tabular-nums">{count(p.replaySessions)}</TableCell>
-						</TableRow>
-					))}
-				</TableBody>
-			</Table>
-		</Panel>
+		<Section title="By project">
+			<BarList
+				rows={projects.map((p) => ({
+					label: p.project,
+					value: p.monthlyEvents,
+					text: `${count(p.monthlyEvents)} events · ${percent(p.share, 0)} · ${count(p.replaySessions)} recordings (7 days)`,
+				}))}
+			/>
+		</Section>
 	);
 }
 
@@ -197,43 +185,42 @@ function Report({ u }: { u: Usage }) {
 	const over = u.overageUsd > 0;
 	return (
 		<>
-			<Kpis
-				tiles={[
-					{
-						label: "Projected cost / month",
-						value: over ? money(u.overageUsd) : "$0.00",
-						sub: over
+			<div className="mb-11 grid items-start gap-x-12 gap-y-6 lg:grid-cols-[1fr_300px]">
+				<Metric
+					label="Projected cost / month"
+					value={over ? money(u.overageUsd) : "$0.00"}
+					note={
+						over
 							? `beyond the ${plan.name} allowances`
-							: `within the ${plan.name} allowances ($${plan.monthly}/month plan)`,
-						tone: over ? "warn" : "good",
-					},
-					{
-						label: "Events / month",
-						value: count(u.monthly.events),
-						sub: `${count(u.monthly.pageviews)} pageviews`,
-					},
-					{
-						label: "Worker requests / month",
-						value: count(u.monthly.requests),
-						sub: `${percent(u.monthly.requests / 10e6, 1)} of 10M included`,
-					},
-					{
-						label: "Replays",
-						value: `${gb(u.monthly.replayGb)} GB`,
-						sub: `${count(u.monthly.replaySessions)} recordings a month`,
-					},
-				]}
-			/>
-			<Panel title="Recommendations" subtitle="Each comes with a prompt for your coding agent" Icon={Zap}>
+							: `within the ${plan.name} allowances ($${plan.monthly}/month plan)`
+					}
+				/>
+				<div>
+					<StatRow label="Events / month" value={count(u.monthly.events)} />
+					<StatRow
+						label="Worker requests / month"
+						value={count(u.monthly.requests)}
+						delta={
+							<span className="text-xs text-muted-foreground">
+								{percent(u.monthly.requests / 10e6, 1)} of 10M
+							</span>
+						}
+					/>
+					<StatRow label="Replays / month" value={`${gb(u.monthly.replayGb)} GB`} />
+				</div>
+			</div>
+			<Section title="Recommendations">
+				<p className="mt-3 mb-0 text-[13px] text-muted-foreground">
+					Each comes with a prompt for your coding agent.
+				</p>
 				<Recommendations recs={u.recommendations} />
-			</Panel>
-			<Panel
-				title="Projected monthly usage"
-				subtitle={`Events are stored in ${u.store === "lake" ? "the lake (Iceberg on R2)" : "D1"}`}
-				Icon={Database}
-			>
+			</Section>
+			<Section title="Projected monthly usage">
+				<p className="mt-3 mb-0 text-[13px] text-muted-foreground">
+					Events are stored in {u.store === "lake" ? "the lake (Iceberg on R2)" : "D1"}.
+				</p>
 				<UsageLines u={u} />
-			</Panel>
+			</Section>
 			{u.projects.length > 1 ? <ByProject projects={u.projects} /> : null}
 			<p className="m-0 text-xs text-muted-foreground">
 				Estimates, not your bill: Anately can't see Cloudflare billing, so this is inferred from what it stored

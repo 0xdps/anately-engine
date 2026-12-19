@@ -11,7 +11,7 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
@@ -115,6 +115,12 @@ execFileSync(
 	pkg("apps/dashboard", "node_modules", ".bin", "tailwindcss"),
 	["-i", "src/app.css", "-o", "dist/app.css", "--minify"],
 	{ cwd: pkg("apps/dashboard"), stdio: ["ignore", "ignore", "inherit"] },
+);
+// The font is inlined as well, so the dashboard still loads nothing but its two files.
+const font = readFileSync(pkg("apps/dashboard", "src", "fonts", "instrument-sans.woff2")).toString("base64");
+appendFileSync(
+	join(dashDist, "app.css"),
+	`@font-face{font-family:"Instrument Sans";font-weight:400 700;font-display:swap;src:url(data:font/woff2;base64,${font}) format("woff2")}`,
 );
 record(join(dashDist, "app.css"));
 

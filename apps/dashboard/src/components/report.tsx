@@ -1,0 +1,113 @@
+/**
+ * The building blocks of the redesigned pages: flat sections divided by hairlines, a big
+ * number, a column of small stats and a bar list. Each section can show the SQL behind it.
+ */
+
+import { type ReactNode, useState } from "react";
+import { cn } from "@/lib/utils";
+import { SqlPane } from "./blocks.tsx";
+
+/** A titled block with a hairline under its header and an optional SQL button. */
+export function Section({
+	title,
+	sql,
+	actions,
+	className,
+	children,
+}: {
+	title: string;
+	sql?: string[];
+	actions?: ReactNode;
+	className?: string;
+	children: ReactNode;
+}) {
+	const [open, setOpen] = useState(false);
+	return (
+		<section className={cn("mt-11 first:mt-0", className)}>
+			<header className="flex items-center gap-2.5 border-b border-border pb-2.5">
+				<h2 className="m-0 mr-auto text-sm font-semibold">{title}</h2>
+				{actions}
+				{sql?.length ? (
+					<button
+						type="button"
+						aria-pressed={open}
+						onClick={() => setOpen(!open)}
+						className={cn(
+							"cursor-pointer rounded-[5px] border border-border bg-transparent px-1.5 font-mono text-[11px] text-muted-foreground hover:border-input hover:text-foreground",
+							open && "border-input text-foreground",
+						)}
+					>
+						SQL
+					</button>
+				) : null}
+			</header>
+			{children}
+			{open && sql?.length ? <SqlPane queries={sql} open /> : null}
+		</section>
+	);
+}
+
+/** One large number with its change, for the figure a page is about. */
+export function Metric({
+	label,
+	value,
+	delta,
+	note,
+}: {
+	label: string;
+	value: string;
+	delta?: ReactNode;
+	note?: string;
+}) {
+	return (
+		<div>
+			<div className="mb-2 text-sm text-muted-foreground">{label}</div>
+			<div className="flex items-baseline gap-3">
+				<span className="text-6xl leading-none font-semibold tracking-tighter">{value}</span>
+				{delta}
+				{note ? <span className="text-sm text-muted-foreground/70">{note}</span> : null}
+			</div>
+		</div>
+	);
+}
+
+/** A label, a value and its change on one line; stack several for a column of smaller figures. */
+export function StatRow({ label, value, delta }: { label: string; value: string; delta?: ReactNode }) {
+	return (
+		<div className="flex items-center gap-2.5 border-b border-border py-3 first:pt-0">
+			<span className="mr-auto text-sm text-muted-foreground">{label}</span>
+			<b className="text-lg font-semibold tracking-tight">{value}</b>
+			{delta}
+		</div>
+	);
+}
+
+export interface BarRow {
+	label: ReactNode;
+	value: number;
+	/** What to print for the value; defaults to the number. */
+	text?: string;
+	delta?: ReactNode;
+}
+
+/** Rows with a bar behind each label, scaled to the biggest value. */
+export function BarList({ rows }: { rows: BarRow[] }) {
+	const max = Math.max(1, ...rows.map((r) => r.value));
+	return (
+		<div>
+			{rows.map((r, i) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: rows have no stable key and don't reorder
+				<div key={i} className="relative flex items-center gap-3 border-b border-border py-2 text-sm">
+					<span
+						aria-hidden="true"
+						className="absolute inset-y-[3px] left-0 rounded bg-foreground/[0.06]"
+						style={{ width: `${(r.value / max) * 100}%` }}
+					/>
+					<span className="relative min-w-0 flex-1 truncate pl-1.5">{r.label}</span>
+					<span className="relative font-medium">{r.text ?? r.value.toLocaleString()}</span>
+					{r.delta ? <span className="relative w-14 text-right">{r.delta}</span> : null}
+				</div>
+			))}
+		</div>
+	);
+}

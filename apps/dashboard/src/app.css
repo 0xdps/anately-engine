@@ -36,6 +36,7 @@
 }
 
 :root {
+	font-variant-numeric: tabular-nums;
 	--foreground: var(--ink);
 	--secondary: var(--pane);
 	--tint: color-mix(in srgb, var(--ink) 6%, transparent);
@@ -74,7 +75,7 @@
 	--color-teal: var(--teal);
 	--color-smoke: var(--smoke);
 
-	/* The sidebar is black in both themes. */
+	/* The sidebar: light in the light theme, near-black in the dark one. */
 	--color-rail: var(--rail);
 	--color-rail-2: var(--rail-2);
 	--color-rail-foreground: var(--rail-ink);

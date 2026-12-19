@@ -20,8 +20,8 @@ const BUDGETS: Record<string, number> = {
 	// React, react-dom and Base UI (shadcn) add ~145 KB; rrweb (~75 KB) is the next thing to split out.
 	// +20 while old (h()) and new (React) page code both ship; lower it when Phase 3 ends.
 	"apps/dashboard/dist/app.js": 320,
-	"apps/dashboard/dist/app.css": 26, // Tailwind utilities on top of the legacy styles.css
-	"apps/worker/dist/worker.js": 600, // embeds the dashboard
+	"apps/dashboard/dist/app.css": 56, // Tailwind utilities on top of the legacy styles.css, plus the inlined font
+	"apps/worker/dist/worker.js": 640, // embeds the dashboard and its font
 	"packages/cli/dist/anately.js": 32,
 };
 

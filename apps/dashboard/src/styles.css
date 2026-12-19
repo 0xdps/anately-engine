@@ -3,23 +3,23 @@
  *
  * Palette: black, white and greys, like the logo. Colour appears only where it
  * carries meaning: good/bad/warn states, and chart series after the first
- * (cobalt, amber, ruby, teal). The sidebar is black in both themes. System fonts only: the dashboard loads nothing from third
- * parties.
+ * (cobalt, amber, ruby, teal). The sidebar is light in the light theme and near-black in the dark one. The one webfont
+ * (Instrument Sans) is inlined into app.css by scripts/build.ts: the dashboard loads nothing from third parties.
  *
  * Themes: light by default, dark under prefers-color-scheme, and either can be
  * pinned with <html data-theme="light|dark"> (sidebar theme button).
  */
 
 :root {
-	--field: #f5f5f5;
+	--field: #ffffff;
 	--surface: #ffffff;
 	--surface-2: #fafafa;
 	--ink: #0a0a0a;
 	--ink-2: #404040;
-	--muted: #6b6b6b;
-	--hairline: #e5e5e5;
-	--hairline-strong: #d4d4d4;
-	--pane: #f0f0f0;
+	--muted: #666666;
+	--hairline: #e8e8e8;
+	--hairline-strong: #d6d6d6;
+	--pane: #f3f3f3;
 	--pane-ink: #262626;
 	--accent: #171717;
 	--accent-soft: #ebebeb;
@@ -32,13 +32,13 @@
 	--bad: #b23a49;
 	--warn: #a8700f;
 	--on-primary: #ffffff;
-	--rail: #0a0a0a;
-	--rail-2: #141414;
-	--rail-ink: #ededed;
-	--rail-muted: #8f8f8f;
-	--rail-line: rgb(255 255 255 / 0.07);
-	--rail-hover: rgb(255 255 255 / 0.06);
-	--rail-active: rgb(255 255 255 / 0.1);
+	--rail: #fafafa;
+	--rail-2: #ffffff;
+	--rail-ink: #0a0a0a;
+	--rail-muted: #666666;
+	--rail-line: rgb(0 0 0 / 0.08);
+	--rail-hover: rgb(0 0 0 / 0.045);
+	--rail-active: rgb(0 0 0 / 0.07);
 	--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
 	--shadow-md: 0 1px 2px rgb(0 0 0 / 0.04), 0 6px 18px rgb(0 0 0 / 0.06);
 	--shadow-lg: 0 24px 64px rgb(0 0 0 / 0.22), 0 2px 8px rgb(0 0 0 / 0.08);
@@ -46,7 +46,9 @@
 	--sk: color-mix(in srgb, var(--ink) 7%, transparent);
 	--radius: 12px;
 	--radius-sm: 8px;
-	--sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--sans:
+		"Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+		sans-serif;
 	--mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 	color-scheme: light;
 }
@@ -59,7 +61,7 @@
 		--ink: #ededed;
 		--ink-2: #c7c7c7;
 		--muted: #9a9a9a;
-		--hairline: #262626;
+		--hairline: #222222;
 		--hairline-strong: #333333;
 		--pane: #1f1f1f;
 		--pane-ink: #d4d4d4;
@@ -74,8 +76,13 @@
 		--bad: #e47a88;
 		--warn: #e0a54f;
 		--on-primary: #0a0a0a;
-		--rail: #000000;
-		--rail-2: #0d0d0d;
+		--rail: #0f0f0f;
+		--rail-2: #161616;
+		--rail-ink: #ededed;
+		--rail-muted: #8f8f8f;
+		--rail-line: rgb(255 255 255 / 0.07);
+		--rail-hover: rgb(255 255 255 / 0.06);
+		--rail-active: rgb(255 255 255 / 0.1);
 		--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
 		--shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
 		--shadow-lg: 0 24px 64px rgb(0 0 0 / 0.55);
@@ -91,7 +98,7 @@
 	--ink: #ededed;
 	--ink-2: #c7c7c7;
 	--muted: #9a9a9a;
-	--hairline: #262626;
+	--hairline: #222222;
 	--hairline-strong: #333333;
 	--pane: #1f1f1f;
 	--pane-ink: #d4d4d4;
@@ -106,8 +113,13 @@
 	--bad: #e47a88;
 	--warn: #e0a54f;
 	--on-primary: #0a0a0a;
-	--rail: #000000;
-	--rail-2: #0d0d0d;
+	--rail: #0f0f0f;
+	--rail-2: #161616;
+	--rail-ink: #ededed;
+	--rail-muted: #8f8f8f;
+	--rail-line: rgb(255 255 255 / 0.07);
+	--rail-hover: rgb(255 255 255 / 0.06);
+	--rail-active: rgb(255 255 255 / 0.1);
 	--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
 	--shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
 	--shadow-lg: 0 24px 64px rgb(0 0 0 / 0.55);
@@ -229,6 +241,7 @@ kbd:where(:not([data-slot])) {
 	padding: 14px 12px 12px;
 	background: var(--rail);
 	color: var(--rail-ink);
+	box-shadow: inset -1px 0 0 var(--rail-line);
 	overflow-y: auto;
 	overflow-x: hidden;
 }

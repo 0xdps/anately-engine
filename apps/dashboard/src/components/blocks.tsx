@@ -81,10 +81,15 @@ export function Panel({
 	);
 }
 
-export function SqlPane({ queries }: { queries: string[] }) {
+export function SqlPane({ queries, open }: { queries: string[]; open?: boolean }) {
 	return (
-		// Shown only while <html> has .show-sql (the SQL switch, or press s).
-		<div className="sql-pane hidden border-t border-border bg-muted/50 px-[18px] py-3 [.show-sql_&]:block">
+		// Shown while <html> has .show-sql (the SQL switch, or press s), or when `open`.
+		<div
+			className={cn(
+				"sql-pane border-t border-border bg-muted/50 px-[18px] py-3",
+				!open && "hidden [.show-sql_&]:block",
+			)}
+		>
 			<div className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
 				<span className="flex items-center gap-1.5">
 					<Code className="size-3.5" />

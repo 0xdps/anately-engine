@@ -108,7 +108,7 @@ function NavLink({ id, route, projects }: { id: string; route: Route; projects: 
 				href={href(id, { project: route.params.get("project") ?? prefs.project ?? projects[0] })}
 				aria-current={active ? "page" : undefined}
 				title={page.label}
-				className={cn(rowClass, active && "bg-rail-active text-rail-foreground [&_svg]:text-[#7fcfb9]")}
+				className={cn(rowClass, active && "bg-rail-active text-rail-foreground")}
 			>
 				<page.Icon className="size-[17px] shrink-0" />
 				<span className={labelClass}>{page.label}</span>
