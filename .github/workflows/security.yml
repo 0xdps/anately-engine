@@ -39,7 +39,9 @@ jobs:
 
     dependencies:
         name: Dependency review
-        if: github.event_name == 'pull_request'
+        # Needs GitHub's dependency graph API, which private repos only get with a paid plan.
+        # It switches itself on when the repository is public.
+        if: github.event_name == 'pull_request' && !github.event.repository.private
         runs-on: ubuntu-latest
         permissions:
             contents: read

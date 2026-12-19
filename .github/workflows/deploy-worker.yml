@@ -34,12 +34,16 @@ concurrency:
     cancel-in-progress: false
 
 jobs:
+    # Skipped (not failed) until the repository has the variables above, so forks and
+    # contributors never see a red deploy.
     ci:
+        if: ${{ vars.WRANGLER_CONFIG != '' }}
         uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository] the stable way to call a local workflow
 
     deploy:
         name: Migrate and deploy
         needs: ci
+        if: ${{ vars.WRANGLER_CONFIG != '' }}
         runs-on: ubuntu-latest
         env:
             CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
