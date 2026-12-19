@@ -1,0 +1,25 @@
+// The Worker as "Deploy to Cloudflare" ships it (the button in README.md). Cloudflare creates the
+// D1 database and R2 bucket in the deployer's account, builds with `pnpm run build`, then runs
+// `pnpm run deploy`, which applies the migrations and deploys.
+// Deployments made by `anately init` generate their own config in `.anately/`; local development
+// with `pnpm dev:wrangler` uses apps/worker/wrangler.jsonc.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "anately",
+	"main": "apps/worker/dist/worker.js",
+	"compatibility_date": "2026-10-01",
+	"workers_dev": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "anately",
+			"migrations_dir": "apps/worker/migrations"
+		}
+	],
+	"r2_buckets": [{ "binding": "REPLAYS", "bucket_name": "anately-replays" }],
+	"vars": {
+		"ANATELY_STORE": "d1"
+	},
+	"triggers": { "crons": ["17 * * * *"] },
+	"observability": { "enabled": true }
+}

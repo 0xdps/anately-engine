@@ -12,6 +12,8 @@ Or paste this into your coding agent:
 
 > Add Anately analytics to this project: run `npx anately-cli init`, track signups and purchases, then show me today's visitors.
 
+No terminal? [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/0xdps/anately-engine) creates the same Worker, database and bucket in your account from the browser. See [Deploy from the browser](apps/landing/docs/getting-started.md#deploy-from-the-browser).
+
 ## Why Anately
 
 - **No vendor.** Anately is a Worker, a D1 database and an R2 bucket in _your_ Cloudflare account. You pay Cloudflare's list prices: $0 on Workers Free for small sites, the $5/month Workers Paid plan for most others.

@@ -23,6 +23,7 @@ __pycache__/
 !.env.example
 .dev.vars
 .dev.vars.*
+!.dev.vars.example
 
 # A maintainer's own Anately deployment (`anately init` writes it here) and its runbook
 .anately/

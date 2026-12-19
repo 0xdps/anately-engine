@@ -4,7 +4,7 @@ import Container from "@/components/site/Container.astro";
 import Screenshot from "@/components/site/Screenshot.astro";
 import { buttonVariants } from "@/components/ui/button";
 import type { Box, HeroLayout } from "@/lib/facts";
-import { AGENT_PROMPT, INSTALL } from "@/lib/site";
+import { AGENT_PROMPT, DEPLOY_URL, INSTALL } from "@/lib/site";
 
 interface Props {
 	version: string;
@@ -62,6 +62,12 @@ const vars = (name: string, b: Box) =>
         data-event="agent_prompt_copied">Copy</button
       >
     </div>
+    <p class="text-muted-foreground mt-4 text-sm">
+      No terminal?
+      <a href={DEPLOY_URL} data-event="deploy_button_clicked" class="ml-1 inline-block align-middle">
+        <img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" width="152" height="32" />
+      </a>
+    </p>
 
     <figure class="seethrough mx-auto mt-16 max-w-5xl text-left" data-seethrough>
       <Screenshot

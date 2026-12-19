@@ -7,8 +7,22 @@
 	"engines": {
 		"node": ">=22.18"
 	},
+	"cloudflare": {
+		"bindings": {
+			"ANATELY_ADMIN_KEY": {
+				"description": "Required. The key that signs you in to the dashboard and the API. Generate one with `openssl rand -hex 32` and keep it somewhere safe."
+			},
+			"ANATELY_READ_KEY": {
+				"description": "A second key that can only read, for sharing the dashboard or giving an agent query access. Generate one the same way."
+			},
+			"ANATELY_SALT_SECRET": {
+				"description": "Random text that makes cookieless visitor ids unguessable. Generate it the same way and don't change it later."
+			}
+		}
+	},
 	"scripts": {
 		"build": "node scripts/build.ts",
+		"deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
 		"typecheck": "tsc -p tsconfig.json && tsc -p apps/dashboard/tsconfig.json && pnpm --filter @anately/landing typecheck",
 		"test": "node --test \"apps/*/test/**/*.test.ts\" \"packages/*/test/**/*.test.ts\" \"scripts/**/*.test.ts\"",
 		"test:e2e": "node scripts/build.ts && node --test \"apps/*/e2e/*.test.ts\"",
@@ -31,6 +45,7 @@
 		"release": "pnpm build && changeset publish"
 	},
 	"devDependencies": {
+		"wrangler": "^4.176.0",
 		"@biomejs/biome": "^2.6.11",
 		"@changesets/cli": "^3.2.0",
 		"@stryker-mutator/core": "10.1.1",

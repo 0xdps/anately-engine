@@ -1,0 +1,5 @@
+# Secrets for the Worker. "Deploy to Cloudflare" asks for these; for local `wrangler dev`,
+# copy this file to .dev.vars. Generate each value with: openssl rand -hex 32
+ANATELY_ADMIN_KEY=
+ANATELY_READ_KEY=
+ANATELY_SALT_SECRET=

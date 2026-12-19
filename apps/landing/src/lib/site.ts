@@ -8,6 +8,8 @@ export const REPO = "https://github.com/0xdps/anately-engine";
 /** Links to files in the repository, e.g. `${BLOB}/CONTRIBUTING.md`. */
 export const BLOB = `${REPO}/blob/trunk`;
 export const INSTALL = "npx anately-cli init";
+/** Cloudflare's one-click deploy of the whole repository (see wrangler.jsonc at the root). */
+export const DEPLOY_URL = `https://deploy.workers.cloudflare.com/?url=${REPO}`;
 export const AGENT_PROMPT =
 	"Add Anately analytics to this project: run `npx anately-cli init`, track signups and purchases, then show me today's visitors.";
 

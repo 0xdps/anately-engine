@@ -1,6 +1,6 @@
 # Getting started
 
-Anately deploys into your Cloudflare account with one command. You need a Cloudflare account and Node 20+.
+Anately deploys into your Cloudflare account with one command. You need a Cloudflare account and Node 20+. No terminal? Use the [Deploy to Cloudflare button](#deploy-from-the-browser) instead.
 
 ## 1. Create an API token
 
@@ -109,6 +109,29 @@ Prefer the MCP `define_event` tool so you can set property meanings in the same 
 - **Dashboard:** `https://anately.<you>.workers.dev/app`. Sign in with the key from `npx anately-cli key`. Share a view-only dashboard with `npx anately-cli key --read`. To sign in on a phone, open `https://anately.<you>.workers.dev/app#key=<key>` (or a QR code of it): the dashboard saves the key and removes it from the address bar. Treat that link like the key itself.
 - **Your agent:** with `.mcp.json` in place, ask "what were our top traffic sources this week?". See [agents.md](agents.md).
 - **Terminal:** `npx anately-cli query web --from -7d`, `npx anately-cli events`, `npx anately-cli --help`.
+
+## Deploy from the browser
+
+The button creates the Worker, the D1 database and the R2 bucket in your account without installing anything:
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/0xdps/anately-engine)
+
+1. Click it and sign in to Cloudflare and to GitHub (or GitLab). Cloudflare makes a copy of the repository in your account.
+2. Fill in the secrets it asks for, generating each with `openssl rand -hex 32`. `ANATELY_ADMIN_KEY` signs you in to the dashboard and the API, so keep it. `ANATELY_READ_KEY` is for sharing read-only access and `ANATELY_SALT_SECRET` hardens cookieless visitor ids; the form explains both.
+3. Deploy. Cloudflare builds the copy, creates the database (`anately`) and the bucket (`anately-replays`), applies the migrations and deploys.
+4. Open `https://anately.<your-subdomain>.workers.dev/app`, sign in with the admin key and add your site on the Sites page. It shows the snippet for [step 3](#3-add-the-snippet).
+
+To use the CLI or an agent against it, give them the address and the key:
+
+```sh
+ANATELY_HOST=https://anately.<your-subdomain>.workers.dev ANATELY_API_KEY=<your admin key> npx anately-cli status
+```
+
+This route doesn't do everything `anately init` does: there's no `.anately/` folder, no agent files (`AGENTS.md`, `.mcp.json`) and no CI workflow, and it can't set up `--route`, `--eu` or `--lake`. Add a custom domain in the Worker's settings in the Cloudflare dashboard.
+
+Session replay stores recordings in R2. If R2 isn't enabled on your account, enable it in the dashboard first (Cloudflare may ask for a payment method). To run without replay, delete the `r2_buckets` entry from `wrangler.jsonc` in your copy.
+
+**Upgrading:** Cloudflare redeploys your copy whenever it changes, applying new migrations each time. To upgrade, sync your copy with `0xdps/anately-engine` (on GitHub, _Sync fork_). The upgrade banner in the dashboard suggests `npx anately-cli upgrade`, which only applies to deployments made with `anately init`.
 
 ## Upgrading
 
