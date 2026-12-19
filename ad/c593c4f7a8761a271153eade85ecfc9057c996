@@ -1,0 +1,44 @@
+apps/dashboard/src/app.css
+  s_cdd6146614a410::t_3711b562be8130 39,78
+scripts/build.ts
+  s_cdd6146614a410::t_56cd1bf84da335 14,119-123
+  s_cdd6146614a410::t_c0eaaae83371e7 124
+apps/dashboard/src/shell/sidebar.tsx
+  s_cdd6146614a410::t_3711b562be8130 111
+apps/dashboard/src/components/report.tsx
+  s_cdd6146614a410::t_565cc610ad37d2 1-50,62-113
+  s_cdd6146614a410::t_94a10fe5ef97d6 51-61
+apps/dashboard/src/styles.css
+  s_cdd6146614a410::t_3711b562be8130 6-7,14,19-22,35-41,64,79-85,101,116-122,244
+  s_cdd6146614a410::t_94a10fe5ef97d6 49-51
+apps/dashboard/src/fonts/OFL.txt
+  s_cdd6146614a410::t_db6c3e65e30056 1-93
+apps/dashboard/src/pages/usage.tsx
+  s_cdd6146614a410::t_94a10fe5ef97d6 7,12-13,165-173,188-193,195-215,217-221,223
+apps/dashboard/src/components/blocks.tsx
+  s_cdd6146614a410::t_565cc610ad37d2 84,86-92
+scripts/size.ts
+  s_cdd6146614a410::t_bec5ac975abf84 23
+  s_cdd6146614a410::t_56cd1bf84da335 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "adc593c4f7a8761a271153eade85ecfc9057c996",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
