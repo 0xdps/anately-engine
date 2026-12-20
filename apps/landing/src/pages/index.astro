@@ -20,6 +20,30 @@ const stats = [
 	{ value: "$0", label: "on Workers Free for small sites" },
 ];
 
+const ways = [
+	{
+		title: "The dashboard",
+		text: "An Overview of traffic, key events, campaigns and site health, plus Explore for trends, funnels and retention, People, Replays and Releases. Every section has an SQL button.",
+		sample: "stats.your-domain.com/app",
+		link: "Try the live demo",
+		href: "/demo/",
+	},
+	{
+		title: "Your agent",
+		text: `An MCP server with ${facts.mcpTools} tools and a CLI with --json everywhere. It installs Anately, asks it questions, builds saved analyses and creates flags. Every answer carries its SQL and a link.`,
+		sample: "> query_funnel steps: pricing → signup",
+		link: "How agents use it",
+		href: "/docs/agents/",
+	},
+	{
+		title: "Plain SQL",
+		text: "One read-only SELECT against the events table, in the dashboard, the CLI or over HTTP. The same SQL runs on D1 and on the lake store.",
+		sample: "SELECT event, COUNT(*) AS n\nFROM events GROUP BY event",
+		link: "Query reference",
+		href: "/docs/queries/",
+	},
+];
+
 const transcript: { kind: "user" | "tool" | "result" | "agent"; text: string; detail?: string }[] = [
 	{ kind: "user", text: "Signups dropped this week. Find out why." },
 	{ kind: "tool", text: "overview", detail: 'from: "-7d"' },
@@ -120,13 +144,35 @@ const jsonLd = [
     </ul>
   </section>
 
+  <Section id="ways" aria-labelledby="ways-title">
+    <SectionHeading
+      id="ways-title"
+      align="center"
+      eyebrow="One data set"
+      title="Three ways to read it"
+      description="Your events live in one database in your account. The dashboard, your coding agent and plain SQL all read the same rows, so they never disagree."
+    />
+    <ul class="mt-14 grid gap-4 md:grid-cols-3">
+      {
+        ways.map((w) => (
+          <li class="bg-card flex flex-col rounded-2xl border p-6">
+            <h3 class="text-xl font-semibold">{w.title}</h3>
+            <p class="text-muted-foreground mt-3 flex-1 leading-7">{w.text}</p>
+            <pre class="bg-ink text-ink-foreground mt-5 overflow-x-auto rounded-lg p-3 font-mono text-xs leading-5"><code>{w.sample}</code></pre>
+            <a href={w.href} class="text-primary mt-5 text-sm font-medium underline-offset-4 hover:underline">{w.link} →</a>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
   <Section id="product" aria-labelledby="tour-title">
     <SectionHeading
       id="tour-title"
       align="center"
-      eyebrow="One event stream, five tools"
+      eyebrow="What's in it"
       title="Everything a product team checks, in one place"
-      description="Anately replaces the separate tools for web stats, product analytics, session replay and experiments. They share one event stream, so a funnel step links to the replays of the people who dropped out, and an experiment reads the same events as your reports."
+      description="Web stats, product analytics, session replay and experiments share one event stream. A funnel step links to the replays of the people who dropped out, and an experiment reads the same events as your reports."
     />
     <div class="mt-14">
       <ProductTour client:idle items={TOUR} />
@@ -196,7 +242,7 @@ const jsonLd = [
     <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
       <SectionHeading
         id="cost-title"
-        eyebrow="What it costs"
+        eyebrow="Your account, your bill"
         title="Your Cloudflare bill. That's it."
         description="There is no Anately subscription. You pay Cloudflare's list prices for the Worker, database and storage Anately uses, and most sites fit inside the free plan or the $5 Workers Paid plan."
       >

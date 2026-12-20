@@ -7,8 +7,8 @@ export const FAQ: [string, string][] = [
 		'The software is free and MIT licensed. It runs in your Cloudflare account, so you pay Cloudflare\'s list prices and nothing else. A small site fits in the Workers Free plan ($0). Above that, the Workers Paid plan is $5 a month and includes 10 million requests and 50 million D1 rows written; most sites never go past it. The <a href="/pricing/">calculator</a> shows your number.',
 	],
 	[
-		"Where is my data stored?",
-		"In a D1 database and an R2 bucket in your own Cloudflare account. There is no Anately server: nothing is sent to the Anately project or any third party. Add <code>--eu</code> at install to keep data in the EU jurisdiction.",
+		"Where is my data stored, and can I get it out?",
+		"In a D1 database and an R2 bucket in your own Cloudflare account. There is no Anately server: nothing is sent to the Anately project or any third party. Add <code>--eu</code> at install to keep data in the EU jurisdiction. It is plain SQLite, so query it in the dashboard or CLI, or export it with <code>wrangler d1 export</code>.",
 	],
 	[
 		"Does my site have to be on Cloudflare?",
@@ -19,16 +19,8 @@ export const FAQ: [string, string][] = [
 		'In cookieless mode Anately stores nothing on the device and never stores IP addresses. Whether you need consent depends on your jurisdiction and on everything else your site does, so take your own legal advice. <a href="/guides/cookieless-analytics/">How cookieless mode works</a>.',
 	],
 	[
-		"What happens when I outgrow D1?",
-		"A D1 database holds up to 10 GB on Workers Paid, which is tens of millions of events. Set <code>ANATELY_RETENTION_DAYS</code> to keep a rolling window, or install with <code>--lake</code> to stream events into Apache Iceberg tables in R2, which have no size limit.",
-	],
-	[
 		"Can my coding agent use it?",
 		"<code>anately init</code> writes <code>AGENTS.md</code>, a Claude Code skill and an MCP server entry into your project. The agent can then query trends, funnels, retention, people and replays, run read-only SQL, and create flags and experiments. Every answer comes with the SQL that produced it and a dashboard link.",
-	],
-	[
-		"Can I get my data out?",
-		"It is already yours: a SQLite database in your account. Query it with SQL in the dashboard or CLI, export it with <code>wrangler d1 export</code>, or point any Iceberg reader at the lake tables.",
 	],
 	[
 		"Is it ready for production?",
@@ -113,7 +105,7 @@ export const TOUR: TourItem[] = [
 		id: "sql",
 		label: "SQL",
 		title: "Every number shows the query behind it",
-		text: "Turn on the SQL switch and every panel shows the query that produced it. Copy it, change it, or start from scratch in the SQL editor. The same SQL runs on D1 and on the lake store.",
+		text: "Every section of the dashboard has an SQL button that shows the query behind it. Copy it, change it, or start from scratch in the SQL editor. The same SQL runs on D1 and on the lake store.",
 		bullets: [
 			"Read-only SQL in the dashboard, the CLI and MCP",
 			"Schema browser, results as a table or a chart, copy as CSV",
