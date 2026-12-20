@@ -26,7 +26,7 @@ import {
 import { EventPicker, FilterEditor } from "../components/filter-bar.tsx";
 import { cleanFilters, type FilterRow } from "../components/filter-editor.ts";
 import { Section } from "../components/report.tsx";
-import { toast } from "../components/ui.ts";
+import { toast } from "../components/toast.ts";
 import { ago, count, dateTime, initials } from "../format.ts";
 import { go, href, type Route, scope } from "../state.ts";
 

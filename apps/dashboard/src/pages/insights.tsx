@@ -71,7 +71,7 @@ import {
 } from "../components/insight-charts.tsx";
 import { INSIGHT_PROMPT } from "../components/prompts.ts";
 import { Section } from "../components/report.tsx";
-import { toast } from "../components/ui.ts";
+import { toast } from "../components/toast.ts";
 import { ago, count, percent } from "../format.ts";
 import { go, href, prefs, type Route, scope } from "../state.ts";
 

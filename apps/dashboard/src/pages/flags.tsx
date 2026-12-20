@@ -15,7 +15,7 @@ import { useApi } from "@/lib/use-api";
 import { api } from "../api.ts";
 import { CopyButton, Empty, ErrorState, Field, Loading, Meter, PageHeader } from "../components/blocks.tsx";
 import { Section } from "../components/report.tsx";
-import { toast } from "../components/ui.ts";
+import { toast } from "../components/toast.ts";
 import { go, href, type Route, scope } from "../state.ts";
 
 /** The PUT body for a flag: every field, so a save never drops one. */

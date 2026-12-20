@@ -34,7 +34,7 @@ import { api } from "../api.ts";
 import { CopyButton, Empty, ErrorState, Loading, PageHeader, Panel, Segmented } from "../components/blocks.tsx";
 import { BarList, LineChart, Sparkline } from "../components/charts.tsx";
 import { previousRange } from "../components/date-range.tsx";
-import { apiFilters } from "../filters.ts";
+import { apiFilters } from "../filters.tsx";
 import { capitalize, change, count, countryFlag, countryName, decimal, duration, percent } from "../format.ts";
 import { currentRoute, go, href, prefs, type Route, scope } from "../state.ts";
 import { KeyEvents as KeyEventRows, useConversions } from "./overview-panels.tsx";

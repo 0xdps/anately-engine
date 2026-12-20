@@ -36,7 +36,7 @@ import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
 import { CopyButton, Empty, ErrorState, Loading, PageHeader, Segmented } from "../components/blocks.tsx";
 import { SelectMenu } from "../components/select-menu.tsx";
-import { toast } from "../components/ui.ts";
+import { toast } from "../components/toast.ts";
 import { dateTime, duration } from "../format.ts";
 import { href, type Route, scope } from "../state.ts";
 

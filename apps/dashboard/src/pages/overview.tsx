@@ -17,9 +17,8 @@ import { CopyButton, Empty, ErrorState, Loading, Segmented } from "../components
 import { LineChart } from "../components/charts.tsx";
 import { HOME_PROMPTS } from "../components/prompts.ts";
 import { BarList, type BarRow, Metric, Section, StatRow } from "../components/report.tsx";
-import { apiFilters, filterChips } from "../filters.ts";
+import { apiFilters, FilterChips } from "../filters.tsx";
 import { capitalize, count, countryFlag, countryName, decimal, duration, percent } from "../format.ts";
-import { Legacy } from "../shell/legacy.tsx";
 import { type Route, scope } from "../state.ts";
 import { Campaigns, Change, KeyEvents, SiteHealth, useConversions } from "./overview-panels.tsx";
 import {
@@ -297,7 +296,7 @@ function Overview({ route }: { route: Route }) {
 		<>
 			<div className="mb-6 flex flex-wrap items-center gap-3">
 				<div className="min-w-0 flex-1">
-					<Legacy key={route.params.getAll("f").join("|")} render={() => filterChips()} />
+					<FilterChips />
 				</div>
 				<CopyButton text={prompt.prompt} label="Ask your agent" Icon={Bot} />
 			</div>

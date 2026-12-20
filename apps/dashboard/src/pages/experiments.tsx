@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
 import { CopyButton, Empty, ErrorState, Field, Loading, Meter, PageHeader, Stat } from "../components/blocks.tsx";
 import { Section } from "../components/report.tsx";
-import { toast } from "../components/ui.ts";
+import { toast } from "../components/toast.ts";
 import { count, dateTime, percent } from "../format.ts";
 import { go, href, type Route, scope } from "../state.ts";
 

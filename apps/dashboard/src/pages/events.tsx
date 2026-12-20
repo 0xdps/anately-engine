@@ -15,7 +15,7 @@ import { api } from "../api.ts";
 import { CopyButton, Empty, ErrorState, Field, Loading, Meter, PageHeader, Segmented } from "../components/blocks.tsx";
 import { rangeDays, rangeLabel } from "../components/date-range.tsx";
 import { Section } from "../components/report.tsx";
-import { toast } from "../components/ui.ts";
+import { toast } from "../components/toast.ts";
 import { ago, count, percent } from "../format.ts";
 import { go, href, type Route, scope } from "../state.ts";
 

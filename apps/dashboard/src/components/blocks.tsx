@@ -1,6 +1,6 @@
 /**
  * Building blocks for React pages: page header, panel (with its SQL pane), and the
- * loading, empty and error states. The React counterparts of components/ui.ts.
+ * loading, empty and error states.
  */
 
 import { Check, CircleAlert, Code, Copy, Inbox, type LucideIcon } from "lucide-react";
