@@ -23,12 +23,11 @@ import {
 	PageHeader,
 	Segmented,
 } from "../components/blocks.tsx";
-import { cleanFilters, type FilterRow, filterEditor } from "../components/filter-editor.ts";
-import { eventPicker } from "../components/picker.ts";
+import { EventPicker, FilterEditor } from "../components/filter-bar.tsx";
+import { cleanFilters, type FilterRow } from "../components/filter-editor.ts";
 import { Section } from "../components/report.tsx";
 import { toast } from "../components/ui.ts";
 import { ago, count, dateTime, initials } from "../format.ts";
-import { Legacy } from "../shell/legacy.tsx";
 import { go, href, type Route, scope } from "../state.ts";
 
 interface PersonSummary {
@@ -158,26 +157,23 @@ function useCohortEstimate(project: string | undefined) {
 function CohortForm({ onSaved }: { onSaved: () => void }) {
 	const project = scope().project;
 	const [name, setName] = useState("");
-	// The filter editor and event picker are DOM widgets that edit these in place.
-	const filters = useRef(blankFilters());
-	const didEvent = useRef("");
-	const [round, setRound] = useState(0);
+	const [filters, setFilters] = useState(blankFilters);
+	const [didEvent, setDidEvent] = useState("");
 	const estimate = useCohortEstimate(project);
-	const recount = () => estimate.recount(filters.current, didEvent.current);
-	// biome-ignore lint/correctness/useExhaustiveDependencies: count once per fresh form
-	useEffect(recount, [round]);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: recount when the definition changes
+	useEffect(() => estimate.recount(filters, didEvent), [filters, didEvent]);
 
 	const submit = async (e: FormEvent) => {
 		e.preventDefault();
-		const cleaned = cleanFilters(filters.current) ?? [];
+		const cleaned = cleanFilters(filters) ?? [];
 		if (!name.trim()) return toast("Name the cohort", "error");
-		if (!cleaned.length && !didEvent.current.trim()) return toast("Add a person property or a did-event", "error");
+		if (!cleaned.length && !didEvent.trim()) return toast("Add a person property or a did-event", "error");
 		try {
 			await api.post("/api/cohorts", {
 				project,
 				name: name.trim(),
 				filters: cleaned,
-				didEvent: didEvent.current.trim() || undefined,
+				didEvent: didEvent.trim() || undefined,
 			});
 		} catch (err) {
 			return toast(err instanceof Error ? err.message : "Could not save the cohort", "error");
@@ -185,9 +181,8 @@ function CohortForm({ onSaved }: { onSaved: () => void }) {
 		toast("Cohort saved");
 		invalidateValues("cohort");
 		setName("");
-		filters.current = blankFilters();
-		didEvent.current = "";
-		setRound(round + 1);
+		setFilters(blankFilters());
+		setDidEvent("");
 		onSaved();
 	};
 
@@ -205,27 +200,16 @@ function CohortForm({ onSaved }: { onSaved: () => void }) {
 			</Field>
 			<div className="grid gap-1.5">
 				<span className="text-[13px] font-semibold">Person properties</span>
-				<Legacy
-					key={`f${round}`}
-					render={() => filterEditor(filters.current, recount, { project, personOnly: true })}
-				/>
+				<FilterEditor filters={filters} onChange={setFilters} project={project} personOnly />
 			</div>
 			<div className="grid gap-1.5">
 				<span className="text-[13px] font-semibold">Did event</span>
-				<Legacy
-					key={`e${round}`}
-					render={() =>
-						eventPicker({
-							value: "",
-							project,
-							label: "Did event",
-							placeholder: "Optional — people who did this event",
-							onChange: (v) => {
-								didEvent.current = v;
-								recount();
-							},
-						})
-					}
+				<EventPicker
+					value={didEvent}
+					onChange={setDidEvent}
+					project={project}
+					label="Did event"
+					placeholder="Optional — people who did this event"
 				/>
 			</div>
 			<div className="flex flex-wrap items-center gap-3">

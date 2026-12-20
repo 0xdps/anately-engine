@@ -28,9 +28,9 @@ export interface FilterEditorOptions {
 	personOnly?: boolean;
 }
 
-type Kind = "cohort" | "string" | "number" | "boolean";
+export type Kind = "cohort" | "string" | "number" | "boolean";
 
-const OPS: Record<Kind, [string, string][]> = {
+export const OPS: Record<Kind, [string, string][]> = {
 	cohort: [
 		["eq", "is in"],
 		["neq", "is not in"],
@@ -61,13 +61,13 @@ const OPS: Record<Kind, [string, string][]> = {
 	],
 };
 
-const NO_VALUE = new Set(["is_set", "is_not_set"]);
-const MULTI = new Set(["eq", "neq"]);
-const NUMERIC = new Set(["gt", "gte", "lt", "lte"]);
+export const NO_VALUE = new Set(["is_set", "is_not_set"]);
+export const MULTI = new Set(["eq", "neq"]);
+export const NUMERIC = new Set(["gt", "gte", "lt", "lte"]);
 const COLUMNS = new Set(COLUMN_OPTIONS.map((c) => c.name));
 
 /** Best guess before the catalog loads, so the row renders immediately. */
-function guessKind(f: FilterRow): Kind {
+export function guessKind(f: FilterRow): Kind {
 	if (f.property === "cohort") return "cohort";
 	const first = Array.isArray(f.value) ? f.value[0] : f.value;
 	if (typeof first === "number" || NUMERIC.has(f.op ?? "")) return "number";
@@ -75,7 +75,11 @@ function guessKind(f: FilterRow): Kind {
 	return "string";
 }
 
-async function resolveKind(property: string, event: string | undefined, project: string | undefined): Promise<Kind> {
+export async function resolveKind(
+	property: string,
+	event: string | undefined,
+	project: string | undefined,
+): Promise<Kind> {
 	if (property === "cohort") return "cohort";
 	if (!property || COLUMNS.has(property)) return "string";
 	const props = property.startsWith("person.")
@@ -90,13 +94,13 @@ async function resolveKind(property: string, event: string | undefined, project:
 	return "string";
 }
 
-function coerce(raw: string, kind: Kind): string | number | boolean {
+export function coerce(raw: string, kind: Kind): string | number | boolean {
 	if (kind === "number" && /^-?\d+(\.\d+)?$/.test(raw)) return Number(raw);
 	if (kind === "boolean" && (raw === "true" || raw === "false")) return raw === "true";
 	return raw;
 }
 
-const valuesOf = (f: FilterRow): string[] =>
+export const valuesOf = (f: FilterRow): string[] =>
 	f.value === undefined || f.value === null || f.value === ""
 		? []
 		: (Array.isArray(f.value) ? f.value : [f.value]).map(String);

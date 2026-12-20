@@ -30,12 +30,11 @@ import { useApi } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
 import { CopyButton, Empty, ErrorState, Field, Loading, PageHeader } from "../components/blocks.tsx";
-import { cleanFilters, type FilterRow, filterEditor } from "../components/filter-editor.ts";
-import { eventPicker } from "../components/picker.ts";
+import { EventPicker, FilterEditor } from "../components/filter-bar.tsx";
+import { cleanFilters, type FilterRow } from "../components/filter-editor.ts";
 import { Section } from "../components/report.tsx";
 import { SelectMenu } from "../components/select-menu.tsx";
 import { ago, dateTime, duration } from "../format.ts";
-import { Legacy } from "../shell/legacy.tsx";
 import { go, href, type Route, scope } from "../state.ts";
 import { ReplayPlayer, rememberList } from "./replay-player.tsx";
 
@@ -195,10 +194,10 @@ function SignalChips({ s }: { s: ListState }) {
 	);
 }
 
-/** URL, did/never-did events, length and property filters. The pickers and filter editor are legacy widgets. */
+/** URL, did/never-did events, length and property filters. */
 function MoreFilters({ s }: { s: ListState }) {
-	// Edits collect here and apply together; the pickers and editor change it in place.
-	const [draft] = useState(() => structuredClone(s));
+	// Edits collect here and apply together.
+	const [draft, setDraft] = useState(() => structuredClone(s));
 	const [url, setUrl] = useState(s.url);
 	const project = scope().project;
 	return (
@@ -213,25 +212,17 @@ function MoreFilters({ s }: { s: ListState }) {
 					/>
 				</Field>
 				<Field label="Did this event">
-					<Legacy
-						render={() =>
-							eventPicker({
-								value: draft.did,
-								placeholder: "Any event",
-								onChange: (v) => (draft.did = v),
-							})
-						}
+					<EventPicker
+						value={draft.did}
+						placeholder="Any event"
+						onChange={(did) => setDraft((d) => ({ ...d, did }))}
 					/>
 				</Field>
 				<Field label="But never did">
-					<Legacy
-						render={() =>
-							eventPicker({
-								value: draft.not,
-								placeholder: "No exclusion",
-								onChange: (v) => (draft.not = v),
-							})
-						}
+					<EventPicker
+						value={draft.not}
+						placeholder="No exclusion"
+						onChange={(not) => setDraft((d) => ({ ...d, not }))}
 					/>
 				</Field>
 				<Field label="Length">
@@ -244,7 +235,12 @@ function MoreFilters({ s }: { s: ListState }) {
 				</Field>
 			</div>
 			<Field label="Where any event matches">
-				<Legacy render={() => filterEditor(draft.filters, () => {}, { cohorts: true, project })} />
+				<FilterEditor
+					filters={draft.filters}
+					project={project}
+					cohorts
+					onChange={(filters) => setDraft((d) => ({ ...d, filters }))}
+				/>
 			</Field>
 			<div className="flex gap-2">
 				<Button size="sm" onClick={() => apply({ ...draft, url: url.trim() })}>
