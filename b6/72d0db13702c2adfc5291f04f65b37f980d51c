@@ -1,0 +1,58 @@
+packages/cli/src/commands/upgrade.ts
+  s_cdd6146614a410::t_a845c30040cdcf 351,356
+README.md
+  s_cdd6146614a410::t_a845c30040cdcf 46
+apps/landing/src/pages/index.astro
+  s_cdd6146614a410::t_a845c30040cdcf 27
+scripts/site-assets.ts
+  s_cdd6146614a410::t_a845c30040cdcf 255,267,355
+apps/landing/docs/architecture.md
+  s_cdd6146614a410::t_a845c30040cdcf 13
+apps/dashboard/src/state.ts
+  s_cdd6146614a410::t_a845c30040cdcf 85
+packages/cli/src/agent-files.ts
+  s_cdd6146614a410::t_a845c30040cdcf 31
+apps/worker/test/server.ts
+  s_cdd6146614a410::t_a845c30040cdcf 136
+apps/worker/src/app.ts
+  s_cdd6146614a410::t_cc32246625fb91 74-90,118-119
+  s_cdd6146614a410::t_a845c30040cdcf 60,64,120,124
+  s_cdd6146614a410::t_9c0ab37a5bd6b7 72-73,151
+apps/worker/test/app.test.ts
+  s_cdd6146614a410::t_0a84068b653816 70-77
+  s_cdd6146614a410::t_a845c30040cdcf 66,574
+packages/cli/src/commands/init.ts
+  s_cdd6146614a410::t_a845c30040cdcf 402,451
+apps/landing/src/components/sections/Hero.astro
+  s_cdd6146614a410::t_a845c30040cdcf 67
+apps/worker/src/service.ts
+  s_cdd6146614a410::t_a845c30040cdcf 452
+apps/landing/docs/getting-started.md
+  s_cdd6146614a410::t_a845c30040cdcf 109,122
+  s_cdd6146614a410::t_0a84068b653816 72-80
+apps/worker/e2e/e2e.test.ts
+  s_cdd6146614a410::t_a845c30040cdcf 226,239,244,253,255,264,274,276,286
+quality-baseline.json
+  s_cdd6146614a410::t_3f8205e61fa38a 6,11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b672d0db13702c2adfc5291f04f65b37f980d51c",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
