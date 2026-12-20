@@ -1,8 +1,8 @@
 {
   "project": "demo",
   "event": "signup_completed",
-  "sampled": 404,
-  "lastSeen": "2026-12-19T05:48:00.775Z",
+  "sampled": 381,
+  "lastSeen": "2026-12-20T12:55:11.269Z",
   "description": "Fired once the account exists and the person is signed in, right after identify().",
   "owner": "Growth",
   "properties": [
@@ -24,7 +24,7 @@
       "types": [
         "string"
       ],
-      "coverage": 0.995049504950495,
+      "coverage": 0.994750656167979,
       "examples": [
         "email",
         "github",
@@ -33,8 +33,8 @@
       "description": "email, google or github."
     }
   ],
-  "summary": "\"signup_completed\": 2 properties across the latest 404 events.",
+  "summary": "\"signup_completed\": 2 properties across the latest 381 events.",
   "sql": [
-    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = 'signup_completed' AND ts_ms >= 1795067445668\nORDER BY ts_ms DESC LIMIT 500"
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = 'signup_completed' AND ts_ms >= 1795179433124\nORDER BY ts_ms DESC LIMIT 500"
   ]
 }

@@ -198,49 +198,12 @@ const SHOTS: {
 	dark?: boolean;
 	prepare?: (page: Page) => Promise<void>;
 }[] = [
-	{
-		name: "web",
-		hash: "#/reports?project=demo&from=-30d",
-		dark: true,
-		prepare: async (page) => {
-			// The homepage hero: collapse the agent prompts so the chart sits high, then
-			// record where the chart and the SQL switch are, so the site can lay its
-			// "see-through" SQL pane exactly over them (apps/landing/public/img/web-layout.json).
-			await page
-				.getByRole("button", { name: "Hide", exact: true })
-				.first()
-				.click()
-				.catch(() => undefined);
-			await page.waitForTimeout(600);
-			const layout = await page.evaluate(() => {
-				const vw = innerWidth;
-				const vh = innerHeight;
-				const pct = (el: Element | null | undefined) => {
-					if (!el) return null;
-					const r = el.getBoundingClientRect();
-					const top = Math.max(0, r.top);
-					const bottom = Math.min(vh, r.bottom);
-					return {
-						left: +((r.left / vw) * 100).toFixed(2),
-						top: +((top / vh) * 100).toFixed(2),
-						width: +((r.width / vw) * 100).toFixed(2),
-						height: +(((bottom - top) / vh) * 100).toFixed(2),
-					};
-				};
-				return {
-					sql: pct(document.querySelector(".sql-switch")),
-					chart: pct(document.querySelector("svg[role=img]")?.closest("section")),
-				};
-			});
-			if (!layout.sql || !layout.chart) throw new Error("Hero layout: chart or SQL switch not found");
-			writeFileSync(join(site, "img", "web-layout.json"), `${JSON.stringify(layout, null, "\t")}\n`);
-		},
-	},
-	{ name: "funnel", hash: "#/insights/visit-to-paid?project=demo&from=-30d", dark: true },
-	{ name: "retention", hash: "#/insights/writer-retention?project=demo&from=-56d", dark: true },
-	{ name: "trends", hash: "#/insights/signups-by-plan?project=demo&from=-30d" },
-	{ name: "insights", hash: "#/insights?project=demo&from=-30d" },
-	{ name: "people", hash: "#/users?project=demo&from=-30d" },
+	{ name: "web", hash: "#/overview?project=demo&from=-30d", dark: true },
+	{ name: "funnel", hash: "#/explore/visit-to-paid?project=demo&from=-30d", dark: true },
+	{ name: "retention", hash: "#/explore/writer-retention?project=demo&from=-56d", dark: true },
+	{ name: "trends", hash: "#/explore/signups-by-plan?project=demo&from=-30d" },
+	{ name: "insights", hash: "#/explore?project=demo&from=-30d" },
+	{ name: "people", hash: "#/people?project=demo&from=-30d" },
 	{ name: "replays", hash: "#/replays?project=demo&from=-7d" },
 	{
 		name: "replay",
@@ -263,17 +226,17 @@ const SHOTS: {
 			await page.waitForTimeout(300);
 		},
 	},
-	{ name: "experiment", hash: "#/experiments/pricing-page-v2?project=demo&from=-30d", dark: true },
-	{ name: "flags", hash: "#/flags?project=demo&from=-30d" },
-	{ name: "events", hash: "#/events?project=demo&from=-30d" },
-	{ name: "sql", hash: "#/sql?project=demo&from=-7d", dark: true },
+	{ name: "experiment", hash: "#/releases/experiments/pricing-page-v2?project=demo&from=-30d", dark: true },
+	{ name: "flags", hash: "#/releases/flags?project=demo&from=-30d" },
+	{ name: "events", hash: "#/data/events?project=demo&from=-30d" },
+	{ name: "sql", hash: "#/data/sql?project=demo&from=-7d", dark: true },
 	{
 		name: "show-sql",
-		hash: "#/reports?project=demo&from=-30d",
+		hash: "#/overview?project=demo&from=-30d",
 		prepare: async (page) => {
-			await page.keyboard.press("s");
+			await page.click("section:has(h2:text-is('Traffic')) button:text-is('SQL')");
 			await page.waitForTimeout(600);
-			await page.locator(".sql-pane").first().scrollIntoViewIfNeeded();
+			await page.locator("section:has(h2:text-is('Traffic')) pre").first().scrollIntoViewIfNeeded();
 			await page.waitForTimeout(300);
 		},
 	},
@@ -301,7 +264,7 @@ async function screenshots(): Promise<void> {
 	// Phone width, for the responsive claim.
 	const phone = await dashboard("light", { width: 390, height: 844 });
 	const page = await phone.newPage();
-	await page.goto(`${G}/app#/reports?project=demo&from=-30d`);
+	await page.goto(`${G}/app#/overview?project=demo&from=-30d`);
 	await settle(page);
 	await toWebp(await page.screenshot(), join(out, "web-phone-light.webp"));
 	await phone.close();
@@ -314,8 +277,8 @@ async function screenshots(): Promise<void> {
     <div style="position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 10%,rgba(255,255,255,.08),transparent 60%)"></div>
     <div style="position:absolute;left:64px;top:64px;width:520px">
       <div style="display:flex;align-items:center;gap:12px;font-size:28px;font-weight:700;letter-spacing:-.01em"><img src="data:image/webp;base64,${logo}" style="height:32px">Anately Analytics</div>
-      <div style="margin-top:38px;font-size:54px;line-height:1.05;font-weight:700;letter-spacing:-.03em">Product analytics that lives in your Cloudflare account.</div>
-      <div style="margin-top:26px;font-size:22px;color:#a3a3a3;line-height:1.4">Web analytics, funnels, session replay and A/B tests. Open source, and your agent can query it.</div>
+      <div style="margin-top:38px;font-size:54px;line-height:1.05;font-weight:700;letter-spacing:-.03em">Analytics your agent can read.</div>
+      <div style="margin-top:26px;font-size:22px;color:#a3a3a3;line-height:1.4">Open-source product analytics in your own Cloudflare account. Your coding agent installs it and asks it questions.</div>
       <div style="margin-top:34px;display:inline-block;font:22px ui-monospace,Menlo,monospace;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 20px">$ npx anately-cli init</div>
     </div>
     <img src="data:image/webp;base64,${shot}" style="position:absolute;left:640px;top:70px;width:900px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12)">
@@ -357,27 +320,25 @@ async function demo(): Promise<void> {
 	});
 
 	const start = [
-		"#/reports",
-		"#/reports/marketing",
-		"#/reports/health",
-		"#/insights",
-		"#/insights/new/trends",
-		"#/insights/new/funnel",
-		"#/insights/new/retention",
-		"#/users",
-		"#/users?tab=cohorts",
+		"#/overview",
+		"#/explore",
+		"#/explore/new/trends",
+		"#/explore/new/funnel",
+		"#/explore/new/retention",
+		"#/people",
+		"#/people?tab=cohorts",
 		"#/replays",
-		"#/flags",
-		"#/experiments",
-		"#/events",
-		"#/sql",
+		"#/releases/flags",
+		"#/releases/experiments",
+		"#/data/events",
+		"#/data/sql",
 		"#/settings",
 	];
 	const queue: string[] = [];
 	for (const from of ["-7d", "-30d", "-90d"])
 		for (const s of start) queue.push(`${s}${s.includes("?") ? "&" : "?"}project=demo&from=${from}`);
 	for (const metric of ["visitors", "pageviews", "sessions", "bounce", "duration"])
-		queue.push(`#/reports?project=demo&from=-30d&metric=${metric}`);
+		queue.push(`#/overview?project=demo&from=-30d&metric=${metric}`);
 	const seen = new Set<string>();
 	const normal = (hash: string) => {
 		const [path, query = ""] = hash.split("?");
@@ -393,13 +354,13 @@ async function demo(): Promise<void> {
 		seen.add(key);
 		await page.goto(`${G}/app${hash}`);
 		await settle(page);
-		// Follow links one level deeper from list pages (insights, people, replays, experiments…).
+		// Follow links one level deeper from list pages (explore, people, replays, releases…).
 		if (!hash.includes("from=-30d")) continue;
 		const links = await page.$$eval('a[href^="#/"]', (as) => as.map((a) => a.getAttribute("href")!));
 		for (const link of links) {
 			const page_ = link.split("?")[0]!;
 			if (
-				/^#\/(insights\/[^/]+|users\/[^/?]+|replays\/[^/?]+|experiments\/[^/?]+|flags\/[^/?]+|events\/[^/?]+)$/.test(
+				/^#\/(explore\/[^/]+|people\/[^/?]+|replays\/[^/?]+|releases\/(experiments|flags)\/[^/?]+|data\/events\/[^/?]+)$/.test(
 					page_,
 				) &&
 				!page_.endsWith("/new")

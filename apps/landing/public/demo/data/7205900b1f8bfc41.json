@@ -8,87 +8,87 @@
   "rows": [
     {
       "value": "Direct / None",
-      "visitors": 377,
-      "sessions": 475,
-      "converted": 41,
-      "rate": 0.10875331564986737,
-      "bounceRate": 0.3713527851458886
+      "visitors": 364,
+      "sessions": 450,
+      "converted": 37,
+      "rate": 0.10164835164835165,
+      "bounceRate": 0.42857142857142855
     },
     {
       "value": "google.com",
-      "visitors": 180,
-      "sessions": 187,
-      "converted": 19,
-      "rate": 0.10555555555555556,
-      "bounceRate": 0.3055555555555556
+      "visitors": 205,
+      "sessions": 214,
+      "converted": 33,
+      "rate": 0.16097560975609757,
+      "bounceRate": 0.36097560975609755
+    },
+    {
+      "value": "reddit.com",
+      "visitors": 53,
+      "sessions": 57,
+      "converted": 7,
+      "rate": 0.1320754716981132,
+      "bounceRate": 0.37735849056603776
+    },
+    {
+      "value": "t.co",
+      "visitors": 53,
+      "sessions": 54,
+      "converted": 3,
+      "rate": 0.05660377358490566,
+      "bounceRate": 0.2641509433962264
     },
     {
       "value": "news.ycombinator.com",
-      "visitors": 53,
-      "sessions": 53,
-      "converted": 3,
-      "rate": 0.05660377358490566,
-      "bounceRate": 0.5471698113207547
+      "visitors": 46,
+      "sessions": 46,
+      "converted": 5,
+      "rate": 0.10869565217391304,
+      "bounceRate": 0.30434782608695654
     },
     {
       "value": "facebook.com",
       "visitors": 42,
-      "sessions": 42,
+      "sessions": 43,
       "converted": 5,
       "rate": 0.11904761904761904,
       "bounceRate": 0.40476190476190477
-    },
-    {
-      "value": "reddit.com",
-      "visitors": 42,
-      "sessions": 44,
-      "converted": 5,
-      "rate": 0.11904761904761904,
-      "bounceRate": 0.40476190476190477
-    },
-    {
-      "value": "t.co",
-      "visitors": 39,
-      "sessions": 39,
-      "converted": 2,
-      "rate": 0.05128205128205128,
-      "bounceRate": 0.41025641025641024
-    },
-    {
-      "value": "duckduckgo.com",
-      "visitors": 31,
-      "sessions": 34,
-      "converted": 3,
-      "rate": 0.0967741935483871,
-      "bounceRate": 0.3225806451612903
     },
     {
       "value": "producthunt.com",
-      "visitors": 30,
-      "sessions": 30,
+      "visitors": 38,
+      "sessions": 40,
       "converted": 3,
-      "rate": 0.1,
-      "bounceRate": 0.4
+      "rate": 0.07894736842105263,
+      "bounceRate": 0.47368421052631576
+    },
+    {
+      "value": "duckduckgo.com",
+      "visitors": 23,
+      "sessions": 23,
+      "converted": 1,
+      "rate": 0.043478260869565216,
+      "bounceRate": 0.391304347826087
     },
     {
       "value": "bing.com",
-      "visitors": 29,
-      "sessions": 30,
-      "converted": 4,
-      "rate": 0.13793103448275862,
-      "bounceRate": 0.3103448275862069
+      "visitors": 15,
+      "sessions": 15,
+      "converted": 3,
+      "rate": 0.2,
+      "bounceRate": 0.06666666666666667
     },
     {
       "value": "github.com",
-      "visitors": 23,
-      "sessions": 23,
-      "converted": 3,
-      "rate": 0.13043478260869565,
-      "bounceRate": 0.391304347826087
+      "visitors": 13,
+      "sessions": 14,
+      "converted": 1,
+      "rate": 0.07692307692307693,
+      "bounceRate": 0.3076923076923077
     }
   ],
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797054546813\n    AND e.ts_ms < 1797659346813\n    AND e.event IN ('$pageview', 'signup_completed', 'subscription_started')\n),\nfirsts AS (SELECT distinct_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY distinct_id),\ntouch AS (\n  SELECT ev.distinct_id, MIN(COALESCE(NULLIF(ev.referrer_host, ''), 'Direct / None')) AS val\n  FROM ev JOIN firsts ON firsts.distinct_id = ev.distinct_id AND ev.ts_ms = firsts.t AND ev.event = '$pageview'\n  GROUP BY ev.distinct_id\n),\nvisits AS (SELECT distinct_id, COUNT(DISTINCT session_id) AS sessions, COUNT(*) AS views FROM ev WHERE event = '$pageview' GROUP BY distinct_id),\nconv AS (SELECT DISTINCT distinct_id FROM ev WHERE event IN ('signup_completed', 'subscription_started'))\nSELECT touch.val AS val, COUNT(*) AS visitors, SUM(visits.sessions) AS sessions,\n  SUM(CASE WHEN conv.distinct_id IS NULL THEN 0 ELSE 1 END) AS converted,\n  SUM(CASE WHEN visits.views = 1 THEN 1 ELSE 0 END) AS bounced\nFROM touch\nJOIN visits ON visits.distinct_id = touch.distinct_id\nLEFT JOIN conv ON conv.distinct_id = touch.distinct_id\nGROUP BY touch.val ORDER BY visitors DESC, touch.val ASC LIMIT 25"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797166581017\n    AND e.ts_ms < 1797771381017\n    AND e.event IN ('$pageview', 'signup_completed', 'subscription_started')\n),\nfirsts AS (SELECT distinct_id, MIN(ts_ms) AS t FROM ev WHERE event = '$pageview' GROUP BY distinct_id),\ntouch AS (\n  SELECT ev.distinct_id, MIN(COALESCE(NULLIF(ev.referrer_host, ''), 'Direct / None')) AS val\n  FROM ev JOIN firsts ON firsts.distinct_id = ev.distinct_id AND ev.ts_ms = firsts.t AND ev.event = '$pageview'\n  GROUP BY ev.distinct_id\n),\nvisits AS (SELECT distinct_id, COUNT(DISTINCT session_id) AS sessions, COUNT(*) AS views FROM ev WHERE event = '$pageview' GROUP BY distinct_id),\nconv AS (SELECT DISTINCT distinct_id FROM ev WHERE event IN ('signup_completed', 'subscription_started'))\nSELECT touch.val AS val, COUNT(*) AS visitors, SUM(visits.sessions) AS sessions,\n  SUM(CASE WHEN conv.distinct_id IS NULL THEN 0 ELSE 1 END) AS converted,\n  SUM(CASE WHEN visits.views = 1 THEN 1 ELSE 0 END) AS bounced\nFROM touch\nJOIN visits ON visits.distinct_id = touch.distinct_id\nLEFT JOIN conv ON conv.distinct_id = touch.distinct_id\nGROUP BY touch.val ORDER BY visitors DESC, touch.val ASC LIMIT 25"
   ],
-  "summary": "Top referrers by visitors: Direct / None 377 (10.9% converted), google.com 180 (10.6% converted), news.ycombinator.com 53 (5.7% converted), facebook.com 42 (11.9% converted), reddit.com 42 (11.9% converted)."
+  "summary": "Top referrers by visitors: Direct / None 364 (10.2% converted), google.com 205 (16.1% converted), reddit.com 53 (13.2% converted), t.co 53 (5.7% converted), news.ycombinator.com 46 (10.9% converted)."
 }

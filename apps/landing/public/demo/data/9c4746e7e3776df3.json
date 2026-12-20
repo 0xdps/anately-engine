@@ -1,0 +1,321 @@
+{
+  "project": "demo",
+  "session": "01a29385-0b50-7796-ab90-aecb64601044",
+  "person": "user-maya",
+  "device": "desktop, Chrome, GB",
+  "started": "2026-12-20T12:54:59.702Z",
+  "transcript": "Session 01a29385-0b50-7796-ab90-aecb64601044\nPerson: user-maya\nDevice: desktop, Chrome, GB\nDuration 00:18 (00:15 active), 2 pages, 9 clicks (1 rage, 1 dead, 2 followed by an error), 1 input, 1 error, 6 console errors, 6 failed requests\n\n00:03 Clicked \"See pricing\" (link) · #cta > a\n00:07 Clicked \"Choose Team\" (button)\n00:07 Viewed /signup — \"Sign up, Inkwell\"\n00:11 Typed into \"Email\" (input) · #email\n00:11 Clicked \"Create account\" (button) · #signup > button\n00:11 Event signup_completed (plan=\"team\")\n00:11 Viewed /app — \"Your notes, Inkwell\"\n00:14 Clicked \"Upgrade now\" (button) · #pay [dead click: nothing changed; an error followed]\n00:14 Event upgrade_clicked\n00:14 ERROR TypeError: Cannot read properties of undefined (reading 'number')\n      at HTMLButtonElement.<anonymous> (http://inkwell.example/app:24:19)\n00:14 Request failed: POST http://inkwell.example/api/billing → 404 (12 ms)\n00:14 Console error: Billing request failed: 404\n00:16 Rage-clicked \"Upgrade now\" (button) ×5 · #pay [an error followed]\n00:16 Event upgrade_clicked ×5\n00:16 Request failed: POST http://inkwell.example/api/billing → 404 (13 ms)\n00:16 Console error: Billing request failed: 404\n00:16 Request failed: POST http://inkwell.example/api/billing → 404 (15 ms)\n00:16 Console error: Billing request failed: 404\n00:17 Request failed: POST http://inkwell.example/api/billing → 404 (11 ms)\n00:17 Console error: Billing request failed: 404\n00:17 Request failed: POST http://inkwell.example/api/billing → 404 (12 ms)\n00:17 Console error: Billing request failed: 404\n00:17 Request failed: POST http://inkwell.example/api/billing → 404 (13 ms)\n00:17 Console error: Billing request failed: 404",
+  "stats": {
+    "durationSeconds": 18,
+    "activeSeconds": 15,
+    "pages": 2,
+    "clicks": 9,
+    "rageClicks": 1,
+    "deadClicks": 1,
+    "errorClicks": 2,
+    "inputs": 1,
+    "errors": 1,
+    "consoleErrors": 6,
+    "failedRequests": 6,
+    "customEvents": 7
+  },
+  "highlights": [
+    {
+      "at": "00:14",
+      "what": "Clicked \"Upgrade now\" (button)",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=14645"
+    },
+    {
+      "at": "00:14",
+      "what": "ERROR TypeError: Cannot read properties of undefined (reading 'number')",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=14649"
+    },
+    {
+      "at": "00:14",
+      "what": "Request failed: POST http://inkwell.example/api/billing → 404 (12 ms)",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=14658"
+    },
+    {
+      "at": "00:14",
+      "what": "Console error: Billing request failed: 404",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=14658"
+    },
+    {
+      "at": "00:16",
+      "what": "Rage-clicked \"Upgrade now\" (button) ×5",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=16678"
+    },
+    {
+      "at": "00:16",
+      "what": "Request failed: POST http://inkwell.example/api/billing → 404 (13 ms)",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=16690"
+    },
+    {
+      "at": "00:16",
+      "what": "Console error: Billing request failed: 404",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=16690"
+    },
+    {
+      "at": "00:16",
+      "what": "Request failed: POST http://inkwell.example/api/billing → 404 (15 ms)",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=16875"
+    },
+    {
+      "at": "00:16",
+      "what": "Console error: Billing request failed: 404",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=16875"
+    },
+    {
+      "at": "00:17",
+      "what": "Request failed: POST http://inkwell.example/api/billing → 404 (11 ms)",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=17057"
+    },
+    {
+      "at": "00:17",
+      "what": "Console error: Billing request failed: 404",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=17057"
+    },
+    {
+      "at": "00:17",
+      "what": "Request failed: POST http://inkwell.example/api/billing → 404 (12 ms)",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=17240"
+    },
+    {
+      "at": "00:17",
+      "what": "Console error: Billing request failed: 404",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=17240"
+    },
+    {
+      "at": "00:17",
+      "what": "Request failed: POST http://inkwell.example/api/billing → 404 (13 ms)",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=17424"
+    },
+    {
+      "at": "00:17",
+      "what": "Console error: Billing request failed: 404",
+      "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=17424"
+    }
+  ],
+  "notes": [],
+  "startedAt": 1797771299702,
+  "endedAt": 1797771317381,
+  "timeline": [
+    {
+      "ts": 1797771302810,
+      "kind": "click",
+      "text": "Clicked \"See pricing\" (link)",
+      "label": "\"See pricing\" (link)",
+      "selector": "#cta > a",
+      "t": 3108
+    },
+    {
+      "ts": 1797771306913,
+      "kind": "click",
+      "text": "Clicked \"Choose Team\" (button)",
+      "label": "\"Choose Team\" (button)",
+      "t": 7211
+    },
+    {
+      "ts": 1797771306929,
+      "kind": "page",
+      "text": "Viewed /signup — \"Sign up, Inkwell\"",
+      "url": "http://inkwell.example/signup",
+      "t": 7227
+    },
+    {
+      "ts": 1797771311264,
+      "kind": "input",
+      "text": "Typed into \"Email\" (input)",
+      "label": "\"Email\" (input)",
+      "selector": "#email",
+      "t": 11562
+    },
+    {
+      "ts": 1797771311265,
+      "kind": "click",
+      "text": "Clicked \"Create account\" (button)",
+      "label": "\"Create account\" (button)",
+      "selector": "#signup > button",
+      "t": 11563
+    },
+    {
+      "ts": 1797771311269,
+      "kind": "event",
+      "text": "Event signup_completed (plan=\"team\")",
+      "t": 11567
+    },
+    {
+      "ts": 1797771311295,
+      "kind": "page",
+      "text": "Viewed /app — \"Your notes, Inkwell\"",
+      "url": "http://inkwell.example/app",
+      "t": 11593
+    },
+    {
+      "ts": 1797771314347,
+      "kind": "click",
+      "text": "Clicked \"Upgrade now\" (button)",
+      "label": "\"Upgrade now\" (button)",
+      "selector": "#pay",
+      "signals": [
+        "dead",
+        "error"
+      ],
+      "level": "error",
+      "t": 14645
+    },
+    {
+      "ts": 1797771314350,
+      "kind": "event",
+      "text": "Event upgrade_clicked",
+      "t": 14648
+    },
+    {
+      "ts": 1797771314351,
+      "kind": "error",
+      "level": "error",
+      "text": "ERROR TypeError: Cannot read properties of undefined (reading 'number')",
+      "detail": "Cannot read properties of undefined (reading 'number')\nat HTMLButtonElement.<anonymous> (http://inkwell.example/app:24:19)",
+      "t": 14649
+    },
+    {
+      "ts": 1797771314360,
+      "kind": "network",
+      "level": "error",
+      "text": "Request failed: POST http://inkwell.example/api/billing → 404 (12 ms)",
+      "url": "http://inkwell.example/api/billing",
+      "detail": "POST http://inkwell.example/api/billing\nStatus: 404\nDuration: 12 ms",
+      "verbose": false,
+      "t": 14658
+    },
+    {
+      "ts": 1797771314360,
+      "kind": "console",
+      "level": "error",
+      "text": "Console error: Billing request failed: 404",
+      "detail": "Billing request failed: 404",
+      "verbose": false,
+      "t": 14658
+    },
+    {
+      "ts": 1797771316380,
+      "kind": "click",
+      "text": "Rage-clicked \"Upgrade now\" (button) ×5",
+      "label": "\"Upgrade now\" (button)",
+      "selector": "#pay",
+      "count": 5,
+      "end": 1797771317113,
+      "signals": [
+        "rage",
+        "error"
+      ],
+      "level": "error",
+      "t": 16678
+    },
+    {
+      "ts": 1797771316383,
+      "kind": "event",
+      "text": "Event upgrade_clicked ×5",
+      "count": 5,
+      "t": 16681
+    },
+    {
+      "ts": 1797771316392,
+      "kind": "network",
+      "level": "error",
+      "text": "Request failed: POST http://inkwell.example/api/billing → 404 (13 ms)",
+      "url": "http://inkwell.example/api/billing",
+      "detail": "POST http://inkwell.example/api/billing\nStatus: 404\nDuration: 13 ms",
+      "verbose": false,
+      "t": 16690
+    },
+    {
+      "ts": 1797771316392,
+      "kind": "console",
+      "level": "error",
+      "text": "Console error: Billing request failed: 404",
+      "detail": "Billing request failed: 404",
+      "verbose": false,
+      "t": 16690
+    },
+    {
+      "ts": 1797771316577,
+      "kind": "network",
+      "level": "error",
+      "text": "Request failed: POST http://inkwell.example/api/billing → 404 (15 ms)",
+      "url": "http://inkwell.example/api/billing",
+      "detail": "POST http://inkwell.example/api/billing\nStatus: 404\nDuration: 15 ms",
+      "verbose": false,
+      "t": 16875
+    },
+    {
+      "ts": 1797771316577,
+      "kind": "console",
+      "level": "error",
+      "text": "Console error: Billing request failed: 404",
+      "detail": "Billing request failed: 404",
+      "verbose": false,
+      "t": 16875
+    },
+    {
+      "ts": 1797771316759,
+      "kind": "network",
+      "level": "error",
+      "text": "Request failed: POST http://inkwell.example/api/billing → 404 (11 ms)",
+      "url": "http://inkwell.example/api/billing",
+      "detail": "POST http://inkwell.example/api/billing\nStatus: 404\nDuration: 11 ms",
+      "verbose": false,
+      "t": 17057
+    },
+    {
+      "ts": 1797771316759,
+      "kind": "console",
+      "level": "error",
+      "text": "Console error: Billing request failed: 404",
+      "detail": "Billing request failed: 404",
+      "verbose": false,
+      "t": 17057
+    },
+    {
+      "ts": 1797771316942,
+      "kind": "network",
+      "level": "error",
+      "text": "Request failed: POST http://inkwell.example/api/billing → 404 (12 ms)",
+      "url": "http://inkwell.example/api/billing",
+      "detail": "POST http://inkwell.example/api/billing\nStatus: 404\nDuration: 12 ms",
+      "verbose": false,
+      "t": 17240
+    },
+    {
+      "ts": 1797771316942,
+      "kind": "console",
+      "level": "error",
+      "text": "Console error: Billing request failed: 404",
+      "detail": "Billing request failed: 404",
+      "verbose": false,
+      "t": 17240
+    },
+    {
+      "ts": 1797771317126,
+      "kind": "network",
+      "level": "error",
+      "text": "Request failed: POST http://inkwell.example/api/billing → 404 (13 ms)",
+      "url": "http://inkwell.example/api/billing",
+      "detail": "POST http://inkwell.example/api/billing\nStatus: 404\nDuration: 13 ms",
+      "verbose": false,
+      "t": 17424
+    },
+    {
+      "ts": 1797771317126,
+      "kind": "console",
+      "level": "error",
+      "text": "Console error: Billing request failed: 404",
+      "detail": "Billing request failed: 404",
+      "verbose": false,
+      "t": 17424
+    }
+  ],
+  "summary": "Session 01a29385-0b50-7796-ab90-aecb64601044 Person: user-maya Device: desktop, Chrome, GB Duration 00:18 (00:15 active), 2 pages, 9 clicks (1 rage, 1 dead, 2 followed by an error), 1 input, 1 error, 6 console errors, 6 failed requests",
+  "hint": "Use replay_snapshot with a time from the transcript to read what was on screen; annotate_replay to leave a finding on the timeline.",
+  "dashboard": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo"
+}

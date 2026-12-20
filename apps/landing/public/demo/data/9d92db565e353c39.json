@@ -4,88 +4,88 @@
   "events": [
     {
       "event": "$pageview",
-      "count": 8323,
-      "lastSeen": "2026-12-19T05:48:01.055Z",
+      "count": 8356,
+      "lastSeen": "2026-12-20T12:55:11.511Z",
       "description": "",
       "role": null,
       "system": true
     },
     {
       "event": "$web_vitals",
-      "count": 3344,
-      "lastSeen": "2026-12-19T03:47:18.834Z",
+      "count": 3256,
+      "lastSeen": "2026-12-20T10:54:27.221Z",
       "description": "",
       "role": null,
       "system": true
     },
     {
       "event": "document_created",
-      "count": 2140,
-      "lastSeen": "2026-12-19T05:37:41.988Z",
+      "count": 2258,
+      "lastSeen": "2026-12-20T12:15:40.493Z",
       "description": "Fired when a writer creates a document, blank or from a template.",
       "role": null,
       "system": false
     },
     {
       "event": "$exposure",
-      "count": 873,
-      "lastSeen": "2026-12-19T03:09:57.553Z",
+      "count": 893,
+      "lastSeen": "2026-12-20T10:22:31.554Z",
       "description": "",
       "role": null,
       "system": true
     },
     {
       "event": "signup_started",
-      "count": 637,
-      "lastSeen": "2026-12-19T02:33:21.604Z",
+      "count": 617,
+      "lastSeen": "2026-12-20T09:21:52.878Z",
       "description": "Fired when someone opens the signup form, from the header button or the pricing page.",
       "role": null,
       "system": false
     },
     {
       "event": "$identify",
-      "count": 404,
-      "lastSeen": "2026-12-19T05:48:00.774Z",
+      "count": 381,
+      "lastSeen": "2026-12-20T12:55:11.269Z",
       "description": "",
       "role": null,
       "system": true
     },
     {
       "event": "signup_completed",
-      "count": 404,
-      "lastSeen": "2026-12-19T05:48:00.775Z",
+      "count": 381,
+      "lastSeen": "2026-12-20T12:55:11.269Z",
       "description": "Fired once the account exists and the person is signed in, right after identify().",
       "role": "conversion",
       "system": false
     },
     {
       "event": "document_shared",
-      "count": 270,
-      "lastSeen": "2026-12-19T05:16:19.145Z",
+      "count": 259,
+      "lastSeen": "2026-12-20T11:56:36.246Z",
       "description": "Fired when a writer shares a document by link, email or export.",
       "role": "important",
       "system": false
     },
     {
-      "event": "subscription_started",
-      "count": 80,
-      "lastSeen": "2026-12-19T02:35:50.052Z",
-      "description": "Fired when the first payment succeeds and the plan becomes active.",
-      "role": "conversion",
-      "system": false
-    },
-    {
       "event": "$exception",
-      "count": 55,
-      "lastSeen": "2026-12-19T05:48:03.872Z",
+      "count": 61,
+      "lastSeen": "2026-12-20T12:55:14.351Z",
       "description": "",
       "role": null,
       "system": true
     },
     {
+      "event": "subscription_started",
+      "count": 61,
+      "lastSeen": "2026-12-19T09:42:58.439Z",
+      "description": "Fired when the first payment succeeds and the plan becomes active.",
+      "role": "conversion",
+      "system": false
+    },
+    {
       "event": "invite_sent",
-      "count": 22,
-      "lastSeen": "2026-12-18T04:37:07.383Z",
+      "count": 33,
+      "lastSeen": "2026-12-20T10:37:33.027Z",
       "description": "Fired when a team admin invites someone to their workspace.",
       "role": null,
       "system": false
@@ -93,7 +93,7 @@
     {
       "event": "$click",
       "count": 8,
-      "lastSeen": "2026-12-19T05:48:06.637Z",
+      "lastSeen": "2026-12-20T12:55:17.116Z",
       "description": "",
       "role": null,
       "system": true
@@ -101,7 +101,7 @@
     {
       "event": "upgrade_clicked",
       "count": 6,
-      "lastSeen": "2026-12-19T05:48:06.637Z",
+      "lastSeen": "2026-12-20T12:55:17.116Z",
       "description": "",
       "role": null,
       "system": false
@@ -114,7 +114,7 @@
   "namingGuide": "Name events object_action in snake_case and past tense (signup_completed, plan_upgraded, invite_sent). Put variable details in properties ({ plan: \"pro\" }), never in the event name. Never send emails, names or other personal data as properties.",
   "documentationGuide": "After a custom event is shipping, call define_event (or `anately events <name> --describe \"…\"`). The description must say how and when the event is fired (which user action or code path). Document every property with what it means and which values to expect (e.g. description: \"Fired when the user finishes checkout after payment succeeds.\"; properties: { plan: \"Chosen plan id (free|pro|enterprise)\", amount: \"Charge in the account currency\" }). list_events returns undocumented custom events — document those before relying on them in funnels or trends.",
   "sql": [
-    "SELECT event, COUNT(*) AS n, MAX(ts_ms) AS last_seen FROM events\nWHERE project = 'demo' AND ts_ms >= 1795067376907\nGROUP BY event ORDER BY n DESC, event ASC LIMIT 500"
+    "SELECT event, COUNT(*) AS n, MAX(ts_ms) AS last_seen FROM events\nWHERE project = 'demo' AND ts_ms >= 1795179410404\nGROUP BY event ORDER BY n DESC, event ASC LIMIT 500"
   ],
-  "dashboard": "http://127.0.0.1:63235/app#/events?project=demo"
+  "dashboard": "http://127.0.0.1:59289/app#/events?project=demo"
 }

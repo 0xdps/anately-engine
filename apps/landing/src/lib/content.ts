@@ -53,7 +53,7 @@ export const TOUR: TourItem[] = [
 		],
 		shot: "web",
 		alt: "Anately web analytics report: visitors, page views, sessions and bounce rate with a 30-day chart against the previous period, and tables of pages, countries and devices.",
-		demo: "/demo/#/reports?project=demo&from=-30d",
+		demo: "/demo/#/overview?project=demo&from=-30d",
 		docs: "/docs/queries/#web",
 	},
 	{
@@ -68,7 +68,7 @@ export const TOUR: TourItem[] = [
 		],
 		shot: "funnel",
 		alt: "An Anately funnel from visit to signup to payment, with conversion and drop-off at each step.",
-		demo: "/demo/#/insights?project=demo&from=-30d",
+		demo: "/demo/#/explore?project=demo&from=-30d",
 		docs: "/docs/queries/",
 	},
 	{
@@ -98,7 +98,7 @@ export const TOUR: TourItem[] = [
 		],
 		shot: "experiment",
 		alt: "An Anately experiment: the test variant converts at 23.9% against 16.8% for control, with a 98% chance to beat control.",
-		demo: "/demo/#/experiments/pricing-page-v2?project=demo&from=-30d",
+		demo: "/demo/#/releases/experiments/pricing-page-v2?project=demo&from=-30d",
 		docs: "/docs/experiments/",
 	},
 	{
@@ -113,7 +113,7 @@ export const TOUR: TourItem[] = [
 		],
 		shot: "sql",
 		alt: "The Anately SQL editor with a query grouping events by name, and the results as a table.",
-		demo: "/demo/#/sql?project=demo&from=-7d",
+		demo: "/demo/#/data/sql?project=demo&from=-7d",
 		docs: "/docs/queries/#sql",
 	},
 ];

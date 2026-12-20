@@ -1,9 +1,0 @@
-{
-  "project": "demo",
-  "flag": {
-    "key": "new-editor",
-    "description": "The rebuilt editor with inline comments.",
-    "enabled": true,
-    "rollout": 25
-  }
-}

@@ -9,10 +9,10 @@
     },
     "secondary": [],
     "hypothesis": "A shorter pricing page with one highlighted plan lifts signups.",
-    "startedAt": 1796017656590,
+    "startedAt": 1796129684977,
     "endedAt": null,
     "shippedVariant": null,
-    "createdAt": 1797659256616
+    "createdAt": 1797771285004
   },
   "results": {
     "kind": "experiment",
@@ -21,31 +21,31 @@
     "variants": [
       {
         "variant": "control",
-        "exposures": 333,
-        "conversions": 79,
-        "conversionRate": 0.23723723723723725,
+        "exposures": 366,
+        "conversions": 76,
+        "conversionRate": 0.20765027322404372,
         "rateInterval": [
-          0.19470664782313388,
-          0.28576132287882217
+          0.16923534145506364,
+          0.25213856564462445
         ],
         "vsControl": null,
         "mean": null
       },
       {
         "variant": "test",
-        "exposures": 363,
-        "conversions": 105,
-        "conversionRate": 0.2892561983471074,
+        "exposures": 355,
+        "conversions": 85,
+        "conversionRate": 0.23943661971830985,
         "rateInterval": [
-          0.2450110272719233,
-          0.33791522754759545
+          0.19798431177993564,
+          0.28646788105389415
         ],
         "vsControl": {
-          "probabilityToBeatControl": 0.938,
-          "expectedLift": 0.226564094716777,
+          "probabilityToBeatControl": 0.84765,
+          "expectedLift": 0.16258968875356306,
           "liftInterval": [
-            -0.05026864447339033,
-            0.5687168478466408
+            -0.12196161770268094,
+            0.5100110358555167
           ]
         },
         "mean": null
@@ -53,21 +53,21 @@
     ],
     "excludedMultipleVariants": 0,
     "srm": {
-      "chiSquare": 1.293103448275862,
-      "pValue": 0.25547681145450296,
+      "chiSquare": 0.1678224687933426,
+      "pValue": 0.6820543438225041,
       "mismatch": false
     },
     "winner": null,
-    "estimatedDaysToSignificance": 263,
+    "estimatedDaysToSignificance": 304,
     "sql": [
-      "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1796017056590\n    AND e.ts_ms < 1797659440496\n    AND e.event IN ('$exposure', 'signup_completed')\n),\nx AS (\n  SELECT pid, MIN(ts_ms) AS t0, MIN((CASE json_type(props, '$.\"variant\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"variant\"') AS TEXT) END)) AS variant, COUNT(DISTINCT (CASE json_type(props, '$.\"variant\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"variant\"') AS TEXT) END)) AS nv\n  FROM ev\n  WHERE event = '$exposure' AND (CASE json_type(props, '$.\"flag\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"flag\"') AS TEXT) END) = 'pricing-page-v2'\n  GROUP BY pid\n),\nxe AS (SELECT pid, t0, variant FROM x WHERE nv = 1),\ng AS (\n  SELECT xe.pid, SUM(0) AS total\n  FROM xe JOIN ev ON ev.pid = xe.pid\n  WHERE ev.event = 'signup_completed' AND ev.ts_ms >= xe.t0 AND 1 = 1\n  GROUP BY xe.pid\n)\nSELECT xe.variant AS variant,\n  COUNT(*) AS exposures,\n  SUM(CASE WHEN g.pid IS NULL THEN 0 ELSE 1 END) AS conversions,\n  SUM(COALESCE(g.total, 0)) AS value_sum,\n  SUM(COALESCE(g.total, 0) * COALESCE(g.total, 0)) AS value_sumsq,\n  MIN(xe.t0) AS first_exposure,\n  (SELECT COUNT(*) FROM x WHERE nv > 1) AS multi\nFROM xe LEFT JOIN g ON g.pid = xe.pid\nGROUP BY xe.variant"
+      "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1796129084977\n    AND e.ts_ms < 1797771425808\n    AND e.event IN ('$exposure', 'signup_completed')\n),\nx AS (\n  SELECT pid, MIN(ts_ms) AS t0, MIN((CASE json_type(props, '$.\"variant\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"variant\"') AS TEXT) END)) AS variant, COUNT(DISTINCT (CASE json_type(props, '$.\"variant\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"variant\"') AS TEXT) END)) AS nv\n  FROM ev\n  WHERE event = '$exposure' AND (CASE json_type(props, '$.\"flag\"') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' WHEN 'null' THEN NULL ELSE CAST(json_extract(props, '$.\"flag\"') AS TEXT) END) = 'pricing-page-v2'\n  GROUP BY pid\n),\nxe AS (SELECT pid, t0, variant FROM x WHERE nv = 1),\ng AS (\n  SELECT xe.pid, SUM(0) AS total\n  FROM xe JOIN ev ON ev.pid = xe.pid\n  WHERE ev.event = 'signup_completed' AND ev.ts_ms >= xe.t0 AND 1 = 1\n  GROUP BY xe.pid\n)\nSELECT xe.variant AS variant,\n  COUNT(*) AS exposures,\n  SUM(CASE WHEN g.pid IS NULL THEN 0 ELSE 1 END) AS conversions,\n  SUM(COALESCE(g.total, 0)) AS value_sum,\n  SUM(COALESCE(g.total, 0) * COALESCE(g.total, 0)) AS value_sumsq,\n  MIN(xe.t0) AS first_exposure,\n  (SELECT COUNT(*) FROM x WHERE nv > 1) AS multi\nFROM xe LEFT JOIN g ON g.pid = xe.pid\nGROUP BY xe.variant"
     ],
     "range": {
-      "from": "2026-11-30T05:37:36.590Z",
-      "to": "2026-12-19T05:50:40.496Z"
+      "from": "2026-12-01T12:44:44.977Z",
+      "to": "2026-12-20T12:57:05.808Z"
     },
-    "summary": "control: 79/333 = 23.7% (control); test: 105/363 = 28.9%, 93.8% chance to beat control (lift 22.7%). No winner yet; roughly 263 more days to detect a 10% lift at the current pace."
+    "summary": "control: 76/366 = 20.8% (control); test: 85/355 = 23.9%, 84.8% chance to beat control (lift 16.3%). No winner yet; roughly 304 more days to detect a 10% lift at the current pace."
   },
-  "summary": "[running] control: 79/333 = 23.7% (control); test: 105/363 = 28.9%, 93.8% chance to beat control (lift 22.7%). No winner yet; roughly 263 more days to detect a 10% lift at the current pace.",
-  "dashboard": "http://127.0.0.1:63235/app#/experiments/pricing-page-v2?project=demo"
+  "summary": "[running] control: 76/366 = 20.8% (control); test: 85/355 = 23.9%, 84.8% chance to beat control (lift 16.3%). No winner yet; roughly 304 more days to detect a 10% lift at the current pace.",
+  "dashboard": "http://127.0.0.1:59289/app#/experiments/pricing-page-v2?project=demo"
 }

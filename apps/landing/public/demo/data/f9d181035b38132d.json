@@ -2,9 +2,12 @@
   "projects": [
     {
       "id": "demo",
+      "uuid": "475134fd-1193-412c-b214-d455eb54b509",
       "name": "Inkwell",
+      "website": null,
+      "icon": null,
       "allowedOrigins": [],
-      "createdAt": 1797659256584
+      "createdAt": 1797771284970
     }
   ],
   "summary": "1 project: demo."

@@ -4,120 +4,96 @@
   "periods": 7,
   "cohorts": [
     {
-      "start": 1792368000000,
-      "size": 4,
-      "counts": [
-        4,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0
-      ],
-      "rates": [
-        1,
-        0,
-        0,
-        0.25,
-        0,
-        0,
-        0,
-        0
-      ]
-    },
-    {
       "start": 1792972800000,
-      "size": 47,
+      "size": 51,
       "counts": [
-        47,
+        51,
         4,
-        5,
-        4,
+        2,
         9,
-        6,
-        5,
-        5
+        9,
+        11,
+        7,
+        8
       ],
       "rates": [
         1,
-        0.0851063829787234,
-        0.10638297872340426,
-        0.0851063829787234,
-        0.19148936170212766,
-        0.1276595744680851,
-        0.10638297872340426,
-        0.10638297872340426
+        0.0784313725490196,
+        0.0392156862745098,
+        0.17647058823529413,
+        0.17647058823529413,
+        0.21568627450980393,
+        0.13725490196078433,
+        0.1568627450980392
       ]
     },
     {
       "start": 1793577600000,
-      "size": 64,
+      "size": 58,
       "counts": [
-        64,
-        11,
-        11,
-        11,
-        11,
+        58,
         8,
-        5,
+        12,
+        12,
+        6,
+        11,
+        10,
         0
       ],
       "rates": [
         1,
-        0.171875,
-        0.171875,
-        0.171875,
-        0.171875,
-        0.125,
-        0.078125,
+        0.13793103448275862,
+        0.20689655172413793,
+        0.20689655172413793,
+        0.10344827586206896,
+        0.1896551724137931,
+        0.1724137931034483,
         0
       ]
     },
     {
       "start": 1794182400000,
-      "size": 67,
+      "size": 65,
       "counts": [
-        67,
-        13,
-        12,
+        65,
+        8,
+        8,
+        15,
         16,
-        12,
-        6,
+        11,
         0,
         0
       ],
       "rates": [
         1,
-        0.19402985074626866,
-        0.1791044776119403,
-        0.23880597014925373,
-        0.1791044776119403,
-        0.08955223880597014,
+        0.12307692307692308,
+        0.12307692307692308,
+        0.23076923076923078,
+        0.24615384615384617,
+        0.16923076923076924,
         0,
         0
       ]
     },
     {
       "start": 1794787200000,
-      "size": 55,
+      "size": 63,
       "counts": [
-        55,
-        14,
+        63,
         11,
-        10,
-        6,
+        8,
+        13,
+        13,
         0,
         0,
         0
       ],
       "rates": [
         1,
-        0.2545454545454545,
-        0.2,
-        0.18181818181818182,
-        0.10909090909090909,
+        0.1746031746031746,
+        0.12698412698412698,
+        0.20634920634920634,
+        0.20634920634920634,
         0,
         0,
         0
@@ -125,12 +101,12 @@
     },
     {
       "start": 1795392000000,
-      "size": 107,
+      "size": 97,
       "counts": [
-        107,
-        33,
-        41,
-        27,
+        97,
+        22,
+        26,
+        29,
         0,
         0,
         0,
@@ -138,9 +114,9 @@
       ],
       "rates": [
         1,
-        0.308411214953271,
-        0.38317757009345793,
-        0.2523364485981308,
+        0.2268041237113402,
+        0.26804123711340205,
+        0.29896907216494845,
         0,
         0,
         0,
@@ -149,11 +125,11 @@
     },
     {
       "start": 1795996800000,
-      "size": 88,
+      "size": 77,
       "counts": [
-        88,
-        32,
-        27,
+        77,
+        23,
+        19,
         0,
         0,
         0,
@@ -162,8 +138,8 @@
       ],
       "rates": [
         1,
-        0.36363636363636365,
-        0.3068181818181818,
+        0.2987012987012987,
+        0.24675324675324675,
         0,
         0,
         0,
@@ -173,10 +149,10 @@
     },
     {
       "start": 1796601600000,
-      "size": 106,
+      "size": 89,
       "counts": [
-        106,
-        31,
+        89,
+        38,
         0,
         0,
         0,
@@ -186,7 +162,7 @@
       ],
       "rates": [
         1,
-        0.29245283018867924,
+        0.42696629213483145,
         0,
         0,
         0,
@@ -197,9 +173,9 @@
     },
     {
       "start": 1797206400000,
-      "size": 74,
+      "size": 96,
       "counts": [
-        74,
+        96,
         0,
         0,
         0,
@@ -222,22 +198,22 @@
   ],
   "average": [
     1,
-    0.25650557620817843,
-    0.24768518518518517,
-    0.2005813953488372,
-    0.16033755274261605,
-    0.10989010989010989,
-    0.08695652173913043,
-    0.09803921568627451
+    0.228,
+    0.18248175182481752,
+    0.23353293413173654,
+    0.18565400843881857,
+    0.1896551724137931,
+    0.1559633027522936,
+    0.1568627450980392
   ],
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1792821010275\n    AND e.ts_ms < 1797745810275\n    AND e.event IN ('signup_completed', 'document_created')\n),\nfirst_seen AS (\n  SELECT pid, MIN(ts_ms) AS t0\n  FROM ev\n  WHERE event = 'signup_completed' AND ts_ms < 1797659410275 AND 1 = 1\n  GROUP BY pid\n),\nc AS (SELECT pid, (((t0 / 86400000) - (((t0 / 86400000) + 3) % 7)) * 86400000) AS cbucket FROM first_seen),\na AS (\n  SELECT DISTINCT pid, (((ts_ms / 86400000) - (((ts_ms / 86400000) + 3) % 7)) * 86400000) AS abucket\n  FROM ev\n  WHERE event = 'document_created' AND 1 = 1\n)\nSELECT c.cbucket AS cohort, (a.abucket - c.cbucket) / 604800000 AS k, COUNT(DISTINCT c.pid) AS n\nFROM c JOIN a ON a.pid = c.pid\nWHERE a.abucket > c.cbucket AND (a.abucket - c.cbucket) / 604800000 <= 7\nGROUP BY c.cbucket, (a.abucket - c.cbucket) / 604800000\nUNION ALL\nSELECT cbucket AS cohort, 0 AS k, COUNT(*) AS n FROM c GROUP BY cbucket"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1792933020503\n    AND e.ts_ms < 1797857820503\n    AND e.event IN ('signup_completed', 'document_created')\n),\nfirst_seen AS (\n  SELECT pid, MIN(ts_ms) AS t0\n  FROM ev\n  WHERE event = 'signup_completed' AND ts_ms < 1797771420503 AND 1 = 1\n  GROUP BY pid\n),\nc AS (SELECT pid, (((t0 / 86400000) - (((t0 / 86400000) + 3) % 7)) * 86400000) AS cbucket FROM first_seen),\na AS (\n  SELECT DISTINCT pid, (((ts_ms / 86400000) - (((ts_ms / 86400000) + 3) % 7)) * 86400000) AS abucket\n  FROM ev\n  WHERE event = 'document_created' AND 1 = 1\n)\nSELECT c.cbucket AS cohort, (a.abucket - c.cbucket) / 604800000 AS k, COUNT(DISTINCT c.pid) AS n\nFROM c JOIN a ON a.pid = c.pid\nWHERE a.abucket > c.cbucket AND (a.abucket - c.cbucket) / 604800000 <= 7\nGROUP BY c.cbucket, (a.abucket - c.cbucket) / 604800000\nUNION ALL\nSELECT cbucket AS cohort, 0 AS k, COUNT(*) AS n FROM c GROUP BY cbucket"
   ],
   "range": {
-    "from": "2026-10-24T05:50:10.275Z",
-    "to": "2026-12-19T05:50:10.275Z"
+    "from": "2026-10-25T12:57:00.503Z",
+    "to": "2026-12-20T12:57:00.503Z"
   },
-  "summary": "612 people in 9 weekly cohorts. Average retention: week 1 25.7%, week 4 16.0%.",
+  "summary": "596 people in 8 weekly cohorts. Average retention: week 1 22.8%, week 4 18.6%.",
   "project": "demo",
-  "dashboard": "http://127.0.0.1:63235/app#/insights/retention?project=demo&spec=%7B%22from%22%3A%22-56d%22%2C%22cohortEvent%22%3A%7B%22event%22%3A%22signup_completed%22%7D%2C%22returnEvent%22%3A%7B%22event%22%3A%22document_created%22%7D%2C%22period%22%3A%22week%22%2C%22periods%22%3A7%7D"
+  "dashboard": "http://127.0.0.1:59289/app#/insights/retention?project=demo&spec=%7B%22from%22%3A%22-56d%22%2C%22cohortEvent%22%3A%7B%22event%22%3A%22signup_completed%22%7D%2C%22returnEvent%22%3A%7B%22event%22%3A%22document_created%22%7D%2C%22period%22%3A%22week%22%2C%22periods%22%3A7%7D"
 }

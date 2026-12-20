@@ -2,7 +2,6 @@
   "kind": "trends",
   "interval": "day",
   "buckets": [
-    1795046400000,
     1795132800000,
     1795219200000,
     1795305600000,
@@ -32,57 +31,58 @@
     1797379200000,
     1797465600000,
     1797552000000,
-    1797638400000
+    1797638400000,
+    1797724800000
   ],
   "series": [
     {
       "label": "$pageview",
       "breakdown": null,
       "values": [
-        159,
-        256,
-        159,
-        150,
-        253,
-        213,
-        266,
-        276,
-        496,
-        295,
-        194,
-        223,
-        208,
-        297,
-        283,
-        271,
-        222,
-        179,
-        231,
-        276,
-        289,
-        319,
-        304,
+        58,
         252,
-        199,
-        277,
-        310,
-        330,
-        326,
+        161,
+        178,
+        270,
+        208,
+        270,
+        266,
+        267,
+        339,
+        264,
+        268,
+        274,
+        299,
+        272,
+        225,
+        205,
+        217,
+        272,
+        301,
         333,
-        91
+        274,
+        247,
+        223,
+        265,
+        320,
+        306,
+        299,
+        361,
+        264,
+        164
       ],
-      "total": 8323
+      "total": 8356
     }
   ],
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1795067370903\n    AND e.ts_ms < 1797659370903\n    AND e.event IN ('$pageview')\n)\nSELECT bucket, bd, COUNT(*) AS agg\nFROM (SELECT ((ts_ms / 86400000) * 86400000) AS bucket, '' AS bd, pid, session_id, NULL AS val\n    FROM ev WHERE 1 = 1) t\nGROUP BY bucket, bd\nORDER BY bucket\nLIMIT 50000",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1795067370903\n    AND e.ts_ms < 1797659370903\n    AND e.event IN ('$pageview')\n)\nSELECT bd, COUNT(*) AS agg\nFROM (SELECT ((ts_ms / 86400000) * 86400000) AS bucket, '' AS bd, pid, session_id, NULL AS val\n    FROM ev WHERE 1 = 1) t\nGROUP BY bd\nORDER BY agg DESC, bd ASC\nLIMIT 1000"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1795179404493\n    AND e.ts_ms < 1797771404493\n    AND e.event IN ('$pageview')\n)\nSELECT bucket, bd, COUNT(*) AS agg\nFROM (SELECT ((ts_ms / 86400000) * 86400000) AS bucket, '' AS bd, pid, session_id, NULL AS val\n    FROM ev WHERE 1 = 1) t\nGROUP BY bucket, bd\nORDER BY bucket\nLIMIT 50000",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1795179404493\n    AND e.ts_ms < 1797771404493\n    AND e.event IN ('$pageview')\n)\nSELECT bd, COUNT(*) AS agg\nFROM (SELECT ((ts_ms / 86400000) * 86400000) AS bucket, '' AS bd, pid, session_id, NULL AS val\n    FROM ev WHERE 1 = 1) t\nGROUP BY bd\nORDER BY agg DESC, bd ASC\nLIMIT 1000"
   ],
   "range": {
-    "from": "2026-11-19T05:49:30.903Z",
-    "to": "2026-12-19T05:49:30.903Z"
+    "from": "2026-11-20T12:56:44.493Z",
+    "to": "2026-12-20T12:56:44.493Z"
   },
-  "summary": "2026-11-19 to 2026-12-19 by day. $pageview: 8,323",
+  "summary": "2026-11-20 to 2026-12-20 by day. $pageview: 8,356",
   "project": "demo",
-  "dashboard": "http://127.0.0.1:63235/app#/insights/trends?project=demo&spec=%7B%22from%22%3A%22-30d%22%2C%22series%22%3A%5B%7B%22event%22%3A%22%24pageview%22%2C%22math%22%3A%22total%22%7D%5D%2C%22interval%22%3A%22day%22%7D"
+  "dashboard": "http://127.0.0.1:59289/app#/insights/trends?project=demo&spec=%7B%22from%22%3A%22-30d%22%2C%22series%22%3A%5B%7B%22event%22%3A%22%24pageview%22%2C%22math%22%3A%22total%22%7D%5D%2C%22interval%22%3A%22day%22%7D"
 }

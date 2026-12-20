@@ -1,0 +1,62 @@
+{
+  "project": "demo",
+  "sampled": 671,
+  "properties": [
+    {
+      "name": "person.plan",
+      "types": [
+        "string"
+      ],
+      "coverage": 1,
+      "examples": [
+        "team",
+        "free",
+        "pro"
+      ],
+      "description": ""
+    },
+    {
+      "name": "person.signup_source",
+      "types": [
+        "string"
+      ],
+      "coverage": 0.9970193740685543,
+      "examples": [
+        "pricing",
+        "header"
+      ],
+      "description": ""
+    },
+    {
+      "name": "person.email",
+      "types": [
+        "string"
+      ],
+      "coverage": 0.9970193740685543,
+      "examples": [
+        "user_1423@example.com",
+        "user_1229@example.com",
+        "user_1584@example.com",
+        "user_1228@example.com",
+        "user_1641@example.com"
+      ],
+      "description": ""
+    },
+    {
+      "name": "person.company_size",
+      "types": [
+        "string"
+      ],
+      "coverage": 0.9970193740685543,
+      "examples": [
+        "1",
+        "2-10",
+        "11-50",
+        "200+",
+        "51-200"
+      ],
+      "description": ""
+    }
+  ],
+  "summary": "4 person properties across the 671 most recently active people. Filter on them as \"person.<name>\"."
+}
