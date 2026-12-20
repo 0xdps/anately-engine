@@ -3,7 +3,7 @@
  * compared to the latest `anately` on npm. Must match
  * `packages/cli/package.json` — `pnpm build` enforces that.
  */
-export const ANATELY_VERSION = "0.9.0";
+export const ANATELY_VERSION = "0.10.0";
 
 /** Canonical command to bring a deployment up to date. */
 export const UPGRADE_COMMAND = "npx anately-cli@latest upgrade";
