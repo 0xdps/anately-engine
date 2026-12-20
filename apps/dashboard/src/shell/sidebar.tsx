@@ -45,8 +45,6 @@ function SiteMark({ site }: { site: Site | undefined }) {
 	);
 }
 
-const hostOf = (site: Site) => (site.website ? new URL(site.website).host : site.id);
-
 function SiteSwitcher({ route, sites }: { route: Route; sites: Site[] }) {
 	const current = route.params.get("project") ?? prefs.project ?? sites[0]?.id;
 	const site = sites.find((s) => s.id === current || s.uuid === current) ?? sites[0];
@@ -58,10 +56,9 @@ function SiteSwitcher({ route, sites }: { route: Route; sites: Site[] }) {
 			>
 				<SiteMark site={site} />
 				<span className={cn("min-w-0 flex-1 text-left", labelClass)}>
-					<span className="block truncate text-[13.5px] leading-tight font-semibold text-rail-foreground">
+					<span className="block truncate text-[13.5px] font-semibold text-rail-foreground">
 						{site?.name}
 					</span>
-					<span className="block truncate text-xs text-rail-muted">{site ? hostOf(site) : ""}</span>
 				</span>
 				<ChevronsUpDown className={cn("size-4 text-rail-muted", labelClass)} />
 			</DropdownMenuTrigger>
@@ -75,8 +72,8 @@ function SiteSwitcher({ route, sites }: { route: Route; sites: Site[] }) {
 				>
 					{sites.map((s) => (
 						<DropdownMenuRadioItem key={s.id} value={s.id}>
+							<SiteMark site={s} />
 							{s.name}
-							<span className="ml-1.5 text-xs text-muted-foreground">{hostOf(s)}</span>
 						</DropdownMenuRadioItem>
 					))}
 				</DropdownMenuRadioGroup>

@@ -49,7 +49,7 @@ type Headers = [string, string, string?];
 
 /** The drill-down report for one value of a property, e.g. utm_source = google. */
 function segmentHref(property: string, value: string): string {
-	return href("reports/segment", { p: property, v: value });
+	return href("overview/segment", { p: property, v: value });
 }
 
 export function metric(route: Route): Metric {
@@ -520,14 +520,14 @@ function ErrorsAndVitals({ r }: { r: Result }) {
 
 // ── Segment ─────────────────────────────────────────────
 
-/** Reports (or Marketing) with this filter added to the ones already applied. */
-function reportsFilteredBy(property: string, value: string, marketing: boolean): string {
+/** The Overview with this filter added to the ones already applied. */
+function overviewFilteredBy(property: string, value: string): string {
 	const current = currentRoute().params;
 	const next = new URLSearchParams();
 	for (const k of ["project", "from", "to"]) if (current.get(k)) next.set(k, current.get(k)!);
 	for (const f of current.getAll("f")) next.append("f", f);
 	next.append("f", `${property}:${value}`);
-	return `#/${marketing ? "reports/marketing" : "reports"}?${next}`;
+	return `#/overview?${next}`;
 }
 
 const PROPERTY_LABEL: Record<string, string> = {
@@ -691,11 +691,11 @@ export function SegmentPage({ route }: { route: Route }) {
 	return (
 		<>
 			<a
-				href={href(isSource ? "reports/marketing" : "reports")}
+				href={href("overview")}
 				className="mb-2 inline-flex items-center gap-1 text-[13px] text-muted-foreground no-underline hover:text-foreground"
 			>
 				<ArrowLeft className="size-3.5" />
-				Reports
+				Overview
 			</a>
 			<PageHeader
 				title={shown || "(none)"}
@@ -709,7 +709,7 @@ export function SegmentPage({ route }: { route: Route }) {
 						<Button
 							variant="ghost"
 							size="sm"
-							render={<a href={reportsFilteredBy(filterProperty, value, isSource)} />}
+							render={<a href={overviewFilteredBy(filterProperty, value)} />}
 							nativeButton={false}
 						>
 							<Filter />

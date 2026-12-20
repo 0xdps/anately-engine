@@ -303,7 +303,7 @@ function PersonCell({ id, props }: { id: string; props: Record<string, unknown> 
 	const label = personLabel(id, props);
 	return (
 		<a
-			href={href(`users/${encodeURIComponent(id)}`)}
+			href={href(`people/${encodeURIComponent(id)}`)}
 			className="flex items-center gap-2.5 text-foreground no-underline hover:no-underline"
 		>
 			<Avatar title={id} text={initials(label.primary)} />
@@ -404,7 +404,7 @@ function PeopleSearch({ q }: { q: string }) {
 			<form
 				onSubmit={(e) => {
 					e.preventDefault();
-					go("users", { q: value });
+					go("people", { q: value });
 				}}
 			>
 				<Search className="absolute top-1/2 left-2.5 size-[15px] -translate-y-1/2 text-muted-foreground" />
@@ -603,7 +603,7 @@ export function PeoplePage({ route }: { route: Route }) {
 							{ value: "cohorts", label: "Cohorts", Icon: Layers },
 						]}
 						value={tab}
-						onChange={(v) => go("users", { tab: v === "people" ? null : v })}
+						onChange={(v) => go("people", { tab: v === "people" ? null : v })}
 					/>
 				}
 			/>

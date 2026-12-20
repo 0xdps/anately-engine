@@ -351,7 +351,7 @@ function ReplayRow({ x }: { x: ReplayListItem }) {
 				</a>
 			</TableCell>
 			<TableCell className="max-w-40 truncate">
-				<a href={href(`users/${encodeURIComponent(x.person)}`)}>{x.person.slice(0, 20)}</a>
+				<a href={href(`people/${encodeURIComponent(x.person)}`)}>{x.person.slice(0, 20)}</a>
 			</TableCell>
 			<TableCell>
 				{duration(x.durationSeconds)}

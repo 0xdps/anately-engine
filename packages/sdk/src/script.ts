@@ -21,11 +21,10 @@ import { Anately } from "./client.ts";
 
 type Queued = [method: string, ...args: unknown[]];
 type Global = Anately | { q?: Queued[] } | undefined;
-const w = window as unknown as { anately?: Global; glass?: Global };
-const queued = [...((w.anately as { q?: Queued[] })?.q ?? []), ...((w.glass as { q?: Queued[] })?.q ?? [])];
+const w = window as unknown as { anately?: Global };
+const queued = (w.anately as { q?: Queued[] })?.q ?? [];
 const anately = new Anately();
-// shortcut: `window.glass` keeps pages written before the rename working; drop once they call `anately`.
-w.anately = w.glass = anately;
+w.anately = anately;
 
 const script = document.currentScript as HTMLScriptElement | null;
 const data = script?.dataset;

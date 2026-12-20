@@ -3,10 +3,10 @@
  * rail on the left, the chart on the right, re-run automatically as you edit.
  *
  * Routes:
- *   #/insights                  — library of saved analyses
- *   #/insights/new[/:kind]      — create
- *   #/insights/:kind?spec=…     — ephemeral run (agent / share links)
- *   #/insights/:key             — open a saved analysis
+ *   #/explore                  — library of saved analyses
+ *   #/explore/new[/:kind]      — create
+ *   #/explore/:kind?spec=…     — ephemeral run (agent / share links)
+ *   #/explore/:key             — open a saved analysis
  */
 
 import type { FunnelResult } from "@anately/core/insights/funnel";
@@ -386,7 +386,7 @@ function SaveDialog({
 			});
 			onOpenChange(false);
 			toast(saved ? "Changes saved" : "Saved to library");
-			go(`insights/${r.key}`);
+			go(`explore/${r.key}`);
 		} catch (err) {
 			toast(err instanceof Error ? err.message : String(err), "error");
 		}
@@ -443,7 +443,7 @@ function EditorActions({ options, spec, onSave }: { options: EditorOptions; spec
 			project: scope().project,
 		});
 		toast("Deleted");
-		go("insights");
+		go("explore");
 	};
 	return (
 		<>
@@ -563,7 +563,7 @@ function keepSpecInUrl({ mode, kind, route }: EditorOptions, spec: Spec): void {
 	if (mode === "saved") return;
 	const params = new URLSearchParams(Object.fromEntries(route.params));
 	params.set("spec", JSON.stringify(spec));
-	history.replaceState(null, "", `#/${mode === "new" ? `insights/new/${kind}` : `insights/${kind}`}?${params}`);
+	history.replaceState(null, "", `#/${mode === "new" ? `explore/new/${kind}` : `explore/${kind}`}?${params}`);
 }
 
 function runStatus(run: ReturnType<typeof useRun>): string {
@@ -598,13 +598,13 @@ function Editor(options: EditorOptions) {
 							options={KINDS.map((k) => ({ value: k, label: KIND_LABEL[k], Icon: KIND_ICON[k] }))}
 							value={kind}
 							onChange={(next) =>
-								go(mode === "new" ? `insights/new/${next}` : `insights/${next}`, { spec: null })
+								go(mode === "new" ? `explore/new/${next}` : `explore/${next}`, { spec: null })
 							}
 						/>
 					)}
 					<QueryBuilder kind={kind} spec={spec} project={scope().project} onEdit={edit} onRun={edit} />
 					{mode === "saved" ? (
-						<a href={href("insights")} className="inline-flex items-center gap-1 text-[13px]">
+						<a href={href("explore")} className="inline-flex items-center gap-1 text-[13px]">
 							<ChevronLeft className="size-3.5" />
 							Back to library
 						</a>
@@ -654,7 +654,7 @@ function NewMenu({ label = "New analysis" }: { label?: string }) {
 						<DropdownMenuItem
 							key={k}
 							className="items-start gap-3 py-2"
-							onClick={() => go(`insights/new/${k}`, { spec: null })}
+							onClick={() => go(`explore/new/${k}`, { spec: null })}
 						>
 							<Icon className="mt-0.5 size-[18px] text-primary" />
 							<span className="grid gap-0.5">
@@ -756,7 +756,7 @@ function CardPreview({ insight }: { insight: SavedInsight }) {
 function InsightCard({ insight }: { insight: SavedInsight }) {
 	return (
 		<a
-			href={href(`insights/${insight.key}`)}
+			href={href(`explore/${insight.key}`)}
 			className="grid grid-rows-[auto_auto_1fr_auto] gap-1.5 rounded-lg border border-border px-[18px] py-4 text-foreground no-underline transition-colors hover:border-foreground/30 hover:no-underline"
 		>
 			<div className="flex items-center justify-between gap-2">
@@ -839,7 +839,7 @@ function Library({ route }: { route: Route }) {
 						...KINDS.map((k) => ({ value: k as string, label: KIND_LABEL[k], Icon: KIND_ICON[k] })),
 					]}
 					value={kind ?? "all"}
-					onChange={(v) => go("insights", { kind: v === "all" ? null : v })}
+					onChange={(v) => go("explore", { kind: v === "all" ? null : v })}
 				/>
 			</div>
 			<LibraryGrid kind={kind} query={query} />

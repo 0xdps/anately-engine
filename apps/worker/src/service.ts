@@ -490,7 +490,7 @@ export class AnatelyService {
 		const run = def.run as unknown as (s: unknown, c: QueryContext) => Promise<ResultBase>;
 		const result = await run(await this.resolveCohorts(ctx.project, spec), ctx);
 		// Web lives under Reports; trends/funnel/retention stay as ephemeral Insights links.
-		const route = kind === "web" ? "reports" : `insights/${kind}`;
+		const route = kind === "web" ? "overview" : `explore/${kind}`;
 		return {
 			...result,
 			project: ctx.project,
@@ -513,7 +513,7 @@ export class AnatelyService {
 			sql: [wrapped],
 			summary: `${rows.length} row${rows.length === 1 ? "" : "s"}${rows.length === limit ? ` (limit ${limit} reached)` : ""}.`,
 			tables: this.store.userTables,
-			dashboard: this.link("sql", { project: ctx.project, query: spec.query }),
+			dashboard: this.link("data/sql", { project: ctx.project, query: spec.query }),
 		};
 	}
 
@@ -595,7 +595,7 @@ GROUP BY event ORDER BY cur DESC, event ASC LIMIT 50`;
 				: {}),
 			summary: `${conversions ? `${baseSummary} Key events: ${conversions.summary}` : baseSummary}${health.upgradeAvailable && health.latest ? ` ${upgradeMessage(health.version, health.latest)}` : ""}`,
 			sql: [...web.sql, sql],
-			dashboard: this.link("reports", { project: ctx.project, from: spec.from, to: spec.to }),
+			dashboard: this.link("overview", { project: ctx.project, from: spec.from, to: spec.to }),
 		};
 	}
 
@@ -611,7 +611,7 @@ GROUP BY event ORDER BY cur DESC, event ASC LIMIT 50`;
 			...result,
 			sites: result.sites.map((site) => ({
 				...site,
-				dashboard: this.link("reports", { project: site.project, from: spec.from, to: spec.to }),
+				dashboard: this.link("overview", { project: site.project, from: spec.from, to: spec.to }),
 			})),
 			dashboard: this.link("sites", { from: spec.from, to: spec.to }),
 		};
@@ -648,7 +648,7 @@ GROUP BY event ORDER BY cur DESC, event ASC LIMIT 50`;
 			summary: role
 				? `"${spec.event}" is now ${role === "conversion" ? "a conversion" : "an important event"}. Reports show it with its rate${role === "conversion" ? " overall and per traffic source" : ""}.`
 				: `"${spec.event}" is no longer a key event.`,
-			dashboard: this.link("reports", { project: ctx.project }),
+			dashboard: this.link("overview", { project: ctx.project }),
 		};
 	}
 
@@ -789,7 +789,7 @@ FROM ${d.table("events")} WHERE ts_ms >= ${since} GROUP BY project`),
 			retentionDays: Number(this.env.ANATELY_RETENTION_DAYS) > 0 ? Number(this.env.ANATELY_RETENTION_DAYS) : null,
 			replayRetentionDays: Number(this.env.ANATELY_REPLAY_RETENTION_DAYS ?? 30) || 30,
 		});
-		return { store: this.store.kind, ...report, dashboard: this.link("usage") };
+		return { store: this.store.kind, ...report, dashboard: this.link("settings") };
 	}
 
 	// ── Event taxonomy ───────────────────────────────────────────────────────
@@ -828,7 +828,7 @@ GROUP BY event ORDER BY n DESC, event ASC LIMIT 500`;
 			namingGuide: EVENT_NAMING_GUIDE,
 			documentationGuide: EVENT_DOCUMENTATION_GUIDE,
 			sql: [sql],
-			dashboard: this.link("events", { project: ctx.project }),
+			dashboard: this.link("data/events", { project: ctx.project }),
 		};
 	}
 
@@ -1038,7 +1038,7 @@ GROUP BY v ORDER BY n DESC, v ASC LIMIT ${d.num(limit)}`;
 						: "") +
 				".",
 			sql: stats.sql,
-			dashboard: this.link("users", { project: ctx.project, q }),
+			dashboard: this.link("people", { project: ctx.project, q }),
 		};
 	}
 
@@ -1174,7 +1174,7 @@ ORDER BY ts_ms DESC LIMIT 100`;
 			})),
 			summary: `${person ? "Identified person" : "Anonymous device"} "${id}": ${events.length} events in 90 days${replays.length ? `, ${replays.length} recorded sessions` : ""}.`,
 			sql: [sql],
-			dashboard: this.link(`users/${encodeURIComponent(id)}`, { project: ctx.project }),
+			dashboard: this.link(`people/${encodeURIComponent(id)}`, { project: ctx.project }),
 		};
 	}
 
@@ -1289,7 +1289,7 @@ ORDER BY ts_ms DESC LIMIT 100`;
 				count,
 				updatedAt: new Date(row.updated_at).toISOString(),
 				sql: [sql],
-				retention: this.link("insights/retention", {
+				retention: this.link("explore/retention", {
 					project: ctx.project,
 					spec: {
 						cohortEvent: { event: parsed.didEvent || "$pageview", filters: parsed.filters },
@@ -1307,7 +1307,7 @@ ORDER BY ts_ms DESC LIMIT 100`;
 			summary: cohorts.length
 				? `${cohorts.length} cohort${cohorts.length === 1 ? "" : "s"}: ${cohorts.map((c) => `${c.name} (${c.count})`).join(", ")}.`
 				: "No cohorts yet. Save a person filter from the People tab.",
-			dashboard: this.link("users", { project: ctx.project }),
+			dashboard: this.link("people", { project: ctx.project }),
 		};
 	}
 
@@ -1358,7 +1358,7 @@ ORDER BY ts_ms DESC LIMIT 100`;
 			count,
 			summary: `${existing ? "Updated" : "Created"} cohort "${spec.name}" (${count} people).`,
 			sql: [sql],
-			dashboard: this.link("users", { project: ctx.project }),
+			dashboard: this.link("people", { project: ctx.project }),
 		};
 	}
 
@@ -1834,7 +1834,7 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
 			project: ctx.project,
 			flags,
 			summary: `${flags.length} flag${flags.length === 1 ? "" : "s"}: ${flags.map((f) => `${f.key} (${f.enabled ? `${f.rollout}%` : "off"})`).join(", ") || "none"}.`,
-			dashboard: this.link("flags", { project: ctx.project }),
+			dashboard: this.link("releases/flags", { project: ctx.project }),
 		};
 	}
 
@@ -1879,7 +1879,7 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
 			project: ctx.project,
 			experiments,
 			summary: `${experiments.length} experiment${experiments.length === 1 ? "" : "s"}: ${experiments.map((e) => `${e.key} (${e.status})`).join(", ") || "none"}.`,
-			dashboard: this.link("experiments", { project: ctx.project }),
+			dashboard: this.link("releases/experiments", { project: ctx.project }),
 		};
 	}
 
@@ -1891,7 +1891,7 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
 			project: ctx.project,
 			experiment,
 			summary: `Created experiment "${experiment.key}" on flag "${experiment.flag}" (draft). In code, branch on anately.flag("${experiment.flag}") — it records exposures — then start it with update_experiment.`,
-			dashboard: this.link(`experiments/${experiment.key}`, { project: ctx.project }),
+			dashboard: this.link(`releases/experiments/${experiment.key}`, { project: ctx.project }),
 		};
 	}
 
@@ -1924,7 +1924,7 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
 			experiment,
 			results,
 			summary: `[${experiment.status}] ${results.summary}`,
-			dashboard: this.link(`experiments/${experiment.key}`, { project: ctx.project }),
+			dashboard: this.link(`releases/experiments/${experiment.key}`, { project: ctx.project }),
 		};
 	}
 
@@ -2028,7 +2028,7 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
 			kind: r.kind as "trends" | "funnel" | "retention",
 			spec: safeParse(r.spec),
 			updatedAt: new Date(r.updated_at).toISOString(),
-			dashboard: this.link(`insights/${r.key}`, { project: ctx.project }),
+			dashboard: this.link(`explore/${r.key}`, { project: ctx.project }),
 		}));
 		return {
 			project: ctx.project,
@@ -2036,7 +2036,7 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
 			summary: insights.length
 				? `${insights.length} saved analysis${insights.length === 1 ? "" : "es"}.`
 				: "No saved analyses yet.",
-			dashboard: this.link("insights", { project: ctx.project }),
+			dashboard: this.link("explore", { project: ctx.project }),
 		};
 	}
 
@@ -2066,7 +2066,7 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
 			kind: row.kind as "trends" | "funnel" | "retention",
 			spec: safeParse(row.spec),
 			updatedAt: new Date(row.updated_at).toISOString(),
-			dashboard: this.link(`insights/${row.key}`, { project: ctx.project }),
+			dashboard: this.link(`explore/${row.key}`, { project: ctx.project }),
 		};
 	}
 
@@ -2113,7 +2113,7 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
 			kind: spec.kind,
 			created: !existing,
 			summary: `${existing ? "Updated" : "Saved"} analysis "${spec.name}".`,
-			dashboard: this.link(`insights/${key}`, { project: ctx.project }),
+			dashboard: this.link(`explore/${key}`, { project: ctx.project }),
 		};
 	}
 

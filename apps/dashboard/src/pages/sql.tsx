@@ -175,7 +175,7 @@ export function SqlPage({ route }: { route: Route }) {
 			// replaceState, not go(): the URL is shareable without a hashchange that re-renders the page.
 			const params = new URLSearchParams(route.params);
 			params.set("query", query);
-			history.replaceState(null, "", `#/sql?${params}`);
+			history.replaceState(null, "", `#/data/sql?${params}`);
 		} catch (error) {
 			setState({ error });
 		}

@@ -60,7 +60,7 @@ function bestVariant(r: ExperimentResult): Variant | undefined {
 }
 
 const newButton = (
-	<Button render={<a href={href("experiments/new")} />} nativeButton={false}>
+	<Button render={<a href={href("releases/experiments/new")} />} nativeButton={false}>
 		<Plus />
 		New experiment
 	</Button>
@@ -81,7 +81,7 @@ function NewExperiment() {
 				hypothesis: hypothesis || undefined,
 			});
 			toast("Experiment created");
-			go(`experiments/${encodeURIComponent(key)}`);
+			go(`releases/experiments/${encodeURIComponent(key)}`);
 		} catch (err) {
 			setError(err);
 		}
@@ -359,7 +359,7 @@ function ExperimentDetail({ experimentKey }: { experimentKey: string }) {
 				<span className="mr-1.5 align-middle">
 					<StatusBadge status={e.status} />
 				</span>
-				Flag <a href={href(`flags/${encodeURIComponent(e.flag)}`)}>{e.flag}</a>, goal {e.goal.event}
+				Flag <a href={href(`releases/flags/${encodeURIComponent(e.flag)}`)}>{e.flag}</a>, goal {e.goal.event}
 				{e.startedAt ? `, started ${dateTime(e.startedAt)}` : ""}
 				{e.shippedVariant ? `, shipped ${e.shippedVariant}` : ""}.
 			</p>
@@ -447,7 +447,7 @@ function ExperimentList() {
 				{data.experiments.map((e) => (
 					<a
 						key={e.key}
-						href={href(`experiments/${encodeURIComponent(e.key)}`)}
+						href={href(`releases/experiments/${encodeURIComponent(e.key)}`)}
 						className="grid items-center gap-x-6 gap-y-2 rounded-xl border border-border bg-card px-[18px] py-3.5 text-foreground no-underline shadow-xs transition-colors hover:border-input hover:no-underline md:grid-cols-[minmax(0,1.4fr)_auto_minmax(0,1.6fr)_auto]"
 					>
 						<div className="min-w-0">

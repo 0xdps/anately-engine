@@ -272,7 +272,7 @@ function PlayerHeader({
 				title="Session replay"
 				description={
 					<span className="flex flex-wrap items-center gap-x-4 gap-y-1">
-						<a href={href(`users/${encodeURIComponent(summary.person)}`)} className={meta}>
+						<a href={href(`people/${encodeURIComponent(summary.person)}`)} className={meta}>
 							<User className="size-[13px]" />
 							{summary.person}
 						</a>

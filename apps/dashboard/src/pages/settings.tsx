@@ -112,55 +112,67 @@ function Deployment({ health }: { health: Health }) {
 	);
 }
 
-function Lower() {
-	const health = useApi<Health>("/health");
-	const projects = useApi<{ projects: Site[] }>("/api/projects");
-	const error = health.error ?? projects.error;
-	if (error) return <ErrorState error={error} />;
-	if (!health.data || !projects.data) return <Loading />;
-	return (
-		<div className="mt-11 grid items-start gap-x-12 gap-y-11 lg:grid-cols-2">
-			<Projects projects={projects.data.projects} />
-			<Deployment health={health.data} />
-		</div>
-	);
-}
-
 const text = "m-0 mb-3 text-muted-foreground";
 
-export function SettingsPage() {
+function Install() {
 	const site = scope().project ?? "your-site";
 	const host = `${location.origin}${config.base}`;
 	return (
+		<Section title="Install on a site" className="mt-0">
+			<p className={text}>
+				Add this to the &lt;head&gt; of every page. Pageviews, clicks, errors and web vitals are captured
+				automatically.
+			</p>
+			<CodeBlock code={`<script defer src="${config.eventUrl || host}/s.js" data-site="${site}"></script>`} />
+			<p className={`${text} mt-4`}>Then track what matters:</p>
+			<CodeBlock
+				code={`anately.capture('signup_completed', { plan: 'pro' });\nanately.identify(user.id, { plan: user.plan });`}
+			/>
+		</Section>
+	);
+}
+
+function ConnectAgent() {
+	const host = `${location.origin}${config.base}`;
+	return (
+		<Section title="Connect an agent" className="mt-0">
+			<p className={text}>
+				In a project set up with anately init, agents already have the MCP server. Elsewhere, add it by URL with
+				your key:
+			</p>
+			<CodeBlock
+				code={`claude mcp add --transport http anately ${host}/mcp \\\n  --header "Authorization: Bearer $ANATELY_API_KEY"`}
+			/>
+			<p className={`${text} mt-4`}>Agent instructions for this deployment:</p>
+			<CodeBlock code={`${host}/llms.txt`} />
+		</Section>
+	);
+}
+
+export function SettingsPage() {
+	const health = useApi<Health>("/health");
+	const projects = useApi<{ projects: Site[] }>("/api/projects");
+	const error = health.error ?? projects.error;
+	return (
 		<>
-			<PageHeader title="Settings" description="Install Anately on a site, connect an agent, manage projects." />
-			<div className="mt-11 grid items-start gap-x-12 gap-y-11 lg:grid-cols-2">
-				<Section title="Install on a site" className="mt-0">
-					<p className={text}>
-						Add this to the &lt;head&gt; of every page. Pageviews, clicks, errors and web vitals are
-						captured automatically.
-					</p>
-					<CodeBlock
-						code={`<script defer src="${config.eventUrl || host}/s.js" data-site="${site}"></script>`}
-					/>
-					<p className={`${text} mt-4`}>Then track what matters:</p>
-					<CodeBlock
-						code={`anately.capture('signup_completed', { plan: 'pro' });\nanately.identify(user.id, { plan: user.plan });`}
-					/>
-				</Section>
-				<Section title="Connect an agent" className="mt-0">
-					<p className={text}>
-						In a project set up with anately init, agents already have the MCP server. Elsewhere, add it by
-						URL with your key:
-					</p>
-					<CodeBlock
-						code={`claude mcp add --transport http anately ${host}/mcp \\\n  --header "Authorization: Bearer $ANATELY_API_KEY"`}
-					/>
-					<p className={`${text} mt-4`}>Agent instructions for this deployment:</p>
-					<CodeBlock code={`${host}/llms.txt`} />
-				</Section>
-			</div>
-			<Lower />
+			<PageHeader
+				title="Settings"
+				description="Your sites, how to install Anately on them, and this deployment."
+			/>
+			{error ? (
+				<ErrorState error={error} />
+			) : !health.data || !projects.data ? (
+				<Loading />
+			) : (
+				<div className="mt-11 grid items-start gap-x-12 gap-y-11 lg:grid-cols-2">
+					<Projects projects={projects.data.projects} />
+					<div className="grid gap-11">
+						<Install />
+						<ConnectAgent />
+						<Deployment health={health.data} />
+					</div>
+				</div>
+			)}
 		</>
 	);
 }

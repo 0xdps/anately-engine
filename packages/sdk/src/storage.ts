@@ -42,26 +42,12 @@ export class Store {
 	get(name: string): string | null {
 		if (!this.cookieless) {
 			try {
-				return localStorage.getItem(this.key(name)) ?? this.moveLegacy(name);
+				return localStorage.getItem(this.key(name));
 			} catch {
 				// Storage blocked (private mode, sandboxed iframe): fall back to memory.
 			}
 		}
 		return this.memory.get(name) ?? null;
-	}
-
-	/**
-	 * Values stored before the rename to Anately move to the new key on first read.
-	 * shortcut: covers returning visitors only; drop it a few months after the switch.
-	 */
-	private moveLegacy(name: string): string | null {
-		const old = `glass:${this.project}:${name}`;
-		const value = localStorage.getItem(old);
-		if (value !== null) {
-			localStorage.setItem(this.key(name), value);
-			localStorage.removeItem(old);
-		}
-		return value;
 	}
 
 	set(name: string, value: string | null): void {

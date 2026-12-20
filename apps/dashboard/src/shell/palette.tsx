@@ -44,11 +44,11 @@ function baseCommands(o: { onCompare: () => void; onTheme: (t: Theme) => void })
 	});
 	return [
 		...pages,
-		create("New trends analysis", ChartLine, () => go("insights/new/trends", { spec: null })),
-		create("New funnel", Filter, () => go("insights/new/funnel", { spec: null })),
-		create("New retention analysis", Repeat, () => go("insights/new/retention", { spec: null })),
-		create("New feature flag", Flag, () => go("flags/new")),
-		create("New experiment", FlaskConical, () => go("experiments/new")),
+		create("New trends analysis", ChartLine, () => go("explore/new/trends", { spec: null })),
+		create("New funnel", Filter, () => go("explore/new/funnel", { spec: null })),
+		create("New retention analysis", Repeat, () => go("explore/new/retention", { spec: null })),
+		create("New feature flag", Flag, () => go("releases/flags/new")),
+		create("New experiment", FlaskConical, () => go("releases/experiments/new")),
 		{
 			label: prefs.compare ? "Stop comparing to previous period" : "Compare to previous period",
 			group: "Preferences",
@@ -98,7 +98,7 @@ export function Palette({
 						label: i.name,
 						group: "Saved analyses",
 						Icon: KIND_ICON[i.kind] ?? Sparkles,
-						run: () => go(`insights/${i.key}`),
+						run: () => go(`explore/${i.key}`),
 					})),
 				);
 			})

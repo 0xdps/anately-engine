@@ -66,7 +66,7 @@ const ROLE_UI = {
 	},
 };
 
-const eventHref = (name: string) => href(`events/${encodeURIComponent(name)}`);
+const eventHref = (name: string) => href(`data/events/${encodeURIComponent(name)}`);
 
 /** Cycles an event through conversion → important → none. */
 function RoleToggle({ e }: { e: EventRow }) {
@@ -240,7 +240,7 @@ function EventList({ route }: { route: Route }) {
 						{ value: "system", label: "Built in" },
 					]}
 					value={show}
-					onChange={(v) => go("events", { show: v === "all" ? null : v })}
+					onChange={(v) => go("data/events", { show: v === "all" ? null : v })}
 				/>
 			</div>
 			{body}
@@ -269,13 +269,13 @@ function Definition({ e }: { e: EventDetail }) {
 	const explore = [
 		{
 			label: "Trend over time",
-			to: href("insights/trends", {
+			to: href("explore/trends", {
 				spec: JSON.stringify({ series: [{ event: e.event }], interval: "day" }),
 			}),
 		},
 		{
 			label: "Retention of people who did it",
-			to: href("insights/retention", {
+			to: href("explore/retention", {
 				spec: JSON.stringify({
 					cohortEvent: { event: e.event },
 					returnEvent: { event: e.event },

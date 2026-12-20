@@ -97,26 +97,11 @@ export function takeKeyFromLink(): boolean {
 	return true;
 }
 
-/** Pages that moved. Old bookmarks and agent links keep working: each lands on its new page and tab. */
-const MOVED: Record<string, string[]> = {
-	reports: ["overview"],
-	web: ["overview"],
-	sites: ["overview"],
-	insights: ["explore"],
-	users: ["people"],
-	flags: ["releases", "flags"],
-	experiments: ["releases", "experiments"],
-	events: ["data", "events"],
-	sql: ["data", "sql"],
-	usage: ["settings"],
-};
-
 export function currentRoute(fragment = location.hash): Route {
 	const hash = fragment.replace(/^#\/?/, "");
 	const [path = "", query = ""] = hash.split("?");
 	const [first = "overview", ...tail] = path.split("/").filter(Boolean).map(decodeURIComponent);
-	const [page = first, ...tab] = MOVED[first] ?? [first];
-	return { page, rest: [...tab, ...tail], params: new URLSearchParams(query) };
+	return { page: first, rest: tail, params: new URLSearchParams(query) };
 }
 
 /** Navigate, keeping the shared project and date range parameters unless overridden. */

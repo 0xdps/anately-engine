@@ -60,7 +60,7 @@ function FlagEditor({ flag }: { flag: FlagDefinition | null }) {
 			});
 			await api.put(`/api/flags/${encodeURIComponent(key)}`, body);
 			toast(flag ? "Flag saved" : "Flag created");
-			go("flags");
+			go("releases/flags");
 		} catch (err) {
 			setError(err);
 		}
@@ -156,7 +156,7 @@ function FlagDetail({ flagKey }: { flagKey: string }) {
 }
 
 const newFlagButton = (
-	<Button render={<a href={href("flags/new")} />} nativeButton={false}>
+	<Button render={<a href={href("releases/flags/new")} />} nativeButton={false}>
 		<Plus />
 		New flag
 	</Button>
@@ -183,7 +183,7 @@ function FlagRow({ flag, onChanged }: { flag: FlagDefinition; onChanged: () => v
 		<TableRow>
 			<TableCell>
 				<a
-					href={href(`flags/${encodeURIComponent(flag.key)}`)}
+					href={href(`releases/flags/${encodeURIComponent(flag.key)}`)}
 					className="grid text-foreground no-underline hover:no-underline"
 				>
 					<span className="font-mono text-[13px] font-semibold text-primary">{flag.key}</span>

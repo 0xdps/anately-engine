@@ -71,11 +71,8 @@ const DASHBOARD_CSP =
 
 const isApiPath = (path: string) => path === "/api" || path.startsWith("/api/");
 
-/** The dashboard (HTML and its two files) at /dash, and a redirect from its old /app address. */
-function dashboardResponse(path: string, url: URL, prefix: string, assets: Assets): Response | null {
-	// Old links, bookmarks and sign-in QR codes keep working; the #fragment survives the redirect.
-	if (path === "/app" || path.startsWith("/app/"))
-		return Response.redirect(`${url.origin}${prefix}/dash${path.slice(4)}${url.search}`, 302);
+/** The dashboard: its HTML and its two files, at /dash. */
+function dashboardResponse(path: string, prefix: string, assets: Assets): Response | null {
 	if (path === "/dash/app.js") return staticAsset(assets.dashboardJs, "text/javascript; charset=utf-8", 3600);
 	if (path === "/dash/app.css") return staticAsset(assets.dashboardCss, "text/css; charset=utf-8", 3600);
 	if (path !== "/dash" && path !== "/dash/") return null;
@@ -88,22 +85,10 @@ function dashboardResponse(path: string, url: URL, prefix: string, assets: Asset
 	});
 }
 
-/**
- * Deployments made before the rename to Anately keep working with their GLASS_* secrets and vars.
- * shortcut: GLASS_X fills in ANATELY_X when unset; drop it once deployments set the new names.
- */
-export function withLegacyEnv(env: Env): Env {
-	const out = { ...env } as Env & Record<string, unknown>;
-	for (const [key, value] of Object.entries(env))
-		if (key.startsWith("GLASS_")) out[`ANATELY_${key.slice(6)}`] ??= value;
-	return out;
-}
-
 export function createApp(options: AppOptions) {
 	const makeStore = options.createStore ?? createStore;
 
-	async function fetch(request: Request, rawEnv: Env): Promise<Response> {
-		const env = withLegacyEnv(rawEnv);
+	async function fetch(request: Request, env: Env): Promise<Response> {
 		const url = new URL(request.url);
 		const prefix = url.pathname === MOUNT_PREFIX || url.pathname.startsWith(`${MOUNT_PREFIX}/`) ? MOUNT_PREFIX : "";
 		const path = url.pathname.slice(prefix.length) || "/";
@@ -115,7 +100,7 @@ export function createApp(options: AppOptions) {
 
 		if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS_HEADERS });
 
-		const dashboard = dashboardResponse(path, url, prefix, options.assets);
+		const dashboard = dashboardResponse(path, prefix, options.assets);
 		if (dashboard) return dashboard;
 
 		try {
@@ -158,8 +143,7 @@ export function createApp(options: AppOptions) {
 		}
 	}
 
-	async function scheduled(_controller: unknown, rawEnv: Env): Promise<void> {
-		const env = withLegacyEnv(rawEnv);
+	async function scheduled(_controller: unknown, env: Env): Promise<void> {
 		const result = await runMaintenance(env, makeStore(env));
 		console.log("[anately] maintenance", JSON.stringify(result));
 	}

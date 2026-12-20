@@ -236,7 +236,7 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 		await page.screenshot({ path: `${SHOTS}dashboard-web-sql.png` });
 
 		await page.goto(
-			`${server.anatelyUrl}/dash#/insights/funnel?project=demo&from=-1h&spec=${encodeURIComponent(JSON.stringify({ steps: [{ event: "$pageview" }, { event: "plan_selected" }, { event: "signup_completed" }], window: "1d" }))}`,
+			`${server.anatelyUrl}/dash#/explore/funnel?project=demo&from=-1h&spec=${encodeURIComponent(JSON.stringify({ steps: [{ event: "$pageview" }, { event: "plan_selected" }, { event: "signup_completed" }], window: "1d" }))}`,
 		);
 		await page.waitForSelector("[aria-label=Funnel]");
 		await page.screenshot({ path: `${SHOTS}dashboard-funnel.png`, fullPage: true });
@@ -250,9 +250,9 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 		await page.waitForTimeout(1500);
 		await page.screenshot({ path: `${SHOTS}dashboard-replay.png`, fullPage: true });
 
-		await page.goto(`${server.anatelyUrl}/dash#/flags?project=demo`);
+		await page.goto(`${server.anatelyUrl}/dash#/releases/flags?project=demo`);
 		await page.waitForSelector("text=new-cta");
-		await page.goto(`${server.anatelyUrl}/dash#/events?project=demo`);
+		await page.goto(`${server.anatelyUrl}/dash#/data/events?project=demo`);
 		await page.waitForSelector("text=signup_completed");
 		await page.screenshot({ path: `${SHOTS}dashboard-events.png`, fullPage: true });
 		await page.close();
@@ -268,7 +268,7 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 		await fresh.close();
 	});
 
-	it("adds a site in three steps, and old links land on the new pages", async () => {
+	it("adds a site in three steps, and every page has its own title", async () => {
 		const fresh = await browser.newContext({ userAgent: UA });
 		const page = await fresh.newPage();
 		await page.goto(`${server.anatelyUrl}/dash#key=dev-admin-key`);
@@ -287,10 +287,10 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 			await page.waitForFunction(() => document.title.endsWith("· Anately"));
 			return page.title();
 		};
-		assert.equal(await titleOf("flags"), "Releases · Anately");
-		assert.equal(await titleOf("sql"), "Data · Anately");
-		assert.equal(await titleOf("usage"), "Settings · Anately");
-		assert.equal(await titleOf("insights"), "Explore · Anately");
+		assert.equal(await titleOf("releases/flags"), "Releases · Anately");
+		assert.equal(await titleOf("data/sql"), "Data · Anately");
+		assert.equal(await titleOf("settings"), "Settings · Anately");
+		assert.equal(await titleOf("explore"), "Explore · Anately");
 		await fresh.close();
 	});
 

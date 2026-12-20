@@ -333,9 +333,8 @@ export class Anately {
 			userId: this.store.userId(),
 			mode,
 			maskAllText: opts.maskAllText ?? false,
-			// The data-glass-* names predate the rename; dropping them would unmask text silently.
-			maskTextSelector: opts.maskTextSelector ?? "[data-anately-mask], [data-glass-mask]",
-			blockSelector: opts.blockSelector ?? "[data-anately-block], [data-glass-block]",
+			maskTextSelector: opts.maskTextSelector ?? "[data-anately-mask]",
+			blockSelector: opts.blockSelector ?? "[data-anately-block]",
 			console:
 				opts.console === true
 					? ["log", "info", "warn", "error", "debug"]

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 import { ANATELY_VERSION, UPGRADE_COMMAND } from "@anately/core/version";
-import type { Env } from "../src/env.ts";
 import { configureLatestCheck } from "../src/latest.ts";
 import { D1Store } from "../src/stores/d1.ts";
 import { ArrayStream, MemoryR2, READ, SqliteD1, type TestApp, testApp, wire } from "./harness.ts";
@@ -78,14 +77,6 @@ describe("health and routing", () => {
 		assert.match(await (await t.call("GET", "/llms.txt")).text(), /src="https:\/\/event\.example\.com\/s\.js"/);
 	});
 
-	it("keeps the old /app dashboard address working by redirecting to /dash", async () => {
-		const res = await t.call("GET", "/app/app.js?v=1", { key: null });
-		assert.equal(res.status, 302);
-		assert.match(res.headers.get("location") ?? "", /\/dash\/app\.js\?v=1$/);
-		const mounted = await t.call("GET", "/_anately/app", { key: null });
-		assert.match(mounted.headers.get("location") ?? "", /\/_anately\/dash$/);
-	});
-
 	it("explains 404s and serves llms.txt with real URLs", async () => {
 		const res = await t.call("GET", "/nope");
 		assert.equal(res.status, 404);
@@ -105,11 +96,6 @@ describe("auth", () => {
 		assert.equal((await t.call("GET", "/api", { key: null })).status, 401);
 		assert.equal((await t.call("GET", "/api", { key: "wrong" })).status, 401);
 		assert.equal((await t.call("POST", "/mcp", { key: null, body: {} })).status, 401);
-	});
-
-	it("accepts keys a deployment set before the rename (GLASS_*)", async () => {
-		t = testApp({ ANATELY_ADMIN_KEY: undefined, GLASS_ADMIN_KEY: "old-admin" } as Partial<Env>);
-		assert.equal((await t.call("GET", "/api", { key: "old-admin" })).status, 200);
 	});
 
 	it("lets the read key query but not change things", async () => {
@@ -582,7 +568,7 @@ describe("query API", () => {
 		assert.equal(web.totals.visitors, 2);
 		assert.equal(web.totals.pageviews, 3);
 		assert.ok(web.sql.length >= 4);
-		assert.match(web.dashboard, /^https:\/\/anately\.test\/dash#\/reports/);
+		assert.match(web.dashboard, /^https:\/\/anately\.test\/dash#\/overview/);
 
 		const trends = await t.json<{ series: { total: number }[] }>("POST", "/api/query", {
 			body: {
