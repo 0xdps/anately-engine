@@ -3,9 +3,12 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
+// The public address comes from the build environment (SITE_URL, a repository variable in CI), so no domain lives in the code.
+const site = (process.env.SITE_URL || "http://localhost:4321").replace(/\/$/, "");
+
 // Static output, served by apps/landing/wrangler.jsonc as Workers static assets.
 export default defineConfig({
-	site: "https://www.anately.app",
+	site,
 	output: "static",
 	trailingSlash: "always",
 	build: { format: "directory" },
@@ -14,7 +17,7 @@ export default defineConfig({
 		react(),
 		// The demo lives in public/demo (built by scripts/site-assets.ts), so list it by hand.
 		sitemap({
-			customPages: ["https://www.anately.app/demo/"],
+			customPages: [`${site}/demo/`],
 			filter: (page) => !page.endsWith("/404/"),
 		}),
 	],

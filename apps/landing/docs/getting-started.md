@@ -63,7 +63,7 @@ Each deployment is named after its project (`anately-<project>`: Worker, D1 data
 
 ## 3. Add the snippet
 
-The script tag works everywhere and needs no build step ([plain HTML guide](https://www.anately.app/guides/html/)):
+The script tag works everywhere and needs no build step ([plain HTML guide](/guides/html/)):
 
 ```html
 <script defer src="https://anately.<you>.workers.dev/s.js" data-site="my-app"></script>
@@ -71,13 +71,13 @@ The script tag works everywhere and needs no build step ([plain HTML guide](http
 
 | Framework                                                     | Where                                                                                                                                           |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Next.js](https://www.anately.app/guides/nextjs/)             | `app/layout.tsx`: `<Script src="…/s.js" data-site="my-app" strategy="afterInteractive" />` from `next/script`                                   |
-| [Astro](https://www.anately.app/guides/astro/)                | `src/layouts/Layout.astro`, with `is:inline` on the script tag                                                                                  |
-| [SvelteKit](https://www.anately.app/guides/sveltekit/)        | `src/app.html`                                                                                                                                  |
-| [Nuxt](https://www.anately.app/guides/nuxt/)                  | `app.head.script` in `nuxt.config.ts`                                                                                                           |
-| [Remix / React Router](https://www.anately.app/guides/remix/) | `app/root.tsx`                                                                                                                                  |
-| [Vite apps](https://www.anately.app/guides/vite/)             | `npm i anately-web`, then `anately.init({ host, project })` in `main.ts`                                                                        |
-| Server-side                                                   | `POST <host>/e`; see [sdk.md](sdk.md#server-side-events) and the [Cloudflare Workers guide](https://www.anately.app/guides/cloudflare-workers/) |
+| [Next.js](/guides/nextjs/)             | `app/layout.tsx`: `<Script src="…/s.js" data-site="my-app" strategy="afterInteractive" />` from `next/script`                                   |
+| [Astro](/guides/astro/)                | `src/layouts/Layout.astro`, with `is:inline` on the script tag                                                                                  |
+| [SvelteKit](/guides/sveltekit/)        | `src/app.html`                                                                                                                                  |
+| [Nuxt](/guides/nuxt/)                  | `app.head.script` in `nuxt.config.ts`                                                                                                           |
+| [Remix / React Router](/guides/remix/) | `app/root.tsx`                                                                                                                                  |
+| [Vite apps](/guides/vite/)             | `npm i anately-web`, then `anately.init({ host, project })` in `main.ts`                                                                        |
+| Server-side                                                   | `POST <host>/e`; see [sdk.md](sdk.md#server-side-events) and the [Cloudflare Workers guide](/guides/cloudflare-workers/) |
 
 ## 4. Track what matters
 

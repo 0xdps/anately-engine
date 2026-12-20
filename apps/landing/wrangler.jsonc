@@ -4,8 +4,7 @@
 	"$schema": "../../node_modules/wrangler/config-schema.json",
 	"name": "anately-site",
 	"compatibility_date": "2026-10-01",
-	// Served at www.anately.app; the zone is in the same Cloudflare account.
-	"routes": [{ "pattern": "www.anately.app", "custom_domain": true }],
+	// The custom domain is passed at deploy time (`wrangler deploy --domain`, see deploy.yml), so none is committed here.
 	"assets": {
 		"directory": "./dist",
 		"html_handling": "auto-trailing-slash",

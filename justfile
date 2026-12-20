@@ -2,7 +2,7 @@
 #
 # apps/worker:      The Cloudflare Worker: ingest, API, MCP server, dashboard host, D1 migrations.
 # apps/dashboard:   The dashboard UI, bundled into the Worker.
-# apps/landing:     Public website and docs (www.anately.app).
+# apps/landing:     Public website and docs.
 # packages/core:    Shared query, SQL and stats logic.
 # packages/sdk:     Browser SDK, published to npm as anately-web.
 # packages/cli:     CLI, published to npm as anately-cli.

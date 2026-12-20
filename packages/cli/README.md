@@ -1,4 +1,4 @@
-<img src="https://www.anately.app/logo.webp" alt="Anately" width="64">
+<img src="../../apps/landing/public/logo.webp" alt="Anately" width="64">
 
 # anately
 

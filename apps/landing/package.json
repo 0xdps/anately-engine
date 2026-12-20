@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
-	"description": "The Anately website (www.anately.app): Astro, built from the docs and the product.",
+	"description": "The Anately website: Astro, built from the docs and the product.",
 	"scripts": {
 		"dev": "astro dev",
 		"build": "node ../../scripts/build.ts && astro build",

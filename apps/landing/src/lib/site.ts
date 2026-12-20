@@ -1,9 +1,9 @@
 /**
- * Site-wide settings. SITE_URL also lives in astro.config.mjs (`site`); keep them in step.
+ * Site-wide settings. SITE_URL comes from the build environment, the same value astro.config.mjs uses for `site`.
  * Canonical links, the sitemap, Open Graph tags and llms.txt all follow it.
  */
 
-export const SITE_URL = "https://www.anately.app";
+export const SITE_URL = (process.env.SITE_URL || "http://localhost:4321").replace(/\/$/, "");
 export const REPO = "https://github.com/0xdps/anately-engine";
 /** Links to files in the repository, e.g. `${BLOB}/CONTRIBUTING.md`. */
 export const BLOB = `${REPO}/blob/trunk`;
