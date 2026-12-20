@@ -4,7 +4,7 @@
 export const FAQ: [string, string][] = [
 	[
 		"Is Anately free?",
-		'The software is free and MIT licensed. It runs in your Cloudflare account, so you pay Cloudflare\'s list prices and nothing else. A small site fits in the Workers Free plan ($0). Above that, the Workers Paid plan is $5 a month and includes 10 million requests and 50 million D1 rows written; most sites never go past it.',
+		"The software is free and MIT licensed. It runs in your Cloudflare account, so you pay Cloudflare's list prices and nothing else. A small site fits in the Workers Free plan ($0). Above that, the Workers Paid plan is $5 a month and includes 10 million requests and 50 million D1 rows written; most sites never go past it.",
 	],
 	[
 		"Where is my data stored, and can I get it out?",
