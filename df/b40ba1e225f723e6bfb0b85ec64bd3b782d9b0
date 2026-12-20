@@ -1,0 +1,48 @@
+apps/dashboard/src/pages/experiments.tsx
+  s_cdd6146614a410::t_d711a17f1fb358 17
+apps/dashboard/src/pages/insights.tsx
+  s_cdd6146614a410::t_d711a17f1fb358 74
+apps/dashboard/src/filters.tsx
+  s_cdd6146614a410::t_c7e3bf0a253f56 1-30,34-47,49-63
+  s_cdd6146614a410::t_d711a17f1fb358 31-33
+  s_cdd6146614a410::t_0f19a747bec93e 48
+apps/dashboard/src/pages/people.tsx
+  s_cdd6146614a410::t_d711a17f1fb358 29
+apps/dashboard/src/pages/replay-player.tsx
+  s_cdd6146614a410::t_d711a17f1fb358 39
+apps/dashboard/src/components/toast.ts
+  s_cdd6146614a410::t_d711a17f1fb358 1-14
+apps/dashboard/src/pages/reports.tsx
+  s_cdd6146614a410::t_c7e3bf0a253f56 37
+apps/dashboard/src/components/blocks.tsx
+  s_cdd6146614a410::t_836dd7583d6d15 3
+apps/dashboard/src/pages/flags.tsx
+  s_cdd6146614a410::t_d711a17f1fb358 18
+apps/dashboard/src/pages/events.tsx
+  s_cdd6146614a410::t_d711a17f1fb358 18
+apps/dashboard/src/pages/overview.tsx
+  s_cdd6146614a410::t_c7e3bf0a253f56 20,299
+quality-baseline.json
+  s_cdd6146614a410::t_0bbe60db207201 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dfb40ba1e225f723e6bfb0b85ec64bd3b782d9b0",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
