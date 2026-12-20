@@ -1,0 +1,72 @@
+apps/dashboard/src/pages/sql.tsx
+  s_cdd6146614a410::t_8b900900f7bbde 178
+apps/dashboard/src/pages/flags.tsx
+  s_cdd6146614a410::t_8b900900f7bbde 63,159,186
+apps/worker/e2e/e2e.test.ts
+  s_cdd6146614a410::t_8b900900f7bbde 239,253,255
+  s_cdd6146614a410::t_4baecf12819cbf 271,290-293
+apps/dashboard/src/shell/sidebar.tsx
+  s_cdd6146614a410::t_0f7ca485940bbc 59,75
+apps/dashboard/src/state.ts
+  s_cdd6146614a410::t_8b900900f7bbde 104
+apps/dashboard/src/pages/people.tsx
+  s_cdd6146614a410::t_8b900900f7bbde 306,407,606
+apps/dashboard/src/pages/reports.tsx
+  s_cdd6146614a410::t_4baecf12819cbf 698
+  s_cdd6146614a410::t_8b900900f7bbde 52,523-524,530,694,712
+apps/dashboard/src/filters.tsx
+  s_cdd6146614a410::t_8b900900f7bbde 3
+apps/worker/test/app.test.ts
+  s_cdd6146614a410::t_8b900900f7bbde 571
+apps/dashboard/src/pages/experiments.tsx
+  s_cdd6146614a410::t_8b900900f7bbde 63,84,362,450
+apps/worker/src/service.ts
+  s_cdd6146614a410::t_8b900900f7bbde 493,516,598,614,651,792,831,1041,1177,1292,1310,1361,1837,1882,1894,1927,2031,2039,2069,2116
+apps/dashboard/src/pages/settings.tsx
+  s_cdd6146614a410::t_0f7ca485940bbc 115-119,121-131,135-150,153-155,158-168,174-175
+  s_cdd6146614a410::t_d767f1008b082a 169-173
+apps/dashboard/src/shell/palette.tsx
+  s_cdd6146614a410::t_8b900900f7bbde 47-51,101
+apps/dashboard/src/pages/insights.tsx
+  s_cdd6146614a410::t_8b900900f7bbde 6-9,389,446,566,601,607,657,759,842
+packages/sdk/src/client.ts
+  s_cdd6146614a410::t_e7a1f0f2391dcb 336-337
+packages/sdk/src/script.ts
+  s_cdd6146614a410::t_e7a1f0f2391dcb 24-25,27
+apps/dashboard/src/pages/events.tsx
+  s_cdd6146614a410::t_8b900900f7bbde 69,243,272,278
+packages/sdk/test/storage.test.ts
+  s_cdd6146614a410::t_bc27c1854c7548 14-16,23-36
+  s_cdd6146614a410::t_ecc728ba3473ce 5-12
+  s_cdd6146614a410::t_81f2b511e50f2e 13
+apps/dashboard/src/pages/replays.tsx
+  s_cdd6146614a410::t_8b900900f7bbde 354
+packages/sdk/src/storage.ts
+  s_cdd6146614a410::t_e7a1f0f2391dcb 45
+apps/worker/src/app.ts
+  s_cdd6146614a410::t_bc734bb5b477cd 91,146
+  s_cdd6146614a410::t_4baecf12819cbf 74-75,103
+apps/dashboard/src/pages/replay-player.tsx
+  s_cdd6146614a410::t_8b900900f7bbde 275
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "83b3975ea5f82397dcb713ce8d008ad968f8993e",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
