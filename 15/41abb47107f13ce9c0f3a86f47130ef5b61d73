@@ -1,0 +1,26 @@
+apps/landing/src/pages/index.astro
+  s_cdd6146614a410::t_33888880d055b3 23-46,147-168,173,175,245
+apps/landing/src/lib/content.ts
+  s_cdd6146614a410::t_33888880d055b3 10-11,108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1541abb47107f13ce9c0f3a86f47130ef5b61d73",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
