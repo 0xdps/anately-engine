@@ -41,7 +41,7 @@
 		"format": "biome format --write .",
 		"check": "pnpm typecheck && pnpm lint && pnpm knip && pnpm test && pnpm quality",
 		"changeset": "changeset",
-		"version-packages": "changeset version && biome format --write packages/cli/CHANGELOG.md packages/sdk/CHANGELOG.md && node scripts/sync-version.ts",
+		"version-packages": "(changeset version || ! git diff --quiet packages/cli/package.json) && biome format --write packages/cli/CHANGELOG.md packages/sdk/CHANGELOG.md && node scripts/sync-version.ts",
 		"release": "pnpm build && changeset publish"
 	},
 	"devDependencies": {
