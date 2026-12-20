@@ -1,0 +1,45 @@
+justfile
+  s_cdd6146614a410::t_031ba717d9033e 5
+.github/workflows/deploy.yml
+  s_cdd6146614a410::t_031ba717d9033e 34-35,38,40
+  s_cdd6146614a410::t_214af6a23e16da 4-8
+apps/landing/package.json
+  s_cdd6146614a410::t_031ba717d9033e 6
+apps/landing/astro.config.mjs
+  s_cdd6146614a410::t_031ba717d9033e 6,8,11,20
+  s_cdd6146614a410::t_214af6a23e16da 7
+apps/worker/src/service.ts
+  s_cdd6146614a410::t_031ba717d9033e 1205
+apps/landing/docs/getting-started.md
+  s_cdd6146614a410::t_0f13df93756239 66,74-80
+packages/sdk/README.md
+  s_cdd6146614a410::t_031ba717d9033e 1
+apps/landing/src/lib/site.ts
+  s_cdd6146614a410::t_031ba717d9033e 2
+  s_cdd6146614a410::t_214af6a23e16da 6
+packages/cli/README.md
+  s_cdd6146614a410::t_031ba717d9033e 1
+apps/landing/wrangler.jsonc
+  s_cdd6146614a410::t_031ba717d9033e 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d6608233e501b0a618cca6a8f4e865fcb6876c70",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
