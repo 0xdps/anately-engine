@@ -348,12 +348,12 @@ export function key(options: { read?: boolean; json?: boolean }): void {
 		printJson({
 			host: conn.host,
 			project: conn.project,
-			dashboard: `${conn.host}/app`,
+			dashboard: `${conn.host}/dash`,
 			key: value,
 		});
 		return;
 	}
-	line(`Dashboard: ${conn.host}/app`);
+	line(`Dashboard: ${conn.host}/dash`);
 	line(`${options.read ? "Read-only key" : "Admin key"}: ${value}`);
 	line(
 		color.dim(

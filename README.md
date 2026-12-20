@@ -43,7 +43,7 @@ No terminal? [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/butt
     anately.identify(user.id, { plan: user.plan }); // after login
     ```
 
-5. **Ask.** Open `https://anately.<you>.workers.dev/app` (sign in with `npx anately-cli key`), or ask your agent: _"Which traffic source converts best to signup?"_
+5. **Ask.** Open `https://anately.<you>.workers.dev/dash` (sign in with `npx anately-cli key`), or ask your agent: _"Which traffic source converts best to signup?"_
 
 Run `npx anately-cli status` to check everything end to end. See [apps/landing/docs/getting-started.md](apps/landing/docs/getting-started.md) for frameworks, custom domains and EU data residency.
 

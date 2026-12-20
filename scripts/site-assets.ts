@@ -252,7 +252,7 @@ async function screenshots(): Promise<void> {
 		page.on("pageerror", (e) => errors.push(e.message));
 		for (const shot of SHOTS) {
 			if (scheme === "dark" && !shot.dark) continue;
-			await page.goto(`${G}/app${shot.hash}`);
+			await page.goto(`${G}/dash${shot.hash}`);
 			await settle(page);
 			await shot.prepare?.(page);
 			await toWebp(await page.screenshot(), join(out, `${shot.name}-${scheme}.webp`));
@@ -264,7 +264,7 @@ async function screenshots(): Promise<void> {
 	// Phone width, for the responsive claim.
 	const phone = await dashboard("light", { width: 390, height: 844 });
 	const page = await phone.newPage();
-	await page.goto(`${G}/app#/overview?project=demo&from=-30d`);
+	await page.goto(`${G}/dash#/overview?project=demo&from=-30d`);
 	await settle(page);
 	await toWebp(await page.screenshot(), join(out, "web-phone-light.webp"));
 	await phone.close();
@@ -352,7 +352,7 @@ async function demo(): Promise<void> {
 		const key = normal(hash);
 		if (seen.has(key)) continue;
 		seen.add(key);
-		await page.goto(`${G}/app${hash}`);
+		await page.goto(`${G}/dash${hash}`);
 		await settle(page);
 		// Follow links one level deeper from list pages (explore, people, replays, releases…).
 		if (!hash.includes("from=-30d")) continue;

@@ -10,7 +10,7 @@ Anately is one Worker, one D1 database and one R2 bucket in the user's Cloudflar
                     │                                                                          │
  coding agents ────▶│  POST /mcp  MCP server ─┐                                                │
  anately CLI ────────▶│  /api/*     JSON API ───┼──▶ AnatelyService ──▶ insight compilers ──▶ SQL   │
- you ──────────────▶│  /app       dashboard ──┘                                                │
+ you ──────────────▶│  /dash      dashboard ──┘                                                │
                     │                                                                          │
                     │  lake mode: EventStore ──▶ Pipelines stream ──▶ Iceberg on R2 ──▶ Basin SQL│
                     └──────────────────────────────────────────────────────────────────────────┘

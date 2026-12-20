@@ -57,17 +57,36 @@ function dashboardHtml(base: string): string {
 <meta name="anately-base" content="${base}">
 <title>Anately</title>
 <link rel="icon" href="${FAVICON}">
-<link rel="stylesheet" href="${base}/app/app.css">
+<link rel="stylesheet" href="${base}/dash/app.css">
 </head>
 <body>
 <div id="app"></div>
-<script type="module" src="${base}/app/app.js"></script>
+<script type="module" src="${base}/dash/app.js"></script>
 </body>
 </html>`;
 }
 
 const DASHBOARD_CSP =
 	"default-src 'self'; img-src * data: blob:; style-src * 'unsafe-inline'; font-src * data:; frame-src 'self' blob: about:; connect-src 'self'; script-src 'self'";
+
+const isApiPath = (path: string) => path === "/api" || path.startsWith("/api/");
+
+/** The dashboard (HTML and its two files) at /dash, and a redirect from its old /app address. */
+function dashboardResponse(path: string, url: URL, prefix: string, assets: Assets): Response | null {
+	// Old links, bookmarks and sign-in QR codes keep working; the #fragment survives the redirect.
+	if (path === "/app" || path.startsWith("/app/"))
+		return Response.redirect(`${url.origin}${prefix}/dash${path.slice(4)}${url.search}`, 302);
+	if (path === "/dash/app.js") return staticAsset(assets.dashboardJs, "text/javascript; charset=utf-8", 3600);
+	if (path === "/dash/app.css") return staticAsset(assets.dashboardCss, "text/css; charset=utf-8", 3600);
+	if (path !== "/dash" && path !== "/dash/") return null;
+	return new Response(dashboardHtml(prefix), {
+		headers: {
+			"Content-Type": "text/html; charset=utf-8",
+			"Content-Security-Policy": DASHBOARD_CSP,
+			"Cache-Control": "no-cache",
+		},
+	});
+}
 
 /**
  * Deployments made before the rename to Anately keep working with their GLASS_* secrets and vars.
@@ -96,10 +115,13 @@ export function createApp(options: AppOptions) {
 
 		if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS_HEADERS });
 
+		const dashboard = dashboardResponse(path, url, prefix, options.assets);
+		if (dashboard) return dashboard;
+
 		try {
 			switch (path) {
 				case "/":
-					return Response.redirect(`${url.origin}${prefix}/app`, 302);
+					return Response.redirect(`${url.origin}${prefix}/dash`, 302);
 				case "/health":
 					return withCors(json(await service.health()));
 				case "/e":
@@ -121,25 +143,12 @@ export function createApp(options: AppOptions) {
 					return new Response(llmsTxt(base, store.kind), {
 						headers: { "Content-Type": "text/plain; charset=utf-8" },
 					});
-				case "/app":
-				case "/app/":
-					return new Response(dashboardHtml(`${prefix}`), {
-						headers: {
-							"Content-Type": "text/html; charset=utf-8",
-							"Content-Security-Policy": DASHBOARD_CSP,
-							"Cache-Control": "no-cache",
-						},
-					});
-				case "/app/app.js":
-					return staticAsset(options.assets.dashboardJs, "text/javascript; charset=utf-8", 3600);
-				case "/app/app.css":
-					return staticAsset(options.assets.dashboardCss, "text/css; charset=utf-8", 3600);
 				case "/mcp": {
 					const scope = requireScope(request, env, "read");
 					return withCors(await handleMcp(request, service, scope));
 				}
 			}
-			if (path === "/api" || path.startsWith("/api/")) {
+			if (isApiPath(path)) {
 				const response = await apiRouter(service, env, request).handle(request, url, path);
 				if (response) return withCors(response);
 			}

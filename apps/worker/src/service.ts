@@ -449,7 +449,7 @@ export class AnatelyService {
 				.filter(([, v]) => v !== undefined && v !== null)
 				.map(([k, v]) => [k, typeof v === "string" ? v : JSON.stringify(v)]),
 		).toString();
-		return `${this.baseUrl}/app#/${route}${q ? `?${q}` : ""}`;
+		return `${this.baseUrl}/dash#/${route}${q ? `?${q}` : ""}`;
 	}
 
 	async health() {

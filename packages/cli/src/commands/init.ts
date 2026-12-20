@@ -399,7 +399,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
 			printJson({
 				host: config.host,
 				project,
-				dashboard: `${config.host}/app`,
+				dashboard: `${config.host}/dash`,
 				framework,
 				snippet,
 				written,
@@ -448,7 +448,7 @@ export async function init(options: InitOptions, deps: InitDeps = {}): Promise<v
 		}
 		line();
 		line(
-			`Dashboard: ${color.cyan(`${config.host}/app`)} ${color.dim("(sign in with the key from `npx anately-cli key`)")}`,
+			`Dashboard: ${color.cyan(`${config.host}/dash`)} ${color.dim("(sign in with the key from `npx anately-cli key`)")}`,
 		);
 	} catch (err) {
 		if (err instanceof WranglerError && /Authentication|not authorized|permission|10000|9109/i.test(err.output)) {

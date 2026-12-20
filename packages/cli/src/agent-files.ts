@@ -28,7 +28,7 @@ export function agentsSection(o: AgentFileOptions): string {
 
 This project uses Anately for analytics, session replay, feature flags and A/B tests. It runs in our own Cloudflare account; deployment config is in \`.anately/\`.
 
-- Dashboard: ${o.host}/app (print the key with \`npx anately-cli key\`)
+- Dashboard: ${o.host}/dash (print the key with \`npx anately-cli key\`)
 - MCP server \`anately\` is configured in \`.mcp.json\`. Start with the \`overview\` tool, then \`list_events\` for exact event names.
 - Terminal: \`npx anately-cli query web --from -7d\`, \`npx anately-cli sql "SELECT …"\`, \`npx anately-cli --help\`
 

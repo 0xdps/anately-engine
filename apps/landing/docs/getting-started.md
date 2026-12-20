@@ -69,15 +69,15 @@ The script tag works everywhere and needs no build step ([plain HTML guide](/gui
 <script defer src="https://anately.<you>.workers.dev/s.js" data-site="my-app"></script>
 ```
 
-| Framework                                                     | Where                                                                                                                                           |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Next.js](/guides/nextjs/)             | `app/layout.tsx`: `<Script src="…/s.js" data-site="my-app" strategy="afterInteractive" />` from `next/script`                                   |
-| [Astro](/guides/astro/)                | `src/layouts/Layout.astro`, with `is:inline` on the script tag                                                                                  |
-| [SvelteKit](/guides/sveltekit/)        | `src/app.html`                                                                                                                                  |
-| [Nuxt](/guides/nuxt/)                  | `app.head.script` in `nuxt.config.ts`                                                                                                           |
-| [Remix / React Router](/guides/remix/) | `app/root.tsx`                                                                                                                                  |
-| [Vite apps](/guides/vite/)             | `npm i anately-web`, then `anately.init({ host, project })` in `main.ts`                                                                        |
-| Server-side                                                   | `POST <host>/e`; see [sdk.md](sdk.md#server-side-events) and the [Cloudflare Workers guide](/guides/cloudflare-workers/) |
+| Framework                              | Where                                                                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [Next.js](/guides/nextjs/)             | `app/layout.tsx`: `<Script src="…/s.js" data-site="my-app" strategy="afterInteractive" />` from `next/script`            |
+| [Astro](/guides/astro/)                | `src/layouts/Layout.astro`, with `is:inline` on the script tag                                                           |
+| [SvelteKit](/guides/sveltekit/)        | `src/app.html`                                                                                                           |
+| [Nuxt](/guides/nuxt/)                  | `app.head.script` in `nuxt.config.ts`                                                                                    |
+| [Remix / React Router](/guides/remix/) | `app/root.tsx`                                                                                                           |
+| [Vite apps](/guides/vite/)             | `npm i anately-web`, then `anately.init({ host, project })` in `main.ts`                                                 |
+| Server-side                            | `POST <host>/e`; see [sdk.md](sdk.md#server-side-events) and the [Cloudflare Workers guide](/guides/cloudflare-workers/) |
 
 ## 4. Track what matters
 
@@ -106,7 +106,7 @@ Prefer the MCP `define_event` tool so you can set property meanings in the same 
 
 ## 5. Look at the data
 
-- **Dashboard:** `https://anately.<you>.workers.dev/app`. Sign in with the key from `npx anately-cli key`. Share a view-only dashboard with `npx anately-cli key --read`. To sign in on a phone, open `https://anately.<you>.workers.dev/app#key=<key>` (or a QR code of it): the dashboard saves the key and removes it from the address bar. Treat that link like the key itself.
+- **Dashboard:** `https://anately.<you>.workers.dev/dash`. Sign in with the key from `npx anately-cli key`. Share a view-only dashboard with `npx anately-cli key --read`. To sign in on a phone, open `https://anately.<you>.workers.dev/app#key=<key>` (or a QR code of it): the dashboard saves the key and removes it from the address bar. Treat that link like the key itself.
 - **Your agent:** with `.mcp.json` in place, ask "what were our top traffic sources this week?". See [agents.md](agents.md).
 - **Terminal:** `npx anately-cli query web --from -7d`, `npx anately-cli events`, `npx anately-cli --help`.
 
@@ -119,7 +119,7 @@ The button creates the Worker, the D1 database and the R2 bucket in your account
 1. Click it and sign in to Cloudflare and to GitHub (or GitLab). Cloudflare makes a copy of the repository in your account.
 2. Fill in the secrets it asks for, generating each with `openssl rand -hex 32`. `ANATELY_ADMIN_KEY` signs you in to the dashboard and the API, so keep it. `ANATELY_READ_KEY` is for sharing read-only access and `ANATELY_SALT_SECRET` hardens cookieless visitor ids; the form explains both.
 3. Deploy. Cloudflare builds the copy, creates the database (`anately`) and the bucket (`anately-replays`), applies the migrations and deploys.
-4. Open `https://anately.<your-subdomain>.workers.dev/app`, sign in with the admin key and add your site on the Sites page. It shows the snippet for [step 3](#3-add-the-snippet).
+4. Open `https://anately.<your-subdomain>.workers.dev/dash`, sign in with the admin key and add your site on the Sites page. It shows the snippet for [step 3](#3-add-the-snippet).
 
 To use the CLI or an agent against it, give them the address and the key:
 

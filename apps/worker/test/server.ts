@@ -133,7 +133,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
 		port: Number(process.env.PORT ?? 8787),
 		demoPort: Number(process.env.DEMO_PORT ?? 8788),
 	});
-	console.log(`Anately      ${server.anatelyUrl}/app   (key: dev-admin-key)`);
+	console.log(`Anately      ${server.anatelyUrl}/dash  (key: dev-admin-key)`);
 	console.log(`Demo site  ${server.demoUrl}/`);
 	console.log(`MCP        ${server.anatelyUrl}/mcp`);
 	console.log("Data is kept in .anately-dev/ (delete it to start fresh).");

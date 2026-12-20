@@ -63,8 +63,16 @@ describe("health and routing", () => {
 		assert.equal(res.status, 200);
 		assert.equal(await res.text(), "/* sdk */");
 		assert.equal((await t.ingest([wire("$pageview")])).status, 204);
-		const html = await (await t.call("GET", "/_anately/app", { key: null })).text();
+		const html = await (await t.call("GET", "/_anately/dash", { key: null })).text();
 		assert.match(html, /<meta name="anately-base" content="\/_anately">/);
+	});
+
+	it("keeps the old /app dashboard address working by redirecting to /dash", async () => {
+		const res = await t.call("GET", "/app/app.js?v=1", { key: null });
+		assert.equal(res.status, 302);
+		assert.match(res.headers.get("location") ?? "", /\/dash\/app\.js\?v=1$/);
+		const mounted = await t.call("GET", "/_anately/app", { key: null });
+		assert.match(mounted.headers.get("location") ?? "", /\/_anately\/dash$/);
 	});
 
 	it("explains 404s and serves llms.txt with real URLs", async () => {
@@ -563,7 +571,7 @@ describe("query API", () => {
 		assert.equal(web.totals.visitors, 2);
 		assert.equal(web.totals.pageviews, 3);
 		assert.ok(web.sql.length >= 4);
-		assert.match(web.dashboard, /^https:\/\/anately\.test\/app#\/reports/);
+		assert.match(web.dashboard, /^https:\/\/anately\.test\/dash#\/reports/);
 
 		const trends = await t.json<{ series: { total: number }[] }>("POST", "/api/query", {
 			body: {

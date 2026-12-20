@@ -223,7 +223,7 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 
 	it("shows it in the dashboard", async () => {
 		const page = await context.newPage();
-		await page.goto(`${server.anatelyUrl}/app`);
+		await page.goto(`${server.anatelyUrl}/dash`);
 		await page.fill("input[type=password]", "dev-admin-key");
 		await page.click("text=Open dashboard");
 		await page.waitForSelector("h2:text-is('Traffic')");
@@ -236,12 +236,12 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 		await page.screenshot({ path: `${SHOTS}dashboard-web-sql.png` });
 
 		await page.goto(
-			`${server.anatelyUrl}/app#/insights/funnel?project=demo&from=-1h&spec=${encodeURIComponent(JSON.stringify({ steps: [{ event: "$pageview" }, { event: "plan_selected" }, { event: "signup_completed" }], window: "1d" }))}`,
+			`${server.anatelyUrl}/dash#/insights/funnel?project=demo&from=-1h&spec=${encodeURIComponent(JSON.stringify({ steps: [{ event: "$pageview" }, { event: "plan_selected" }, { event: "signup_completed" }], window: "1d" }))}`,
 		);
 		await page.waitForSelector("[aria-label=Funnel]");
 		await page.screenshot({ path: `${SHOTS}dashboard-funnel.png`, fullPage: true });
 
-		await page.goto(`${server.anatelyUrl}/app#/replays?project=demo`);
+		await page.goto(`${server.anatelyUrl}/dash#/replays?project=demo`);
 		await page.click("a[data-replay] >> nth=0");
 		await page.waitForSelector("ol[aria-label=Activity] li");
 		await page.waitForSelector("[data-slot=marker][data-kind=error]");
@@ -250,9 +250,9 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 		await page.waitForTimeout(1500);
 		await page.screenshot({ path: `${SHOTS}dashboard-replay.png`, fullPage: true });
 
-		await page.goto(`${server.anatelyUrl}/app#/flags?project=demo`);
+		await page.goto(`${server.anatelyUrl}/dash#/flags?project=demo`);
 		await page.waitForSelector("text=new-cta");
-		await page.goto(`${server.anatelyUrl}/app#/events?project=demo`);
+		await page.goto(`${server.anatelyUrl}/dash#/events?project=demo`);
 		await page.waitForSelector("text=signup_completed");
 		await page.screenshot({ path: `${SHOTS}dashboard-events.png`, fullPage: true });
 		await page.close();
@@ -261,7 +261,7 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 	it("signs in from a #key= link and wipes the key from the URL", async () => {
 		const fresh = await browser.newContext({ userAgent: UA });
 		const page = await fresh.newPage();
-		await page.goto(`${server.anatelyUrl}/app#key=dev-admin-key`);
+		await page.goto(`${server.anatelyUrl}/dash#key=dev-admin-key`);
 		await page.waitForSelector("h2:text-is('Traffic')");
 		assert.doesNotMatch(page.url(), /dev-admin-key/);
 		assert.equal(await page.evaluate(() => localStorage.getItem("anately:key")), "dev-admin-key");
@@ -271,9 +271,9 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 	it("adds a site in three steps, and old links land on the new pages", async () => {
 		const fresh = await browser.newContext({ userAgent: UA });
 		const page = await fresh.newPage();
-		await page.goto(`${server.anatelyUrl}/app#key=dev-admin-key`);
+		await page.goto(`${server.anatelyUrl}/dash#key=dev-admin-key`);
 		await page.waitForSelector("h2:text-is('Traffic')");
-		await page.goto(`${server.anatelyUrl}/app#/add-site?project=demo`);
+		await page.goto(`${server.anatelyUrl}/dash#/add-site?project=demo`);
 		await page.fill('input[placeholder="https://inkwell.example"]', "https://www.shop.example");
 		await page.click("text=Continue");
 		assert.equal(await page.inputValue("input.font-mono"), "shop-example");
@@ -283,7 +283,7 @@ describe("Anately end to end", { timeout: 120_000 }, () => {
 		assert.match((await page.textContent("main")) ?? "", /data-site="[0-9a-f-]{36}"/);
 
 		const titleOf = async (hash: string) => {
-			await page.goto(`${server.anatelyUrl}/app#/${hash}?project=demo`);
+			await page.goto(`${server.anatelyUrl}/dash#/${hash}?project=demo`);
 			await page.waitForFunction(() => document.title.endsWith("· Anately"));
 			return page.title();
 		};

@@ -3,12 +3,12 @@
 	"coverage": {
 		"tolerance": 0.1,
 		"lines": {
-			"total": 78.69,
+			"total": 78.72,
 			"cli": 67.83,
 			"core": 97.22,
 			"dashboard": 0,
 			"sdk": 6.41,
-			"worker": 95.51
+			"worker": 95.56
 		}
 	},
 	"complexity": {
