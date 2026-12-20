@@ -1,0 +1,32 @@
+apps/landing/src/styles/global.css
+  s_cdd6146614a410::t_f19030f15a9b68 6-13,99-100
+apps/landing/src/components/sections/Hero.astro
+  s_cdd6146614a410::t_f19030f15a9b68 11,26,29,32-33,62,67-72
+apps/landing/public/fonts/OFL.txt
+  s_cdd6146614a410::t_f19030f15a9b68 1-93
+apps/landing/src/lib/facts.ts
+  s_cdd6146614a410::t_f19030f15a9b68 6
+apps/landing/src/pages/index.astro
+  s_cdd6146614a410::t_f19030f15a9b68 108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4fd85880e123c6f8e442a1cfae30c412965201c4",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
