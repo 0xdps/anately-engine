@@ -1,0 +1,31 @@
+apps/landing/src/components/sections/Hero.astro
+  s_cdd6146614a410::t_b0748b93fe685d 29
+apps/landing/src/lib/guides.ts
+  s_cdd6146614a410::t_b0748b93fe685d 264,323
+knip.json
+  s_cdd6146614a410::t_b0748b93fe685d 4
+  s_cdd6146614a410::t_067786fdc4ad70 5-8
+apps/landing/src/lib/llms.ts
+  s_cdd6146614a410::t_b0748b93fe685d 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c78e2b845d5d1df1c24b51b22dff81bc65237e33",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
