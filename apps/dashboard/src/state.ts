@@ -16,6 +16,8 @@ export const config = {
 	base,
 	/** URL of the recorded responses, when this is the public demo. */
 	demo,
+	/** Where sites send events when that is a different host from the dashboard; set after sign-in. */
+	eventUrl: "",
 };
 
 function stored(key: string): string | null {

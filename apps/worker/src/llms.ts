@@ -8,16 +8,16 @@ import { EVENT_DOCUMENTATION_GUIDE, EVENT_NAMING_GUIDE } from "@anately/core/ins
 import { ANATELY_VERSION } from "@anately/core/version";
 import { TOOLS } from "./mcp/tools.ts";
 
-export function llmsTxt(base: string, store: string): string {
+export function llmsTxt(base: string, store: string, eventUrl = base): string {
 	return `# Anately analytics (${base})
 
 > Agent-first analytics running in this Cloudflare account. Anately ${ANATELY_VERSION}, ${store} event store.
 
 ## Install in a web page
 
-    <script defer src="${base}/s.js" data-site="SITE_ID"></script>
+    <script defer src="${eventUrl}/s.js" data-site="SITE_ID"></script>
 
-Or with npm: \`npm i anately-web\`, then \`anately.init({ host: '${base}', project: 'PROJECT_ID' })\`.
+Or with npm: \`npm i anately-web\`, then \`anately.init({ host: '${eventUrl}', project: 'PROJECT_ID' })\`.
 Pageviews, clicks, errors and web vitals are captured automatically.
 
 ## Track events

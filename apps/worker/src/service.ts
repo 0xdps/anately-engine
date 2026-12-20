@@ -437,6 +437,11 @@ export class AnatelyService {
 		this.baseUrl = baseUrl;
 	}
 
+	/** Where browsers send events: ANATELY_EVENT_URL when events have their own host, else this Worker's URL. */
+	get eventUrl(): string {
+		return this.env.ANATELY_EVENT_URL?.replace(/\/+$/, "") || this.baseUrl;
+	}
+
 	private async context(requested?: string): Promise<QueryContext> {
 		const project = await resolveProject(this.env.DB, requested);
 		return { dialect: this.store.dialect, project, execute: (sql) => this.store.query(sql) };
@@ -462,6 +467,7 @@ export class AnatelyService {
 			upgradeAvailable,
 			upgradeCommand: UPGRADE_COMMAND,
 			store: this.store.kind,
+			eventUrl: this.eventUrl,
 			freshnessSeconds: this.store.freshnessSeconds,
 			replay: replaysEnabled(this.env),
 			...(upgradeAvailable && latest ? { summary: upgradeMessage(ANATELY_VERSION, latest) } : {}),
@@ -977,7 +983,7 @@ GROUP BY v ORDER BY n DESC, v ASC LIMIT ${d.num(limit)}`;
 		const spec = inputs.instrument.parse(input);
 		const framework = spec.framework ?? "html";
 		const snippet = FRAMEWORKS[framework].snippet({
-			host: this.baseUrl,
+			host: this.eventUrl,
 			project: spec.project ?? "<project>",
 		});
 		const warnings: string[] = [];
@@ -1991,7 +1997,7 @@ WHERE project = ${d.str(project)} AND session_id = ${d.str(row.session_id)} AND 
 		await this.seedDefaultInsights(created.id);
 		return {
 			site: created,
-			snippet: `<script defer src="${this.baseUrl}/s.js" data-site="${created.uuid}"></script>`,
+			snippet: `<script defer src="${this.eventUrl}/s.js" data-site="${created.uuid}"></script>`,
 			summary: `Site "${created.id}" is ready (id ${created.uuid}). Add the snippet to ${origin}. Events from other origins are rejected${spec.allowed_origins ? "" : "; localhost needs adding to allowed_origins"}.`,
 		};
 	}

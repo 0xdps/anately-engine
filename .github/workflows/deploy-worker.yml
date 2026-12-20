@@ -7,9 +7,13 @@ name: Deploy worker
 # One-time setup, repository settings:
 #   secret   CLOUDFLARE_API_TOKEN   Workers Scripts, D1 and R2 edit
 #   secret   CLOUDFLARE_ACCOUNT_ID
-#   variable WRANGLER_CONFIG        the contents of .anately/wrangler.jsonc
+#   variable WRANGLER_CONFIG        the contents of .anately/wrangler.jsonc, without custom-domain routes
 #                                   (gh variable set WRANGLER_CONFIG < .anately/wrangler.jsonc)
-#   variable ANATELY_URL            the Worker's public URL, for the health check
+#   variable ANATELY_DOMAIN         example.com: serves manage.example.com (dashboard, API, MCP) and
+#                                   event.example.com (browsers send events there)
+#   variable ANATELY_MANAGE_HOST    optional: a hostname to use instead of manage.<domain>
+#   variable ANATELY_EVENT_HOST     optional: a hostname to use instead of event.<domain>
+#   variable ANATELY_URL            optional: the health-check URL when no domain is set (a workers.dev address)
 # Secrets and variables stay out of git, so no account details live in this repo.
 
 on:
@@ -50,6 +54,9 @@ jobs:
             CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
             WRANGLER_CONFIG: ${{ vars.WRANGLER_CONFIG }}
             ANATELY_URL: ${{ vars.ANATELY_URL }}
+            ANATELY_DOMAIN: ${{ vars.ANATELY_DOMAIN }}
+            ANATELY_MANAGE_HOST: ${{ vars.ANATELY_MANAGE_HOST }}
+            ANATELY_EVENT_HOST: ${{ vars.ANATELY_EVENT_HOST }}
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -64,7 +71,7 @@ jobs:
             - name: Stage the deployment, as `just deploy` does
               run: |
                   test -n "$WRANGLER_CONFIG" || { echo "Set the WRANGLER_CONFIG variable (see the top of this file)."; exit 1; }
-                  test -n "$ANATELY_URL" || { echo "Set the ANATELY_URL variable (see the top of this file)."; exit 1; }
+                  test -n "$ANATELY_DOMAIN$ANATELY_MANAGE_HOST$ANATELY_URL" || { echo "Set the ANATELY_DOMAIN variable (see the top of this file)."; exit 1; }
                   mkdir -p .anately/migrations
                   printf '%s\n' "$WRANGLER_CONFIG" > .anately/wrangler.jsonc
                   cp apps/worker/dist/worker.js .anately/worker.js
@@ -75,11 +82,14 @@ jobs:
               run: pnpm exec wrangler d1 migrations apply DB --remote --config .anately/wrangler.jsonc
             - name: Deploy
               id: deploy
-              run: pnpm exec wrangler deploy --config .anately/wrangler.jsonc
+              # shellcheck disable=SC2046  # the flags are a short list of hostnames, validated by the script
+              run: pnpm exec wrangler deploy --config .anately/wrangler.jsonc $(node scripts/deploy-hosts.ts)
             - name: Check health
               run: |
+                  url=$(node scripts/deploy-hosts.ts url)
+                  url=${url:-$ANATELY_URL}
                   for _ in 1 2 3 4 5; do
-                      curl -fsS "$ANATELY_URL/health" && exit 0
+                      curl -fsS "$url/health" && exit 0
                       sleep 5
                   done
                   exit 1

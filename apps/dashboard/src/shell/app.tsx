@@ -7,7 +7,7 @@ import { useCallback, useEffect, useReducer, useState } from "react";
 import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
 import { AddSite, type Site } from "../pages/add-site.tsx";
-import { currentRoute, go, prefs, takeKeyFromLink } from "../state.ts";
+import { config, currentRoute, go, prefs, takeKeyFromLink } from "../state.ts";
 import { KeyScreen } from "./key-screen.tsx";
 import { pageFor } from "./pages.ts";
 import { Palette } from "./palette.tsx";
@@ -48,8 +48,10 @@ async function load(): Promise<Boot> {
 				latest?: string | null;
 				upgradeAvailable?: boolean;
 				upgradeCommand?: string;
+				eventUrl?: string;
 			}>("/health"),
 		]);
+		config.eventUrl = health.eventUrl ?? "";
 		const upgrade =
 			health.upgradeAvailable && health.latest
 				? {

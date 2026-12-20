@@ -140,7 +140,7 @@ export function createApp(options: AppOptions) {
 				case "/replay.js":
 					return staticAsset(options.assets.replay, "text/javascript; charset=utf-8", 3600, 86_400, true);
 				case "/llms.txt":
-					return new Response(llmsTxt(base, store.kind), {
+					return new Response(llmsTxt(base, store.kind, service.eventUrl), {
 						headers: { "Content-Type": "text/plain; charset=utf-8" },
 					});
 				case "/mcp": {

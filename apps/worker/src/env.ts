@@ -78,6 +78,8 @@ export interface Env {
 	ANATELY_SALT_SECRET?: string;
 	/** Public URL of this Worker (for links in agent responses). Inferred from requests when unset. */
 	ANATELY_PUBLIC_URL?: string;
+	/** Where browsers send events when that is a different host from the dashboard, e.g. https://event.example.com. Install snippets use it. Defaults to the Worker's own URL. */
+	ANATELY_EVENT_URL?: string;
 	/** Delete events older than this many days (d1 mode). Unset keeps everything. */
 	ANATELY_RETENTION_DAYS?: string;
 	/** Delete replays older than this many days. Default 30. */

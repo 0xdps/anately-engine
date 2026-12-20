@@ -67,6 +67,17 @@ describe("health and routing", () => {
 		assert.match(html, /<meta name="anately-base" content="\/_anately">/);
 	});
 
+	it("gives install snippets the event host when events have their own", async () => {
+		t = testApp({ ANATELY_EVENT_URL: "https://event.example.com/" });
+		const r = (await t.json("POST", "/api/sites", { body: { website: "https://shop.example" } })) as {
+			snippet: string;
+		};
+		assert.match(r.snippet, /src="https:\/\/event\.example\.com\/s\.js"/);
+		const health = (await t.json("GET", "/health")) as { eventUrl: string };
+		assert.equal(health.eventUrl, "https://event.example.com");
+		assert.match(await (await t.call("GET", "/llms.txt")).text(), /src="https:\/\/event\.example\.com\/s\.js"/);
+	});
+
 	it("keeps the old /app dashboard address working by redirecting to /dash", async () => {
 		const res = await t.call("GET", "/app/app.js?v=1", { key: null });
 		assert.equal(res.status, 302);
