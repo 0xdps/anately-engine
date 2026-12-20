@@ -52,13 +52,13 @@ import { CopyButton, Empty, ErrorState, Field, Loading, PageHeader, Segmented } 
 import { type ChartType, LineChart, SERIES, Sparkline } from "../components/charts.tsx";
 import { previousRange } from "../components/date-range.tsx";
 import {
-	builder,
 	type Kind,
+	QueryBuilder,
 	type SeriesSpec,
 	type Spec,
 	type StepSpec,
 	sanitizeSpec,
-} from "../components/insight-builder.ts";
+} from "../components/insight-builder.tsx";
 import {
 	type CohortView,
 	FunnelChart,
@@ -72,9 +72,7 @@ import {
 import { INSIGHT_PROMPT } from "../components/prompts.ts";
 import { Section } from "../components/report.tsx";
 import { toast } from "../components/ui.ts";
-import { h, mount } from "../dom.ts";
 import { ago, count, percent } from "../format.ts";
-import { Legacy } from "../shell/legacy.tsx";
 import { go, href, prefs, type Route, scope } from "../state.ts";
 
 const KINDS: Kind[] = ["trends", "funnel", "retention"];
@@ -524,26 +522,6 @@ function CanvasToolbar({
 	);
 }
 
-/** The legacy query builder, re-rendering itself in place; `onEdit` fires after every change. */
-function QueryRail({ kind, spec, onEdit, onRun }: { kind: Kind; spec: Spec; onEdit: () => void; onRun: () => void }) {
-	const [form] = useState(() => {
-		const el = h("form", { class: "builder" });
-		const update = () => {
-			mount(el, builder(kind, spec, update, scope().project));
-			onEdit();
-		};
-		mount(el, builder(kind, spec, update, scope().project));
-		// Text and number inputs inside filters change without a structural update.
-		el.addEventListener("change", onEdit);
-		el.addEventListener("submit", (e) => {
-			e.preventDefault();
-			onRun();
-		});
-		return el;
-	});
-	return <Legacy render={() => form} />;
-}
-
 function Output({ kind, run, view }: { kind: Kind; run: ReturnType<typeof useRun>; view: View }) {
 	if (!run.ready)
 		return (
@@ -624,7 +602,7 @@ function Editor(options: EditorOptions) {
 							}
 						/>
 					)}
-					<QueryRail kind={kind} spec={spec} onEdit={edit} onRun={edit} />
+					<QueryBuilder kind={kind} spec={spec} project={scope().project} onEdit={edit} onRun={edit} />
 					{mode === "saved" ? (
 						<a href={href("insights")} className="inline-flex items-center gap-1 text-[13px]">
 							<ChevronLeft className="size-3.5" />

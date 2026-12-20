@@ -357,6 +357,8 @@ interface PropertyScope {
 	event?: string;
 	cohorts?: boolean;
 	personOnly?: boolean;
+	/** Include the built-in columns (default). Off when the property will be summed or averaged. */
+	columns?: boolean;
 }
 
 function propertyItems(eventProps: CatalogProperty[], personProps: CatalogProperty[], o: PropertyScope): Item[] {
@@ -364,7 +366,7 @@ function propertyItems(eventProps: CatalogProperty[], personProps: CatalogProper
 		...(o.cohorts ? [COHORT_ITEM] : []),
 		...eventProps.map((p) => propItem(p, o.event ? `On ${o.event}` : "Event properties")),
 		...personProps.map((p) => propItem(p, "Person properties")),
-		...(o.personOnly ? [] : COLUMN_OPTIONS.map(columnItem)),
+		...(o.personOnly || o.columns === false ? [] : COLUMN_OPTIONS.map(columnItem)),
 	];
 }
 
@@ -384,9 +386,11 @@ export function PropertyPicker({
 	project,
 	cohorts,
 	personOnly,
+	columns,
 	className,
 }: {
 	className?: string;
+	columns?: boolean;
 	value: string;
 	onChange: (property: string) => void;
 	event?: string;
@@ -403,12 +407,12 @@ export function PropertyPicker({
 			!personOnly && event ? loadEventDetail(event, key).then((d) => d.properties) : Promise.resolve([]);
 		Promise.all([forEvent, loadPersonProperties(key)]).then(
 			([eventProps, personProps]) =>
-				live && setItems(propertyItems(eventProps, personProps, { event, cohorts, personOnly })),
+				live && setItems(propertyItems(eventProps, personProps, { event, cohorts, personOnly, columns })),
 		);
 		return () => {
 			live = false;
 		};
-	}, [key, event, cohorts, personOnly]);
+	}, [key, event, cohorts, personOnly, columns]);
 	const typed = useMemo(() => typedProperty(personOnly ? "person." : ""), [personOnly]);
 	return (
 		<Chooser
@@ -561,7 +565,7 @@ function ValueRow({
 	);
 }
 
-export function ValueInput({
+function ValueInput({
 	property,
 	values,
 	multiple,

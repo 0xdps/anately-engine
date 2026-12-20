@@ -8,7 +8,7 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-/** A button that opens a list of options: the React counterpart of selectMenu() in menu.ts. */
+/** A button that opens a list of options:. */
 export function SelectMenu<T extends string>({
 	value,
 	options,

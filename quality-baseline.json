@@ -3,7 +3,7 @@
 	"coverage": {
 		"tolerance": 0.1,
 		"lines": {
-			"total": 69.34,
+			"total": 77.23,
 			"cli": 67.83,
 			"core": 97.22,
 			"dashboard": 0,
@@ -15,10 +15,6 @@
 		"threshold": 15,
 		"functions": {
 			"apps/dashboard/src/components/filter-editor.ts:cleanFilters": 29,
-			"apps/dashboard/src/components/filter-editor.ts:filterEditor.row": 23,
-			"apps/dashboard/src/components/menu.ts:selectMenu": 17,
-			"apps/dashboard/src/components/value-input.ts:valueInput.open.paint": 28,
-			"apps/dashboard/src/components/value-input.ts:valueInput.open.rows": 17,
 			"apps/worker/src/app.ts:createApp.fetch": 19,
 			"apps/worker/src/cron.ts:runMaintenance": 24,
 			"apps/worker/src/ingest.ts:applyIdentity": 21,
