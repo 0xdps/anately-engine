@@ -1,9 +1,9 @@
 import { ChevronRight, Eye, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
 import { DateRange } from "../components/date-range.tsx";
 import { config, href, type Route } from "../state.ts";
 import { pageFor } from "./pages.ts";
+import { THEMES, type Theme } from "./sidebar.tsx";
 
 function Crumbs({ route }: { route: Route }) {
 	const page = pageFor(route);
@@ -43,17 +43,33 @@ function Crumbs({ route }: { route: Route }) {
 	);
 }
 
+function ThemeToggle({ theme, onTheme }: { theme: Theme; onTheme: (theme: Theme) => void }) {
+	const current = THEMES.find((t) => t.value === theme) ?? THEMES[0]!;
+	const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length]!;
+	return (
+		<Button
+			variant="outline"
+			size="icon"
+			aria-label={current.label}
+			title={`${current.label} (click for ${next.label.toLowerCase()})`}
+			onClick={() => onTheme(next.value)}
+		>
+			<current.Icon />
+		</Button>
+	);
+}
+
 export function Topbar({
 	route,
 	hash,
-	showSql,
-	onShowSql,
+	theme,
+	onTheme,
 	onCompareChange,
 }: {
 	route: Route;
 	hash: string;
-	showSql: boolean;
-	onShowSql: (on: boolean) => void;
+	theme: Theme;
+	onTheme: (theme: Theme) => void;
 	onCompareChange: () => void;
 }) {
 	return (
@@ -61,14 +77,7 @@ export function Topbar({
 			<Crumbs route={route} />
 			<div className="flex items-center gap-2.5">
 				<DateRange key={hash} route={route} onCompareChange={onCompareChange} />
-				{/* biome-ignore lint/a11y/noLabelWithoutControl: the Switch renders the control inside */}
-				<label
-					className="sql-switch flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-muted-foreground"
-					title="Show the SQL behind every panel (press s)"
-				>
-					<Switch checked={showSql} onCheckedChange={onShowSql} />
-					SQL
-				</label>
+				<ThemeToggle theme={theme} onTheme={onTheme} />
 			</div>
 		</div>
 	);

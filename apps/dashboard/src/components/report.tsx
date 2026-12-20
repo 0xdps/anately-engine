@@ -45,7 +45,7 @@ export function Section({
 			</header>
 			{subtitle ? <p className="m-0 mt-2.5 text-[13px] text-muted-foreground">{subtitle}</p> : null}
 			{children}
-			{open && sql?.length ? <SqlPane queries={sql} open /> : null}
+			{open && sql?.length ? <SqlPane queries={sql} /> : null}
 		</section>
 	);
 }

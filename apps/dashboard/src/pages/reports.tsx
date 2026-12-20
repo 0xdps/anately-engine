@@ -31,9 +31,10 @@ import { Button } from "@/components/ui/button";
 import { usePost } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
 import { api } from "../api.ts";
-import { CopyButton, Empty, ErrorState, Loading, PageHeader, Panel, Segmented } from "../components/blocks.tsx";
+import { CopyButton, Empty, ErrorState, Loading, PageHeader, Segmented } from "../components/blocks.tsx";
 import { BarList, LineChart, Sparkline } from "../components/charts.tsx";
 import { previousRange } from "../components/date-range.tsx";
+import { Section } from "../components/report.tsx";
 import { apiFilters } from "../filters.tsx";
 import { capitalize, change, count, countryFlag, countryName, decimal, duration, percent } from "../format.ts";
 import { currentRoute, go, href, prefs, type Route, scope } from "../state.ts";
@@ -239,7 +240,8 @@ function MainChart({ r, selected, filters }: { r: Result; selected: Metric; filt
 	const previous = usePrevious(r, selected, filters);
 	const label = selected === "visitors" ? "Visitors" : "Pageviews";
 	return (
-		<Panel
+		<Section
+			className="mt-0"
 			title={label}
 			sql={[r.sql[0]!, r.sql[r.previous ? 2 : 1]!]}
 			subtitle={`${count(r.totals[selected])} in this period${r.previous ? ` · ${count(r.previous[selected])} the period before` : ""}`}
@@ -254,14 +256,16 @@ function MainChart({ r, selected, filters }: { r: Result; selected: Metric; filt
 				/>
 			}
 		>
-			<LineChart
-				buckets={r.timeseries.buckets}
-				series={[{ label, values: r.timeseries[selected], previous }]}
-				interval={r.interval}
-				height={280}
-				type="area"
-			/>
-		</Panel>
+			<div className="mt-4">
+				<LineChart
+					buckets={r.timeseries.buckets}
+					series={[{ label, values: r.timeseries[selected], previous }]}
+					interval={r.interval}
+					height={280}
+					type="area"
+				/>
+			</div>
+		</Section>
 	);
 }
 
@@ -338,11 +342,10 @@ function BreakdownPanel({
 	const errors = selected === "errors";
 	const decor = DECOR[selected] ?? {};
 	return (
-		<Panel
+		<Section
 			title={title}
-			Icon={Icon}
 			sql={[r.sql[r.sql.length - 2]!]}
-			className="min-w-0"
+			className="mt-0 min-w-0"
 			actions={
 				options.length > 1 ? (
 					<Segmented
@@ -353,22 +356,24 @@ function BreakdownPanel({
 				) : null
 			}
 		>
-			{rows.length ? (
-				<BarList
-					rows={rows.map((row) => ({
-						label: row.value,
-						value: errors ? row.count : row.visitors,
-						secondary: errors ? row.visitors : row.count,
-						href: rowHref(selected, row.value),
-					}))}
-					headers={headers}
-					decorate={decor.decorate}
-					display={decor.display}
-				/>
-			) : (
-				<Empty message="Nothing here for this period." />
-			)}
-		</Panel>
+			<div className="mt-4">
+				{rows.length ? (
+					<BarList
+						rows={rows.map((row) => ({
+							label: row.value,
+							value: errors ? row.count : row.visitors,
+							secondary: errors ? row.visitors : row.count,
+							href: rowHref(selected, row.value),
+						}))}
+						headers={headers}
+						decorate={decor.decorate}
+						display={decor.display}
+					/>
+				) : (
+					<Empty message="Nothing here for this period." />
+				)}
+			</div>
+		</Section>
 	);
 }
 
@@ -482,23 +487,24 @@ function Vital({ name, p75, samples }: { name: string; p75: number; samples: num
 function VitalsPanel({ r }: { r: Result }) {
 	const metrics = Object.entries(r.vitals);
 	return (
-		<Panel
+		<Section
 			title="Web vitals"
 			subtitle="75th percentile, as Google rates it"
-			Icon={Gauge}
 			sql={[r.sql[r.sql.length - 1]!]}
-			className="min-w-0"
+			className="mt-0 min-w-0"
 		>
-			{metrics.length ? (
-				<dl className="m-0 grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-3">
-					{metrics.map(([name, v]) => (
-						<Vital key={name} name={name} p75={v.p75} samples={v.samples} />
-					))}
-				</dl>
-			) : (
-				<Empty Icon={Gauge} message="No web vitals yet. They are sent when a visitor leaves a page." />
-			)}
-		</Panel>
+			<div className="mt-4">
+				{metrics.length ? (
+					<dl className="m-0 grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-3">
+						{metrics.map(([name, v]) => (
+							<Vital key={name} name={name} p75={v.p75} samples={v.samples} />
+						))}
+					</dl>
+				) : (
+					<Empty Icon={Gauge} message="No web vitals yet. They are sent when a visitor leaves a page." />
+				)}
+			</div>
+		</Section>
 	);
 }
 

@@ -42,54 +42,9 @@ function IconBox({ Icon, className }: { Icon: LucideIcon; className?: string }) 
 	);
 }
 
-/** A card with a title row. With "Show SQL" on, the queries behind it show underneath. */
-export function Panel({
-	title,
-	subtitle,
-	Icon,
-	actions,
-	sql,
-	className,
-	children,
-}: {
-	title?: string;
-	subtitle?: ReactNode;
-	Icon?: LucideIcon;
-	actions?: ReactNode;
-	sql?: string[];
-	className?: string;
-	children: ReactNode;
-}) {
+export function SqlPane({ queries }: { queries: string[] }) {
 	return (
-		<section className={cn("mb-4 overflow-hidden rounded-xl border border-border bg-card shadow-xs", className)}>
-			{title || actions ? (
-				<header className="flex min-h-12 items-center justify-between gap-3 px-[18px] pt-3.5">
-					<div className="flex min-w-0 items-center gap-2.5">
-						{Icon ? <IconBox Icon={Icon} /> : null}
-						<div className="min-w-0">
-							{title ? <h2 className="m-0 text-sm font-semibold">{title}</h2> : null}
-							{subtitle ? <p className="m-0 text-[12.5px] text-muted-foreground">{subtitle}</p> : null}
-						</div>
-					</div>
-					{actions ? <div className="flex items-center gap-2">{actions}</div> : null}
-				</header>
-			) : null}
-			<div className="p-[18px]">{children}</div>
-			{sql?.length ? <SqlPane queries={sql} /> : null}
-		</section>
-	);
-}
-
-export function SqlPane({ queries, open }: { queries: string[]; open?: boolean }) {
-	return (
-		// Shown while <html> has .show-sql (the SQL switch, or press s), or when `open`.
-		<div
-			className={cn(
-				// Legacy styles.css hides .sql-pane unless .show-sql is set, so an open pane drops the class.
-				"border-t border-border bg-muted/50 px-[18px] py-3",
-				!open && "sql-pane hidden [.show-sql_&]:block",
-			)}
-		>
+		<div className="mt-3 border-t border-border bg-muted/50 px-[18px] py-3">
 			<div className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
 				<span className="flex items-center gap-1.5">
 					<Code className="size-3.5" />

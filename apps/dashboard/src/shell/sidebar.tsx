@@ -114,8 +114,6 @@ export function Sidebar({
 	version,
 	collapsed,
 	onCollapse,
-	theme,
-	onTheme,
 	onSearch,
 }: {
 	route: Route;
@@ -123,12 +121,8 @@ export function Sidebar({
 	version: string;
 	collapsed: boolean;
 	onCollapse: () => void;
-	theme: Theme;
-	onTheme: (theme: Theme) => void;
 	onSearch: () => void;
 }) {
-	const current = THEMES.find((t) => t.value === theme) ?? THEMES[0]!;
-	const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length]!;
 	return (
 		<nav
 			aria-label="Sections"
@@ -179,16 +173,6 @@ export function Sidebar({
 				<ul className="m-0 list-none p-0">
 					<NavLink id="settings" route={route} sites={sites} />
 				</ul>
-				<button
-					type="button"
-					data-slot="theme"
-					onClick={() => onTheme(next.value)}
-					title={`${current.label} (click for ${next.label.toLowerCase()})`}
-					className={cn(rowClass, "cursor-pointer")}
-				>
-					<current.Icon className="size-4 shrink-0" />
-					<span className={cn(labelClass, "max-md:hidden")}>{current.label}</span>
-				</button>
 				{version ? (
 					<div className={cn("px-2.5 pt-1 text-[11.5px] text-rail-muted max-md:hidden", labelClass)}>
 						Anately {version}

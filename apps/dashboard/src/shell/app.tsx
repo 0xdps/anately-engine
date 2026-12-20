@@ -100,8 +100,8 @@ function useBoot(signedIn: boolean) {
 	return [boot, setBoot] as const;
 }
 
-/** ⌘K and / open the palette, s toggles SQL, and a 401 from the API signs out. */
-function useGlobalEvents(signOut: () => void, openPalette: () => void, toggleSql: () => void) {
+/** ⌘K and / open the palette, and a 401 from the API signs out. */
+function useGlobalEvents(signOut: () => void, openPalette: () => void) {
 	useEffect(() => {
 		const onKey = (e: KeyboardEvent) => {
 			if (!prefs.key) return;
@@ -115,7 +115,7 @@ function useGlobalEvents(signOut: () => void, openPalette: () => void, toggleSql
 			if (e.key === "/") {
 				e.preventDefault();
 				openPalette();
-			} else if (e.key === "s") toggleSql();
+			}
 		};
 		window.addEventListener("anately:unauthorized", signOut);
 		window.addEventListener("keydown", onKey);
@@ -123,7 +123,7 @@ function useGlobalEvents(signOut: () => void, openPalette: () => void, toggleSql
 			window.removeEventListener("anately:unauthorized", signOut);
 			window.removeEventListener("keydown", onKey);
 		};
-	}, [signOut, openPalette, toggleSql]);
+	}, [signOut, openPalette]);
 }
 
 export function App() {
@@ -133,17 +133,12 @@ export function App() {
 		return !!prefs.key;
 	});
 	const [boot, setBoot] = useBoot(signedIn);
-	const [showSql, setShowSqlState] = useState(prefs.showSql);
 	const [theme, setThemeState] = useState<Theme>(prefs.theme);
 	const [collapsed, setCollapsed] = useState(prefs.sidebarCollapsed);
 	const [paletteOpen, setPaletteOpen] = useState(false);
 	// Bumped to render the current page again, e.g. after the compare preference changes.
 	const [tick, rerender] = useReducer((n: number) => n + 1, 0);
 
-	const setShowSql = useCallback((on: boolean) => {
-		prefs.showSql = on;
-		setShowSqlState(on);
-	}, []);
 	const setTheme = (t: Theme) => {
 		prefs.theme = t;
 		setThemeState(t);
@@ -159,8 +154,7 @@ export function App() {
 		setSignedIn(false);
 	}, []);
 	const openPalette = useCallback(() => setPaletteOpen(true), []);
-	const toggleSql = useCallback(() => setShowSql(!prefs.showSql), [setShowSql]);
-	useGlobalEvents(signOut, openPalette, toggleSql);
+	useGlobalEvents(signOut, openPalette);
 
 	const route = currentRoute(hash);
 	const page = pageFor(route);
@@ -190,8 +184,6 @@ export function App() {
 						prefs.sidebarCollapsed = !collapsed;
 						setCollapsed(!collapsed);
 					}}
-					theme={theme}
-					onTheme={setTheme}
 					onSearch={() => setPaletteOpen(true)}
 				/>
 			</div>
@@ -203,21 +195,14 @@ export function App() {
 						setBoot({ ...boot, upgrade: null });
 					}}
 				/>
-				<Topbar route={route} hash={hash} showSql={showSql} onShowSql={setShowSql} onCompareChange={rerender} />
+				<Topbar route={route} hash={hash} theme={theme} onTheme={setTheme} onCompareChange={rerender} />
 				<main id="content" className="max-w-[1600px] px-4 pt-5 pb-12 md:px-8 md:pt-7 md:pb-18">
 					<div key={`${route.page}|${tick}`} className="animate-in duration-200 fade-in-0">
 						<page.Component route={route} />
 					</div>
 				</main>
 			</div>
-			<Palette
-				open={paletteOpen}
-				onOpenChange={setPaletteOpen}
-				showSql={showSql}
-				onShowSql={setShowSql}
-				onCompare={rerender}
-				onTheme={setTheme}
-			/>
+			<Palette open={paletteOpen} onOpenChange={setPaletteOpen} onCompare={rerender} onTheme={setTheme} />
 		</div>
 	);
 }

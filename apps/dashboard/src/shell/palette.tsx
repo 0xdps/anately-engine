@@ -1,6 +1,5 @@
 import {
 	ChartLine,
-	Code,
 	Filter,
 	Flag,
 	FlaskConical,
@@ -33,12 +32,7 @@ const KIND_ICON: Record<string, LucideIcon> = {
 	retention: Repeat,
 };
 
-function baseCommands(o: {
-	showSql: boolean;
-	onShowSql: (on: boolean) => void;
-	onCompare: () => void;
-	onTheme: (t: Theme) => void;
-}): Command[] {
+function baseCommands(o: { onCompare: () => void; onTheme: (t: Theme) => void }): Command[] {
 	const pages = Object.entries(PAGES)
 		.filter(([, p]) => !p.hidden)
 		.map(([key, p]) => ({ label: p.label, group: "Go to", Icon: p.Icon, run: () => go(key) }));
@@ -55,13 +49,6 @@ function baseCommands(o: {
 		create("New retention analysis", Repeat, () => go("insights/new/retention", { spec: null })),
 		create("New feature flag", Flag, () => go("flags/new")),
 		create("New experiment", FlaskConical, () => go("experiments/new")),
-		{
-			label: o.showSql ? "Hide SQL" : "Show SQL",
-			group: "Preferences",
-			Icon: Code,
-			hint: "S",
-			run: () => o.onShowSql(!o.showSql),
-		},
 		{
 			label: prefs.compare ? "Stop comparing to previous period" : "Compare to previous period",
 			group: "Preferences",
@@ -88,8 +75,6 @@ export function Palette({
 }: {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
-	showSql: boolean;
-	onShowSql: (on: boolean) => void;
 	onCompare: () => void;
 	onTheme: (t: Theme) => void;
 }) {

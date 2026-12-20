@@ -42,13 +42,6 @@ export const prefs = {
 	set key(value: string | null) {
 		store("key", value);
 	},
-	get showSql(): boolean {
-		return stored("show-sql") === "1";
-	},
-	set showSql(value: boolean) {
-		store("show-sql", value ? "1" : null);
-		document.documentElement.classList.toggle("show-sql", value);
-	},
 	get project(): string | null {
 		return stored("project");
 	},

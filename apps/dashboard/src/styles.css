@@ -357,18 +357,6 @@ kbd:where(:not([data-slot])) {
 }
 
 /* Hidden until "Show SQL" is on; then every panel shows its query beneath, like looking through anately. */
-.sql-pane {
-	display: none;
-	background: var(--pane);
-	border-top: 1px solid var(--hairline);
-	padding: 10px 18px 14px;
-	color: var(--pane-ink);
-}
-
-.show-sql .sql-pane {
-	display: block;
-	animation: fade-in 0.18s ease-out;
-}
 
 pre.sql {
 	margin: 0 0 8px;
@@ -858,14 +846,6 @@ textarea:where(:not([data-slot])) {
 	opacity: 0;
 	width: 1px;
 	height: 1px;
-}
-
-.sql-switch {
-	padding: 6px 10px;
-	border: 1px solid var(--hairline-strong);
-	border-radius: var(--radius-sm);
-	background: var(--surface);
-	box-shadow: var(--shadow-sm);
 }
 
 .range {
