@@ -1,7 +1,11 @@
 {
 	"$schema": "https://unpkg.com/knip@6/schema.json",
 	"ignoreBinaries": ["uv", "wrangler"],
-	"ignore": ["apps/landing/public/demo/**"],
+	"ignore": [
+		"apps/landing/public/demo/**",
+		"apps/landing/src/pages/_pricing.astro",
+		"apps/landing/src/client/calculator.ts"
+	],
 	"rules": {
 		"exports": "warn",
 		"types": "warn"

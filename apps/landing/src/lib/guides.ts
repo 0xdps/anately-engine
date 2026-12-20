@@ -129,7 +129,6 @@ Then use \`https://example.com/_anately\` as the host in the snippet.
 
 - [Browser SDK reference](/docs/sdk/): options, flags, replay, consent
 - [Session replay your agent can read](/guides/session-replay-for-agents/)
-- [What it costs](/pricing/)
 `;
 	return {
 		slug: note.slug,
@@ -262,7 +261,7 @@ Findings can be pinned to a moment with \`annotate_replay\`, and show up on the 
 
 ## Where recordings live
 
-In an R2 bucket in your Cloudflare account, gzipped, deleted after 30 days by default (\`ANATELY_REPLAY_RETENTION_DAYS\`). See the [cost calculator](/pricing/) for what recording costs at your volume.
+In an R2 bucket in your Cloudflare account, gzipped, deleted after 30 days by default (\`ANATELY_REPLAY_RETENTION_DAYS\`). See the Cloudflare pricing pages for what recording costs at your volume.
 `,
 	},
 	{
@@ -321,7 +320,7 @@ CLOUDFLARE_API_TOKEN=… npx anately-cli init
 
 ## Limits to know about
 
-- D1 databases hold up to 10 GB on Workers Paid (500 MB on Free). The [cost calculator](/pricing/) shows when you'd reach that at your volume. Set \`ANATELY_RETENTION_DAYS\` to keep a rolling window, or use the lake store (\`--lake\`), which streams events to Apache Iceberg tables in R2.
+- D1 databases hold up to 10 GB on Workers Paid (500 MB on Free).  Set \`ANATELY_RETENTION_DAYS\` to keep a rolling window, or use the lake store (\`--lake\`), which streams events to Apache Iceberg tables in R2.
 - Anately is new (0.x). The D1 store, SDK, dashboard, MCP server and CLI are covered by unit, integration and browser tests; the lake store is load-tested at 30 million events.
 
 ## Read and change everything

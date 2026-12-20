@@ -25,7 +25,6 @@ export const NAV = [
 	{ label: "Demo", href: "/demo/" },
 	{ label: "Docs", href: "/docs/" },
 	{ label: "Guides", href: "/guides/" },
-	{ label: "Pricing", href: "/pricing/" },
 ];
 
 export const FOOTER: { title: string; links: { label: string; href: string }[] }[] = [
@@ -33,7 +32,6 @@ export const FOOTER: { title: string; links: { label: string; href: string }[] }
 		title: "Product",
 		links: [
 			{ label: "Live demo", href: "/demo/" },
-			{ label: "Pricing calculator", href: "/pricing/" },
 			{ label: "Changelog", href: "/changelog/" },
 			{ label: "Roadmap", href: `${BLOB}/ROADMAP.md` },
 		],

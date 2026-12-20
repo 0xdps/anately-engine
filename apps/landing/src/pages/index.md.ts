@@ -19,7 +19,6 @@ Or paste this into your coding agent:
 
 - Live demo: ${SITE_URL}/demo/
 - Docs: ${SITE_URL}/docs/
-- Pricing calculator: ${SITE_URL}/pricing/
 
 ## At a glance
 

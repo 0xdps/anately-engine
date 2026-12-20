@@ -20,7 +20,7 @@ ${GUIDES.map((g) => `- [${g.label}](${SITE_URL}/guides/${g.slug}.md): ${g.descri
 
 ## Cost
 
-Anately has no subscription. It runs in the user's Cloudflare account and costs Cloudflare's list prices: small sites fit Workers Free ($0); Workers Paid is $${PRICES.plan.monthly}/month and includes ${PRICES.workers.includedRequests / 1e6}M requests and ${PRICES.d1.includedRowsWritten / 1e6}M D1 rows written. Anately uses about 3 Worker requests per page view and 5 D1 row writes per event. Calculator: ${SITE_URL}/pricing/
+Anately has no subscription. It runs in the user's Cloudflare account and costs Cloudflare's list prices: small sites fit Workers Free ($0); Workers Paid is $${PRICES.plan.monthly}/month and includes ${PRICES.workers.includedRequests / 1e6}M requests and ${PRICES.d1.includedRowsWritten / 1e6}M D1 rows written. Anately uses about 3 Worker requests per page view and 5 D1 row writes per event.
 
 ## Source
 

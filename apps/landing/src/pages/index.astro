@@ -238,32 +238,6 @@ const jsonLd = [
     </div>
   </Section>
 
-  <Section aria-labelledby="cost-title">
-    <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-      <SectionHeading
-        id="cost-title"
-        eyebrow="Your account, your bill"
-        title="Your Cloudflare bill. That's it."
-        description="There is no Anately subscription. You pay Cloudflare's list prices for the Worker, database and storage Anately uses, and most sites fit inside the free plan or the $5 Workers Paid plan."
-      >
-        <p class="mt-6">
-          <a href="/pricing/" class="text-primary font-medium underline-offset-4 hover:underline"
-            >Full calculator, line by line →</a
-          >
-        </p>
-      </SectionHeading>
-      <div class="calc compact" data-calculator="compact">
-        <noscript
-          ><p>
-            The calculator needs JavaScript. Short version: $0 for small sites, $5 a month for most others. <a
-              href="/pricing/">See the pricing page.</a
-            >
-          </p></noscript
-        >
-      </div>
-    </div>
-  </Section>
-
   <Section tone="muted" size="narrow" aria-labelledby="faq-title">
     <SectionHeading id="faq-title" align="center" eyebrow="Questions" title="Frequently asked" />
     <div class="mt-12"><Faq items={FAQ} /></div>
@@ -300,7 +274,3 @@ const jsonLd = [
     </div>
   </section>
 </Base>
-
-<script>
-  import '@/client/calculator.ts';
-</script>
