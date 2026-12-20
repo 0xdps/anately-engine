@@ -82,8 +82,9 @@ jobs:
               run: pnpm exec wrangler d1 migrations apply DB --remote --config .anately/wrangler.jsonc
             - name: Deploy
               id: deploy
-              # shellcheck disable=SC2046  # the flags are a short list of hostnames, validated by the script
-              run: pnpm exec wrangler deploy --config .anately/wrangler.jsonc $(node scripts/deploy-hosts.ts)
+              run: |
+                  # shellcheck disable=SC2046  # the flags are a short list of hostnames, validated by the script
+                  pnpm exec wrangler deploy --config .anately/wrangler.jsonc $(node scripts/deploy-hosts.ts)
             - name: Check health
               run: |
                   url=$(node scripts/deploy-hosts.ts url)
