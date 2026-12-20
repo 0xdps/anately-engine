@@ -1,0 +1,38 @@
+{
+  "project": "demo",
+  "id": "01a2940e-cb33-75e1-b647-1d15de7af1b5",
+  "identified": false,
+  "properties": {},
+  "firstSeen": "2026-12-20T15:25:29.827Z",
+  "lastSeen": "2026-12-20T15:25:39.101Z",
+  "devices": [],
+  "recentEvents": [
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T15:25:39.101Z",
+      "path": "/pricing",
+      "session": "01a2940e-cb38-7edb-a4b5-5b01632bf738",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T15:25:29.827Z",
+      "path": "/changelog",
+      "session": "01a2940e-cb38-7edb-a4b5-5b01632bf738",
+      "properties": {}
+    }
+  ],
+  "replays": [
+    {
+      "session": "01a2940e-cb38-7edb-a4b5-5b01632bf738",
+      "started": "2026-12-20T15:25:27.241Z",
+      "errors": 0,
+      "url": "http://inkwell.example/"
+    }
+  ],
+  "summary": "Anonymous device \"01a2940e-cb33-75e1-b647-1d15de7af1b5\": 2 events in 90 days, 1 recorded sessions.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1790004488193\n    AND e.ts_ms < 1797780548193\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = '01a2940e-cb33-75e1-b647-1d15de7af1b5' OR distinct_id = '01a2940e-cb33-75e1-b647-1d15de7af1b5'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:63311/dash#/people/01a2940e-cb33-75e1-b647-1d15de7af1b5?project=demo"
+}

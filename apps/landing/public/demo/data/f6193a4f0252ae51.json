@@ -1,0 +1,79 @@
+{
+  "project": "demo",
+  "id": "user-sam",
+  "identified": true,
+  "properties": {
+    "plan": "free"
+  },
+  "firstSeen": "2026-12-20T15:25:37.146Z",
+  "lastSeen": "2026-12-20T15:25:42.173Z",
+  "devices": [
+    "01a2940e-cb33-7414-a0b2-5876e2d74d0f"
+  ],
+  "recentEvents": [
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T15:25:37.172Z",
+      "path": "/app",
+      "session": "01a2940e-cb38-786f-8d6a-15e41993ed7c",
+      "properties": {}
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-12-20T15:25:37.147Z",
+      "path": "/signup",
+      "session": "01a2940e-cb38-786f-8d6a-15e41993ed7c",
+      "properties": {
+        "plan": "free"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-12-20T15:25:37.146Z",
+      "path": "/signup",
+      "session": "01a2940e-cb38-786f-8d6a-15e41993ed7c",
+      "properties": {
+        "$set": {
+          "plan": "free"
+        }
+      }
+    },
+    {
+      "event": "$click",
+      "time": "2026-12-20T15:25:37.144Z",
+      "path": "/signup",
+      "session": "01a2940e-cb38-786f-8d6a-15e41993ed7c",
+      "properties": {
+        "tag": "button",
+        "text": "Create account"
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T15:25:32.882Z",
+      "path": "/signup",
+      "session": "01a2940e-cb38-786f-8d6a-15e41993ed7c",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T15:25:27.229Z",
+      "path": "/pricing",
+      "session": "01a2940e-cb38-786f-8d6a-15e41993ed7c",
+      "properties": {}
+    }
+  ],
+  "replays": [
+    {
+      "session": "01a2940e-cb38-786f-8d6a-15e41993ed7c",
+      "started": "2026-12-20T15:25:27.236Z",
+      "errors": 0,
+      "url": "http://inkwell.example/pricing"
+    }
+  ],
+  "summary": "Identified person \"user-sam\": 6 events in 90 days, 1 recorded sessions.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1790004467344\n    AND e.ts_ms < 1797780527344\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user-sam' OR distinct_id = 'user-sam'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:63311/dash#/people/user-sam?project=demo"
+}

@@ -1,0 +1,44 @@
+{
+  "project": "demo",
+  "event": "$web_vitals",
+  "sampled": 500,
+  "lastSeen": "2026-12-20T13:24:54.368Z",
+  "description": "",
+  "owner": "",
+  "properties": [
+    {
+      "name": "metric",
+      "types": [
+        "string"
+      ],
+      "coverage": 1,
+      "examples": [
+        "INP",
+        "TTFB",
+        "CLS",
+        "LCP",
+        "FCP"
+      ],
+      "description": ""
+    },
+    {
+      "name": "value",
+      "types": [
+        "number"
+      ],
+      "coverage": 1,
+      "examples": [
+        "246.501",
+        "57.424",
+        "151.034",
+        "0.194",
+        "544.336"
+      ],
+      "description": ""
+    }
+  ],
+  "summary": "\"$web_vitals\": 2 properties across the latest 500 events.",
+  "sql": [
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$web_vitals' AND ts_ms >= 1795188497592\nORDER BY ts_ms DESC LIMIT 500"
+  ]
+}

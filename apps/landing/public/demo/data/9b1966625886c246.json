@@ -1,0 +1,32 @@
+{
+  "project": "demo",
+  "event": "$identify",
+  "sampled": 381,
+  "lastSeen": "2026-12-20T15:25:38.781Z",
+  "description": "",
+  "owner": "",
+  "properties": [
+    {
+      "name": "$set",
+      "types": [
+        "object"
+      ],
+      "coverage": 1,
+      "examples": [],
+      "description": ""
+    },
+    {
+      "name": "$set_once",
+      "types": [
+        "object"
+      ],
+      "coverage": 0.994750656167979,
+      "examples": [],
+      "description": ""
+    }
+  ],
+  "summary": "\"$identify\": 2 properties across the latest 381 events.",
+  "sql": [
+    "SELECT props, ts_ms FROM events\nWHERE project = 'demo' AND event = '$identify' AND ts_ms >= 1795188500525\nORDER BY ts_ms DESC LIMIT 500"
+  ]
+}

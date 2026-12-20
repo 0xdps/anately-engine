@@ -1,0 +1,134 @@
+{
+  "project": "demo",
+  "id": "user_1662",
+  "identified": true,
+  "properties": {
+    "signup_source": "pricing",
+    "plan": "free",
+    "email": "user_1662@example.com",
+    "company_size": "1"
+  },
+  "firstSeen": "2026-12-20T07:05:12.483Z",
+  "lastSeen": "2026-12-20T07:05:18.482Z",
+  "devices": [
+    "76ce861e-5d37-4e46-a08e-099e9df5b620"
+  ],
+  "recentEvents": [
+    {
+      "event": "$exposure",
+      "time": "2026-12-20T07:05:13.483Z",
+      "path": "/app",
+      "session": "cs_e9d1bf6320eef25fd7b9_998750",
+      "properties": {
+        "flag": "onboarding-checklist",
+        "variant": "control"
+      }
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-12-20T07:05:12.683Z",
+      "path": "/welcome",
+      "session": "d9a1a59e-c3ab-47d9-a9ac-c08a4b299fff",
+      "properties": {
+        "plan": "free",
+        "method": "google"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-12-20T07:05:12.483Z",
+      "path": "",
+      "session": "d9a1a59e-c3ab-47d9-a9ac-c08a4b299fff",
+      "properties": {
+        "$set": {
+          "plan": "free",
+          "email": "user_1662@example.com",
+          "company_size": "1"
+        },
+        "$set_once": {
+          "signup_source": "pricing"
+        }
+      }
+    },
+    {
+      "event": "signup_started",
+      "time": "2026-12-20T07:04:35.984Z",
+      "path": "/signup",
+      "session": "d9a1a59e-c3ab-47d9-a9ac-c08a4b299fff",
+      "properties": {
+        "source": "pricing"
+      }
+    },
+    {
+      "event": "$exposure",
+      "time": "2026-12-20T07:04:31.984Z",
+      "path": "/pricing",
+      "session": "d9a1a59e-c3ab-47d9-a9ac-c08a4b299fff",
+      "properties": {
+        "flag": "pricing-page-v2",
+        "variant": "control"
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T07:02:40.596Z",
+      "path": "/docs",
+      "session": "d9a1a59e-c3ab-47d9-a9ac-c08a4b299fff",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T07:01:05.415Z",
+      "path": "/blog/writing-every-day",
+      "session": "d9a1a59e-c3ab-47d9-a9ac-c08a4b299fff",
+      "properties": {}
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-20T07:00:11.389Z",
+      "path": "/pricing",
+      "session": "d9a1a59e-c3ab-47d9-a9ac-c08a4b299fff",
+      "properties": {
+        "metric": "TTFB",
+        "value": 423.548
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T07:00:08.889Z",
+      "path": "/pricing",
+      "session": "d9a1a59e-c3ab-47d9-a9ac-c08a4b299fff",
+      "properties": {}
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T06:58:13.327Z",
+      "path": "/pricing",
+      "session": "d9a1a59e-c3ab-47d9-a9ac-c08a4b299fff",
+      "properties": {}
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-20T06:57:40.755Z",
+      "path": "/blog/markdown-for-writers",
+      "session": "d9a1a59e-c3ab-47d9-a9ac-c08a4b299fff",
+      "properties": {
+        "metric": "TTFB",
+        "value": 282.236
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T06:57:38.255Z",
+      "path": "/blog/markdown-for-writers",
+      "session": "d9a1a59e-c3ab-47d9-a9ac-c08a4b299fff",
+      "properties": {}
+    }
+  ],
+  "replays": [],
+  "summary": "Identified person \"user_1662\": 12 events in 90 days.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1790004480869\n    AND e.ts_ms < 1797780540869\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1662' OR distinct_id = 'user_1662'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:63311/dash#/people/user_1662?project=demo"
+}

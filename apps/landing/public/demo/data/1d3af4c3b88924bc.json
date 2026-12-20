@@ -5,27 +5,9 @@
   "offset": 0,
   "replays": [
     {
-      "session": "01a29385-0b50-7ea0-80a5-86eb76079d6f",
-      "person": "01a29385-0b4b-7f47-8c2a-a4807238a3b7",
-      "started": "2026-12-20T12:54:59.702Z",
-      "durationSeconds": 12,
-      "activeSeconds": null,
-      "pages": 3,
-      "clicks": 0,
-      "rageClicks": 0,
-      "deadClicks": null,
-      "errors": 0,
-      "consoleErrors": 0,
-      "failedRequests": 0,
-      "url": "http://inkwell.example/",
-      "device": "mobile, Safari, GB",
-      "summarised": false,
-      "dashboard": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7ea0-80a5-86eb76079d6f?project=demo"
-    },
-    {
-      "session": "01a29385-0b50-7796-ab90-aecb64601044",
+      "session": "01a2940e-cb38-7450-a01a-5123f7bbeeb9",
       "person": "user-maya",
-      "started": "2026-12-20T12:54:59.702Z",
+      "started": "2026-12-20T15:25:27.242Z",
       "durationSeconds": 18,
       "activeSeconds": null,
       "pages": 4,
@@ -38,12 +20,30 @@
       "url": "http://inkwell.example/",
       "device": "desktop, Chrome, GB",
       "summarised": false,
-      "dashboard": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo"
+      "dashboard": "http://127.0.0.1:63311/dash#/replays/01a2940e-cb38-7450-a01a-5123f7bbeeb9?project=demo"
     },
     {
-      "session": "01a29385-0b50-758d-96b0-7a7f4fd7b92d",
+      "session": "01a2940e-cb38-7edb-a4b5-5b01632bf738",
+      "person": "01a2940e-cb33-75e1-b647-1d15de7af1b5",
+      "started": "2026-12-20T15:25:27.241Z",
+      "durationSeconds": 12,
+      "activeSeconds": null,
+      "pages": 3,
+      "clicks": 0,
+      "rageClicks": 0,
+      "deadClicks": null,
+      "errors": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0,
+      "url": "http://inkwell.example/",
+      "device": "mobile, Safari, GB",
+      "summarised": false,
+      "dashboard": "http://127.0.0.1:63311/dash#/replays/01a2940e-cb38-7edb-a4b5-5b01632bf738?project=demo"
+    },
+    {
+      "session": "01a2940e-cb38-786f-8d6a-15e41993ed7c",
       "person": "user-sam",
-      "started": "2026-12-20T12:54:59.702Z",
+      "started": "2026-12-20T15:25:27.236Z",
       "durationSeconds": 10,
       "activeSeconds": null,
       "pages": 3,
@@ -56,7 +56,7 @@
       "url": "http://inkwell.example/pricing",
       "device": "desktop, Chrome, GB",
       "summarised": false,
-      "dashboard": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-758d-96b0-7a7f4fd7b92d?project=demo"
+      "dashboard": "http://127.0.0.1:63311/dash#/replays/01a2940e-cb38-786f-8d6a-15e41993ed7c?project=demo"
     }
   ],
   "summary": "3 recorded sessions match. Use summarise_replay to read one, analyse_replays for patterns across them."

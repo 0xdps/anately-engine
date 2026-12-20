@@ -1,0 +1,344 @@
+{
+  "project": "demo",
+  "id": "user_1313",
+  "identified": true,
+  "properties": {
+    "signup_source": "header",
+    "plan": "free",
+    "email": "user_1313@example.com",
+    "company_size": "1"
+  },
+  "firstSeen": "2026-11-23T04:47:16.150Z",
+  "lastSeen": "2026-12-20T07:57:21.196Z",
+  "devices": [
+    "5908d69b-293a-42cd-a644-3de23b4a17e5"
+  ],
+  "recentEvents": [
+    {
+      "event": "document_created",
+      "time": "2026-12-20T07:57:16.197Z",
+      "path": "/app",
+      "session": "4889d589-ec93-43d5-a632-6a7cebed0fd5",
+      "properties": {
+        "template": "newsletter",
+        "words": 2535
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T07:52:16.197Z",
+      "path": "/app",
+      "session": "4889d589-ec93-43d5-a632-6a7cebed0fd5",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-19T21:31:01.589Z",
+      "path": "/app",
+      "session": "1cd4f4fd-15c6-4cd1-a807-b72cf85fda81",
+      "properties": {
+        "template": "daily-journal",
+        "words": 1772
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-19T21:26:01.589Z",
+      "path": "/app",
+      "session": "1cd4f4fd-15c6-4cd1-a807-b72cf85fda81",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-16T09:53:11.737Z",
+      "path": "/app",
+      "session": "284728b5-1bbf-4bac-a451-df35669e8ab4",
+      "properties": {
+        "template": "blank",
+        "words": 2423
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-16T09:48:11.737Z",
+      "path": "/app",
+      "session": "284728b5-1bbf-4bac-a451-df35669e8ab4",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "b56019b3-a2e2-425a-ac97-2c5939e33946",
+      "properties": {
+        "template": "novel-chapter",
+        "words": 2499
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "b56019b3-a2e2-425a-ac97-2c5939e33946",
+      "properties": {
+        "template": "daily-journal",
+        "words": 1301
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "b56019b3-a2e2-425a-ac97-2c5939e33946",
+      "properties": {}
+    },
+    {
+      "event": "document_shared",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "689cd8e8-56d8-4819-ad6c-7e3ac38cd856",
+      "properties": {
+        "via": "email"
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "689cd8e8-56d8-4819-ad6c-7e3ac38cd856",
+      "properties": {
+        "template": "daily-journal",
+        "words": 1821
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "689cd8e8-56d8-4819-ad6c-7e3ac38cd856",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "23c8dd7a-ec58-4e5d-aefa-6fd843ac2ea8",
+      "properties": {
+        "template": "blank",
+        "words": 1201
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "23c8dd7a-ec58-4e5d-aefa-6fd843ac2ea8",
+      "properties": {
+        "template": "novel-chapter",
+        "words": 783
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "23c8dd7a-ec58-4e5d-aefa-6fd843ac2ea8",
+      "properties": {}
+    },
+    {
+      "event": "$exception",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "88019b96-0bc3-46d0-a6d5-106ac3471b66",
+      "properties": {
+        "type": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'wordCount')"
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "88019b96-0bc3-46d0-a6d5-106ac3471b66",
+      "properties": {
+        "template": "novel-chapter",
+        "words": 525
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "88019b96-0bc3-46d0-a6d5-106ac3471b66",
+      "properties": {
+        "template": "blank",
+        "words": 404
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "88019b96-0bc3-46d0-a6d5-106ac3471b66",
+      "properties": {}
+    },
+    {
+      "event": "document_shared",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "f13e0f58-f503-4f18-aee3-a28abfd35bbb",
+      "properties": {
+        "via": "link"
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "f13e0f58-f503-4f18-aee3-a28abfd35bbb",
+      "properties": {
+        "template": "blog-post",
+        "words": 785
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "f13e0f58-f503-4f18-aee3-a28abfd35bbb",
+      "properties": {
+        "template": "blog-post",
+        "words": 2192
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "f13e0f58-f503-4f18-aee3-a28abfd35bbb",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "c76b6756-79bc-4e5d-a1f6-8cb40d0a83c5",
+      "properties": {
+        "template": "blog-post",
+        "words": 1259
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "c76b6756-79bc-4e5d-a1f6-8cb40d0a83c5",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "abb0abbf-2334-4e0b-af42-20a58cf1450b",
+      "properties": {
+        "template": "daily-journal",
+        "words": 719
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "abb0abbf-2334-4e0b-af42-20a58cf1450b",
+      "properties": {
+        "template": "blank",
+        "words": 2517
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "abb0abbf-2334-4e0b-af42-20a58cf1450b",
+      "properties": {
+        "template": "newsletter",
+        "words": 1900
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "abb0abbf-2334-4e0b-af42-20a58cf1450b",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-13T07:57:21.196Z",
+      "path": "/app",
+      "session": "cs_3e28f19c23fb08b56ebc_998415",
+      "properties": {
+        "template": "blog-post",
+        "words": 287
+      }
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-11-23T04:47:16.350Z",
+      "path": "/welcome",
+      "session": "c0f82f6a-70af-4049-a0f1-6fb9882c4660",
+      "properties": {
+        "plan": "free",
+        "method": "email"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-11-23T04:47:16.150Z",
+      "path": "",
+      "session": "c0f82f6a-70af-4049-a0f1-6fb9882c4660",
+      "properties": {
+        "$set": {
+          "plan": "free",
+          "email": "user_1313@example.com",
+          "company_size": "1"
+        },
+        "$set_once": {
+          "signup_source": "header"
+        }
+      }
+    },
+    {
+      "event": "signup_started",
+      "time": "2026-11-23T04:45:54.144Z",
+      "path": "/signup",
+      "session": "c0f82f6a-70af-4049-a0f1-6fb9882c4660",
+      "properties": {
+        "source": "header"
+      }
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-11-23T04:45:48.497Z",
+      "path": "/",
+      "session": "c0f82f6a-70af-4049-a0f1-6fb9882c4660",
+      "properties": {
+        "metric": "TTFB",
+        "value": 91.083
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-11-23T04:45:45.997Z",
+      "path": "/",
+      "session": "c0f82f6a-70af-4049-a0f1-6fb9882c4660",
+      "properties": {}
+    }
+  ],
+  "replays": [],
+  "summary": "Identified person \"user_1313\": 35 events in 90 days.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1790004479373\n    AND e.ts_ms < 1797780539373\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1313' OR distinct_id = 'user_1313'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:63311/dash#/people/user_1313?project=demo"
+}

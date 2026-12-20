@@ -26,13 +26,13 @@
         "rate": 0.10426540284360189
       },
       "series": [
-        2,
-        13,
-        17,
-        14,
-        20,
+        1,
+        10,
+        19,
         12,
-        11,
+        21,
+        13,
+        13,
         9
       ]
     },
@@ -49,12 +49,12 @@
         "rate": 0.02132701421800948
       },
       "series": [
-        1,
+        0,
         2,
         5,
-        1,
-        1,
+        2,
         0,
+        1,
         3,
         0
       ]
@@ -72,12 +72,12 @@
         "rate": 0.09360189573459715
       },
       "series": [
-        5,
-        12,
-        12,
-        9,
-        10,
         4,
+        13,
+        12,
+        8,
+        10,
+        5,
         2,
         5
       ]
@@ -89,10 +89,10 @@
     "previous": 0.10426540284360189
   },
   "sql": [
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797166580979\n    AND e.ts_ms < 1797771380979\n    AND e.event IN ('$pageview', 'signup_completed', 'subscription_started', 'document_shared')\n)\nSELECT event AS ev_name, COUNT(*) AS n, COUNT(DISTINCT distinct_id) AS visitors FROM ev WHERE event IN ('signup_completed', 'subscription_started', 'document_shared') GROUP BY event\nUNION ALL\nSELECT '$visitors' AS ev_name, 0 AS n, COUNT(DISTINCT distinct_id) AS visitors FROM ev WHERE event = '$pageview'",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1796561780979\n    AND e.ts_ms < 1797166580979\n    AND e.event IN ('$pageview', 'signup_completed', 'subscription_started', 'document_shared')\n)\nSELECT event AS ev_name, COUNT(*) AS n, COUNT(DISTINCT distinct_id) AS visitors FROM ev WHERE event IN ('signup_completed', 'subscription_started', 'document_shared') GROUP BY event\nUNION ALL\nSELECT '$visitors' AS ev_name, 0 AS n, COUNT(DISTINCT distinct_id) AS visitors FROM ev WHERE event = '$pageview'",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797166580979\n    AND e.ts_ms < 1797771380979\n    AND e.event IN ('signup_completed', 'subscription_started', 'document_shared')\n)\nSELECT event AS ev_name, ((ts_ms / 86400000) * 86400000) AS bucket, COUNT(DISTINCT distinct_id) AS visitors\nFROM ev GROUP BY event, ((ts_ms / 86400000) * 86400000) ORDER BY bucket LIMIT 20000",
-    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797166580979\n    AND e.ts_ms < 1797771380979\n    AND e.event IN ('signup_completed', 'subscription_started')\n)\nSELECT COUNT(DISTINCT distinct_id) AS visitors FROM ev"
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797175603742\n    AND e.ts_ms < 1797780403742\n    AND e.event IN ('$pageview', 'signup_completed', 'subscription_started', 'document_shared')\n)\nSELECT event AS ev_name, COUNT(*) AS n, COUNT(DISTINCT distinct_id) AS visitors FROM ev WHERE event IN ('signup_completed', 'subscription_started', 'document_shared') GROUP BY event\nUNION ALL\nSELECT '$visitors' AS ev_name, 0 AS n, COUNT(DISTINCT distinct_id) AS visitors FROM ev WHERE event = '$pageview'",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1796570803742\n    AND e.ts_ms < 1797175603742\n    AND e.event IN ('$pageview', 'signup_completed', 'subscription_started', 'document_shared')\n)\nSELECT event AS ev_name, COUNT(*) AS n, COUNT(DISTINCT distinct_id) AS visitors FROM ev WHERE event IN ('signup_completed', 'subscription_started', 'document_shared') GROUP BY event\nUNION ALL\nSELECT '$visitors' AS ev_name, 0 AS n, COUNT(DISTINCT distinct_id) AS visitors FROM ev WHERE event = '$pageview'",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797175603742\n    AND e.ts_ms < 1797780403742\n    AND e.event IN ('signup_completed', 'subscription_started', 'document_shared')\n)\nSELECT event AS ev_name, ((ts_ms / 86400000) * 86400000) AS bucket, COUNT(DISTINCT distinct_id) AS visitors\nFROM ev GROUP BY event, ((ts_ms / 86400000) * 86400000) ORDER BY bucket LIMIT 20000",
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1797175603742\n    AND e.ts_ms < 1797780403742\n    AND e.event IN ('signup_completed', 'subscription_started')\n)\nSELECT COUNT(DISTINCT distinct_id) AS visitors FROM ev"
   ],
   "summary": "852 visitors; 98 converted (11.5%). signup_completed: 98 visitors (11.5%), subscription_started: 13 visitors (1.5%), document_shared: 57 visitors (6.7%)."
 }

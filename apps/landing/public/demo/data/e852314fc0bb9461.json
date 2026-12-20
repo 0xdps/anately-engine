@@ -13,7 +13,7 @@
       "startedAt": null,
       "endedAt": null,
       "shippedVariant": null,
-      "createdAt": 1797771285016
+      "createdAt": 1797780312160
     },
     {
       "key": "onboarding-checklist",
@@ -24,10 +24,10 @@
       },
       "secondary": [],
       "hypothesis": "A three-step checklist gets new writers to their first document.",
-      "startedAt": 1796734484977,
+      "startedAt": 1796743512124,
       "endedAt": null,
       "shippedVariant": null,
-      "createdAt": 1797771285011
+      "createdAt": 1797780312156
     },
     {
       "key": "pricing-page-v2",
@@ -38,12 +38,12 @@
       },
       "secondary": [],
       "hypothesis": "A shorter pricing page with one highlighted plan lifts signups.",
-      "startedAt": 1796129684977,
+      "startedAt": 1796138712124,
       "endedAt": null,
       "shippedVariant": null,
-      "createdAt": 1797771285004
+      "createdAt": 1797780312150
     }
   ],
   "summary": "3 experiments: annual-billing-nudge (draft), onboarding-checklist (running), pricing-page-v2 (running).",
-  "dashboard": "http://127.0.0.1:59289/app#/experiments?project=demo"
+  "dashboard": "http://127.0.0.1:63311/dash#/releases/experiments?project=demo"
 }

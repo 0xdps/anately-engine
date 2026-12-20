@@ -1,1 +1,1 @@
-{"ok":true,"version":"0.8.4","latest":null,"upgradeAvailable":false,"upgradeCommand":"npx anately-cli@latest upgrade","store":"d1","freshnessSeconds":0,"replay":true}
+{"ok":true,"version":"0.10.0","latest":null,"upgradeAvailable":false,"upgradeCommand":"npx anately-cli@latest upgrade","store":"d1","eventUrl":"http://127.0.0.1:63311","freshnessSeconds":0,"replay":true}

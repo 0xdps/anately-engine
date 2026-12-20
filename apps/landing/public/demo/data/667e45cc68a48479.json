@@ -19,10 +19,10 @@
       "sessions": 1,
       "examples": [
         {
-          "session": "01a29385-0b50-7796-ab90-aecb64601044",
-          "t": 16678,
+          "session": "01a2940e-cb38-7450-a01a-5123f7bbeeb9",
+          "t": 16662,
           "at": "00:16",
-          "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=16678"
+          "link": "http://127.0.0.1:63311/dash#/replays/01a2940e-cb38-7450-a01a-5123f7bbeeb9?project=demo&t=16662"
         }
       ]
     }
@@ -34,10 +34,10 @@
       "sessions": 1,
       "examples": [
         {
-          "session": "01a29385-0b50-7796-ab90-aecb64601044",
-          "t": 14645,
+          "session": "01a2940e-cb38-7450-a01a-5123f7bbeeb9",
+          "t": 14629,
           "at": "00:14",
-          "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=14645"
+          "link": "http://127.0.0.1:63311/dash#/replays/01a2940e-cb38-7450-a01a-5123f7bbeeb9?project=demo&t=14629"
         }
       ]
     }
@@ -49,10 +49,10 @@
       "sessions": 1,
       "examples": [
         {
-          "session": "01a29385-0b50-7796-ab90-aecb64601044",
-          "t": 14649,
+          "session": "01a2940e-cb38-7450-a01a-5123f7bbeeb9",
+          "t": 14635,
           "at": "00:14",
-          "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=14649"
+          "link": "http://127.0.0.1:63311/dash#/replays/01a2940e-cb38-7450-a01a-5123f7bbeeb9?project=demo&t=14635"
         }
       ]
     }
@@ -64,10 +64,10 @@
       "sessions": 1,
       "examples": [
         {
-          "session": "01a29385-0b50-7796-ab90-aecb64601044",
-          "t": 14658,
+          "session": "01a2940e-cb38-7450-a01a-5123f7bbeeb9",
+          "t": 14642,
           "at": "00:14",
-          "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=14658"
+          "link": "http://127.0.0.1:63311/dash#/replays/01a2940e-cb38-7450-a01a-5123f7bbeeb9?project=demo&t=14642"
         }
       ]
     }
@@ -79,10 +79,10 @@
       "sessions": 1,
       "examples": [
         {
-          "session": "01a29385-0b50-7796-ab90-aecb64601044",
-          "t": 14658,
+          "session": "01a2940e-cb38-7450-a01a-5123f7bbeeb9",
+          "t": 14643,
           "at": "00:14",
-          "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=14658"
+          "link": "http://127.0.0.1:63311/dash#/replays/01a2940e-cb38-7450-a01a-5123f7bbeeb9?project=demo&t=14643"
         }
       ]
     }
@@ -94,13 +94,13 @@
       "sessions": 1,
       "examples": [
         {
-          "session": "01a29385-0b50-7796-ab90-aecb64601044",
-          "t": 11593,
+          "session": "01a2940e-cb38-7450-a01a-5123f7bbeeb9",
+          "t": 11568,
           "at": "00:11",
-          "link": "http://127.0.0.1:59289/app#/replays/01a29385-0b50-7796-ab90-aecb64601044?project=demo&t=11593"
+          "link": "http://127.0.0.1:63311/dash#/replays/01a2940e-cb38-7450-a01a-5123f7bbeeb9?project=demo&t=11568"
         }
       ]
     }
   ],
-  "summary": "3 sessions analysed: 1 rage clicks, 1 dead clicks, 2 clicks followed by an error, 1 errors, 6 console errors, 6 failed requests.\n\nRage-clicked elements:\n- \"Upgrade now\" (button) · #pay — 1 session, 5× (e.g. 01a29385-0b50-7796-ab90-aecb64601044)\n\nDead clicks (nothing happened):\n- \"Upgrade now\" (button) · #pay — 1 session, 1× (e.g. 01a29385-0b50-7796-ab90-aecb64601044)\n\nErrors:\n- TypeError: Cannot read properties of undefined (reading 'number') — 1 session, 1× (e.g. 01a29385-0b50-7796-ab90-aecb64601044)\n\nFailed requests:\n- POST http://inkwell.example/api/billing → 404 — 1 session, 6× (e.g. 01a29385-0b50-7796-ab90-aecb64601044)\n\nConsole errors:\n- Billing request failed: 404 — 1 session, 6× (e.g. 01a29385-0b50-7796-ab90-aecb64601044)\n\nLast page of sessions with problems:\n- http://inkwell.example/app — 1 session, 1× (e.g. 01a29385-0b50-7796-ab90-aecb64601044)"
+  "summary": "3 sessions analysed: 1 rage clicks, 1 dead clicks, 2 clicks followed by an error, 1 errors, 6 console errors, 6 failed requests.\n\nRage-clicked elements:\n- \"Upgrade now\" (button) · #pay — 1 session, 5× (e.g. 01a2940e-cb38-7450-a01a-5123f7bbeeb9)\n\nDead clicks (nothing happened):\n- \"Upgrade now\" (button) · #pay — 1 session, 1× (e.g. 01a2940e-cb38-7450-a01a-5123f7bbeeb9)\n\nErrors:\n- TypeError: Cannot read properties of undefined (reading 'number') — 1 session, 1× (e.g. 01a2940e-cb38-7450-a01a-5123f7bbeeb9)\n\nFailed requests:\n- POST http://inkwell.example/api/billing → 404 — 1 session, 6× (e.g. 01a2940e-cb38-7450-a01a-5123f7bbeeb9)\n\nConsole errors:\n- Billing request failed: 404 — 1 session, 6× (e.g. 01a2940e-cb38-7450-a01a-5123f7bbeeb9)\n\nLast page of sessions with problems:\n- http://inkwell.example/app — 1 session, 1× (e.g. 01a2940e-cb38-7450-a01a-5123f7bbeeb9)"
 }

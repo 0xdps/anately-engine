@@ -1,0 +1,31 @@
+{
+  "project": "demo",
+  "key": "visit-to-paid",
+  "name": "Visit to paid",
+  "description": "From any page view to a first payment, within a week.",
+  "kind": "funnel",
+  "spec": {
+    "steps": [
+      {
+        "event": "$pageview",
+        "label": "Visited"
+      },
+      {
+        "event": "signup_started",
+        "label": "Started signup"
+      },
+      {
+        "event": "signup_completed",
+        "label": "Signed up"
+      },
+      {
+        "event": "subscription_started",
+        "label": "Paid"
+      }
+    ],
+    "window": "7d",
+    "from": "-30d"
+  },
+  "updatedAt": "2026-12-20T15:25:26.660Z",
+  "dashboard": "http://127.0.0.1:63311/dash#/explore/visit-to-paid?project=demo"
+}

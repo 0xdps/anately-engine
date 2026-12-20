@@ -1,0 +1,149 @@
+{
+  "project": "demo",
+  "id": "user_1584",
+  "identified": true,
+  "properties": {
+    "signup_source": "header",
+    "plan": "free",
+    "email": "user_1584@example.com",
+    "company_size": "1"
+  },
+  "firstSeen": "2026-12-15T07:26:33.487Z",
+  "lastSeen": "2026-12-20T14:27:08.393Z",
+  "devices": [
+    "5acf6c70-cfe8-4095-a95c-d3f0d56b2a9d"
+  ],
+  "recentEvents": [
+    {
+      "event": "document_shared",
+      "time": "2026-12-20T14:27:03.393Z",
+      "path": "/app",
+      "session": "915c0d56-e0ff-4b44-a509-0ccb1fa0c343",
+      "properties": {
+        "via": "link"
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-20T14:12:03.393Z",
+      "path": "/app",
+      "session": "915c0d56-e0ff-4b44-a509-0ccb1fa0c343",
+      "properties": {
+        "template": "blank",
+        "words": 268
+      }
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-20T14:07:03.393Z",
+      "path": "/app",
+      "session": "915c0d56-e0ff-4b44-a509-0ccb1fa0c343",
+      "properties": {
+        "template": "daily-journal",
+        "words": 976
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-20T14:02:03.393Z",
+      "path": "/app",
+      "session": "915c0d56-e0ff-4b44-a509-0ccb1fa0c343",
+      "properties": {}
+    },
+    {
+      "event": "document_created",
+      "time": "2026-12-15T07:29:00.610Z",
+      "path": "/app",
+      "session": "cs_19c4fc59fa101a337c6e_998510",
+      "properties": {
+        "template": "blog-post",
+        "words": 887
+      }
+    },
+    {
+      "event": "$exposure",
+      "time": "2026-12-15T07:26:34.487Z",
+      "path": "/app",
+      "session": "cs_19c4fc59fa101a337c6e_998510",
+      "properties": {
+        "flag": "onboarding-checklist",
+        "variant": "control"
+      }
+    },
+    {
+      "event": "signup_completed",
+      "time": "2026-12-15T07:26:33.687Z",
+      "path": "/welcome",
+      "session": "9a718f78-ed59-4892-aa5e-adee22c96395",
+      "properties": {
+        "plan": "free",
+        "method": "email"
+      }
+    },
+    {
+      "event": "$identify",
+      "time": "2026-12-15T07:26:33.487Z",
+      "path": "",
+      "session": "9a718f78-ed59-4892-aa5e-adee22c96395",
+      "properties": {
+        "$set": {
+          "plan": "free",
+          "email": "user_1584@example.com",
+          "company_size": "1"
+        },
+        "$set_once": {
+          "signup_source": "header"
+        }
+      }
+    },
+    {
+      "event": "signup_started",
+      "time": "2026-12-15T07:25:30.091Z",
+      "path": "/signup",
+      "session": "9a718f78-ed59-4892-aa5e-adee22c96395",
+      "properties": {
+        "source": "header"
+      }
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-15T07:25:18.704Z",
+      "path": "/templates",
+      "session": "9a718f78-ed59-4892-aa5e-adee22c96395",
+      "properties": {
+        "metric": "LCP",
+        "value": 1641.793
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-15T07:25:16.204Z",
+      "path": "/templates",
+      "session": "9a718f78-ed59-4892-aa5e-adee22c96395",
+      "properties": {}
+    },
+    {
+      "event": "$web_vitals",
+      "time": "2026-12-15T07:25:10.653Z",
+      "path": "/",
+      "session": "9a718f78-ed59-4892-aa5e-adee22c96395",
+      "properties": {
+        "metric": "TTFB",
+        "value": 82.715
+      }
+    },
+    {
+      "event": "$pageview",
+      "time": "2026-12-15T07:25:08.153Z",
+      "path": "/",
+      "session": "9a718f78-ed59-4892-aa5e-adee22c96395",
+      "properties": {}
+    }
+  ],
+  "replays": [],
+  "summary": "Identified person \"user_1584\": 13 events in 90 days.",
+  "sql": [
+    "WITH ev AS (\n  SELECT e.*,\n    CASE WHEN e.user_id IS NOT NULL AND e.user_id <> '' THEN e.user_id ELSE COALESCE(i.person_id, e.person_id) END AS pid\n  FROM events e\n  LEFT JOIN (\n    SELECT distinct_id, MIN(person_id) AS person_id\n    FROM identities\n    WHERE project = 'demo'\n    GROUP BY distinct_id\n  ) i ON i.distinct_id = e.distinct_id\n  WHERE e.project = 'demo'\n    AND e.ts_ms >= 1790004469562\n    AND e.ts_ms < 1797780529562\n)\nSELECT event, ts_ms, path, session_id, props FROM ev WHERE pid = 'user_1584' OR distinct_id = 'user_1584'\nORDER BY ts_ms DESC LIMIT 100"
+  ],
+  "dashboard": "http://127.0.0.1:63311/dash#/people/user_1584?project=demo"
+}

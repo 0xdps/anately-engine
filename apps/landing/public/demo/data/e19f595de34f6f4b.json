@@ -1,0 +1,22 @@
+{
+  "project": "demo",
+  "key": "signup-by-source",
+  "name": "Signup by source",
+  "description": "Which traffic sources turn visitors into accounts.",
+  "kind": "funnel",
+  "spec": {
+    "steps": [
+      {
+        "event": "$pageview"
+      },
+      {
+        "event": "signup_completed"
+      }
+    ],
+    "window": "1d",
+    "breakdown": "utm_source",
+    "from": "-30d"
+  },
+  "updatedAt": "2026-12-20T15:25:26.666Z",
+  "dashboard": "http://127.0.0.1:63311/dash#/explore/signup-by-source?project=demo"
+}
