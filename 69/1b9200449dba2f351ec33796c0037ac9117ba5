@@ -1,0 +1,49 @@
+apps/worker/src/app.ts
+  s_cdd6146614a410::t_caf53efe009c11 143
+apps/worker/src/service.ts
+  s_cdd6146614a410::t_caf53efe009c11 440-444,470,986,2000
+apps/dashboard/src/state.ts
+  s_cdd6146614a410::t_caf53efe009c11 19-20
+apps/worker/src/env.ts
+  s_cdd6146614a410::t_caf53efe009c11 81-82
+justfile
+  s_cdd6146614a410::t_caf53efe009c11 11-12,19,88-89,96
+.github/workflows/deploy-worker.yml
+  s_cdd6146614a410::t_caf53efe009c11 10,12-16,57-59,74,85-86,89-90,92
+scripts/deploy-hosts.ts
+  s_cdd6146614a410::t_caf53efe009c11 1-46
+apps/worker/test/app.test.ts
+  s_cdd6146614a410::t_abe4a58ea5e594 70-80
+apps/dashboard/src/pages/settings.tsx
+  s_cdd6146614a410::t_caf53efe009c11 143-145
+scripts/deploy-hosts.test.ts
+  s_cdd6146614a410::t_caf53efe009c11 1-44
+apps/dashboard/src/shell/app.tsx
+  s_cdd6146614a410::t_caf53efe009c11 51,54
+  s_cdd6146614a410::t_20d0bc68b1db44 10
+apps/worker/src/llms.ts
+  s_cdd6146614a410::t_caf53efe009c11 11,18,20
+quality-baseline.json
+  s_cdd6146614a410::t_a1912c3f05b79c 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "691b9200449dba2f351ec33796c0037ac9117ba5",
+  "prompts": {},
+  "humans": {
+    "h_95aea6b4aa8772": {
+      "author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cdd6146614a410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1349fa63-a28f-417e-94a1-9259d903d8f9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Devendra Pratap <dps.manit@gmail.com>"
+    }
+  }
+}
