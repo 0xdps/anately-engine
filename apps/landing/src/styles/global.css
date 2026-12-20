@@ -1,9 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/bricolage-grotesque/wdth.css";
-@import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
+
+@font-face {
+	font-family: "Instrument Sans";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("/fonts/instrument-sans.woff2") format("woff2");
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -90,8 +96,8 @@
 }
 
 @theme inline {
-	--font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-display: "Bricolage Grotesque Variable", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+	--font-display: var(--font-sans);
 	--font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
 	--color-background: var(--background);
@@ -326,29 +332,5 @@
 	}
 	.calc-recs strong {
 		@apply text-foreground;
-	}
-
-	/* ── The hero's SQL see-through (src/client/site.ts) ─────────────────────── */
-	.seethrough .sql-hotspot {
-		position: absolute;
-		left: var(--sql-l);
-		top: var(--sql-t);
-		width: var(--sql-w);
-		height: var(--sql-h);
-		@apply ring-primary/0 hover:ring-primary/60 cursor-pointer rounded-md ring-2 transition;
-	}
-	.seethrough .sql-pane {
-		position: absolute;
-		left: var(--chart-l);
-		top: var(--chart-t);
-		width: var(--chart-w);
-		height: var(--chart-h);
-		@apply bg-ink/85 text-ink-foreground overflow-auto rounded-lg p-4 text-xs leading-5 backdrop-blur-md;
-	}
-	.seethrough .sql-pane[hidden] {
-		display: none;
-	}
-	.seethrough.sql-on .hotspot-ping {
-		display: none;
 	}
 }

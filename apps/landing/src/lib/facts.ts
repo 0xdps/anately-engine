@@ -3,7 +3,7 @@
  * the SDK's gzipped size, the MCP tools, the version, and the real SQL behind the demo chart.
  */
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { ANATELY_VERSION } from "../../../../packages/core/src/version.ts";
@@ -15,18 +15,6 @@ if (!existsSync(join(LANDING, "astro.config.mjs")))
 	throw new Error("Run the site build from apps/landing (pnpm landing:build does).");
 const ROOT = join(LANDING, "..", "..");
 export const read = (...p: string[]) => readFileSync(join(ROOT, ...p), "utf8");
-
-export interface Box {
-	left: number;
-	top: number;
-	width: number;
-	height: number;
-}
-/** Where the chart and SQL switch sit in the hero screenshot, in % (from scripts/site-assets.ts). */
-export interface HeroLayout {
-	sql: Box;
-	chart: Box;
-}
 
 function sdkKb(): string {
 	const file = join(ROOT, "packages", "sdk", "dist", "anately.js");
@@ -43,36 +31,10 @@ function mcpTools(): string[] {
 	return names;
 }
 
-/** The SQL behind the demo's 30-day Visitors chart, from the recorded responses. */
-function heroSql(): string {
-	const dir = join(LANDING, "public", "demo", "data");
-	if (existsSync(dir)) {
-		for (const f of readdirSync(dir)) {
-			const text = readFileSync(join(dir, f), "utf8");
-			if (!text.includes('"kind": "web"') && !text.includes('"kind":"web"')) continue;
-			const data = JSON.parse(text) as { kind?: string; sql?: string[]; interval?: string };
-			if (data.kind === "web" && data.interval === "day" && data.sql?.length) {
-				const ts = data.sql.find((q) => /GROUP BY/i.test(q) && /bucket|interval|day/i.test(q)) ?? data.sql[0]!;
-				return ts.trim();
-			}
-		}
-	}
-	return `SELECT bucket, COUNT(DISTINCT distinct_id) AS visitors\nFROM events\nWHERE project = 'demo' AND event = '$pageview'\n  AND ts_ms >= :from AND ts_ms < :to\nGROUP BY bucket\nORDER BY bucket`;
-}
-
-function heroLayout(): HeroLayout {
-	const file = join(LANDING, "public", "img", "web-layout.json");
-	if (!existsSync(file))
-		throw new Error("Missing apps/landing/public/img/web-layout.json: run `pnpm landing:assets`.");
-	return JSON.parse(readFileSync(file, "utf8")) as HeroLayout;
-}
-
 const tools = mcpTools();
 export const facts = {
 	version: ANATELY_VERSION,
 	sdkKb: sdkKb(),
 	mcpTools: tools.length,
 	mcpToolNames: tools,
-	heroSql: heroSql(),
-	heroLayout: heroLayout(),
 };

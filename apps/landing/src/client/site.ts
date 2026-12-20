@@ -37,44 +37,4 @@ for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-c
 for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-event]"))
 	link.addEventListener("click", () => track(link.dataset.event!, { page: location.pathname }));
 
-// The hero's SQL switch: the chart turns to glass and shows its query.
-const seethrough = document.querySelector<HTMLElement>("[data-seethrough]");
-if (seethrough) {
-	const hotspot = seethrough.querySelector<HTMLButtonElement>(".sql-hotspot")!;
-	const pane = seethrough.querySelector<HTMLElement>(".sql-pane")!;
-	const close = seethrough.querySelector<HTMLButtonElement>(".sql-close")!;
-	let touched = false;
-	const set = (on: boolean) => {
-		hotspot.setAttribute("aria-pressed", String(on));
-		seethrough.classList.toggle("sql-on", on);
-		pane.hidden = !on;
-	};
-	hotspot.addEventListener("click", () => {
-		touched = true;
-		set(hotspot.getAttribute("aria-pressed") !== "true");
-		track("hero_sql_toggled");
-	});
-	close.addEventListener("click", () => {
-		touched = true;
-		set(false);
-		hotspot.focus();
-	});
-	// Show it once, after a moment, unless the visitor prefers less motion or got there first.
-	const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-	if (!reduce && "IntersectionObserver" in window) {
-		const io = new IntersectionObserver(
-			(entries) => {
-				if (entries.some((e) => e.isIntersecting)) {
-					io.disconnect();
-					setTimeout(() => {
-						if (!touched) set(true);
-					}, 1800);
-				}
-			},
-			{ threshold: 0.15 },
-		);
-		io.observe(seethrough);
-	}
-}
-
 export {};
