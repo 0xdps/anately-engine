@@ -55,6 +55,6 @@
 		"knip": "6.56.2",
 		"playwright": "^1.66.1",
 		"typescript": "^6.0.3",
-		"wrangler": "^4.176.0"
+		"wrangler": "^4.177.0"
 	}
 }
