@@ -45,14 +45,14 @@
 		"release": "pnpm build && changeset publish"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.11",
+		"@biomejs/biome": "^2.6.12",
 		"@changesets/cli": "^3.2.0",
-		"@stryker-mutator/core": "10.1.1",
+		"@stryker-mutator/core": "10.2.0",
 		"@types/node": "^22.20.5",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
 		"esbuild": "^0.28.0",
-		"knip": "6.56.2",
+		"knip": "6.58.0",
 		"playwright": "^1.66.1",
 		"typescript": "^6.0.3",
 		"wrangler": "^4.176.0"
